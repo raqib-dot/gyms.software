@@ -67,11 +67,25 @@ class PlatformLogoPlacementTest extends TestCase
         $this->assertStringContainsString("asset('images/logo-black.png')", $view);
         $this->assertStringContainsString("asset('images/logo-blue.png')", $view);
         $this->assertStringContainsString("asset('images/logo-white.png')", $view);
-        $this->assertStringContainsString('.mk-nav.is-scrolled .marketing-logo-blue', $css);
-        $this->assertDoesNotMatchRegularExpression(
-            '/\.marketing-logo-(?:black|white)\s*\{[^}]*filter:/s',
-            $css,
+        // Variant visibility ships inline with the nav markup, so a node serving an
+        // older build cannot show two logos stacked.
+        $navStyles = file_get_contents(resource_path('views/marketing/partials/navigation-styles.blade.php'));
+        $this->assertIsString($navStyles);
+        $this->assertStringContainsString("@include('marketing.partials.navigation-styles')", $view);
+        $this->assertMatchesRegularExpression(
+            '/\.mk-nav \.marketing-logo-black,\s*\.mk-nav \.marketing-logo-blue \{ display: none; \}/',
+            $navStyles,
         );
+        $this->assertStringContainsString('.mk-nav.is-scrolled .marketing-logo-blue', $navStyles);
+        $this->assertStringContainsString('body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-black', $navStyles);
+        $this->assertDoesNotMatchRegularExpression('/marketing-logo-(?:black|blue|white)/', $css);
+
+        foreach ([$css, $navStyles] as $styles) {
+            $this->assertDoesNotMatchRegularExpression(
+                '/\.marketing-logo-(?:black|blue|white)\s*\{[^}]*filter:/s',
+                $styles,
+            );
+        }
     }
 
     #[Test]
