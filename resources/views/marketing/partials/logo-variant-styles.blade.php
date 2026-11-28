@@ -17,6 +17,10 @@
         display: block;
         opacity: 0;
         visibility: hidden;
+    }
+    /* The nav script sets is-logo-fading only while the scrolled state changes, so
+       page loads and theme switches swap the logo instantly instead of overlapping two. */
+    .mk-nav.is-logo-fading .mk-nav-logo > [data-logo-variant] {
         transition: opacity 240ms ease, visibility 0s linear 240ms;
     }
     body:not(.gs-light) .mk-nav:not(.is-scrolled) .mk-nav-logo > [data-logo-variant="white"],
@@ -27,7 +31,7 @@
         transition-delay: 0s;
     }
     @media (prefers-reduced-motion: reduce) {
-        .mk-nav .mk-nav-logo > [data-logo-variant] { transition: none; }
+        .mk-nav.is-logo-fading .mk-nav-logo > [data-logo-variant] { transition: none; }
     }
 
     .mk-footer-brand [data-logo-variant="black"],

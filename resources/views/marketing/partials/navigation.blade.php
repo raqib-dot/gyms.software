@@ -259,9 +259,28 @@
             return;
         }
 
-        const applyScrolled = () => nav.classList.toggle('is-scrolled', window.pageYOffset > 40);
+        // Only a scroll change crossfades the logo. The first call, page loads and theme
+        // switches swap it instantly: fading those showed two logos overlapping.
+        let logoCanFade = false;
+        let logoFadeTimer = 0;
+        const applyScrolled = () => {
+            const scrolled = window.pageYOffset > 40;
+
+            if (scrolled === nav.classList.contains('is-scrolled')) {
+                return;
+            }
+
+            if (logoCanFade) {
+                nav.classList.add('is-logo-fading');
+                window.clearTimeout(logoFadeTimer);
+                logoFadeTimer = window.setTimeout(() => nav.classList.remove('is-logo-fading'), 400);
+            }
+
+            nav.classList.toggle('is-scrolled', scrolled);
+        };
 
         applyScrolled();
+        logoCanFade = true;
         window.addEventListener('scroll', applyScrolled, { passive: true });
 
         const desktopMenus = [...nav.querySelectorAll('[data-mk-desktop-menu]')];

@@ -79,7 +79,16 @@ class PlatformLogoPlacementTest extends TestCase
         $this->assertStringContainsString('body:not(.gs-light) .mk-nav:not(.is-scrolled) .mk-nav-logo > [data-logo-variant="white"]', $logoStyles);
         $this->assertStringContainsString('body.gs-light .mk-nav:not(.is-scrolled) .mk-nav-logo > [data-logo-variant="black"]', $logoStyles);
         $this->assertStringContainsString('.mk-nav.is-scrolled .mk-nav-logo > [data-logo-variant="blue"]', $logoStyles);
-        $this->assertMatchesRegularExpression('/transition:\s*opacity/', $logoStyles);
+        // The fade runs only while the scrolled state changes, never on load or a theme switch.
+        $this->assertMatchesRegularExpression(
+            '/\.mk-nav\.is-logo-fading \.mk-nav-logo > \[data-logo-variant\] \{\s*transition:\s*opacity/',
+            $logoStyles,
+        );
+        $this->assertDoesNotMatchRegularExpression(
+            '/\.mk-nav \.mk-nav-logo > \[data-logo-variant\] \{[^}]*transition:/',
+            $logoStyles,
+        );
+        $this->assertStringContainsString("nav.classList.add('is-logo-fading')", $view);
 
         $this->assertDoesNotMatchRegularExpression('/filter:/', $logoStyles);
         $this->assertDoesNotMatchRegularExpression('/\.marketing-logo[^{]*\{[^}]*filter:/s', $css);
