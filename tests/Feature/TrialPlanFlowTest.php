@@ -419,7 +419,7 @@ class TrialPlanFlowTest extends TestCase
         $invoice = app(BillingInvoicePdfService::class)->signupInitialPaymentInvoice($gym->fresh());
 
         $this->assertNotNull($invoice);
-        $this->assertSame('gym.software', data_get($invoice, 'brand.name'));
+        $this->assertSame('gyms.software', data_get($invoice, 'brand.name'));
         $this->assertSame('Growth', data_get($invoice, 'package.name'));
         $this->assertSame('GBP 9.99', data_get($invoice, 'payment.amount_label'));
         $this->assertSame('May 1, 2026 10:30 AM BST', data_get($invoice, 'invoice.issued_at_label'));
@@ -600,10 +600,10 @@ class TrialPlanFlowTest extends TestCase
                 'filename' => 'sh-gym-gs-8-signup-20260501103000.pdf',
             ],
             'brand' => [
-                'name' => 'gym.software',
+                'name' => 'gyms.software',
                 'logo_data_uri' => null,
-                'email' => 'billing@gym.software',
-                'website' => 'gym.software',
+                'email' => 'billing@gyms.software',
+                'website' => 'gyms.software',
             ],
             'customer' => [
                 'gym_name' => 'SH Gym',
@@ -685,7 +685,7 @@ class TrialPlanFlowTest extends TestCase
         $pdf = $service->render($invoice);
 
         $this->assertStringStartsWith('%PDF', $pdf);
-        $this->assertStringNotContainsString('Native gym.software invoice renderer', $pdf);
+        $this->assertStringNotContainsString('Native gyms.software invoice renderer', $pdf);
         $this->assertStringContainsString('Upcoming Recurring Breakdown', $pdf);
         $this->assertStringContainsString('Growth', $pdf);
         $this->assertStringContainsString('Extra Kiosks', $pdf);

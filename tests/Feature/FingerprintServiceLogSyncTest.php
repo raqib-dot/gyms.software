@@ -40,7 +40,7 @@ class FingerprintServiceLogSyncTest extends TestCase
             'timezone' => 'Europe/London',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-premium-fitness.gym.software',
+                    'url' => 'https://bio-premium-fitness.gyms.software',
                     'api_key' => 'engine-secret',
                 ],
             ],
@@ -50,7 +50,7 @@ class FingerprintServiceLogSyncTest extends TestCase
         $content = "[2026-05-15 23:59:59.120 +01:00] [INFO] last fingerprint entry\n";
 
         Http::fake([
-            'https://bio-premium-fitness.gym.software/logs/read*' => Http::response([
+            'https://bio-premium-fitness.gyms.software/logs/read*' => Http::response([
                 'success' => true,
                 'file' => $remoteFile,
                 'content' => $content,
@@ -70,7 +70,7 @@ class FingerprintServiceLogSyncTest extends TestCase
         Storage::disk('local')->assertExists("fingerprint-log-sync/{$gym->id}/2026-05-15.json");
 
         Http::assertSent(function (HttpRequest $request) use ($remoteFile): bool {
-            return $request->url() === 'https://bio-premium-fitness.gym.software/logs/read?file='.rawurlencode($remoteFile).'&full=1'
+            return $request->url() === 'https://bio-premium-fitness.gyms.software/logs/read?file='.rawurlencode($remoteFile).'&full=1'
                 && $request->hasHeader('Authorization', 'Bearer engine-secret');
         });
     }
@@ -84,7 +84,7 @@ class FingerprintServiceLogSyncTest extends TestCase
             'slug' => 'city-gym',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-city.gym.software',
+                    'url' => 'https://bio-city.gyms.software',
                     'api_key' => 'engine-secret',
                 ],
             ],
@@ -94,7 +94,7 @@ class FingerprintServiceLogSyncTest extends TestCase
         $content = "[2026-05-14 12:00:00.000 +01:00] [INFO] captured\n";
 
         Http::fake([
-            'https://bio-city.gym.software/logs/read*' => Http::response([
+            'https://bio-city.gyms.software/logs/read*' => Http::response([
                 'success' => true,
                 'file' => $remoteFile,
                 'content' => $content,
@@ -125,7 +125,7 @@ class FingerprintServiceLogSyncTest extends TestCase
             'timezone' => 'Europe/London',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-premium-fitness.gym.software',
+                    'url' => 'https://bio-premium-fitness.gyms.software',
                     'api_key' => 'engine-secret',
                 ],
             ],
@@ -143,7 +143,7 @@ class FingerprintServiceLogSyncTest extends TestCase
         ]));
 
         Http::fake([
-            'https://bio-premium-fitness.gym.software/logs/read*' => Http::response([
+            'https://bio-premium-fitness.gyms.software/logs/read*' => Http::response([
                 'success' => true,
                 'file' => $remoteFile,
                 'content' => $newEntries,
@@ -166,7 +166,7 @@ class FingerprintServiceLogSyncTest extends TestCase
             $query = [];
             parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
 
-            return str_starts_with($request->url(), 'https://bio-premium-fitness.gym.software/logs/read?')
+            return str_starts_with($request->url(), 'https://bio-premium-fitness.gyms.software/logs/read?')
                 && ($query['file'] ?? null) === $remoteFile
                 && (string) ($query['offset'] ?? '') === (string) strlen($existing)
                 && ! array_key_exists('full', $query)

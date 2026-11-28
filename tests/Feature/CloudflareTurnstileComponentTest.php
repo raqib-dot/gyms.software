@@ -46,7 +46,7 @@ class CloudflareTurnstileComponentTest extends TestCase
         Http::fake(['challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
             'success' => false,
             'error-codes' => ['timeout-or-duplicate'],
-            'hostname' => 'gym.software',
+            'hostname' => 'gyms.software',
         ])]);
         Log::spy();
 
@@ -55,7 +55,7 @@ class CloudflareTurnstileComponentTest extends TestCase
         Log::shouldHaveReceived('warning')
             ->withArgs(fn (string $message, array $context): bool => $message === 'Cloudflare Turnstile rejected a token.'
                 && $context['error_codes'] === ['timeout-or-duplicate']
-                && $context['hostname'] === 'gym.software')
+                && $context['hostname'] === 'gyms.software')
             ->once();
     }
 }

@@ -28,7 +28,7 @@ class AdminStripeConnectIntegrationOverviewTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -208,9 +208,9 @@ class AdminStripeConnectIntegrationOverviewTest extends TestCase
 
     public function test_validate_uris_flags_a_node_url_missing_from_stripe(): void
     {
-        $this->createClientNode('UK Manchester', 'https://uk-man-01.gym.software');
+        $this->createClientNode('UK Manchester', 'https://uk-man-01.gyms.software');
 
-        $missingUri = 'https://uk-man-01.gym.software/settings/integrations/stripe/connect/callback';
+        $missingUri = 'https://uk-man-01.gyms.software/settings/integrations/stripe/connect/callback';
 
         Http::fake(function (HttpRequest $request) use ($missingUri) {
             parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
@@ -240,13 +240,13 @@ class AdminStripeConnectIntegrationOverviewTest extends TestCase
         $this->assertSame('missing', $byUri[$missingUri]['status']);
         $this->assertSame(
             'registered',
-            $byUri['https://gym.software/settings/integrations/stripe/connect/callback']['status']
+            $byUri['https://gyms.software/settings/integrations/stripe/connect/callback']['status']
         );
     }
 
     public function test_validate_uris_passes_when_every_node_url_is_registered(): void
     {
-        $this->createClientNode('UK London', 'https://uk-london-1.gym.software');
+        $this->createClientNode('UK London', 'https://uk-london-1.gyms.software');
 
         Http::fake([
             'https://connect.stripe.com/oauth/authorize*' => Http::response('<html>Stripe sign in</html>', 200),
@@ -335,7 +335,7 @@ class AdminStripeConnectIntegrationOverviewTest extends TestCase
 
     public function test_validate_uris_reports_standard_oauth_disabled_instead_of_unknown_per_uri(): void
     {
-        $this->createClientNode('UK Leeds', 'https://uk-leeds-01.gym.software');
+        $this->createClientNode('UK Leeds', 'https://uk-leeds-01.gyms.software');
 
         Http::fake([
             'https://connect.stripe.com/oauth/authorize*' => Http::response([

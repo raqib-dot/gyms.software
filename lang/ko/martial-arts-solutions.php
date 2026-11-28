@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '무술 체육관 관리 소프트웨어 | gym.software',
+    'title' => '무술 체육관 관리 소프트웨어 | gyms.software',
     'description' => '수업 일정, 회원권, 벨트 및 급수 진급, 결제, 출석, 수련생 소통을 연결해 무술 체육관이나 아카데미를 운영하세요.',
     'featuresLabel' => '무술 체육관 관리 기능',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 덕분에 아카데미 운영 방식이 달라졌습니다. 예약, 결제, 수련생의 성장을 손쉽게 관리할 수 있습니다.',
+            'quote' => 'gyms.software 덕분에 아카데미 운영 방식이 달라졌습니다. 예약, 결제, 수련생의 성장을 손쉽게 관리할 수 있습니다.',
             'name' => 'Daniel Kim',
             'role' => 'Rising Dragon BJJ 운영자',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => '어떤 무술 종목이든,',
         'highlight' => '전문적으로 운영하세요.',
-        'body' => '단일 종목 도장부터 여러 종목의 아카데미까지, gym.software는 체계적인 운영과 더 나은 수련생 경험을 지원합니다.',
+        'body' => '단일 종목 도장부터 여러 종목의 아카데미까지, gyms.software는 체계적인 운영과 더 나은 수련생 경험을 지원합니다.',
     ],
 ];

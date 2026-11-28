@@ -207,15 +207,15 @@ class MaintenanceModeAllowlistTest extends TestCase
     public function test_maintenance_mode_blocks_platform_pricing_pages_for_guests(): void
     {
         config()->set('app.soft_maintenance_mode', true);
-        config()->set('app.url', 'https://gym.software');
-        config()->set('cluster.admin_url', 'https://gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://gyms.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         ServerNode::query()
             ->where('uuid', 'maintenance-allowlist-test-admin')
-            ->update(['url' => 'https://gym.software']);
+            ->update(['url' => 'https://gyms.software']);
 
-        $this->get('https://gym.software/en/pricing')
+        $this->get('https://gyms.software/en/pricing')
             ->assertStatus(503)
             ->assertSeeText('maintenance');
     }
@@ -223,13 +223,13 @@ class MaintenanceModeAllowlistTest extends TestCase
     public function test_maintenance_mode_blocks_platform_marketing_pages_for_guests(): void
     {
         config()->set('app.soft_maintenance_mode', true);
-        config()->set('app.url', 'https://gym.software');
-        config()->set('cluster.admin_url', 'https://gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://gyms.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         ServerNode::query()
             ->where('uuid', 'maintenance-allowlist-test-admin')
-            ->update(['url' => 'https://gym.software']);
+            ->update(['url' => 'https://gyms.software']);
 
         foreach ([
             '/en/solutions',
@@ -238,7 +238,7 @@ class MaintenanceModeAllowlistTest extends TestCase
             '/en/customers',
             '/en/resources',
         ] as $path) {
-            $this->get('https://gym.software'.$path)
+            $this->get('https://gyms.software'.$path)
                 ->assertStatus(503)
                 ->assertSeeText('maintenance');
         }
@@ -261,24 +261,24 @@ class MaintenanceModeAllowlistTest extends TestCase
     public function test_maintenance_mode_allows_signed_in_software_admin_to_view_localized_pricing_page_on_platform_domain(): void
     {
         config()->set('app.soft_maintenance_mode', true);
-        config()->set('app.url', 'https://gym.software');
-        config()->set('cluster.admin_url', 'https://gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://gyms.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         ServerNode::query()
             ->where('uuid', 'maintenance-allowlist-test-admin')
-            ->update(['url' => 'https://gym.software']);
+            ->update(['url' => 'https://gyms.software']);
 
         $admin = User::factory()->softwareAdmin()->create([
             'password' => bcrypt('password'),
         ]);
 
-        $this->post('https://gym.software/admin/login', [
+        $this->post('https://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'password',
         ])->assertRedirect('/dashboard');
 
-        $this->get('https://gym.software/en/pricing')
+        $this->get('https://gyms.software/en/pricing')
             ->assertOk()
             ->assertSeeText('Pick the plan that fits the gym you run today.')
             ->assertDontSeeText('maintenance');

@@ -50,17 +50,17 @@ class MailcowProvisioningThroughAdminTest extends TestCase
     private function fakeMailcow(): void
     {
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.local_parts', ['reply']);
         config()->set('services.mailcow.provisioning.aliases', []);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/get/dkim/theirgym.com' => Http::response([
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/get/dkim/theirgym.com' => Http::response([
                 'dkim_txt' => 'v=DKIM1; k=rsa; p=abc123',
             ], 200),
             'https://europe-1.example.test/api/internal/tenants/provision*' => Http::response(['success' => true], 200),
@@ -178,7 +178,7 @@ class MailcowProvisioningThroughAdminTest extends TestCase
             ->assertForbidden()
             ->assertJsonMissingPath('provisioning');
 
-        Http::assertNotSent(fn (HttpClientRequest $request): bool => str_starts_with($request->url(), 'https://ms01.gym.software'));
+        Http::assertNotSent(fn (HttpClientRequest $request): bool => str_starts_with($request->url(), 'https://ms01.gyms.software'));
     }
 
     public function test_admin_page_provisioning_sends_the_record_to_the_hosting_node(): void
@@ -206,7 +206,7 @@ class MailcowProvisioningThroughAdminTest extends TestCase
         Bus::fake();
         config()->set('cluster.node_role', 'admin');
         Setting::set('mail.inbound_provider', 'mailcow');
-        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gym.software');
+        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gyms.software');
 
         Gym::factory()->create([
             'custom_domain' => 'theirgym.com',

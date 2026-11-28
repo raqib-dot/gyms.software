@@ -18,16 +18,16 @@ class TenantAuthSurfaceRoutingTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -44,7 +44,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
     {
         config(['cluster.node_role' => 'admin']);
 
-        $response = $this->get('https://gym.software/admin/login');
+        $response = $this->get('https://gyms.software/admin/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -54,7 +54,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
     {
         config(['cluster.node_role' => 'admin']);
 
-        $response = $this->get('https://gym.software/gym/login');
+        $response = $this->get('https://gyms.software/gym/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -64,7 +64,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
     {
         config(['cluster.node_role' => 'admin']);
 
-        $response = $this->get('https://gym.software/login');
+        $response = $this->get('https://gyms.software/login');
 
         $response->assertNotFound();
     }
@@ -79,7 +79,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/admin/login');
+        $response = $this->get('http://flexfitness.gyms.software/admin/login');
 
         $response->assertNotFound();
     }
@@ -100,7 +100,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             ],
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/gym/login');
+        $response = $this->get('http://flexfitness.gyms.software/gym/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -135,7 +135,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             ],
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/member/login');
+        $response = $this->get('http://flexfitness.gyms.software/member/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -163,7 +163,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/login');
+        $response = $this->get('http://flexfitness.gyms.software/login');
 
         $response->assertNotFound();
     }
@@ -179,7 +179,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/gym/login');
+        $response = $this->get('https://flexfitness.gyms.software/gym/login');
 
         $response->assertRedirect('https://members.flexfitness.com/gym/login');
     }
@@ -194,9 +194,9 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/gym/dashboard');
+        $response = $this->get('http://flexfitness.gyms.software/gym/dashboard');
 
-        $response->assertRedirect('http://flexfitness.gym.software/gym/login');
+        $response->assertRedirect('http://flexfitness.gyms.software/gym/login');
     }
 
     public function test_guest_request_to_member_dashboard_redirects_to_member_login(): void
@@ -209,9 +209,9 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/member/dashboard');
+        $response = $this->get('http://flexfitness.gyms.software/member/dashboard');
 
-        $response->assertRedirect('http://flexfitness.gym.software/member/login');
+        $response->assertRedirect('http://flexfitness.gyms.software/member/login');
     }
 
     public function test_gym_owner_login_lands_on_gym_dashboard(): void
@@ -230,7 +230,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->post('http://flexfitness.gym.software/gym/login', [
+        $response = $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'password',
         ]);
@@ -254,7 +254,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($owner)->get('http://flexfitness.gym.software/gym/login');
+        $response = $this->actingAs($owner)->get('http://flexfitness.gyms.software/gym/login');
 
         $response->assertRedirect('/gym/dashboard');
     }
@@ -275,7 +275,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($owner)->get('http://flexfitness.gym.software/member/login');
+        $response = $this->actingAs($owner)->get('http://flexfitness.gyms.software/member/login');
 
         $response->assertOk();
         $response->assertSee('Member Portal');
@@ -301,7 +301,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->post('http://flexfitness.gym.software/member/login', [
+        $response = $this->post('http://flexfitness.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'password',
         ]);
@@ -321,7 +321,7 @@ class TenantAuthSurfaceRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/member/bookings');
+        $response = $this->get('https://flexfitness.gyms.software/member/bookings');
 
         $response->assertRedirect('https://members.flexfitness.com/member/bookings');
     }

@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notification;
 use Illuminate\Support\Str;
 
 /**
- * Tells software admins that someone used the gym.software contact form.
+ * Tells software admins that someone used the gyms.software contact form.
  *
  * Database only: the queue badge in the sidebar counts unworked enquiries, not
  * notifications, so this exists purely for the admin notification list.

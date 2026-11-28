@@ -217,7 +217,7 @@ public function test_tlsa_doh_failure_never_retries_without_certificate_verifica
         ),
     ]);
 
-    $result = (new DnsRecordInspector)->inspect('gym.software', [[
+    $result = (new DnsRecordInspector)->inspect('gyms.software', [[
         'type' => 'TLSA',
         'name' => '_25._tcp.ms01.gym.software',
         'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',

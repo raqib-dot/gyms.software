@@ -21,7 +21,7 @@ use Tests\TestCase;
 
 /**
  * A fresh kiosk shows three words; staff type them into the Terminals page;
- * the kiosk polls gym.software and receives its link, secret and relay.
+ * the kiosk polls gyms.software and receives its link, secret and relay.
  */
 class KioskPairingFlowTest extends TestCase
 {

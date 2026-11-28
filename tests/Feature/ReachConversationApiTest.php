@@ -60,7 +60,7 @@ class ReachConversationApiTest extends TestCase
 
         ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'platform@gym.software',
+            'recipient_email' => 'platform@gyms.software',
             'external_email' => 'platform@example.test',
             'subject' => 'Platform only',
             'folder' => 'inbox',

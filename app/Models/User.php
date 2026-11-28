@@ -1111,7 +1111,7 @@ class User extends Authenticatable
         // Prefer the gym vanity hostname when available so users are directed
         // to their own tenant URL, not the shared node hostname.
         $subdomain = strtolower(trim((string) ($gym->subdomain ?? ''), '.'));
-        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.'));
+        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.'));
         if ($subdomain !== '' && $baseDomain !== '') {
             return 'https://' . $subdomain . '.' . $baseDomain;
         }

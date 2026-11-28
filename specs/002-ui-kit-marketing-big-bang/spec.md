@@ -9,7 +9,7 @@
 
 ### User Story 1 - Marketing Home Matches The UI Kit (Priority: P1)
 
-Public visitors land on the gym.software homepage and see the same premium marketing system as the private UI kit: floating navigation, hero, trust strip, outcome metrics, platform cards, integration strip, touchpoints, final CTA, and footer.
+Public visitors land on the gyms.software homepage and see the same premium marketing system as the private UI kit: floating navigation, hero, trust strip, outcome metrics, platform cards, integration strip, touchpoints, final CTA, and footer.
 
 **Why this priority**: The homepage is the primary first impression and sets the visual language for every public marketing page.
 

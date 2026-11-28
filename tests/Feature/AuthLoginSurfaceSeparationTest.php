@@ -19,14 +19,14 @@ class AuthLoginSurfaceSeparationTest extends TestCase
 
         config()->set('app.soft_maintenance_mode', false);
         config()->set('cluster.node_role', 'admin');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
-        config()->set('app.url', 'https://gym.software');
-        config()->set('cluster.admin_url', 'https://gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('app.url', 'https://gyms.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -45,7 +45,7 @@ class AuthLoginSurfaceSeparationTest extends TestCase
             'password' => bcrypt('password'),
         ]);
 
-        $response = $this->post('https://gym.software/admin/login', [
+        $response = $this->post('https://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'password',
         ]);
@@ -61,8 +61,8 @@ class AuthLoginSurfaceSeparationTest extends TestCase
         ]);
 
         $response = $this->withSession([
-            'cluster_redirect_url' => 'https://europe-1.gym.software',
-        ])->post('https://gym.software/admin/login', [
+            'cluster_redirect_url' => 'https://europe-1.gyms.software',
+        ])->post('https://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'password',
         ]);
@@ -82,7 +82,7 @@ class AuthLoginSurfaceSeparationTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->post('https://gym.software/admin/login', [
+        $response = $this->post('https://gyms.software/admin/login', [
             'email' => $owner->email,
             'password' => 'password',
         ]);
@@ -103,26 +103,26 @@ class AuthLoginSurfaceSeparationTest extends TestCase
             'password' => bcrypt('password'),
         ]);
 
-        $response = $this->post('http://flexfitness.gym.software/gym/login', [
+        $response = $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $admin->email,
             'password' => 'password',
         ]);
 
-        $response->assertRedirect('http://flexfitness.gym.software/admin/login');
+        $response->assertRedirect('http://flexfitness.gyms.software/admin/login');
         $response->assertSessionHas('auth_notice', 'This account cannot sign in from this page.');
         $this->assertGuest();
     }
 
     public function test_unauthenticated_admin_routes_redirect_to_admin_login_surface(): void
     {
-        $response = $this->get('https://gym.software/admin/gyms');
+        $response = $this->get('https://gyms.software/admin/gyms');
 
         $response->assertRedirect(route('admin.login'));
     }
 
     public function test_admin_login_page_does_not_render_admin_explainer_copy(): void
     {
-        $response = $this->get('https://gym.software/admin/login');
+        $response = $this->get('https://gyms.software/admin/login');
 
         $response->assertOk();
         $response->assertSee('Email address');

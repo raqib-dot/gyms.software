@@ -15,7 +15,7 @@ class DatabaseSeederTest extends TestCase
 
     private const LEGACY_EMAIL = 'admin@gymsoftware.pro';
 
-    private const DEFAULT_EMAIL = 'admin@gym.software';
+    private const DEFAULT_EMAIL = 'admin@gyms.software';
 
     private const DEFAULT_PASSWORD = '122122123';
 

@@ -20,9 +20,9 @@ class TenantWebsiteAssetPolicyTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -40,7 +40,7 @@ class TenantWebsiteAssetPolicyTest extends TestCase
         $settingsResponse->assertDontSee('images.unsplash.com', false);
         $settingsResponse->assertSee('/images/website-templates/strength-preview.jpg', false);
 
-        $publicResponse = $this->get('http://assetpolicy.gym.software/');
+        $publicResponse = $this->get('http://assetpolicy.gyms.software/');
 
         $publicResponse->assertOk();
         $publicResponse->assertDontSee('pexels.com', false);

@@ -220,7 +220,7 @@ class AdminAllUsersReactLivePageTest extends TestCase
         $clientNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,

@@ -605,7 +605,7 @@ class MemberPaymentReceiptsTest extends TestCase
         $gym->update(['logo_path' => 'gyms/'.$gym->id.'/receipt-logo.png']);
         Storage::disk('local')->put($gym->logo_path, file_get_contents(public_path('images/logo-blue.png')));
         $mailer = new Mailer('receipt-presentation', app('view'), new ArrayTransport, new Dispatcher);
-        $mailer->alwaysFrom('noreply@gym.software', 'Gym Software');
+        $mailer->alwaysFrom('noreply@gyms.software', 'Gym Software');
         $factory = Mockery::mock(MailFactory::class);
         $factory->shouldReceive('mailer')->andReturn($mailer);
         $this->app->instance(MailFactory::class, $factory);

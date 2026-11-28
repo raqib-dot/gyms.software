@@ -22,7 +22,7 @@ class GymOwnerWelcomeMail extends Mailable implements ForcesPlatformMailSender
 
     public function build(): self
     {
-        $subject = 'Welcome to '.config('app.name', 'Gym.Software').' - your activation is live';
+        $subject = 'Welcome to '.config('app.name', 'Gyms.Software').' - your activation is live';
 
         if ($this->isTestEmail) {
             $subject = '[Test] '.$subject;

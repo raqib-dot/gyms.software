@@ -2,7 +2,7 @@
 
 **Goal:** Match resource copy to the public USD pricing and make every resource page readable in both themes.
 
-**Verified source:** https://gym.software/en/pricing, retrieved 2026-09-15. Basic $69/month, Scale $249/month, Pro $469/month; 14-day trial $9.99; standard onboarding has no setup fee; larger migrations/custom infrastructure are scoped separately.
+**Verified source:** https://gyms.software/en/pricing, retrieved 2026-09-15. Basic $69/month, Scale $249/month, Pro $469/month; 14-day trial $9.99; standard onboarding has no setup fee; larger migrations/custom infrastructure are scoped separately.
 
 ## Implementation
 

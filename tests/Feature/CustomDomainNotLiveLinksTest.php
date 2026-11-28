@@ -25,8 +25,8 @@ class CustomDomainNotLiveLinksTest extends TestCase
     {
         parent::setUp();
 
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
-        config()->set('mail.from.address', 'no-reply@gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('mail.from.address', 'no-reply@gyms.software');
     }
 
     #[Test]
@@ -45,7 +45,7 @@ class CustomDomainNotLiveLinksTest extends TestCase
 
         $this->assertTrue(app(MemberCredentialsEmailService::class)->sendWelcome($member, '12345'));
 
-        Mail::assertSent(MemberCredentialsMail::class, fn (MemberCredentialsMail $mail): bool => $mail->loginUrl === 'https://flexfitness.gym.software/member/login');
+        Mail::assertSent(MemberCredentialsMail::class, fn (MemberCredentialsMail $mail): bool => $mail->loginUrl === 'https://flexfitness.gyms.software/member/login');
     }
 
     #[Test]
@@ -71,7 +71,7 @@ class CustomDomainNotLiveLinksTest extends TestCase
     #[Test]
     public function the_gym_base_url_is_the_subdomain_until_the_custom_domain_is_live(): void
     {
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $gym = Gym::factory()->create([
             'subdomain' => 'flexfitness',
@@ -79,7 +79,7 @@ class CustomDomainNotLiveLinksTest extends TestCase
         ]);
 
         $this->assertSame('', $gym->fresh()->liveCustomDomain());
-        $this->assertSame('https://flexfitness.gym.software', $gym->fresh()->tenantBaseUrl());
+        $this->assertSame('https://flexfitness.gyms.software', $gym->fresh()->tenantBaseUrl());
 
         Gym::query()->whereKey($gym->id)->update(['custom_domain_live_host' => 'www.example-gym.com']);
 
@@ -90,7 +90,7 @@ class CustomDomainNotLiveLinksTest extends TestCase
         $gym->fresh()->update(['custom_domain' => 'join.example-gym.com']);
 
         $this->assertSame('', $gym->fresh()->liveCustomDomain());
-        $this->assertSame('https://flexfitness.gym.software', $gym->fresh()->tenantBaseUrl());
+        $this->assertSame('https://flexfitness.gyms.software', $gym->fresh()->tenantBaseUrl());
     }
 
     #[Test]

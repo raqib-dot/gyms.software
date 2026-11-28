@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Logiciel de gestion de studio de Pilates | gym.software',
+    'title' => 'Logiciel de gestion de studio de Pilates | gyms.software',
     'description' => 'Gérez votre studio de Pilates avec une planification simple des cours, les réservations de Reformer, les abonnements, les forfaits, les paiements et la gestion des clients. Dans un seul tableau de bord.',
     'featuresLabel' => 'Fonctionnalités de gestion de studio de Pilates',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Pourquoi les studios de Pilates choisissent gym.software',
+        'eyebrow' => 'Pourquoi les studios de Pilates choisissent gyms.software',
         'title' => 'Conçu pour les studios de Pilates modernes.',
         'body' => 'Simple, flexible et pensé pour les cours, les abonnements et la croissance.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software a transformé notre façon de gérer le studio. Réservations, paiements et communication avec les clients sont désormais très simples.',
+            'quote' => 'gyms.software a transformé notre façon de gérer le studio. Réservations, paiements et communication avec les clients sont désormais très simples.',
             'name' => 'Hannah Lewis',
             'role' => 'Propriétaire, The Pilates Studio',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'Quel que soit votre style de Pilates,',
         'highlight' => 'gérez-le en professionnel.',
-        'body' => 'Des studios boutique aux activités de Pilates en croissance, gym.software vous aide à rester organisé et à offrir une meilleure expérience client.',
+        'body' => 'Des studios boutique aux activités de Pilates en croissance, gyms.software vous aide à rester organisé et à offrir une meilleure expérience client.',
     ],
 ];

@@ -50,7 +50,7 @@ try {
             catalog: JSON.parse(document.querySelector('#marketing-ui-translations').textContent),
             schemas: [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent)),
         }));
-        assert.equal(meta.description, copy['Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.']);
+        assert.equal(meta.description, copy['Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.']);
         assert.equal(meta.ogDescription, meta.description);
         assert.equal(new URL(meta.canonical).pathname, `/${segment(locale)}/contact`);
         assert.equal(meta.lang, locale.replace('_', '-'));

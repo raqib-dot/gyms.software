@@ -137,7 +137,7 @@ class GoCardlessBillingServiceTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BR123',
             'provider_flow_id' => 'BRF123',
-            'return_host' => 'flex-fitness.gym.software',
+            'return_host' => 'flex-fitness.gyms.software',
             'expires_at' => now()->addHour(),
             'metadata' => [
                 'surface' => 'member_portal',
@@ -176,13 +176,13 @@ class GoCardlessBillingServiceTest extends TestCase
             'country' => 'United Kingdom',
         ]);
 
-        $intent = $this->makeBillingService($factory)->startMemberSwitchToDirectDebit($membership, 'flex-fitness.gym.software');
+        $intent = $this->makeBillingService($factory)->startMemberSwitchToDirectDebit($membership, 'flex-fitness.gyms.software');
 
         $this->assertSame('mandate_only', $intent->flow_type);
         $this->assertSame('0.00', $intent->amount);
         $this->assertSame('BRQ_TEST_1', $intent->provider_billing_request_id);
         $this->assertSame('BRF_TEST_1', $intent->provider_flow_id);
-        $this->assertSame('flex-fitness.gym.software', $intent->return_host);
+        $this->assertSame('flex-fitness.gyms.software', $intent->return_host);
         $this->assertCount(1, $factory->billingRequestPayloads);
         $this->assertArrayNotHasKey('payment_request', $factory->billingRequestPayloads[0]);
         $mandateDescription = (string) data_get($factory->billingRequestPayloads[0], 'mandate_request.description', '');
@@ -213,7 +213,7 @@ class GoCardlessBillingServiceTest extends TestCase
             'next_billing_date' => now()->subDay()->toDateString(),
         ]);
 
-        $intent = $this->makeBillingService($factory)->startMemberRenewal($membership, 'flex-fitness.gym.software');
+        $intent = $this->makeBillingService($factory)->startMemberRenewal($membership, 'flex-fitness.gyms.software');
 
         $this->assertSame('renewal_payment_and_mandate', $intent->flow_type);
         $this->assertSame('49.99', $intent->amount);
@@ -255,7 +255,7 @@ class GoCardlessBillingServiceTest extends TestCase
         $factory = new FakeGoCardlessClientFactory;
         $this->createConnectedConnection($gym);
 
-        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gym.software');
+        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gyms.software');
 
         $this->assertSame('new_member_purchase', $intent->flow_type);
         $this->assertSame('39.99', $intent->amount);
@@ -296,7 +296,7 @@ class GoCardlessBillingServiceTest extends TestCase
         ]);
 
         $service = $this->makeBillingService($factory);
-        $intent = $service->startMemberRenewal($membership, 'flex-fitness.gym.software');
+        $intent = $service->startMemberRenewal($membership, 'flex-fitness.gyms.software');
 
         $this->assertCount(1, $factory->billingRequestPayloads);
         $payload = $factory->billingRequestPayloads[0];
@@ -340,7 +340,7 @@ class GoCardlessBillingServiceTest extends TestCase
         $factory = new FakeGoCardlessClientFactory;
         $this->createConnectedConnection($gym);
 
-        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gym.software');
+        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gyms.software');
 
         $this->assertSame('new_member_purchase', $intent->flow_type);
         $this->assertSame('18.00', $intent->amount);
@@ -369,7 +369,7 @@ class GoCardlessBillingServiceTest extends TestCase
         $factory = new FakeGoCardlessClientFactory;
         $this->createConnectedConnection($gym);
 
-        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gym.software');
+        $intent = $this->makeBillingService($factory)->startPublicMembershipPurchase($gym, $member, $plan, 'flex-fitness.gyms.software');
 
         $this->assertSame('new_member_purchase', $intent->flow_type);
         $this->assertSame('29.99', $intent->amount);

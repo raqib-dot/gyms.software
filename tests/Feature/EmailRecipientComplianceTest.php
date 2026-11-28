@@ -102,12 +102,12 @@ class EmailRecipientComplianceTest extends TestCase
         $response = $this->withoutMiddleware(\App\Http\Middleware\ValidateInternalApiRequest::class)
             ->postJson('/api/internal/mail/relay', [
                 'envelope' => [
-                    'sender' => 'no-reply@gym.software',
+                    'sender' => 'no-reply@gyms.software',
                     'recipients' => ['relay-bounced@example.com'],
                 ],
                 'message' => [
                     'subject' => 'Cluster relay blocked',
-                    'from' => [['email' => 'no-reply@gym.software', 'name' => null]],
+                    'from' => [['email' => 'no-reply@gyms.software', 'name' => null]],
                     'to' => [['email' => 'relay-bounced@example.com', 'name' => null]],
                     'text_body' => 'This relay should be blocked before send.',
                 ],
@@ -285,7 +285,7 @@ class EmailRecipientComplianceTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'no-reply@gym.software');
+        config()->set('mail.from.address', 'no-reply@gyms.software');
         config()->set('mail.from.name', 'Gym Software');
         app(MailManager::class)->forgetMailers();
     }

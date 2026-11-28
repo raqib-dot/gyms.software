@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Software di gestione di palestre di boxe | gym.software',
+    'title' => 'Software di gestione di palestre di boxe | gyms.software',
     'description' => 'Gestisci il tuo studio di boxe con abbonamenti, calendari dei corsi, personal training, pacchetti, pagamenti, agende degli allenatori e comunicazioni con gli iscritti in una sola piattaforma.',
     'featuresLabel' => 'Funzionalità di gestione per studi di boxe',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Gestione semplice dello studio',
             'title' => 'Gestisci lo studio di boxe da un’unica dashboard.',
             'highlight' => 'un’unica dashboard.',
-            'body' => 'Visualizza iscritti, allenatori, corsi e ricavi in un solo posto. gym.software ti offre il pieno controllo dello studio di boxe ovunque ti trovi.',
+            'body' => 'Visualizza iscritti, allenatori, corsi e ricavi in un solo posto. gyms.software ti offre il pieno controllo dello studio di boxe ovunque ti trovi.',
             'bullets' => [
                 0 => 'Visualizza l’occupazione dei corsi in tempo reale',
                 1 => 'Gestisci allenatori e sale',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software ha trasformato il modo in cui gestiamo il nostro studio di boxe. Prenotazioni, pagamenti e gestione degli iscritti sono diventati semplicissimi.',
+            'quote' => 'gyms.software ha trasformato il modo in cui gestiamo il nostro studio di boxe. Prenotazioni, pagamenti e gestione degli iscritti sono diventati semplicissimi.',
             'name' => 'James Carter',
             'role' => 'Proprietario, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Qualunque sia il tuo stile di allenamento,',
         'highlight' => 'gestiscilo da professionista.',
-        'body' => 'Dalle palestre di boxe boutique agli studi con più sedi, gym.software ti aiuta a organizzarti e offrire un’esperienza migliore agli iscritti.',
+        'body' => 'Dalle palestre di boxe boutique agli studi con più sedi, gyms.software ti aiuta a organizzarti e offrire un’esperienza migliore agli iscritti.',
     ],
 ];

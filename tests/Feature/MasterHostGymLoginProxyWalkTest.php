@@ -32,15 +32,15 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
             'cluster.node_role' => 'admin',
             'cluster.auth_strategy' => 'local',
             'cluster.admin_hosts_tenants' => false,
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -73,7 +73,7 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
 
         $this->signIn('nobody@example.test')->assertSessionHasErrors('email');
 
-        $this->assertSame(['node-a.gym.software', 'node-b.gym.software'], $this->askedHosts);
+        $this->assertSame(['node-a.gyms.software', 'node-b.gyms.software'], $this->askedHosts);
     }
 
     #[Test]
@@ -88,11 +88,11 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
             'server_node_id' => $home->id,
         ]);
 
-        $this->fakeNodes(matchingHost: 'node-c.gym.software', gym: $gym);
+        $this->fakeNodes(matchingHost: 'node-c.gyms.software', gym: $gym);
 
         $this->signIn('Owner@FlexFitness.test')->assertRedirect(route('gym.login.host', absolute: false));
 
-        $this->assertSame(['node-c.gym.software'], $this->askedHosts);
+        $this->assertSame(['node-c.gyms.software'], $this->askedHosts);
     }
 
     #[Test]
@@ -106,7 +106,7 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
         $this->signIn('nobody@example.test')->assertSessionHasErrors('email');
 
         $this->assertSame(
-            ['node-b.gym.software', 'node-c.gym.software', 'node-a.gym.software'],
+            ['node-b.gyms.software', 'node-c.gyms.software', 'node-a.gyms.software'],
             $this->askedHosts
         );
     }
@@ -123,7 +123,7 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
 
         $this->signIn('nobody@example.test')->assertSessionHasErrors('email');
 
-        $this->assertSame(['node-a.gym.software'], $this->askedHosts);
+        $this->assertSame(['node-a.gyms.software'], $this->askedHosts);
     }
 
     private function clientNode(string $name, string $health = 'healthy'): ServerNode
@@ -131,7 +131,7 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),
@@ -166,7 +166,7 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
                     'role' => 'gym_owner',
                     'gym_uuid' => $gym?->uuid,
                     'gym_name' => $gym?->name,
-                    'host_url' => 'https://flexfitness.gym.software',
+                    'host_url' => 'https://flexfitness.gyms.software',
                     'is_active' => true,
                     'two_factor_enabled' => false,
                 ],
@@ -176,8 +176,8 @@ class MasterHostGymLoginProxyWalkTest extends TestCase
 
     private function signIn(string $email)
     {
-        return $this->from('https://gym.software/gym/login')
-            ->post('https://gym.software/gym/login', [
+        return $this->from('https://gyms.software/gym/login')
+            ->post('https://gyms.software/gym/login', [
                 'email' => $email,
                 'password' => 'password',
             ]);

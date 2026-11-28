@@ -42,7 +42,7 @@ class NotificationSwitchesAcrossNodesTest extends TestCase
 
         $response->assertStatus(422);
         $response->assertJsonPath('switched_off', 'outbound_disabled');
-        $response->assertJsonPath('message', 'Gym.Software has paused all outgoing email.');
+        $response->assertJsonPath('message', 'Gyms.Software has paused all outgoing email.');
         $response->assertJsonPath('blocked_recipients', []);
         $this->assertCount(0, app(MailManager::class)->mailer('array')->getSymfonyTransport()->messages());
     }
@@ -74,7 +74,7 @@ class NotificationSwitchesAcrossNodesTest extends TestCase
         Http::fake([
             'https://admin.example/api/internal/mail/relay*' => Http::response([
                 'success' => false,
-                'message' => 'Gym.Software has paused this type of email.',
+                'message' => 'Gyms.Software has paused this type of email.',
                 'switched_off' => 'category_disabled',
                 'blocked_recipients' => [],
             ], 422),
@@ -86,7 +86,7 @@ class NotificationSwitchesAcrossNodesTest extends TestCase
         } catch (EmailSwitchedOffException $e) {
             // Stopped on purpose, so the caller does not retry it. Owners
             // can see this reason, so it carries no relay jargon.
-            $this->assertSame('Gym.Software has paused this type of email.', $e->getMessage());
+            $this->assertSame('Gyms.Software has paused this type of email.', $e->getMessage());
         }
 
         Http::assertSent(fn (HttpClientRequest $request): bool => str_contains($request->url(), '/api/internal/mail/relay')
@@ -190,7 +190,7 @@ class NotificationSwitchesAcrossNodesTest extends TestCase
         Http::fake([
             'https://admin.example/api/internal/mail/relay*' => Http::response([
                 'success' => false,
-                'message' => 'Gym.Software has paused all outgoing email.',
+                'message' => 'Gyms.Software has paused all outgoing email.',
                 'switched_off' => 'outbound_disabled',
                 'blocked_recipients' => [],
             ], 422),

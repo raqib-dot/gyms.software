@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Cloudbasierte Zutrittskontrolle für Fitnessstudios | gym.software',
+    'title' => 'Cloudbasierte Zutrittskontrolle für Fitnessstudios | gyms.software',
     'description' => 'Sicherer Studiozutritt per PIN, QR-Code, Fingerabdruck und RFID. Verwalten Sie Zutrittsregeln, prüfen Sie Einlassfotos und sehen Sie in einer Cloud-Übersicht, wer gerade im Studio ist.',
     'featuresLabel' => 'Funktionen zur Zutrittskontrolle',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flexibel für jeden Betrieb',
             'title' => 'Zutrittskontrolle für jedes Unternehmen.',
-            'body' => 'Ob Sie ein einzelnes Studio oder mehrere Standorte betreiben oder 24/7-Zutritt benötigen – gym.software unterstützt Sie dabei.',
+            'body' => 'Ob Sie ein einzelnes Studio oder mehrere Standorte betreiben oder 24/7-Zutritt benötigen – gyms.software unterstützt Sie dabei.',
             'bullets' => [
                 0 => 'Studios mit einem Standort',
                 1 => 'Vernetzte Studios mit mehreren Standorten',

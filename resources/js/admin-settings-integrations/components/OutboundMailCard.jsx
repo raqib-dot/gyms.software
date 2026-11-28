@@ -76,7 +76,7 @@ export default function OutboundMailCard({ section, errors, csrf }) {
                     <TextField
                         name="mailcow_host"
                         label="Host"
-                        placeholder="mail.gym.software"
+                        placeholder="mail.gyms.software"
                         value={section.values.mailcow_host}
                         error={errors.mailcow_host}
                     />
@@ -107,7 +107,7 @@ export default function OutboundMailCard({ section, errors, csrf }) {
                     <TextField
                         name="mailcow_username"
                         label="Username"
-                        placeholder="noreply@gym.software"
+                        placeholder="noreply@gyms.software"
                         value={section.values.mailcow_username}
                         error={errors.mailcow_username}
                     />
@@ -123,7 +123,7 @@ export default function OutboundMailCard({ section, errors, csrf }) {
                     <TextField
                         name="mailcow_ehlo_domain"
                         label="EHLO domain"
-                        placeholder="gym.software"
+                        placeholder="gyms.software"
                         full
                         value={section.values.mailcow_ehlo_domain}
                         error={errors.mailcow_ehlo_domain}

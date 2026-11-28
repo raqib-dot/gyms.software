@@ -441,7 +441,7 @@ class GoCardlessConnectionController extends Controller
         }
 
         $subdomain = strtolower(trim((string) ($gym->subdomain ?? ''), '.'));
-        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.'));
+        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.'));
         if ($subdomain !== '' && $baseDomain !== '') {
             return 'https://' . $subdomain . '.' . $baseDomain;
         }

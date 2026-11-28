@@ -708,7 +708,7 @@ TEST(ConfigPackageManagerTests, BuildPayloadThenParsePayload_KeepsTheOfflineData
   config.serviceName = "GymKioskService";
   config.componentEnabled = {{"fingerprint", false}, {"relay", false}, {"database", true}};
   config.hub.appDir = L"D:\\Gym\\app";
-  config.hub.cloudUrl = "https://ironparadise.gym.software";
+  config.hub.cloudUrl = "https://ironparadise.gyms.software";
   config.hub.activationCode = "tiger lamp cloud";
   config.hub.label = "Front desk PC";
   config.hub.httpPort = 8081;
@@ -727,7 +727,7 @@ TEST(ConfigPackageManagerTests, BuildPayloadThenParsePayload_KeepsTheOfflineData
   ASSERT_TRUE(ConfigPackageManager::ParsePayload(payload, false, out, error)) << error;
   EXPECT_TRUE(out.IsEnabled(ComponentId::Database));
   EXPECT_EQ(out.hub.appDir, L"D:\\Gym\\app");
-  EXPECT_EQ(out.hub.cloudUrl, "https://ironparadise.gym.software");
+  EXPECT_EQ(out.hub.cloudUrl, "https://ironparadise.gyms.software");
   EXPECT_EQ(out.hub.activationCode, "tiger lamp cloud");
   EXPECT_EQ(out.hub.label, "Front desk PC");
   EXPECT_EQ(out.hub.httpPort, 8081);

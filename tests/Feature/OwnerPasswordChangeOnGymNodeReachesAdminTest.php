@@ -196,13 +196,13 @@ class OwnerPasswordChangeOnGymNodeReachesAdminTest extends TestCase
             'cluster.node_role' => 'admin',
             'cluster.auth_strategy' => 'local',
             'cluster.admin_hosts_tenants' => false,
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
 
-        $admin = $this->node('admin-01', 'https://gym.software', true, 'admin-token');
-        $gymNode = $this->node('client-01', 'https://client-01.gym.software', false, 'client-token');
+        $admin = $this->node('admin-01', 'https://gyms.software', true, 'admin-token');
+        $gymNode = $this->node('client-01', 'https://client-01.gyms.software', false, 'client-token');
 
         config()->set('cluster.node_id', (string) $admin->uuid);
         config()->set('cluster.admin_node_uuid', (string) $admin->uuid);
@@ -299,8 +299,8 @@ class OwnerPasswordChangeOnGymNodeReachesAdminTest extends TestCase
 
     private function signInOnMainSite(string $email, string $password): TestResponse
     {
-        return $this->from('https://gym.software/gym/login')
-            ->post('https://gym.software/gym/login', [
+        return $this->from('https://gyms.software/gym/login')
+            ->post('https://gyms.software/gym/login', [
                 'email' => $email,
                 'password' => $password,
             ]);

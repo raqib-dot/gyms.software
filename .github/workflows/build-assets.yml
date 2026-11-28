@@ -41,8 +41,8 @@ jobs:
           cd "${WORK}"
           git init -q
           git checkout -q -b build-assets
-          git config user.email "ci@gym.software"
-          git config user.name "gym.software CI"
+          git config user.email "ci@gyms.software"
+          git config user.name "gyms.software CI"
           git add -A
           # deploy.sh matches this subject to the exact source commit.
           git commit -q -m "assets for ${SHA}"

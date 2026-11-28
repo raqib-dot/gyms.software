@@ -30,7 +30,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
             'recipient_email' => 'owner@somegym.example',
             'email_type' => EmailLog::TYPE_TRANSACTIONAL,
             'subject' => 'Reset your password',
-            'message_id' => 'a1b2c3d4e5f6@gym.software',
+            'message_id' => 'a1b2c3d4e5f6@gyms.software',
             'status' => EmailLog::STATUS_SENT,
             'sent_at' => now()->subMinutes(3),
         ]);
@@ -41,7 +41,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
     {
         $suppressed = $this->handle(implode("\r\n", [
             'From: MAILER-DAEMON@attacker.example',
-            'To: anything@reply.gym.software',
+            'To: anything@reply.gyms.software',
             'Subject: Undeliverable',
             'Message-ID: <fake-1@attacker.example>',
             'Content-Type: text/plain; charset=UTF-8',
@@ -61,7 +61,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
     #[Test]
     public function a_forged_delivery_report_quoting_a_made_up_message_blocks_nothing(): void
     {
-        $suppressed = $this->handle($this->report('owner@somegym.example', 'made-up-9@gym.software'));
+        $suppressed = $this->handle($this->report('owner@somegym.example', 'made-up-9@gyms.software'));
 
         $this->assertSame([], $suppressed);
         $this->assertDatabaseCount('email_suppressions', 0);
@@ -75,12 +75,12 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
             'recipient_email' => 'stranger@attacker.example',
             'email_type' => EmailLog::TYPE_TRANSACTIONAL,
             'subject' => 'Your class booking',
-            'message_id' => 'booking-7@gym.software',
+            'message_id' => 'booking-7@gyms.software',
             'status' => EmailLog::STATUS_SENT,
             'sent_at' => now()->subMinutes(10),
         ]);
 
-        $suppressed = $this->handle($this->report('owner@somegym.example', 'booking-7@gym.software'));
+        $suppressed = $this->handle($this->report('owner@somegym.example', 'booking-7@gyms.software'));
 
         $this->assertSame([], $suppressed);
         $this->assertDatabaseCount('email_suppressions', 0);
@@ -89,7 +89,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
     #[Test]
     public function a_real_bounce_of_an_email_we_sent_still_blocks_the_address(): void
     {
-        $suppressed = $this->handle($this->report('owner@somegym.example', 'A1B2C3D4E5F6@gym.software'));
+        $suppressed = $this->handle($this->report('owner@somegym.example', 'A1B2C3D4E5F6@gyms.software'));
 
         $this->assertSame(['owner@somegym.example'], $suppressed);
         $this->assertDatabaseHas('email_suppressions', [
@@ -117,7 +117,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
 
         return implode("\r\n", [
             'From: Mail Delivery System <MAILER-DAEMON@mail.example>',
-            'To: bounce@reply.gym.software',
+            'To: bounce@reply.gyms.software',
             'Subject: Undelivered Mail Returned to Sender',
             'Message-ID: <report-1@mail.example>',
             'MIME-Version: 1.0',
@@ -140,7 +140,7 @@ class ForgedBounceDoesNotBlockEmailTest extends TestCase
             '--'.$boundary,
             'Content-Type: text/rfc822-headers',
             '',
-            'From: Gym <hello@gym.software>',
+            'From: Gym <hello@gyms.software>',
             'To: '.$failedRecipient,
             'Subject: Reset your password',
             'Message-ID: <'.$quotedMessageId.'>',

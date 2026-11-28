@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Software de gestión de gimnasios de artes marciales | gym.software',
+    'title' => 'Software de gestión de gimnasios de artes marciales | gyms.software',
     'description' => 'Gestiona tu gimnasio o academia de artes marciales con programación de clases, membresías, progresión de cinturones y grados, pagos, asistencia y comunicación con alumnos conectados.',
     'featuresLabel' => 'Funciones de gestión de gimnasios de artes marciales',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software ha transformado la gestión de nuestra academia. Es muy fácil gestionar reservas, pagos y progresos de los alumnos.',
+            'quote' => 'gyms.software ha transformado la gestión de nuestra academia. Es muy fácil gestionar reservas, pagos y progresos de los alumnos.',
             'name' => 'Daniel Kim',
             'role' => 'Propietario, Rising Dragon BJJ',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Sea cual sea tu estilo de artes marciales,',
         'highlight' => 'gestiónalo como un profesional.',
-        'body' => 'Desde dojos de una disciplina hasta academias con varios estilos, gym.software te ayuda a organizarte y ofrecer una experiencia mejor a los alumnos.',
+        'body' => 'Desde dojos de una disciplina hasta academias con varios estilos, gyms.software te ayuda a organizarte y ofrecer una experiencia mejor a los alumnos.',
     ],
 ];

@@ -46,8 +46,8 @@ class MemberFormBillingStartAndNetworkCapTest extends TestCase
         // The nightly billing run only charges gyms hosted on this node.
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
         $this->travelTo(Carbon::parse('2026-09-27 10:00:00', 'UTC'));
         TenantContext::applyGymTimezone('UTC');

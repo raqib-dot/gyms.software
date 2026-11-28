@@ -116,8 +116,8 @@ class OwnerOnboardingPendingNodeHandoffTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('cluster.auth_strategy', 'local');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Mail::fake();
 
@@ -129,7 +129,7 @@ class OwnerOnboardingPendingNodeHandoffTest extends TestCase
         $targetNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'UK London 1',
-            'url' => 'https://uk-london-1.gym.software',
+            'url' => 'https://uk-london-1.gyms.software',
             'region' => 'uk-london',
             'api_token_hash' => bcrypt('token'),
             'api_token_encrypted' => encrypt('token'),
@@ -176,7 +176,7 @@ class OwnerOnboardingPendingNodeHandoffTest extends TestCase
 
         $response = $this->actingAs($owner)->post(route('owner.onboarding.complete'));
 
-        $response->assertRedirect('https://iron-paradise.gym.software/gym/login');
+        $response->assertRedirect('https://iron-paradise.gyms.software/gym/login');
         $this->assertGuest();
     }
 
@@ -184,8 +184,8 @@ class OwnerOnboardingPendingNodeHandoffTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('cluster.auth_strategy', 'local');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Mail::fake();
 
@@ -197,7 +197,7 @@ class OwnerOnboardingPendingNodeHandoffTest extends TestCase
         $targetNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'UK London 1',
-            'url' => 'https://uk-london-1.gym.software',
+            'url' => 'https://uk-london-1.gyms.software',
             'region' => 'uk-london',
             'api_token_hash' => bcrypt('token'),
             'api_token_encrypted' => encrypt('token'),

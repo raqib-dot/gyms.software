@@ -29,7 +29,7 @@ class AdminNodeSummariesFetchedTogetherTest extends TestCase
 
         config()->set('cluster.node_role', 'admin');
 
-        $adminNode = $this->createNode('Admin Node', 'https://gym.software', true);
+        $adminNode = $this->createNode('Admin Node', 'https://gyms.software', true);
         config()->set('cluster.node_id', (string) $adminNode->uuid);
     }
 

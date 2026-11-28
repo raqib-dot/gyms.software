@@ -373,7 +373,7 @@ class ReachConversationMailboxService
 
         $domain = null;
         if ((string) $conversation->scope === self::SCOPE_PLATFORM) {
-            $domain = strtolower(trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gym.software')));
+            $domain = strtolower(trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gyms.software')));
         } elseif ($conversation->gym_id !== null) {
             $domain = $this->provisionedCatchAllDomainForGym((int) $conversation->gym_id);
         }

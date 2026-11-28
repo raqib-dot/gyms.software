@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '拳击馆管理软件 | gym.software',
+    'title' => '拳击馆管理软件 | gyms.software',
     'description' => '在同一平台关联会籍、课程安排、私教、套餐、支付、教练排期和会员沟通，轻松运营拳击工作室。',
     'featuresLabel' => '拳击工作室管理功能',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => '简洁的工作室运营',
             'title' => '用同一个控制台运营拳击工作室。',
             'highlight' => '同一个控制台。',
-            'body' => '集中查看会员、教练、课程和收入。无论身在何处，gym.software 都让您全面掌控拳击工作室。',
+            'body' => '集中查看会员、教练、课程和收入。无论身在何处，gyms.software 都让您全面掌控拳击工作室。',
             'bullets' => [
                 0 => '实时查看课程满班情况',
                 1 => '管理教练和场地',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 改变了我们拳击工作室的运营方式。现在预约、支付和会员管理都变得轻松顺畅。',
+            'quote' => 'gyms.software 改变了我们拳击工作室的运营方式。现在预约、支付和会员管理都变得轻松顺畅。',
             'name' => 'James Carter',
             'role' => 'Knockout Boxing 经营者',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => '无论您的训练风格如何，',
         'highlight' => '都能专业运营。',
-        'body' => '从精品拳击馆到多门店工作室，gym.software 帮助您有序运营，提供更好的会员体验。',
+        'body' => '从精品拳击馆到多门店工作室，gyms.software 帮助您有序运营，提供更好的会员体验。',
     ],
 ];

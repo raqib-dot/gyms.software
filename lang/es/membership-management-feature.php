@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Ejemplos de membresías',
         'title' => 'Planes para cada tipo de socio.',
-        'body' => 'Desde membresías ilimitadas hasta contratos de duración determinada y paquetes de clases, gym.software te ofrece flexibilidad para crear los planes adecuados para tus socios.',
+        'body' => 'Desde membresías ilimitadas hasta contratos de duración determinada y paquetes de clases, gyms.software te ofrece flexibilidad para crear los planes adecuados para tus socios.',
         'note' => 'Planes de membresía ilustrativos. Tú defines tus precios.',
     ],
     'benefits' => [
         'eyebrow' => 'Diseñado para negocios de fitness',
-        'title' => '¿Por qué gym.software?',
+        'title' => '¿Por qué gyms.software?',
         'body' => 'Herramientas de membresía potentes para crecer, ahorrar tiempo y conservar a los socios durante más tiempo.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Prueba gym.software',
+        'eyebrow' => 'Prueba gyms.software',
         'title' => 'Empieza con la gestión de membresías',
         'highlight' => 'durante 14 días.',
         'body' => 'Explora toda la plataforma durante 14 días. Acceso completo a todas las funciones, sin gastos de configuración y cancelación en cualquier momento.',

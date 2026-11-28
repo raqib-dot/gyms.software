@@ -130,7 +130,7 @@ class AdminServerNodeLaunchFeatureTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'name' => 'London Node',
-            'url' => 'https://existing-london.gym.software',
+            'url' => 'https://existing-london.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => 'hash',
             'api_token_encrypted' => encrypt('token'),
@@ -359,7 +359,7 @@ class AdminServerNodeLaunchFeatureTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'name' => 'London Node',
-            'url' => 'https://existing-london.gym.software',
+            'url' => 'https://existing-london.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => 'hash',
             'api_token_encrypted' => encrypt('token'),

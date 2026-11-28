@@ -30,9 +30,9 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'client',
             'cluster.auth_strategy' => 'local',
             'app.soft_maintenance_mode' => false,
@@ -41,7 +41,7 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -85,7 +85,7 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $staff = $this->staff();
 
         $this->withCookies($this->rememberCookieFor($staff, 'intruder-remember-token'))
-            ->get('http://flexfitness.gym.software/gym/dashboard');
+            ->get('http://flexfitness.gyms.software/gym/dashboard');
 
         $this->assertAuthenticatedAs($staff, 'web');
     }
@@ -100,7 +100,7 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $this->assertNotSame('intruder-remember-token', $staff->fresh()->remember_token);
 
         $response = $this->withCookies($this->rememberCookieFor($staff, 'intruder-remember-token'))
-            ->get('http://flexfitness.gym.software/gym/dashboard');
+            ->get('http://flexfitness.gyms.software/gym/dashboard');
 
         $response->assertRedirect();
         $this->assertGuest('web');
@@ -123,8 +123,8 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         ]);
 
         $response = $this->actingAs($staff, 'web')
-            ->from('http://flexfitness.gym.software/profile')
-            ->put('http://flexfitness.gym.software/password', [
+            ->from('http://flexfitness.gyms.software/profile')
+            ->put('http://flexfitness.gyms.software/password', [
                 'current_password' => 'old-password-123',
                 'password' => 'New-password-4567',
                 'password_confirmation' => 'New-password-4567',
@@ -140,7 +140,7 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $this->flushSession();
 
         $this->withCookies($this->rememberCookieFor($staff->fresh(), 'intruder-remember-token'))
-            ->get('http://flexfitness.gym.software/gym/dashboard');
+            ->get('http://flexfitness.gyms.software/gym/dashboard');
 
         $this->assertGuest('web');
     }
@@ -162,8 +162,8 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $this->failPasswordSync();
 
         $response = $this->actingAs($staff, 'web')
-            ->from('http://flexfitness.gym.software/profile')
-            ->put('http://flexfitness.gym.software/profile/password', [
+            ->from('http://flexfitness.gyms.software/profile')
+            ->put('http://flexfitness.gyms.software/profile/password', [
                 'current_password' => 'old-password-123',
                 'password' => 'New-password-4567',
                 'password_confirmation' => 'New-password-4567',
@@ -182,8 +182,8 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
         $this->failPasswordSync();
 
         $response = $this->actingAs($staff, 'web')
-            ->from('http://flexfitness.gym.software/profile')
-            ->put('http://flexfitness.gym.software/password', [
+            ->from('http://flexfitness.gyms.software/profile')
+            ->put('http://flexfitness.gyms.software/password', [
                 'current_password' => 'old-password-123',
                 'password' => 'New-password-4567',
                 'password_confirmation' => 'New-password-4567',
@@ -203,8 +203,8 @@ class PasswordChangeSignsOutOtherDevicesTest extends TestCase
 
         $response = $this->actingAs($staff, 'web')
             ->withCookies($this->rememberCookieFor($staff, 'this-device-token'))
-            ->from('http://flexfitness.gym.software/profile')
-            ->put('http://flexfitness.gym.software/password', [
+            ->from('http://flexfitness.gyms.software/profile')
+            ->put('http://flexfitness.gyms.software/password', [
                 'current_password' => 'old-password-123',
                 'password' => 'New-password-4567',
                 'password_confirmation' => 'New-password-4567',

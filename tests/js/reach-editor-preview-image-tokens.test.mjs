@@ -18,7 +18,7 @@ import {
 } from '../../resources/js/reach-editor/utils/previewImageTokens.ts';
 
 const mergeTags = [
-    { name: 'gym_logo_url', value: '{{gym_logo_url}}', preview_value: 'https://ironparadise.gym.software/storage/logo.png' },
+    { name: 'gym_logo_url', value: '{{gym_logo_url}}', preview_value: 'https://ironparadise.gyms.software/storage/logo.png' },
     { name: 'gym_name', value: '{{gym_name}}', preview_value: 'Iron Paradise' },
     { name: 'empty_logo', value: '{{empty_logo}}', preview_value: '' },
 ];
@@ -29,7 +29,7 @@ const starter = '<table><tr><td><img src="{{gym_logo_url}}" alt="{{gym_name}}" w
 test('a tokenised image src gets its preview URL on the canvas', () => {
     const html = previewImageTokensInHtml(starter, lookup);
 
-    assert.match(html, /src="https:\/\/ironparadise\.gym\.software\/storage\/logo\.png"/);
+    assert.match(html, /src="https:\/\/ironparadise\.gyms\.software\/storage\/logo\.png"/);
     assert.doesNotMatch(html, /\ssrc="\{\{/);
     assert.match(html, /data-mc-token-src="\{\{gym_logo_url\}\}"/);
     // Text and non-src attributes are left for the merge-tag chips.
@@ -47,7 +47,7 @@ test('a token with no preview value leaves an empty src, which the browser never
 test('only image locations are put in a src', () => {
     const risky = previewLookupFromMergeTags([{ name: 'x', preview_value: 'javascript:alert(1)' }]);
     assert.equal(resolvePreviewUrl('{{x}}', risky), '');
-    assert.equal(resolvePreviewUrl('{{gym_logo_url}}', lookup), 'https://ironparadise.gym.software/storage/logo.png');
+    assert.equal(resolvePreviewUrl('{{gym_logo_url}}', lookup), 'https://ironparadise.gyms.software/storage/logo.png');
 });
 
 test('HTML without tokenised images is returned unchanged', () => {

@@ -135,7 +135,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake([
             'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records*' => Http::response([
@@ -146,7 +146,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'dns-123',
-                    'name' => 'origin-node1.gym.software',
+                    'name' => 'origin-node1.gyms.software',
                     'type' => 'A',
                     'content' => '155.138.220.25',
                 ],
@@ -155,7 +155,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'hostname-456',
-                    'hostname' => 'node1.gym.software',
+                    'hostname' => 'node1.gyms.software',
                 ],
             ], 200),
         ]);
@@ -169,15 +169,15 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records'
                 && $request['type'] === 'A'
-                && $request['name'] === 'origin-node1.gym.software'
+                && $request['name'] === 'origin-node1.gyms.software'
                 && $request['content'] === '155.138.220.25'
                 && $request['proxied'] === true;
         });
 
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
-                && $request['hostname'] === 'node1.gym.software'
-                && $request['custom_origin_server'] === 'origin-node1.gym.software';
+                && $request['hostname'] === 'node1.gyms.software'
+                && $request['custom_origin_server'] === 'origin-node1.gyms.software';
         });
     }
 
@@ -187,11 +187,11 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::query()->create([
             'name' => 'Europe Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -215,7 +215,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'dns-origin-001',
-                    'name' => 'origin-europe-01.gym.software',
+                    'name' => 'origin-europe-01.gyms.software',
                     'type' => 'A',
                     'content' => '155.138.220.25',
                 ],
@@ -224,13 +224,13 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'hostname-999',
-                    'hostname' => 'flexfitness.gym.software',
+                    'hostname' => 'flexfitness.gyms.software',
                 ],
             ], 200),
         ]);
 
         $service = app(CloudflareSaasService::class);
-        $result = $service->createCustomHostname('flexfitness', 'origin-europe-01.gym.software');
+        $result = $service->createCustomHostname('flexfitness', 'origin-europe-01.gyms.software');
 
         $this->assertTrue((bool) ($result['success'] ?? false));
         $this->assertSame('hostname-999', $result['hostname_id'] ?? null);
@@ -238,15 +238,15 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records'
                 && $request['type'] === 'A'
-                && $request['name'] === 'origin-europe-01.gym.software'
+                && $request['name'] === 'origin-europe-01.gyms.software'
                 && $request['content'] === '155.138.220.25'
                 && $request['proxied'] === true;
         });
 
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
-                && $request['hostname'] === 'flexfitness.gym.software'
-                && $request['custom_origin_server'] === 'origin-europe-01.gym.software';
+                && $request['hostname'] === 'flexfitness.gyms.software'
+                && $request['custom_origin_server'] === 'origin-europe-01.gyms.software';
         });
     }
 
@@ -256,11 +256,11 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::query()->create([
             'name' => 'Europe Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -284,7 +284,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'dns-node-001',
-                    'name' => 'europe-01.gym.software',
+                    'name' => 'europe-01.gyms.software',
                     'type' => 'A',
                     'content' => '155.138.220.25',
                     'proxied' => false,
@@ -294,13 +294,13 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 'success' => true,
                 'result' => [
                     'id' => 'hostname-node-origin-001',
-                    'hostname' => 'flexfitness.gym.software',
+                    'hostname' => 'flexfitness.gyms.software',
                 ],
             ], 200),
         ]);
 
         $service = app(CloudflareSaasService::class);
-        $result = $service->createCustomHostname('flexfitness', 'europe-01.gym.software');
+        $result = $service->createCustomHostname('flexfitness', 'europe-01.gyms.software');
 
         $this->assertTrue((bool) ($result['success'] ?? false));
         $this->assertSame('hostname-node-origin-001', $result['hostname_id'] ?? null);
@@ -308,21 +308,21 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records'
                 && $request['type'] === 'A'
-                && $request['name'] === 'europe-01.gym.software'
+                && $request['name'] === 'europe-01.gyms.software'
                 && $request['content'] === '155.138.220.25'
                 && $request['proxied'] === false;
         });
 
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
-                && $request['hostname'] === 'flexfitness.gym.software'
-                && $request['custom_origin_server'] === 'origin-europe-01.gym.software';
+                && $request['hostname'] === 'flexfitness.gyms.software'
+                && $request['custom_origin_server'] === 'origin-europe-01.gyms.software';
         });
 
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records'
                 && $request['type'] === 'A'
-                && $request['name'] === 'origin-europe-01.gym.software'
+                && $request['name'] === 'origin-europe-01.gyms.software'
                 && $request['content'] === '155.138.220.25'
                 && $request['proxied'] === true;
         });
@@ -334,11 +334,11 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::query()->create([
             'name' => 'Europe Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -362,13 +362,13 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                 parse_str(is_string($query) ? $query : '', $params);
                 $name = strtolower(trim((string) ($params['name'] ?? ''), '.'));
 
-                if ($name === 'origin-europe-01.gym.software') {
+                if ($name === 'origin-europe-01.gyms.software') {
                     return Http::response([
                         'success' => true,
                         'result' => [[
                             'id' => 'dns-origin-gray',
                             'type' => 'A',
-                            'name' => 'origin-europe-01.gym.software',
+                            'name' => 'origin-europe-01.gyms.software',
                             'content' => '155.138.220.25',
                             'proxied' => false,
                         ]],
@@ -401,7 +401,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                     'success' => true,
                     'result' => [
                         'id' => 'hostname-1010',
-                        'hostname' => 'flexfitness.gym.software',
+                        'hostname' => 'flexfitness.gyms.software',
                     ],
                 ], 200);
             }
@@ -413,7 +413,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         });
 
         $service = app(CloudflareSaasService::class);
-        $result = $service->createCustomHostname('flexfitness', 'europe-01.gym.software');
+        $result = $service->createCustomHostname('flexfitness', 'europe-01.gyms.software');
 
         $this->assertTrue((bool) ($result['success'] ?? false));
 
@@ -421,15 +421,15 @@ class CloudflareSaasServiceSettingsTest extends TestCase
             return $request->method() === 'PUT'
                 && $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records/dns-origin-gray'
                 && $request['type'] === 'A'
-                && $request['name'] === 'origin-europe-01.gym.software'
+                && $request['name'] === 'origin-europe-01.gyms.software'
                 && $request['content'] === '155.138.220.25'
                 && $request['proxied'] === true;
         });
 
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
-                && $request['hostname'] === 'flexfitness.gym.software'
-                && $request['custom_origin_server'] === 'origin-europe-01.gym.software';
+                && $request['hostname'] === 'flexfitness.gyms.software'
+                && $request['custom_origin_server'] === 'origin-europe-01.gyms.software';
         });
     }
 
@@ -439,7 +439,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpRequest $request) {
             $url = $request->url();
@@ -452,12 +452,12 @@ class CloudflareSaasServiceSettingsTest extends TestCase
                         [
                             'id' => 'dns-a-001',
                             'type' => 'A',
-                            'name' => 'sh.gym.software',
+                            'name' => 'sh.gyms.software',
                         ],
                         [
                             'id' => 'dns-cname-002',
                             'type' => 'CNAME',
-                            'name' => 'sh.gym.software',
+                            'name' => 'sh.gyms.software',
                         ],
                     ],
                 ], 200);
@@ -481,7 +481,7 @@ class CloudflareSaasServiceSettingsTest extends TestCase
         Http::assertSent(function (HttpRequest $request): bool {
             return $request->method() === 'GET'
                 && str_starts_with($request->url(), 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records')
-                && $request['name'] === 'sh.gym.software';
+                && $request['name'] === 'sh.gyms.software';
         });
 
         Http::assertSent(function (HttpRequest $request): bool {

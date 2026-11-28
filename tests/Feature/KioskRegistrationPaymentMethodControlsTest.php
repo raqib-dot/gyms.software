@@ -26,8 +26,8 @@ class KioskRegistrationPaymentMethodControlsTest extends TestCase
 
         config([
             'app.soft_maintenance_mode' => false,
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'services.stripe.secret' => 'sk_test_registration',
         ]);

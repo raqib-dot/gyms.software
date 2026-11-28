@@ -296,7 +296,7 @@ class ReachEmailPersonalization
 
     private static function platformName(): string
     {
-        return (string) config('app.name', 'Gym.Software');
+        return (string) config('app.name', 'Gyms.Software');
     }
 
     /**

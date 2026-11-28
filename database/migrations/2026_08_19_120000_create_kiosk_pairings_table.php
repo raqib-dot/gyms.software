@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Kiosk pairing codes. A kiosk app that has not been set up yet asks the
- * platform (gym.software) for a three-word key and shows it on screen; staff
+ * platform (gyms.software) for a three-word key and shows it on screen; staff
  * type that key into their gym's Terminals page, which hands the platform the
  * kiosk's entry URL and secret. The kiosk polls until it is claimed and then
  * connects itself. The table only needs to exist on the admin node, but the

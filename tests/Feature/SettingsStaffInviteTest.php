@@ -95,8 +95,8 @@ class SettingsStaffInviteTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
 
         $gym = Gym::factory()->create([
@@ -193,8 +193,8 @@ class SettingsStaffInviteTest extends TestCase
         Mail::fake();
 
         config([
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
 
         $gym = Gym::factory()->create([

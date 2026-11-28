@@ -27,7 +27,7 @@ class ArrayQueryParametersTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const HOST = 'https://arrayquerygym.gym.software';
+    private const HOST = 'https://arrayquerygym.gyms.software';
 
     protected function setUp(): void
     {
@@ -36,8 +36,8 @@ class ArrayQueryParametersTest extends TestCase
         $this->withoutVite();
 
         config([
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }

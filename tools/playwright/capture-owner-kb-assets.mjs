@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const BASE_URL = process.env.CAPTURE_BASE_URL ?? 'https://gym.software';
+const BASE_URL = process.env.CAPTURE_BASE_URL ?? 'https://gyms.software';
 
 const pickEnv = (keys) => {
   for (const key of keys) {

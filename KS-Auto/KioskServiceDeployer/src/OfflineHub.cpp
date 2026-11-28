@@ -676,7 +676,7 @@ std::string BuildActivateScript(const ActivateScriptContext& context) {
   out << "$lan = '" << EscapePowerShellSingleQuoted(context.lanUrl) << "'\n";
   out << "$label = '" << EscapePowerShellSingleQuoted(context.label) << "'\n";
   out << "Set-Location -LiteralPath $app\n";
-  out << "if (-not $cloud) { $cloud = Read-Host \"The gym's web address (for example https://ironparadise.gym.software)\" }\n";
+  out << "if (-not $cloud) { $cloud = Read-Host \"The gym's web address (for example https://ironparadise.gyms.software)\" }\n";
   out << "$code = Read-Host 'The activation code (three words)'\n";
   out << "$arguments = @('artisan', 'offline:activate', \"--cloud=$cloud\", \"--code=$code\")\n";
   out << "if ($lan) { $arguments += \"--lan=$lan\" }\n";

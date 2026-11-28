@@ -17,8 +17,8 @@ class AdminGymsIndexRedesignTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         // CloudflareSaasService reads the base domain from settings first, so
         // config alone leaves hostnames on whatever .env says.
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create([
             'gym_id' => null,
@@ -45,7 +45,7 @@ class AdminGymsIndexRedesignTest extends TestCase
         $row = $payload['table']['rows'][0];
         $this->assertSame('North Studio', $row['name']);
         $this->assertSame('hello@north.test', $row['email']);
-        $this->assertSame('northstudio.gym.software', $row['hostname']);
+        $this->assertSame('northstudio.gyms.software', $row['hostname']);
         $this->assertSame('Admin (local)', $row['server']);
         $this->assertSame('GB', $row['country']);
         $this->assertSame('London, GB', $row['location']);

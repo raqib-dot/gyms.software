@@ -29,7 +29,7 @@ class ClientUserObserverQueuesDirectorySyncTest extends TestCase
 
         config()->set('cluster.node_role', 'client');
         config()->set('cluster.node_id', 'fe8fa278-9c33-4862-9888-db2b0142f8d0');
-        config()->set('cluster.admin_url', 'https://gym.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
         // The observer is on: members are still never copied to the admin node.
         config()->set('cluster.enable_user_sync_observer_in_tests', true);
 

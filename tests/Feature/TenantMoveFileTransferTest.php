@@ -417,7 +417,7 @@ class TenantMoveFileTransferTest extends TestCase
         config()->set('cluster.admin_node_uuid', (string) $admin->uuid);
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnFalse();
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
@@ -515,7 +515,7 @@ class TenantMoveFileTransferTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

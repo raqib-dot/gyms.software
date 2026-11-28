@@ -203,7 +203,7 @@ function HardwarePage() {
                   </button>
                 </div>
                 <div style={{ fontSize: 11.5, color: "#6b7280", fontWeight: 600, textAlign: "center", marginTop: 4 }}>
-                  Charged to your gym.software invoice · pay on net 30
+                  Charged to your gyms.software invoice · pay on net 30
                 </div>
               </div>
             </>

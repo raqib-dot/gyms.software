@@ -37,8 +37,8 @@ class TenantSubdomainDnsRecordTest extends TestCase
                 ->andReturn(['success' => true, 'hostname_id' => 'cf-new-1']);
             $mock->shouldReceive('ensureTenantHostnameDnsRecord')
                 ->once()
-                ->with('premium-fitness.gym.software', null)
-                ->andReturn(['success' => true, 'target' => 'gym.software']);
+                ->with('premium-fitness.gyms.software', null)
+                ->andReturn(['success' => true, 'target' => 'gyms.software']);
         });
 
         $result = $this->syncPlatformSubdomain($gym, null);
@@ -61,15 +61,15 @@ class TenantSubdomainDnsRecordTest extends TestCase
         $this->cloudflareExpecting(function ($mock) {
             $mock->shouldReceive('updateCustomHostname')
                 ->once()
-                ->with('cf-existing-1', 'premium-fitness', 'uk-london-1.gym.software')
+                ->with('cf-existing-1', 'premium-fitness', 'uk-london-1.gyms.software')
                 ->andReturn(['success' => true]);
             $mock->shouldReceive('ensureTenantHostnameDnsRecord')
                 ->once()
-                ->with('premium-fitness.gym.software', 'uk-london-1.gym.software')
-                ->andReturn(['success' => true, 'target' => 'origin-uk-london-1.gym.software']);
+                ->with('premium-fitness.gyms.software', 'uk-london-1.gyms.software')
+                ->andReturn(['success' => true, 'target' => 'origin-uk-london-1.gyms.software']);
         });
 
-        $result = $this->syncPlatformSubdomain($gym, 'uk-london-1.gym.software');
+        $result = $this->syncPlatformSubdomain($gym, 'uk-london-1.gyms.software');
 
         $this->assertTrue($result['success'], (string) ($result['message'] ?? ''));
     }
@@ -90,7 +90,7 @@ class TenantSubdomainDnsRecordTest extends TestCase
                 ->andReturn(['success' => false, 'message' => 'zone is read only']);
         });
 
-        $result = $this->syncPlatformSubdomain($gym, 'uk-london-1.gym.software');
+        $result = $this->syncPlatformSubdomain($gym, 'uk-london-1.gyms.software');
 
         $this->assertFalse($result['success']);
         $this->assertStringContainsString('zone is read only', (string) $result['message']);
@@ -123,7 +123,7 @@ class TenantSubdomainDnsRecordTest extends TestCase
         \App\Models\ServerNode::query()->create([
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'name' => 'UK London 1',
-            'url' => 'https://uk-london-1.gym.software',
+            'url' => 'https://uk-london-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('token'),
             'api_token_encrypted' => encrypt('token'),
@@ -156,7 +156,7 @@ class TenantSubdomainDnsRecordTest extends TestCase
 
         $result = $this->syncPlatformSubdomain($gym, null);
         $this->assertFalse($result['success']);
-        $this->assertStringContainsString('uk-london-1.gym.software is used by one of our servers', (string) $result['message']);
+        $this->assertStringContainsString('uk-london-1.gyms.software is used by one of our servers', (string) $result['message']);
 
         $this->assertFalse($this->syncPlatformSubdomain($originTwin, null)['success']);
 
@@ -169,9 +169,9 @@ class TenantSubdomainDnsRecordTest extends TestCase
         /** @var CloudflareSaasService&Mockery\MockInterface $mock */
         $mock = Mockery::mock(CloudflareSaasService::class);
         $mock->shouldReceive('isEnabled')->andReturn(true);
-        $mock->shouldReceive('baseDomain')->andReturn('gym.software');
+        $mock->shouldReceive('baseDomain')->andReturn('gyms.software');
         $mock->shouldReceive('hostnameForSubdomain')
-            ->andReturnUsing(static fn (string $subdomain): string => $subdomain.'.gym.software');
+            ->andReturnUsing(static fn (string $subdomain): string => $subdomain.'.gyms.software');
 
         $expectations($mock);
 

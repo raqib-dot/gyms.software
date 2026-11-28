@@ -163,7 +163,7 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
     ],
     'plans' => [
         'seo_title' => 'Gói & Bảng giá Gym Software',
-        'seo_description' => 'So sánh các gói, tính năng và giới hạn của Gym.Software. Chọn gói phù hợp nhất cho gói đăng ký, lớp học, điểm danh, thanh toán và tăng trưởng đa chi nhánh.',
+        'seo_description' => 'So sánh các gói, tính năng và giới hạn của Gyms.Software. Chọn gói phù hợp nhất cho gói đăng ký, lớp học, điểm danh, thanh toán và tăng trưởng đa chi nhánh.',
         'hero_badge' => 'Gói',
         'hero_heading' => 'Tìm gói phù hợp cho doanh nghiệp thể hình của bạn',
         'hero_description' => 'Được xây dựng cho phòng gym một chi nhánh, studio đang phát triển và các đơn vị vận hành đa chi nhánh. Mỗi gói đều được vận hành trên cùng một nền tảng - gói đăng ký, lớp học, điểm danh, POS và báo cáo - với giới hạn và khả năng phù hợp với giai đoạn phát triển của bạn.',

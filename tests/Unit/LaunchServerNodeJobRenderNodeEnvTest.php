@@ -19,21 +19,21 @@ class LaunchServerNodeJobRenderNodeEnvTest extends TestCase
 
         /** @var string $env */
         $env = $method->invoke($job, [
-            'app_url' => 'https://us-01.gym.software',
+            'app_url' => 'https://us-01.gyms.software',
             'node_id' => 'f13ace81-fcbe-4549-b1b0-d5584d747e7f',
-            'cluster_admin_url' => 'https://gym.software',
+            'cluster_admin_url' => 'https://gyms.software',
             'cluster_api_token' => 'cluster-token',
             'db_database' => 'gym_us_01',
             'db_username' => 'db_user',
             'db_password' => 'db_pass',
             'tenancy_mode' => 'single_db',
             'php_version' => '8.4',
-            'mail_from_address' => 'noreply@gym.software',
-            'mail_from_name' => 'Gym.Software',
+            'mail_from_address' => 'noreply@gyms.software',
+            'mail_from_name' => 'Gyms.Software',
         ]);
 
-        $this->assertStringContainsString('MAIL_FROM_ADDRESS=noreply@gym.software', $env);
-        $this->assertStringContainsString('MAIL_FROM_NAME=Gym.Software', $env);
+        $this->assertStringContainsString('MAIL_FROM_ADDRESS=noreply@gyms.software', $env);
+        $this->assertStringContainsString('MAIL_FROM_NAME=Gyms.Software', $env);
     }
 
     /**
@@ -52,9 +52,9 @@ class LaunchServerNodeJobRenderNodeEnvTest extends TestCase
 
         /** @var string $env */
         $env = $method->invoke($job, [
-            'app_url' => 'https://us-01.gym.software',
+            'app_url' => 'https://us-01.gyms.software',
             'node_id' => 'f13ace81-fcbe-4549-b1b0-d5584d747e7f',
-            'cluster_admin_url' => 'https://gym.software',
+            'cluster_admin_url' => 'https://gyms.software',
             'cluster_api_token' => 'cluster-token',
             'db_database' => 'gym_us_01',
             'db_username' => 'db_user',

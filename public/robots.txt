@@ -9,4 +9,4 @@ Disallow: /kiosk/
 Disallow: /login
 Disallow: /register
 
-Sitemap: https://gym.software/sitemap.xml
+Sitemap: https://gyms.software/sitemap.xml

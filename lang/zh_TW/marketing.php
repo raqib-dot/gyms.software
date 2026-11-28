@@ -162,8 +162,8 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
         ],
     ],
     'plans' => [
-        'seo_title' => 'Gym.Software 方案與價格',
-        'seo_description' => '比較 Gym.Software 各方案的功能與限制，為會籍、課程、簽到、帳務與多據點成長選出最適合的方案。',
+        'seo_title' => 'Gyms.Software 方案與價格',
+        'seo_description' => '比較 Gyms.Software 各方案的功能與限制，為會籍、課程、簽到、帳務與多據點成長選出最適合的方案。',
         'hero_badge' => '方案',
         'hero_heading' => '找到最適合您健身事業的方案',
         'hero_description' => '無論是單一據點健身房、成長中的工作室，或多據點經營者，皆能找到合適方案。所有方案皆採用同一平台——會籍、課程、簽到、POS 與報表——並依您所處階段配置相應的限制與功能。',

@@ -20,14 +20,14 @@ class MailcowInboundWebhookTest extends TestCase
         config()->set('cluster.node_role', 'admin');
 
         Setting::set('mail.inbound_provider', 'mailcow');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
-        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
+        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gyms.software');
         Setting::set('mail.mailcow.inbound.webhook_secret', 'mailcow-secret', 'encrypted');
 
         $rawMime = implode("\r\n", [
             'Message-ID: <mailcow-message-123@example.com>',
             'From: Member <member@example.com>',
-            'To: Reply <reply@reply.gym.software>',
+            'To: Reply <reply@reply.gyms.software>',
             'Subject: Mailcow inbound test',
             '',
             'Hello from Mailcow.',
@@ -38,7 +38,7 @@ class MailcowInboundWebhookTest extends TestCase
             'raw_mime_base64' => base64_encode($rawMime),
             'mail' => [
                 'source' => 'member@example.com',
-                'destination' => ['reply@reply.gym.software'],
+                'destination' => ['reply@reply.gyms.software'],
             ],
         ];
 
@@ -57,7 +57,7 @@ class MailcowInboundWebhookTest extends TestCase
             'provider_message_id' => 'mailcow-message-123',
             'scope' => 'platform',
             'route_status' => 'active',
-            'recipient_email' => 'reply@reply.gym.software',
+            'recipient_email' => 'reply@reply.gyms.software',
             'bucket' => 'local-mailcow',
         ]);
     }

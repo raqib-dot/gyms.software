@@ -18,9 +18,9 @@ class SignInBasicTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -269,6 +269,6 @@ class SignInBasicTest extends TestCase
 
     private function tenantUrl(Gym $gym, string $path): string
     {
-        return 'https://' . $gym->subdomain . '.gym.software' . $path;
+        return 'https://' . $gym->subdomain . '.gyms.software' . $path;
     }
 }

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 /**
- * An enquiry sent through the public gym.software contact form.
+ * An enquiry sent through the public gyms.software contact form.
  *
  * The sender has no account and no gym on the platform, so everything we know
  * about them lives on this row. Software admins work the queue from

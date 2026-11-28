@@ -26,7 +26,7 @@ Five rules that shape every decision below.
 - Imperative CTAs — *Start 14-day trial · See it live · Open the dashboard*. Never *Learn more*.
 - Outcome-first headlines that imply the product — *"Run the entire gym from one screen"* not *"Our software lets you run your gym."*
 - **Sentence case** for UI and headlines. **Title case** only for product names (Gym Software, POS Terminal, Reach). **ALL CAPS** only for eyebrow labels (`.gs-eyebrow`) and sidebar section dividers.
-- **Lowercase domain** — always written `gym.software`, never `Gym.Software`.
+- **Lowercase domain** — always written `gyms.software`, never `Gyms.Software`.
 - **No emoji. No exclamation marks** unless quoting a customer. **No "we"** except in support-and-promise contexts.
 - Numbers carry weight: *"800+ gyms"*, *"14-day trial"*, *"three-second check-in"*. Vague adjectives ("powerful", "robust", "best-in-class") are banned.
 

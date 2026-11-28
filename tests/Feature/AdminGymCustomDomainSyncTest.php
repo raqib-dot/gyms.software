@@ -21,7 +21,7 @@ class AdminGymCustomDomainSyncTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
         $gym = Gym::factory()->create([

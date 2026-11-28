@@ -22,9 +22,9 @@ class LoginAttemptLoggingTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -270,7 +270,7 @@ class LoginAttemptLoggingTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) \Illuminate\Support\Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -519,7 +519,7 @@ class LoginAttemptLoggingTest extends TestCase
 
         ServerNode::query()->create([
             'name' => 'EU Client Node',
-            'url' => 'https://client-1.gym.software',
+            'url' => 'https://client-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('node-secret'),
             'is_admin_node' => false,
@@ -527,7 +527,7 @@ class LoginAttemptLoggingTest extends TestCase
         ]);
 
         Http::fake([
-            'https://client-1.gym.software/api/internal/auth/verify-credentials*' => Http::response([
+            'https://client-1.gyms.software/api/internal/auth/verify-credentials*' => Http::response([
                 'success' => true,
                 'user' => [
                     'uuid' => (string) \Illuminate\Support\Str::uuid(),
@@ -555,11 +555,11 @@ class LoginAttemptLoggingTest extends TestCase
 
     private function tenantUrl(Gym $gym, string $path): string
     {
-        return 'https://' . $gym->subdomain . '.gym.software' . $path;
+        return 'https://' . $gym->subdomain . '.gyms.software' . $path;
     }
 
     private function adminUrl(string $path): string
     {
-        return 'https://gym.software' . $path;
+        return 'https://gyms.software' . $path;
     }
 }

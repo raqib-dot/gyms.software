@@ -22,9 +22,9 @@ export function cardHtml(page, artwork, logo) {
         footer strong { color: #0875ff; font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
     </style></head><body><main class="card">
     <svg class="waves" viewBox="0 0 1200 630" fill="none" aria-hidden="true"><path d="M-170 100C145-114 341 272 599 96S978-8 1300-144" stroke="#fff" stroke-opacity=".7" stroke-width="55"/><path d="M-140 518C207 306 335 718 661 484S965 520 1280 290V730H-140Z" fill="#cfe9ff" fill-opacity=".55"/><path d="M-120 608C159 335 442 796 732 568S1008 545 1320 381" stroke="#fff" stroke-opacity=".8" stroke-width="45"/><path d="M-120 586C159 313 442 774 732 546S1008 523 1320 359" stroke="#96c9f4" stroke-opacity=".45"/><circle cx="1135" cy="120" r="245" stroke="#fff" stroke-opacity=".45"/><circle cx="1135" cy="120" r="260" stroke="#fff" stroke-opacity=".35"/></svg>
-    <img class="brand" src="${logo}" alt="gym.software"><span class="category">${escape(page.category ?? (page.slug.startsWith('solutions') ? 'Solutions' : 'Platform & features'))}</span>
+    <img class="brand" src="${logo}" alt="gyms.software"><span class="category">${escape(page.category ?? (page.slug.startsWith('solutions') ? 'Solutions' : 'Platform & features'))}</span>
     <div class="copy"><div class="label">${escape(page.label)}</div><h1>${escape(page.title)}<span>${escape(page.accent)}</span></h1><p class="description">${escape(page.description)}</p></div>
     <div class="visual"><img class="artwork" src="${artwork}" alt="${escape(page.label)} preview"></div>
-    <footer><strong>gym.software</strong><span>Connected tools for your fitness business.</span></footer>
+    <footer><strong>gyms.software</strong><span>Connected tools for your fitness business.</span></footer>
     </main></body></html>`;
 }

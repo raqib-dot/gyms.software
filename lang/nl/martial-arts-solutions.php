@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Beheersoftware voor vechtsportscholen | gym.software',
+    'title' => 'Beheersoftware voor vechtsportscholen | gyms.software',
     'description' => 'Beheer je vechtsportschool of academie met verbonden lesplanning, lidmaatschappen, band- en graadontwikkeling, betalingen, aanwezigheid en leerlingencommunicatie.',
     'featuresLabel' => 'Beheerfuncties voor vechtsportscholen',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software heeft de manier waarop we onze academie runnen veranderd. Boekingen, betalingen en leerlingontwikkeling zijn moeiteloos te beheren.',
+            'quote' => 'gyms.software heeft de manier waarop we onze academie runnen veranderd. Boekingen, betalingen en leerlingontwikkeling zijn moeiteloos te beheren.',
             'name' => 'Daniel Kim',
             'role' => 'Eigenaar, Rising Dragon BJJ',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Wat je vechtsportstijl ook is,',
         'highlight' => 'organiseer het als een professional.',
-        'body' => 'Van dojo’s met één discipline tot academies met meerdere stijlen: gym.software helpt je georganiseerd te blijven en een betere leerlingenervaring te bieden.',
+        'body' => 'Van dojo’s met één discipline tot academies met meerdere stijlen: gyms.software helpt je georganiseerd te blijven en een betere leerlingenervaring te bieden.',
     ],
 ];

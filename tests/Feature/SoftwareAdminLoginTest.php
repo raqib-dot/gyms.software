@@ -16,14 +16,14 @@ class SoftwareAdminLoginTest extends TestCase
     #[Test]
     public function software_admin_can_login_without_prior_approval(): void
     {
-        config()->set('app.url', 'https://gym.software');
-        config()->set('cluster.admin_url', 'https://gym.software');
+        config()->set('app.url', 'https://gyms.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
         config()->set('cluster.node_role', 'admin');
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -43,7 +43,7 @@ class SoftwareAdminLoginTest extends TestCase
 
         $token = 'test-csrf-token';
 
-        $response = $this->withSession(['_token' => $token])->post('https://gym.software/admin/login', [
+        $response = $this->withSession(['_token' => $token])->post('https://gyms.software/admin/login', [
             '_token' => $token,
             'email' => $user->email,
             'password' => 'password',

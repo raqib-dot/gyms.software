@@ -36,7 +36,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         config()->set('cluster.node_role', 'admin');
         // Pinned so the expected address below is the one a gym would see.
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 
     #[Test]
@@ -49,7 +49,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         $response->assertOk();
         // The full link: the till is not in the menu, so the link has to open
         // the till on its own, and it carries the licence secret to do so.
-        $response->assertSee('https://premium-fitness.gym.software/pos?secret='.rawurlencode((string) $link->secret()), false);
+        $response->assertSee('https://premium-fitness.gyms.software/pos?secret='.rawurlencode((string) $link->secret()), false);
         $this->assertStringNotContainsString(
             '/kiosk/'.$link->short_code,
             $response->getContent(),
@@ -84,12 +84,12 @@ class PosTerminalOpensStaffTillTest extends TestCase
         $till = $this->tillFor($gym);
 
         $this->actingAs($owner)
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirect(route('settings.kiosk.links.index'))
             ->assertSessionHas('error');
 
         $this->actingAs($owner)
-            ->get('https://premium-fitness.gym.software/pos/registers/'.$till->id)
+            ->get('https://premium-fitness.gyms.software/pos/registers/'.$till->id)
             ->assertRedirect(route('settings.kiosk.links.index'));
     }
 
@@ -106,7 +106,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         ]);
 
         $this->actingAs($desk)
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertForbidden();
     }
 
@@ -118,19 +118,19 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         // The secret is dropped from the address once it has been read.
         $this->actingAs($owner)
-            ->get('https://premium-fitness.gym.software/pos?secret='.$link->secret())
-            ->assertRedirect('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos?secret='.$link->secret())
+            ->assertRedirect('https://premium-fitness.gyms.software/pos')
             ->assertCookieMissing('pos_terminal_auth');
 
         $this->assertAuthenticatedAs($owner, 'web');
 
-        $this->get('https://premium-fitness.gym.software/pos')
+        $this->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirect(route('pos.register', ['register' => $till->id]));
 
         // Their own session, not a terminal one: the rest of the portal is
         // still theirs, and the till treats them as a desk computer.
-        $this->get('https://premium-fitness.gym.software/dashboard')->assertOk();
-        $this->get('https://premium-fitness.gym.software/pos/registers/'.$till->id)
+        $this->get('https://premium-fitness.gyms.software/dashboard')->assertOk();
+        $this->get('https://premium-fitness.gyms.software/pos/registers/'.$till->id)
             ->assertOk()
             ->assertSee('data-pos-terminal-session="0"', false);
     }
@@ -157,7 +157,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, $owner] = $this->gymWithPosLicence();
 
         $this->actingAs($owner)
-            ->get('https://premium-fitness.gym.software/pos?secret=not-the-secret')
+            ->get('https://premium-fitness.gyms.software/pos?secret=not-the-secret')
             ->assertRedirect(route('settings.kiosk.links.index'));
     }
 
@@ -167,7 +167,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, $owner, $link] = $this->gymWithPosLicence();
 
         $this->openTillFromLink($owner, $link);
-        $this->get('https://premium-fitness.gym.software/pos')->assertOk();
+        $this->get('https://premium-fitness.gyms.software/pos')->assertOk();
 
         // What rotating the licence does to the row: a new secret.
         $link->forceFill([
@@ -175,7 +175,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
             'secret_encrypted' => Crypt::encryptString('a-new-secret'),
         ])->save();
 
-        $this->get('https://premium-fitness.gym.software/pos')
+        $this->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirect(route('settings.kiosk.links.index'));
 
         // Still signed in as themselves: only the till closed.
@@ -187,15 +187,15 @@ class PosTerminalOpensStaffTillTest extends TestCase
     {
         [, $owner, $link] = $this->gymWithPosLicence();
 
-        $this->get('https://premium-fitness.gym.software/pos?secret='.$link->secret())
-            ->assertRedirect('https://premium-fitness.gym.software/pos')
+        $this->get('https://premium-fitness.gyms.software/pos?secret='.$link->secret())
+            ->assertRedirect('https://premium-fitness.gyms.software/pos')
             ->assertCookie('pos_terminal_auth');
 
         $this->assertAuthenticatedAs($owner, 'web');
 
         // And is a terminal session, held to the till like a paired tablet.
-        $this->get('https://premium-fitness.gym.software/dashboard')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+        $this->get('https://premium-fitness.gyms.software/dashboard')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
     }
 
     #[Test]
@@ -223,7 +223,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
             ->assertJsonPath('status', 'claimed')
             ->assertJsonPath('kiosk.type', KioskLink::TYPE_POS);
 
-        $this->assertSame('https://premium-fitness.gym.software/pos', (string) $poll->json('kiosk.url'));
+        $this->assertSame('https://premium-fitness.gyms.software/pos', (string) $poll->json('kiosk.url'));
     }
 
     #[Test]
@@ -233,7 +233,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         // Not a 404: the tablet shows the sign-in page, and the cashier's own
         // account is what the sale is recorded against.
-        $this->get('https://premium-fitness.gym.software/pos')
+        $this->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
     }
 
@@ -245,8 +245,8 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, $owner, $link] = $this->gymWithPosLicence();
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos')
-            ->assertRedirect('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos')
             ->assertCookie('pos_terminal_auth');
 
         $this->assertAuthenticatedAs($owner, 'web');
@@ -261,8 +261,8 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         // No header this time: the app only sends it on its first request.
         $this->withCookie('pos_terminal_auth', $cookie)
-            ->get('https://premium-fitness.gym.software/pos')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
 
         $this->assertAuthenticatedAs($owner, 'web');
     }
@@ -275,8 +275,8 @@ class PosTerminalOpensStaffTillTest extends TestCase
         $cookie = json_encode(['id' => $link->id, 'secret_hash' => $link->secret_hash]);
 
         $this->withCookie('pos_terminal_auth', $cookie)
-            ->get('https://premium-fitness.gym.software/gym/login')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/gym/login')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
 
         $this->assertAuthenticatedAs($owner, 'web');
     }
@@ -287,12 +287,12 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, , $link] = $this->gymWithPosLicence();
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos');
 
         $this->flushHeaders();
 
-        $this->get('https://premium-fitness.gym.software/dashboard')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+        $this->get('https://premium-fitness.gyms.software/dashboard')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
     }
 
     #[Test]
@@ -308,10 +308,10 @@ class PosTerminalOpensStaffTillTest extends TestCase
         ]);
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos');
         $this->flushHeaders();
 
-        $claim = 'https://premium-fitness.gym.software/pos/register/'.$till->id.'/session/claim';
+        $claim = 'https://premium-fitness.gyms.software/pos/register/'.$till->id.'/session/claim';
 
         $this->postJson($claim, ['session_instance_id' => 'tab_before', 'device_id' => 'tablet-1'])->assertOk();
 
@@ -330,12 +330,12 @@ class PosTerminalOpensStaffTillTest extends TestCase
         $till = $this->tillFor($gym);
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos');
         $this->flushHeaders();
 
         // The till hides "Open shift" on a paired tablet signed in as the
         // owner, so cashiers are never asked for the owner's till PIN.
-        $this->get('https://premium-fitness.gym.software/pos/registers/'.$till->id)
+        $this->get('https://premium-fitness.gyms.software/pos/registers/'.$till->id)
             ->assertOk()
             ->assertSee('data-pos-terminal-session="1"', false);
     }
@@ -348,7 +348,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         $this->openTillFromLink($owner, $link);
 
-        $this->get('https://premium-fitness.gym.software/pos/registers/'.$till->id)
+        $this->get('https://premium-fitness.gyms.software/pos/registers/'.$till->id)
             ->assertOk()
             ->assertSee('data-pos-terminal-session="0"', false);
     }
@@ -359,14 +359,14 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, , $link] = $this->gymWithPosLicence();
 
         $this->withHeader('X-Kiosk-Secret', 'not-the-secret')
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
 
         $secret = (string) $link->secret();
         $link->forceFill(['revoked_at' => now()])->save();
 
         $this->withHeader('X-Kiosk-Secret', $secret)
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
 
         $this->assertGuest('web');
@@ -378,13 +378,13 @@ class PosTerminalOpensStaffTillTest extends TestCase
         [, , $link] = $this->gymWithPosLicence();
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos');
 
         $link->forceFill(['revoked_at' => now()])->save();
         $this->flushHeaders();
 
-        $this->get('https://premium-fitness.gym.software/pos')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+        $this->get('https://premium-fitness.gyms.software/pos')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
 
         $this->assertGuest('web');
     }
@@ -401,7 +401,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         ]);
 
         $this->withHeader('X-Kiosk-Secret', (string) $checkIn->secret())
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
     }
 
@@ -428,8 +428,8 @@ class PosTerminalOpensStaffTillTest extends TestCase
         $firstOwner->delete();
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos')
-            ->assertRedirect('https://premium-fitness.gym.software/pos');
+            ->get('https://premium-fitness.gyms.software/pos')
+            ->assertRedirect('https://premium-fitness.gyms.software/pos');
 
         $this->assertAuthenticatedAs($newOwner, 'web');
     }
@@ -444,7 +444,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
 
         // A cashier can sign in by hand here instead of watching it bounce.
         $this->withCookie('pos_terminal_auth', $cookie)
-            ->get('https://premium-fitness.gym.software/gym/login')
+            ->get('https://premium-fitness.gyms.software/gym/login')
             ->assertOk();
 
         $this->assertGuest('web');
@@ -459,7 +459,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         // The till would send them to their profile, and a till session is
         // held away from every page but the till.
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
 
         $this->assertGuest('web');
@@ -473,7 +473,7 @@ class PosTerminalOpensStaffTillTest extends TestCase
         LoginIpBlock::block('127.0.0.1');
 
         $this->withHeader('X-Kiosk-Secret', (string) $link->secret())
-            ->get('https://premium-fitness.gym.software/pos')
+            ->get('https://premium-fitness.gyms.software/pos')
             ->assertRedirectContains('/gym/login');
 
         $this->assertGuest('web');

@@ -1,10 +1,10 @@
 {
   "method": "Built-in imagegen",
   "refinements": {
-    "blog-membership-prices": "Edit this image with one precise change: remove the words BASIC, STANDARD, and PREMIUM from the three illustrated white membership cards on the right, replacing ONLY those words with clean white card surfaces matching the existing gradients and lighting. Preserve absolutely everything else: the exact gym.software logo, page category MEMBERSHIP PRICING, headline UK Gym / Membership Prices, subtitle What the 2025 data shows., footer, layout, colors, typography, card icons, chart, dumbbell, tag, all shadows and image aspect ratio. Add no new text. The membership cards must have only icons and abstract rules with no tier names, no numbers and no currency amounts."
+    "blog-membership-prices": "Edit this image with one precise change: remove the words BASIC, STANDARD, and PREMIUM from the three illustrated white membership cards on the right, replacing ONLY those words with clean white card surfaces matching the existing gradients and lighting. Preserve absolutely everything else: the exact gyms.software logo, page category MEMBERSHIP PRICING, headline UK Gym / Membership Prices, subtitle What the 2025 data shows., footer, layout, colors, typography, card icons, chart, dumbbell, tag, all shadows and image aspect ratio. Add no new text. The membership cards must have only icons and abstract rules with no tier names, no numbers and no currency amounts."
   },
   "reference": "public/images/og/downloads.jpg",
-  "commonPrompt": "Use case: ads-marketing. Create ONE finished website Open Graph share card, wide landscape 1200 by 630 pixels, aspect ratio 1.90476:1. Input image is a STYLE AND BRAND REFERENCE ONLY: retain its exact gym.software logo and blue-white brand identity, but make a new page-specific illustration and all new copy listed below. Match the reference's pale icy blue and white flowing background, dark navy and vivid blue bold geometric sans serif type, subtle polished 3D product illustration, soft shadows, lots of breathing room. Layout: gym.software logo top left, small uppercase category top right, large two-line headline on left (first line dark navy, second vivid blue), short readable subtitle under headline, sculptural relevant illustration on right. Thin divider near bottom, small gym.software wordmark bottom left. Keep all type in the safe area with 58px margins, exact correct spelling, excellent contrast, clean professional design. No extra text beyond the supplied category, headline, subtitle, logo and domain footer. No dates, stats, currency amounts, star ratings, testimonials, guarantees, invented customer names, watermarks or external brands unless explicitly supplied in this spec. Do not repeat the downloads tablet / APK motif; each new illustration must communicate its page topic. Illustrations are conceptual, not a claimed screenshot of the live app.",
+  "commonPrompt": "Use case: ads-marketing. Create ONE finished website Open Graph share card, wide landscape 1200 by 630 pixels, aspect ratio 1.90476:1. Input image is a STYLE AND BRAND REFERENCE ONLY: retain its exact gyms.software logo and blue-white brand identity, but make a new page-specific illustration and all new copy listed below. Match the reference's pale icy blue and white flowing background, dark navy and vivid blue bold geometric sans serif type, subtle polished 3D product illustration, soft shadows, lots of breathing room. Layout: gyms.software logo top left, small uppercase category top right, large two-line headline on left (first line dark navy, second vivid blue), short readable subtitle under headline, sculptural relevant illustration on right. Thin divider near bottom, small gyms.software wordmark bottom left. Keep all type in the safe area with 58px margins, exact correct spelling, excellent contrast, clean professional design. No extra text beyond the supplied category, headline, subtitle, logo and domain footer. No dates, stats, currency amounts, star ratings, testimonials, guarantees, invented customer names, watermarks or external brands unless explicitly supplied in this spec. Do not repeat the downloads tablet / APK motif; each new illustration must communicate its page topic. Illustrations are conceptual, not a claimed screenshot of the live app.",
   "pages": [
     {
       "slug": "resources",
@@ -43,7 +43,7 @@
         "Gyms. Studios.",
         "Connected."
       ],
-      "subtitle": "Explore everyday workflows with gym.software.",
+      "subtitle": "Explore everyday workflows with gyms.software.",
       "subject": "A refined miniature contemporary gym reception counter with a small desktop monitor showing only a blue member icon and checkmark, a kettlebell beside the counter, and two floating abstract member-profile cards connected by thin blue curves. No people, names, testimonials or statistics; a conceptual gym workflow illustration."
     },
     {
@@ -53,7 +53,7 @@
         "Built for",
         "everyday gyms."
       ],
-      "subtitle": "Get to know gym.software.",
+      "subtitle": "Get to know gyms.software.",
       "subject": "An elegant small architectural gym facade with large windows, a subtle dumbbell visible inside and four floating white-and-blue connected tiles bearing simple icons for members, classes, billing and access. Friendly sculptural representation of connected gym operations, no extra signage."
     },
     {
@@ -93,7 +93,7 @@
         "Clear terms.",
         "Shared expectations."
       ],
-      "subtitle": "Read the terms for using gym.software.",
+      "subtitle": "Read the terms for using gyms.software.",
       "subject": "An elegant white service agreement document with minimal blue rule lines and a signature flourish, a blue fountain pen and a small circular checkmark seal with no text. Modern documentation concept; no courts, legal outcomes, certification badges or guarantees."
     },
     {

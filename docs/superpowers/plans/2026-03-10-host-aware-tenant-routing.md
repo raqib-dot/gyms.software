@@ -114,7 +114,7 @@
 public function test_active_tenant_platform_host_renders_holding_page_when_website_is_unavailable(): void
 {
     config()->set('cluster.node_role', 'client');
-    config()->set('cluster.cloudflare.base_domain', 'gym.software');
+    config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
     $gym = Gym::factory()->create([
         'subdomain' => 'flexfitness',
@@ -122,7 +122,7 @@ public function test_active_tenant_platform_host_renders_holding_page_when_websi
         'is_active' => true,
     ]);
 
-    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gym.software'])
+    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gyms.software'])
         ->get('/')
         ->assertOk();
 }
@@ -180,7 +180,7 @@ git commit -m "feat: add host-aware tenant resolution"
 ```php
 public function test_unknown_host_returns_not_found(): void
 {
-    $this->withServerVariables(['HTTP_HOST' => 'missing.gym.software'])
+    $this->withServerVariables(['HTTP_HOST' => 'missing.gyms.software'])
         ->get('/')
         ->assertNotFound();
 }
@@ -211,7 +211,7 @@ Implementation checklist:
   - polished holding page for active tenant without enabled/published website
   - the tenant website response for published websites
   - `404` for unknown/inactive hosts
-- build `resources/views/tenant/holding.blade.php` with centered gym branding and a styled `Powered by gym.software` footer
+- build `resources/views/tenant/holding.blade.php` with centered gym branding and a styled `Powered by gyms.software` footer
 
 - [ ] **Step 4: Run the targeted tests to verify they pass**
 
@@ -240,14 +240,14 @@ git commit -m "feat: render tenant root by host state"
 ```php
 public function test_tenant_host_gym_login_page_renders(): void
 {
-    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gym.software'])
+    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gyms.software'])
         ->get('/gym/login')
         ->assertOk();
 }
 
 public function test_tenant_host_root_login_returns_not_found(): void
 {
-    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gym.software'])
+    $this->withServerVariables(['HTTP_HOST' => 'flexfitness.gyms.software'])
         ->get('/login')
         ->assertNotFound();
 }

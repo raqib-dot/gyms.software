@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Operaciones sencillas del estudio',
             'title' => 'Gestiona tu estudio de fitness desde un solo panel.',
             'highlight' => 'un solo panel.',
-            'body' => 'Consulta clases, entrenadores, reservas e ingresos en un lugar. gym.software te ofrece una visión conectada de tu estudio estés donde estés.',
+            'body' => 'Consulta clases, entrenadores, reservas e ingresos en un lugar. gyms.software te ofrece una visión conectada de tu estudio estés donde estés.',
             'bullets' => [
                 0 => 'Consulta la ocupación de las clases en tiempo real',
                 1 => 'Gestiona entrenadores y espacios del estudio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Reservas de clases',
             'title' => 'Haz que reservar clases sea muy fácil.',
-            'body' => 'Ayuda a tus socios a reservar clases desde cualquier dispositivo con una experiencia fluida. Desde sesiones de última hora hasta listas de espera, gym.software lo hace sencillo.',
+            'body' => 'Ayuda a tus socios a reservar clases desde cualquier dispositivo con una experiencia fluida. Desde sesiones de última hora hasta listas de espera, gyms.software lo hace sencillo.',
             'bullets' => [
                 0 => 'Reserva en línea de clases y sesiones de entrenamiento',
                 1 => 'Listas de espera y control de aforo',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Por qué los estudios de fitness eligen gym.software',
+        'eyebrow' => 'Por qué los estudios de fitness eligen gyms.software',
         'title' => 'Diseñado para estudios de fitness modernos.',
         'body' => 'Sencillo, flexible y pensado para clases, membresías y crecimiento.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Sea cual sea tu estilo de entrenamiento,',
         'highlight' => 'gestiónalo como un profesional.',
-        'body' => 'Desde espacios boutique de fitness hasta estudios de rendimiento en crecimiento, gym.software te ayuda a organizarte y ofrecer una experiencia mejor a tus socios.',
+        'body' => 'Desde espacios boutique de fitness hasta estudios de rendimiento en crecimiento, gyms.software te ayuda a organizarte y ofrecer una experiencia mejor a tus socios.',
         'signature' => 'Tus clases. Tu comunidad. Tu estudio.',
     ],
 ];

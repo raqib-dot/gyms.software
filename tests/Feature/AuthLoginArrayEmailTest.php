@@ -22,10 +22,10 @@ class AuthLoginArrayEmailTest extends TestCase
         parent::setUp();
 
         config([
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -33,7 +33,7 @@ class AuthLoginArrayEmailTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -50,17 +50,17 @@ class AuthLoginArrayEmailTest extends TestCase
     {
         $gym = Gym::factory()->create(['subdomain' => 'listemailgym']);
 
-        $this->assertSignInPageSurvivesListEmail('https://'.$gym->subdomain.'.gym.software/gym/login');
+        $this->assertSignInPageSurvivesListEmail('https://'.$gym->subdomain.'.gyms.software/gym/login');
     }
 
     public function test_platform_gym_sign_in_page_opens_after_the_email_was_posted_as_a_list(): void
     {
-        $this->assertSignInPageSurvivesListEmail('https://gym.software/gym/login');
+        $this->assertSignInPageSurvivesListEmail('https://gyms.software/gym/login');
     }
 
     public function test_admin_sign_in_page_opens_after_the_email_was_posted_as_a_list(): void
     {
-        $this->assertSignInPageSurvivesListEmail('https://gym.software/admin/login');
+        $this->assertSignInPageSurvivesListEmail('https://gyms.software/admin/login');
     }
 
     private function assertSignInPageSurvivesListEmail(string $loginUrl): void

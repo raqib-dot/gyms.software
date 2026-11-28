@@ -29,7 +29,7 @@ class PackageAddonClientNodeUsageGuardTest extends TestCase
 
         config()->set('cluster.node_role', 'admin');
 
-        $adminNode = $this->node('Admin Node', 'https://gym.software', true);
+        $adminNode = $this->node('Admin Node', 'https://gyms.software', true);
         config()->set('cluster.node_id', (string) $adminNode->uuid);
         config()->set('cluster.admin_node_uuid', (string) $adminNode->uuid);
     }

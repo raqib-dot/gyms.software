@@ -69,7 +69,7 @@
 
             <p class="mt-6 max-w-3xl text-lg text-white/75">
                 This Acceptable Use Policy explains how customers, staff users, and integrated systems may use
-                <strong>{{ config('app.name', 'Gym.Software') }}</strong>. It is part of our
+                <strong>{{ config('app.name', 'Gyms.Software') }}</strong>. It is part of our
                 <a class="text-white underline decoration-white/40 underline-offset-4 hover:text-white" href="{{ $termsLocalizedUrl }}">Terms &amp; Conditions</a>.
             </p>
         </div>
@@ -126,7 +126,7 @@
                 <section>
                     <h2 class="text-lg font-semibold text-neutral-900">5) Bounce, complaint, and suppression handling</h2>
                     <p class="mt-2">
-                        You must maintain clean recipient data and respond quickly to delivery problems. Where Gym.Software receives bounce, complaint, unsubscribe,
+                        You must maintain clean recipient data and respond quickly to delivery problems. Where Gyms.Software receives bounce, complaint, unsubscribe,
                         or suppression signals, we may automatically suppress the recipient, pause sending, restrict messaging features, or require corrective action.
                     </p>
                     <ul class="mt-2 list-disc pl-5 space-y-1">
@@ -169,7 +169,7 @@
                     <p class="mt-2">
                         To report abuse, suspicious sending, phishing, data misuse, or security concerns, contact us via
                         <a class="text-primary-600 hover:text-primary-700 font-medium" href="{{ $contactLocalizedUrl }}">the contact page</a>
-                        or email <a class="text-primary-600 hover:text-primary-700 font-medium" href="mailto:support@gym.software">support@gym.software</a>.
+                        or email <a class="text-primary-600 hover:text-primary-700 font-medium" href="mailto:support@gyms.software">support@gyms.software</a>.
                     </p>
                 </section>
             </div>

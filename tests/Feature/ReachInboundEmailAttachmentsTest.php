@@ -62,7 +62,7 @@ class ReachInboundEmailAttachmentsTest extends TestCase
     public function the_admin_node_stores_an_emailed_pdf_and_image_privately_with_their_bytes(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $event = $this->ingressEvent($this->fixture('pdf-and-image.eml'), 'mailcow-attachments-admin');
 
@@ -102,7 +102,7 @@ class ReachInboundEmailAttachmentsTest extends TestCase
     public function disallowed_attachments_are_dropped_and_logged_once(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $event = $this->ingressEvent($this->mimeWith([
             ['Membership form.pdf', 'application/pdf', $this->fixture('membership-form.pdf')],
@@ -143,7 +143,7 @@ class ReachInboundEmailAttachmentsTest extends TestCase
 
         app(ReachConversationMailboxService::class)->persistInboundPayload([
             'scope' => ReachConversationMailboxService::SCOPE_PLATFORM,
-            'recipient_email' => 'admin@reply.gym.software',
+            'recipient_email' => 'admin@reply.gyms.software',
             'from_email' => 'jamie.rivers@example.net',
             'subject' => 'Big scan',
             'text_body' => 'Scan attached.',
@@ -411,7 +411,7 @@ class ReachInboundEmailAttachmentsTest extends TestCase
         $clientNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('client-token'),
             'api_token_encrypted' => encrypt('client-token'),

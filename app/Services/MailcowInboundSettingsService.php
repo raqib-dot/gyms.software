@@ -19,7 +19,7 @@ class MailcowInboundSettingsService
      */
     public function adminRuntimeSettings(): array
     {
-        $platformDomain = strtolower(trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gym.software')));
+        $platformDomain = strtolower(trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gyms.software')));
         $mxHost = $this->resolveMxHost();
         $platformProvisioning = $this->platformProvisioning($platformDomain, $mxHost);
         $expectedRecords = $this->buildExpectedDnsRecordsForDomain(
@@ -73,7 +73,7 @@ class MailcowInboundSettingsService
     public function adminRuntimeReady(): bool
     {
         return $this->mailcowActive()
-            && trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gym.software')) !== ''
+            && trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gyms.software')) !== ''
             && $this->resolveMxHost() !== ''
             && $this->webhookSecret() !== '';
     }
@@ -85,7 +85,7 @@ class MailcowInboundSettingsService
 
     /**
      * The MX host used for expected DNS records. An explicitly customized
-     * setting wins; a blank value or the legacy ms01.gym.software default
+     * setting wins; a blank value or the legacy ms01.gyms.software default
      * (persisted by older installs) follows the Mailcow API base URL host.
      */
     public function resolveMxHost(): string

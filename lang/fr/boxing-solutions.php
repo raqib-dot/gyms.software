@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Logiciel de gestion de salle de boxe | gym.software',
+    'title' => 'Logiciel de gestion de salle de boxe | gyms.software',
     'description' => 'Gérez votre studio de boxe avec abonnements, plannings de cours, coaching individuel, packs, paiements, agendas des coachs et communication adhérents réunis sur une plateforme.',
     'featuresLabel' => 'Fonctionnalités de gestion de studio de boxe',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Une gestion de studio simplifiée',
             'title' => 'Gérez votre studio de boxe depuis un seul tableau de bord.',
             'highlight' => 'un seul tableau de bord.',
-            'body' => 'Retrouvez adhérents, coachs, cours et revenus au même endroit. gym.software vous donne le contrôle complet de votre studio de boxe, où que vous soyez.',
+            'body' => 'Retrouvez adhérents, coachs, cours et revenus au même endroit. gyms.software vous donne le contrôle complet de votre studio de boxe, où que vous soyez.',
             'bullets' => [
                 0 => 'Consultez le remplissage des cours en temps réel',
                 1 => 'Gérez les coachs et les salles',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software a transformé notre gestion du studio de boxe. Réservations, paiements et gestion des adhérents sont devenus très simples.',
+            'quote' => 'gyms.software a transformé notre gestion du studio de boxe. Réservations, paiements et gestion des adhérents sont devenus très simples.',
             'name' => 'James Carter',
             'role' => 'Propriétaire, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Quel que soit votre style d’entraînement,',
         'highlight' => 'gérez-le en professionnel.',
-        'body' => 'Des petites salles de boxe aux studios multisites, gym.software vous aide à rester organisé et à offrir une meilleure expérience adhérent.',
+        'body' => 'Des petites salles de boxe aux studios multisites, gyms.software vous aide à rester organisé et à offrir une meilleure expérience adhérent.',
     ],
 ];

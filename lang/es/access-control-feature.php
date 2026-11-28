@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Control de acceso en la nube para gimnasios | gym.software',
+    'title' => 'Control de acceso en la nube para gimnasios | gyms.software',
     'description' => 'Protege la entrada de tu gimnasio con PIN, QR, huella dactilar y RFID. Gestiona las reglas de acceso, revisa las fotos de entrada y consulta quién está dentro desde un panel en la nube.',
     'featuresLabel' => 'Funciones de control de acceso',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flexible para cualquier configuración',
             'title' => 'Control de acceso para cualquier negocio.',
-            'body' => 'Tanto si gestionas un gimnasio como varios centros o necesitas acceso 24/7, gym.software tiene lo que necesitas.',
+            'body' => 'Tanto si gestionas un gimnasio como varios centros o necesitas acceso 24/7, gyms.software tiene lo que necesitas.',
             'bullets' => [
                 0 => 'Instalaciones con un solo centro',
                 1 => 'Gimnasios conectados con varios centros',

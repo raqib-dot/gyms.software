@@ -12,7 +12,7 @@ function page({ clipboard, fallback = true } = {}) {
     const listeners = new Map();
     const feedback = [];
     const toasts = [];
-    const input = { value: 'https://flexfitness.gym.software/kiosk/example-terminal', focus() {}, select() {} };
+    const input = { value: 'https://flexfitness.gyms.software/kiosk/example-terminal', focus() {}, select() {} };
     const button = { dataset: { kioskCopy: 'url' }, disabled: false };
     let fallbackCalls = 0;
     const context = vm.createContext({

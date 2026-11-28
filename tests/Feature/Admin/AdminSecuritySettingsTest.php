@@ -200,9 +200,9 @@ class AdminSecuritySettingsTest extends TestCase
     public function read_only_mode_still_lets_gym_users_and_members_sign_in(): void
     {
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
         $this->bootMasterHostContext();
@@ -226,13 +226,13 @@ class AdminSecuritySettingsTest extends TestCase
 
         Setting::set('security.emergency.read_only', true, 'boolean');
 
-        $this->post('http://flexfitness.gym.software/gym/login', [
+        $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
         $this->assertAuthenticatedAs($owner, 'web');
 
-        $this->post('http://flexfitness.gym.software/member/login', [
+        $this->post('http://flexfitness.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ])->assertRedirect('/member/dashboard');

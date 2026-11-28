@@ -16,9 +16,9 @@ class ContentSecurityPolicyTest extends TestCase
         parent::setUp();
 
         config([
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -27,7 +27,7 @@ class ContentSecurityPolicyTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $nodeId,
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -42,7 +42,7 @@ class ContentSecurityPolicyTest extends TestCase
 
     public function test_script_and_connection_sources_are_strict(): void
     {
-        $response = $this->get('https://gym.software/admin/login')->assertOk();
+        $response = $this->get('https://gyms.software/admin/login')->assertOk();
         $policy = (string) $response->headers->get('Content-Security-Policy');
 
         $script = $this->directive($policy, 'script-src');
@@ -58,7 +58,7 @@ class ContentSecurityPolicyTest extends TestCase
 
     public function test_header_literal_scripts_and_vite_share_one_fresh_nonce(): void
     {
-        $first = $this->get('https://gym.software/admin/login')->assertOk();
+        $first = $this->get('https://gyms.software/admin/login')->assertOk();
         $policy = (string) $first->headers->get('Content-Security-Policy');
         $this->assertSame(1, preg_match("/'nonce-([^']+)'/", $policy, $matches));
         $nonce = $matches[1];
@@ -69,7 +69,7 @@ class ContentSecurityPolicyTest extends TestCase
             $first->getContent(),
         );
 
-        $second = $this->get('https://gym.software/admin/login')->assertOk();
+        $second = $this->get('https://gyms.software/admin/login')->assertOk();
         $secondPolicy = (string) $second->headers->get('Content-Security-Policy');
         $this->assertSame(1, preg_match("/'nonce-([^']+)'/", $secondPolicy, $secondMatches));
         $this->assertNotSame($nonce, $secondMatches[1]);

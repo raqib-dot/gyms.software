@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Verwaltungssoftware für Kampfsportschulen | gym.software',
+    'title' => 'Verwaltungssoftware für Kampfsportschulen | gyms.software',
     'description' => 'Verwalten Sie Ihre Kampfsportschule oder Akademie mit vernetzter Kursplanung, Mitgliedschaften, Gürtel- und Graduierungsfortschritten, Zahlungen, Anwesenheit und Schülerkommunikation.',
     'featuresLabel' => 'Verwaltungsfunktionen für Kampfsportschulen',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software hat die Verwaltung unserer Akademie verändert. Buchungen, Zahlungen und Schülerfortschritte lassen sich mühelos verwalten.',
+            'quote' => 'gyms.software hat die Verwaltung unserer Akademie verändert. Buchungen, Zahlungen und Schülerfortschritte lassen sich mühelos verwalten.',
             'name' => 'Daniel Kim',
             'role' => 'Inhaber, Rising Dragon BJJ',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Welche Kampfkunst Sie auch unterrichten,',
         'highlight' => 'organisieren Sie es professionell.',
-        'body' => 'Vom Dojo für eine Disziplin bis zur Akademie mit mehreren Stilrichtungen hilft Ihnen gym.software, den Überblick zu behalten und Ihren Schülern ein besseres Erlebnis zu bieten.',
+        'body' => 'Vom Dojo für eine Disziplin bis zur Akademie mit mehreren Stilrichtungen hilft Ihnen gyms.software, den Überblick zu behalten und Ihren Schülern ein besseres Erlebnis zu bieten.',
     ],
 ];

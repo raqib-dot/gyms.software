@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '健身房雲端門禁管理 | gym.software',
+    'title' => '健身房雲端門禁管理 | gyms.software',
     'description' => '透過 PIN、QR Code、指紋和 RFID 保障健身房出入安全。在同一個雲端儀表板管理門禁規則、檢視入場照片，並即時瞭解館內人員情況。',
     'featuresLabel' => '門禁管理功能',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => '靈活適配各種營運模式',
             'title' => '適用於各種業務的門禁管理。',
-            'body' => '無論是單家健身房、多據點營運，還是需要 24/7 全天候通行，gym.software 都能滿足需求。',
+            'body' => '無論是單家健身房、多據點營運，還是需要 24/7 全天候通行，gyms.software 都能滿足需求。',
             'bullets' => [
                 0 => '單據點場館',
                 1 => '互連的多據點健身房',

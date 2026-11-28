@@ -163,7 +163,7 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
     ],
     'plans' => [
         'seo_title' => 'Paket & Harga Perangkat Lunak Gym',
-        'seo_description' => 'Bandingkan paket, fitur, dan batasan Gym.Software. Pilih paket terbaik untuk keanggotaan, kelas, check-in, penagihan, dan pertumbuhan multi-lokasi.',
+        'seo_description' => 'Bandingkan paket, fitur, dan batasan Gyms.Software. Pilih paket terbaik untuk keanggotaan, kelas, check-in, penagihan, dan pertumbuhan multi-lokasi.',
         'hero_badge' => 'Paket',
         'hero_heading' => 'Temukan paket yang tepat untuk bisnis kebugaran Anda',
         'hero_description' => 'Dirancang untuk gym satu lokasi, studio yang berkembang, dan operator multi-lokasi. Setiap paket didukung oleh platform yang sama - keanggotaan, kelas, check-in, POS, dan pelaporan - dengan batasan dan kemampuan yang disesuaikan dengan tahap bisnis Anda.',

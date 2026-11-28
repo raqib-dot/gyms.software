@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Verwaltungssoftware für Pilatesstudios | gym.software',
+    'title' => 'Verwaltungssoftware für Pilatesstudios | gyms.software',
     'description' => 'Verwalten Sie Ihr Pilatesstudio mit einfacher Kursplanung, Reformer-Buchungen, Mitgliedschaften, Paketen, Zahlungen und Kundenverwaltung. Alles in einem Dashboard.',
     'featuresLabel' => 'Verwaltungsfunktionen für Pilatesstudios',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Warum Pilatesstudios gym.software wählen',
+        'eyebrow' => 'Warum Pilatesstudios gyms.software wählen',
         'title' => 'Für moderne Pilatesstudios entwickelt.',
         'body' => 'Einfach, flexibel und auf Kurse, Mitgliedschaften und Wachstum ausgerichtet.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software hat die Verwaltung unseres Studios verändert. Buchungen, Zahlungen und Kundenkommunikation laufen jetzt mühelos.',
+            'quote' => 'gyms.software hat die Verwaltung unseres Studios verändert. Buchungen, Zahlungen und Kundenkommunikation laufen jetzt mühelos.',
             'name' => 'Hannah Lewis',
             'role' => 'Inhaber, The Pilates Studio',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'Welche Pilatesrichtung Sie auch unterrichten,',
         'highlight' => 'organisieren Sie es professionell.',
-        'body' => 'Vom Boutiquestudio bis zum wachsenden Pilatesunternehmen hilft Ihnen gym.software, den Überblick zu behalten und Ihren Kunden ein besseres Erlebnis zu bieten.',
+        'body' => 'Vom Boutiquestudio bis zum wachsenden Pilatesunternehmen hilft Ihnen gyms.software, den Überblick zu behalten und Ihren Kunden ein besseres Erlebnis zu bieten.',
     ],
 ];

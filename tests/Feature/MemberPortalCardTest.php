@@ -21,9 +21,9 @@ class MemberPortalCardTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -68,7 +68,7 @@ class MemberPortalCardTest extends TestCase
             'checked_in_at' => now()->subDays(2),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/card');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/card');
 
         $response->assertOk();
         $response->assertSee('id="member-card-root"', false);
@@ -138,7 +138,7 @@ class MemberPortalCardTest extends TestCase
             'end_date' => now()->subDay()->toDateString(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/card');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/card');
 
         $response->assertOk();
 

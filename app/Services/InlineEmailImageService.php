@@ -105,7 +105,7 @@ class InlineEmailImageService
             return null;
         }
 
-        $cid = hash('sha256', $normalizedUrl) . '@gym.software.inline';
+        $cid = hash('sha256', $normalizedUrl) . '@gyms.software.inline';
 
         $part = isset($image['path'])
             ? DataPart::fromPath($image['path'], $image['name'], $image['content_type'])

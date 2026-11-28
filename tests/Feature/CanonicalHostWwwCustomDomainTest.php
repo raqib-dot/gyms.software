@@ -17,9 +17,9 @@ class CanonicalHostWwwCustomDomainTest extends TestCase
         parent::setUp();
 
         config([
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -27,7 +27,7 @@ class CanonicalHostWwwCustomDomainTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -60,7 +60,7 @@ class CanonicalHostWwwCustomDomainTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('https://flexgym.gym.software/gym/login')
+        $this->get('https://flexgym.gyms.software/gym/login')
             ->assertStatus(301)
             ->assertRedirect('https://www.flexgym.co.uk/gym/login');
     }
@@ -98,17 +98,17 @@ class CanonicalHostWwwCustomDomainTest extends TestCase
     {
         Gym::factory()->create([
             'subdomain' => 'claimgym',
-            'custom_domain' => 'www.gym.software',
+            'custom_domain' => 'www.gyms.software',
             'is_active' => true,
         ]);
 
-        $this->get('https://gym.software/admin/login')->assertOk();
+        $this->get('https://gyms.software/admin/login')->assertOk();
     }
 
     public function test_www_platform_host_still_redirects_to_the_bare_domain(): void
     {
-        $this->get('https://www.gym.software/admin/login')
+        $this->get('https://www.gyms.software/admin/login')
             ->assertStatus(301)
-            ->assertRedirect('https://gym.software/admin/login');
+            ->assertRedirect('https://gyms.software/admin/login');
     }
 }

@@ -1551,7 +1551,7 @@ button.kiosk-signout-bar-item { cursor: pointer; touch-action: manipulation; -we
     .kiosk-renewal-close, .kiosk-renewal-pay, .kiosk-renewal-secondary, .kiosk-renewal-toggle, .kiosk-renewal-option { transition: none; }
 }
 
-/* "Powered by gym.software" brand mark — every kiosk page carries it. The
+/* "Powered by gyms.software" brand mark — every kiosk page carries it. The
    pill is solid near-white so the blue wordmark reads on the light shell,
    the dark registration backdrop, and the lock screen alike. */
 .kiosk-powered-by {
@@ -1649,7 +1649,7 @@ button.kiosk-signout-bar-item { cursor: pointer; touch-action: manipulation; -we
 }
 .kreg-brand { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 18px); min-width: 0; }
 /* On a near-white tile: gym logos are drawn for the light sign-in screen, and
-   the blue gym.software mark has no contrast against grey either. */
+   the blue gyms.software mark has no contrast against grey either. */
 .kreg-brand-logo {
     flex: none;
     height: clamp(42px, 6.4vh, 62px); width: auto; max-width: clamp(96px, 11vw, 160px);

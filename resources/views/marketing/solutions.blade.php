@@ -205,7 +205,7 @@
             '@type' => 'WebPage',
             'name' => $shellText('Software solutions for every fitness business'),
             'url' => $canonicalUrl,
-            'description' => $shellText('Tailored gym.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'),
+            'description' => $shellText('Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
@@ -254,7 +254,7 @@
 @section('seo')
     <x-seo-meta
         :title="$shellText('Solutions for Every Fitness Business | Gym Software')"
-        :description="$shellText('Tailored gym.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.')"
+        :description="$shellText('Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.')"
         :keywords="$keywords"
         image="images/og/solutions.jpg"
         :imageAlt="$shellText('Gym Software solutions for gyms, studios and multi-site operators')"

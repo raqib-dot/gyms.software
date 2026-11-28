@@ -34,9 +34,9 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         parent::setUp();
 
         config([
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -44,7 +44,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -65,10 +65,10 @@ class CustomDomainGoLiveRedirectTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
-        $this->get('https://flexgym.gym.software/member/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/member/login')->assertOk();
 
-        $post = $this->post('https://flexgym.gym.software/gym/login', []);
+        $post = $this->post('https://flexgym.gyms.software/gym/login', []);
         $this->assertNotSame(308, $post->getStatusCode());
         $this->assertStringNotContainsString('flexgym.co.uk', (string) $post->headers->get('Location'));
     }
@@ -94,11 +94,11 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         Event::assertNotDispatched('eloquent.updated: '.Gym::class);
         Event::assertNotDispatched('eloquent.saved: '.Gym::class);
 
-        $this->get('https://flexgym.gym.software/gym/login?x=1')
+        $this->get('https://flexgym.gyms.software/gym/login?x=1')
             ->assertStatus(301)
             ->assertRedirect('https://flexgym.co.uk/gym/login?x=1');
 
-        $this->post('https://flexgym.gym.software/gym/login', [])
+        $this->post('https://flexgym.gyms.software/gym/login', [])
             ->assertStatus(308)
             ->assertRedirect('https://flexgym.co.uk/gym/login');
     }
@@ -114,7 +114,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $this->throughCloudflare('https')->get('https://www.flexgym.co.uk/gym/login')->assertOk();
 
         $this->assertSame('www.flexgym.co.uk', $gym->fresh()->custom_domain_live_host);
-        $this->get('https://flexgym.gym.software/gym/login')
+        $this->get('https://flexgym.gyms.software/gym/login')
             ->assertStatus(301)
             ->assertRedirect('https://www.flexgym.co.uk/gym/login');
     }
@@ -131,7 +131,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $this->throughCloudflare('http')->get('http://flexgym.co.uk/gym/login')->assertOk();
 
         $this->assertNull($gym->fresh()->custom_domain_live_host);
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
     }
 
     /**
@@ -150,7 +150,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $this->throughCloudflare('http')->get('https://flexgym.co.uk/gym/login')->assertOk();
 
         $this->assertNull($gym->fresh()->custom_domain_live_host);
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
     }
 
     /**
@@ -171,7 +171,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
             ->assertOk();
 
         $this->assertNull($gym->fresh()->custom_domain_live_host);
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
     }
 
     public function test_the_page_is_still_served_when_recording_the_domain_fails(): void
@@ -207,7 +207,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
     }
 
     /**
@@ -235,7 +235,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $gym->update(['custom_domain' => 'flexgym.co.uk']);
         $this->assertNull($gym->fresh()->custom_domain_live_host);
 
-        $this->get('https://flexgym.gym.software/gym/login')->assertOk();
+        $this->get('https://flexgym.gyms.software/gym/login')->assertOk();
     }
 
     public function test_the_apex_of_a_www_domain_that_is_not_live_goes_to_the_subdomain(): void
@@ -248,7 +248,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
 
         $this->get('https://flexgym.co.uk/gym/login')
             ->assertStatus(301)
-            ->assertRedirect('https://flexgym.gym.software/gym/login');
+            ->assertRedirect('https://flexgym.gyms.software/gym/login');
     }
 
     /**
@@ -261,7 +261,7 @@ class CustomDomainGoLiveRedirectTest extends TestCase
         $otherNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Client Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('client-token'),
             'api_token_encrypted' => encrypt('client-token'),

@@ -43,9 +43,9 @@ class ClassBookingIntegrityTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
@@ -562,7 +562,7 @@ class ClassBookingIntegrityTest extends TestCase
         $schedule = $this->schedule($class);
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book")
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book")
             ->assertStatus(422)
             ->assertExactJson(["message" => BookingException::noActiveMembership()->getMessage()]);
 

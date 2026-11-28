@@ -83,7 +83,7 @@
             <p class="mt-4 text-sm text-white/60">Last updated: May 4, 2026</p>
 
             <p class="mt-6 max-w-3xl text-lg text-white/75">
-                These Terms &amp; Conditions govern your use of <strong>{{ config('app.name', 'Gym.Software') }}</strong> (the "Service").
+                These Terms &amp; Conditions govern your use of <strong>{{ config('app.name', 'Gyms.Software') }}</strong> (the "Service").
                 By creating an account or using the Service on behalf of a business, you agree to these terms.
             </p>
         </div>
@@ -191,7 +191,7 @@
                     <p class="mt-2">
                         Questions about these terms? Contact us via
                         <a class="text-primary-600 hover:text-primary-700 font-medium" href="{{ $contactLocalizedUrl }}">the contact page</a>
-                        or email <a class="text-primary-600 hover:text-primary-700 font-medium" href="mailto:support@gym.software">support@gym.software</a>.
+                        or email <a class="text-primary-600 hover:text-primary-700 font-medium" href="mailto:support@gyms.software">support@gyms.software</a>.
                     </p>
                 </section>
             </div>

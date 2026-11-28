@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 8+ launcher icon: the gym.software mark on a white tile, so every
+<!-- Android 8+ launcher icon: the gyms.software mark on a white tile, so every
      launcher shape (circle, squircle, rounded square) keeps the mark whole.
      Older devices fall back to the PNGs in the density mipmap folders. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">

@@ -32,7 +32,7 @@ class TenantMoveWebsiteMediaTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const OLD_NODE = 'https://man-flexfitness.gym.software';
+    private const OLD_NODE = 'https://man-flexfitness.gyms.software';
 
     protected function setUp(): void
     {
@@ -433,7 +433,7 @@ class TenantMoveWebsiteMediaTest extends TestCase
         config()->set('cluster.admin_node_uuid', (string) $admin->uuid);
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnFalse();
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
@@ -488,7 +488,7 @@ class TenantMoveWebsiteMediaTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

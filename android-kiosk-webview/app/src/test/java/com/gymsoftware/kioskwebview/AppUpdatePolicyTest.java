@@ -73,8 +73,8 @@ public class AppUpdatePolicyTest {
     @Test
     public void theOriginIsTakenFromAStoredKioskAddress() {
         assertEquals(
-                "https://ironparadise.gym.software",
-                AppUpdatePolicy.originOf("https://ironparadise.gym.software/kiosk/AB12CD/pos?secret=s3cr3t")
+                "https://ironparadise.gyms.software",
+                AppUpdatePolicy.originOf("https://ironparadise.gyms.software/kiosk/AB12CD/pos?secret=s3cr3t")
         );
         assertEquals("http://192.168.1.183:8010", AppUpdatePolicy.originOf("http://192.168.1.183:8010/pos"));
         assertEquals("https://gym.example", AppUpdatePolicy.originOf("https://gym.example"));
@@ -93,7 +93,7 @@ public class AppUpdatePolicyTest {
     public void thePathLeavesOutTheSecret() {
         assertEquals(
                 "/kiosk/AB12CD/pos",
-                AppUpdatePolicy.pathOf("https://ironparadise.gym.software/kiosk/AB12CD/pos?secret=s3cr3t#top")
+                AppUpdatePolicy.pathOf("https://ironparadise.gyms.software/kiosk/AB12CD/pos?secret=s3cr3t#top")
         );
         assertEquals("", AppUpdatePolicy.pathOf("https://gym.example"));
     }

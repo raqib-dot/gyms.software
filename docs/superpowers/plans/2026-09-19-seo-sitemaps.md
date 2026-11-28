@@ -1,6 +1,6 @@
 # SEO sitemaps implementation plan
 
-Goal: expose a sitemap index for gym.software and section sitemaps for all
+Goal: expose a sitemap index for gyms.software and section sitemaps for all
 existing public marketing pages in the 17 supported languages.
 
 Use Laravel controllers, Blade XML views, named routes, and LocaleResolver.

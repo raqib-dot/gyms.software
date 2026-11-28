@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Phần mềm quản lý võ đường | gym.software',
+    'title' => 'Phần mềm quản lý võ đường | gyms.software',
     'description' => 'Vận hành võ đường hoặc học viện với lịch lớp, gói hội viên, tiến trình đai và cấp bậc, thanh toán, điểm danh và liên lạc học viên được kết nối.',
     'featuresLabel' => 'Tính năng quản lý võ đường',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software đã thay đổi cách chúng tôi vận hành học viện. Đặt chỗ, thanh toán và tiến bộ học viên đều được quản lý dễ dàng.',
+            'quote' => 'gyms.software đã thay đổi cách chúng tôi vận hành học viện. Đặt chỗ, thanh toán và tiến bộ học viên đều được quản lý dễ dàng.',
             'name' => 'Daniel Kim',
             'role' => 'Chủ cơ sở, Rising Dragon BJJ',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Dù môn võ của bạn là gì,',
         'highlight' => 'hãy vận hành chuyên nghiệp.',
-        'body' => 'từ võ đường một bộ môn đến học viện nhiều môn, gym.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm học viên tốt hơn.',
+        'body' => 'từ võ đường một bộ môn đến học viện nhiều môn, gyms.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm học viên tốt hơn.',
     ],
 ];

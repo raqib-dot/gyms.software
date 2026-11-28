@@ -16,7 +16,7 @@ Editable in this increment:
 Not in scope:
 - dynamic page labels like `Home`, `Classes`, `Memberships`, `Contact`
 - membership plan names, class names, schedules, gym profile contact data
-- platform-owned `Powered by gym.software` copy
+- platform-owned `Powered by gyms.software` copy
 
 ## Data Model
 

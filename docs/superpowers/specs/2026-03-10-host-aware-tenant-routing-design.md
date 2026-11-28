@@ -55,7 +55,7 @@ The following rules were approved during brainstorming:
 
 - Active tenant hosts should render tenant-owned public pages at the root.
 - Unknown or inactive tenant hosts return `404`.
-- If a valid tenant exists but the website module is unavailable, render a polished holding page with the gym logo centered and a styled `Powered by gym.software` footer.
+- If a valid tenant exists but the website module is unavailable, render a polished holding page with the gym logo centered and a styled `Powered by gyms.software` footer.
 - If a site is not yet published, use the same holding-page fallback in phase 1.
 - The tenant website only serves public pages.
 - Gym owner and staff auth moves to `/gym/login`.
@@ -291,7 +291,7 @@ Requirements:
 
 - centered gym branding/logo
 - high-polish presentation
-- styled `Powered by gym.software` footer
+- styled `Powered by gyms.software` footer
 - no login buttons in the root experience
 
 ## Public Module Visibility

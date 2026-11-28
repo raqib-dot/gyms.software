@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => '会员方案示例',
         'title' => '适合各类会员的方案。',
-        'body' => '从无限次会籍到固定期限合约和课程套票，gym.software 让您灵活创建适合会员的方案。',
+        'body' => '从无限次会籍到固定期限合约和课程套票，gyms.software 让您灵活创建适合会员的方案。',
         'note' => '会员方案示意，价格由您自行设定。',
     ],
     'benefits' => [
         'eyebrow' => '专为健身业务打造',
-        'title' => '为什么选择 gym.software？',
+        'title' => '为什么选择 gyms.software？',
         'body' => '强大的会籍工具，帮助业务增长、节省时间并提升会员留存。',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => '试用 gym.software',
+        'eyebrow' => '试用 gyms.software',
         'title' => '开始使用会籍管理',
         'highlight' => '体验 14 天。',
         'body' => '用 14 天体验完整平台。开放全部功能，无设置费用，随时可取消。',

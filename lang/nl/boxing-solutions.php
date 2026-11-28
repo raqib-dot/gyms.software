@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Beheersoftware voor boksscholen | gym.software',
+    'title' => 'Beheersoftware voor boksscholen | gyms.software',
     'description' => 'Beheer je boksstudio met verbonden lidmaatschappen, lesroosters, personal training, pakketten, betalingen, coachroosters en ledencommunicatie in één platform.',
     'featuresLabel' => 'Beheerfuncties voor boksstudio’s',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Eenvoudige studiobedrijfsvoering',
             'title' => 'Beheer je boksstudio vanuit één dashboard.',
             'highlight' => 'één dashboard.',
-            'body' => 'Bekijk leden, coaches, lessen en omzet op één plek. gym.software geeft je volledige controle over je boksstudio, waar je ook bent.',
+            'body' => 'Bekijk leden, coaches, lessen en omzet op één plek. gyms.software geeft je volledige controle over je boksstudio, waar je ook bent.',
             'bullets' => [
                 0 => 'Bekijk lesbezetting in realtime',
                 1 => 'Beheer coaches en ruimtes',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software heeft veranderd hoe we onze boksstudio runnen. Boekingen, betalingen en ledenbeheer zijn nu moeiteloos.',
+            'quote' => 'gyms.software heeft veranderd hoe we onze boksstudio runnen. Boekingen, betalingen en ledenbeheer zijn nu moeiteloos.',
             'name' => 'James Carter',
             'role' => 'Eigenaar, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Wat je trainingsstijl ook is,',
         'highlight' => 'organiseer het als een professional.',
-        'body' => 'Van boutique-boksscholen tot studio’s met meerdere vestigingen: gym.software helpt je georganiseerd te blijven en een betere ledenervaring te bieden.',
+        'body' => 'Van boutique-boksscholen tot studio’s met meerdere vestigingen: gyms.software helpt je georganiseerd te blijven en een betere ledenervaring te bieden.',
     ],
 ];

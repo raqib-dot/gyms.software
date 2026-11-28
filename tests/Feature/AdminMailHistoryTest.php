@@ -61,7 +61,7 @@ class AdminMailHistoryTest extends TestCase
             'gym_id' => $gym->id,
             'recipient_email' => 'sent@example.com',
             'recipient_name' => 'Sent Member',
-            'sender_email' => 'no-reply@gym.software',
+            'sender_email' => 'no-reply@gyms.software',
             'email_type' => EmailLog::TYPE_TRANSACTIONAL,
             'source_type' => EmailLog::SOURCE_MAILABLE,
             'source_class' => 'App\\Mail\\ExampleMail',

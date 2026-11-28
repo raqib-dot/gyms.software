@@ -11,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <x-seo-meta
-        :title="$title ?? config('app.name', 'Gym.Software')"
+        :title="$title ?? config('app.name', 'Gyms.Software')"
         description="Manage your gym operations efficiently with our comprehensive platform."
         :noindex="true"
     />

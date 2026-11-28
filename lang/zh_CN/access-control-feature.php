@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '健身房云端门禁管理 | gym.software',
+    'title' => '健身房云端门禁管理 | gyms.software',
     'description' => '通过 PIN、二维码、指纹和 RFID 保障健身房出入安全。在同一个云端控制台管理门禁规则、查看入场照片，并实时了解馆内人员情况。',
     'featuresLabel' => '门禁管理功能',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => '灵活适配各种运营模式',
             'title' => '适用于各种业务的门禁管理。',
-            'body' => '无论是单家健身房、多门店运营，还是需要 24/7 全天候通行，gym.software 都能满足需求。',
+            'body' => '无论是单家健身房、多门店运营，还是需要 24/7 全天候通行，gyms.software 都能满足需求。',
             'bullets' => [
                 0 => '单门店场馆',
                 1 => '互联的多门店健身房',

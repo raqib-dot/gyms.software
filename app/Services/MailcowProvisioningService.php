@@ -57,7 +57,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gym.software'
+            'gyms.software'
         ));
 
         if ($domain === '') {
@@ -234,7 +234,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gym.software'
+            'gyms.software'
         ));
 
         try {
@@ -275,7 +275,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gym.software'
+            'gyms.software'
         ));
 
         try {
@@ -327,7 +327,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain((string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gym.software'
+            'gyms.software'
         ));
         $prefix = $this->normalizeLocalPart($emailPrefix);
         $localPart = $this->normalizeLocalPart($prefix.'gym');

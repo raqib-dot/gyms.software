@@ -30,7 +30,7 @@ class AdminSettingsIntegrationTestButtonsTest extends TestCase
     {
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.zone_id', 'zone-test');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.tunnel_api_token', 'db-tunnel-token', 'encrypted');
 
@@ -107,32 +107,32 @@ class AdminSettingsIntegrationTestButtonsTest extends TestCase
         $page->assertSee('"mailcow_password"', false);
 
         $response = $this->put(route('admin.settings.integrations.mail-outbound.update'), [
-            'mail_from_address' => 'noreply@gym.software',
+            'mail_from_address' => 'noreply@gyms.software',
             'mail_from_name' => 'Gym Software',
             'platform_mailer' => 'mailcow',
-            'mailcow_host' => 'mail.gym.software',
+            'mailcow_host' => 'mail.gyms.software',
             'mailcow_port' => '587',
-            'mailcow_username' => 'noreply@gym.software',
+            'mailcow_username' => 'noreply@gyms.software',
             'mailcow_password' => 'mailcow-secret',
             'mailcow_scheme' => 'smtp',
             'mailcow_timeout' => '45',
-            'mailcow_ehlo_domain' => 'gym.software',
+            'mailcow_ehlo_domain' => 'gyms.software',
         ]);
 
         $response->assertRedirect(route('admin.settings.integrations'));
         $response->assertSessionHas('success');
 
         $this->assertSame('mailcow', Setting::get('mail.platform_mailer'));
-        $this->assertSame('mail.gym.software', Setting::get('mail.mailers.mailcow.host'));
+        $this->assertSame('mail.gyms.software', Setting::get('mail.mailers.mailcow.host'));
         $this->assertSame(587, Setting::get('mail.mailers.mailcow.port'));
-        $this->assertSame('noreply@gym.software', Setting::get('mail.mailers.mailcow.username'));
+        $this->assertSame('noreply@gyms.software', Setting::get('mail.mailers.mailcow.username'));
         $this->assertSame('mailcow-secret', Setting::get('mail.mailers.mailcow.password'));
         $this->assertSame('smtp', Setting::get('mail.mailers.mailcow.scheme'));
         $this->assertSame(45, Setting::get('mail.mailers.mailcow.timeout'));
-        $this->assertSame('gym.software', Setting::get('mail.mailers.mailcow.local_domain'));
+        $this->assertSame('gyms.software', Setting::get('mail.mailers.mailcow.local_domain'));
         $this->assertSame('mailcow', config('mail.mailers.cluster_relay.admin_mailer'));
-        $this->assertSame('mail.gym.software', config('mail.mailers.mailcow.host'));
-        $this->assertSame('noreply@gym.software', config('mail.mailers.mailcow.username'));
+        $this->assertSame('mail.gyms.software', config('mail.mailers.mailcow.host'));
+        $this->assertSame('noreply@gyms.software', config('mail.mailers.mailcow.username'));
     }
 
     #[Test]
@@ -170,7 +170,7 @@ class AdminSettingsIntegrationTestButtonsTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.zone_id', 'zone-test');
         Setting::set('cluster.cloudflare.api_token', 'api-token-test', 'encrypted');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake([
             'https://api.cloudflare.com/client/v4/zones/zone-test/custom_hostnames*' => Http::response([

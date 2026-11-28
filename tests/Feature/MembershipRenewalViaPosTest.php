@@ -170,7 +170,7 @@ class MembershipRenewalViaPosTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakeMembershipRenewalGoCardlessClientFactory);
 
         $response = $this->actingAs($staff)
-            ->post('https://flexfitness.gym.software/gym/memberships/' . $membership->id . '/renew');
+            ->post('https://flexfitness.gyms.software/gym/memberships/' . $membership->id . '/renew');
 
         $response->assertRedirect('https://pay-sandbox.gocardless.com/flow/staff-renewal-1');
         $this->assertDatabaseHas('billing_intents', [

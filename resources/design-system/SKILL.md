@@ -1,6 +1,6 @@
 ---
 name: gym-software-design
-description: Use this skill to generate well-branded interfaces and assets for gym.software (the all-in-one gym platform), either for production or throwaway prototypes/mocks/etc. Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for prototyping.
+description: Use this skill to generate well-branded interfaces and assets for gyms.software (the all-in-one gym platform), either for production or throwaway prototypes/mocks/etc. Contains essential design guidelines, colors, type, fonts, assets, and UI kit components for prototyping.
 user-invocable: true
 ---
 
@@ -24,5 +24,5 @@ If the user invokes this skill without any other guidance, ask them what they wa
 2. Plus Jakarta Sans for everything; JetBrains Mono for code.
 3. Two surfaces: marketing (dark + radial aura + glass cards) vs app (white + 1px borders + ring shadows). Don't blend them.
 4. Stroke icons only — Lucide 24×24 at 2px stroke. No emoji, no illustrations.
-5. Owner-to-owner voice — sentence case, second person, no fluff. Brand domain is always lowercase `gym.software`.
+5. Owner-to-owner voice — sentence case, second person, no fluff. Brand domain is always lowercase `gyms.software`.
 6. Use the spacing scale (4 / 8 / 12 / 16 / 22 / 28 / 40 / 56 / 72 / 96) and the radius scale (8 / 10 / 12 / 14 / 18 / 22 / 28 / 999). Don't invent values.

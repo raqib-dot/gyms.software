@@ -46,7 +46,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $surfaceLabel }} | {{ $brandingName !== '' ? $brandingName : 'gym.software' }}</title>
+    <title>{{ $surfaceLabel }} | {{ $brandingName !== '' ? $brandingName : 'gyms.software' }}</title>
     <meta name="robots" content="noindex, nofollow, noarchive">
     <link rel="canonical" href="{{ request()->fullUrl() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -229,10 +229,10 @@
                 <div class="auth-utility-links">
                     @if ($platformLogoUrl)
                         <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#9ca3af;">
-                            Powered by <img src="{{ $platformLogoUrl }}" alt="gym.software" style="height:14px; width:auto;">
+                            Powered by <img src="{{ $platformLogoUrl }}" alt="gyms.software" style="height:14px; width:auto;">
                         </span>
                     @else
-                        <span style="font-size:12px; color:#9ca3af;">Powered by gym.software</span>
+                        <span style="font-size:12px; color:#9ca3af;">Powered by gyms.software</span>
                     @endif
                 </div>
             </div>

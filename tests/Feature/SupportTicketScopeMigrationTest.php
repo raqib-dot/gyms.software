@@ -130,7 +130,7 @@ class SupportTicketScopeMigrationTest extends TestCase
         $this->dropSharedSupportCaseColumns();
 
         $this->actingAs($owner)
-            ->get('https://' . ($gym->subdomain ?: $gym->slug) . '.gym.software/gym/support/members')
+            ->get('https://' . ($gym->subdomain ?: $gym->slug) . '.gyms.software/gym/support/members')
             ->assertOk()
             ->assertSee('id="member-support-root"', false)
             ->assertSee('Member Support');

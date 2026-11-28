@@ -1,4 +1,4 @@
-# Kiosk UI Kit — gym.software
+# Kiosk UI Kit — gyms.software
 
 Member-facing check-in surface designed for a wall-mounted tablet at the gym's front desk. Recreates the structure of `resources/views/kiosk/check-in.blade.php` and related Blade templates.
 

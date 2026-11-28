@@ -103,14 +103,14 @@ public function test_master_host_member_dashboard_returns_not_found(): void
 {
     config(['cluster.node_role' => 'admin']);
 
-    $this->get('https://gym.software/member/dashboard')
+    $this->get('https://gyms.software/member/dashboard')
         ->assertNotFound();
 }
 
 public function test_authenticated_owner_is_redirected_away_from_member_portal(): void
 {
     $response = $this->actingAs($owner)
-        ->get('http://flexfitness.gym.software/member/dashboard');
+        ->get('http://flexfitness.gyms.software/member/dashboard');
 
     $response->assertRedirect('/gym/dashboard');
 }
@@ -275,7 +275,7 @@ git commit -m "feat: add member portal view model"
 public function test_member_dashboard_shows_membership_qr_pin_and_recent_activity(): void
 {
     $response = $this->actingAs($member)
-        ->get('http://flexfitness.gym.software/member/dashboard');
+        ->get('http://flexfitness.gyms.software/member/dashboard');
 
     $response->assertOk();
     $response->assertSee('Member Portal');
@@ -400,7 +400,7 @@ git commit -m "feat: add member portal history pages"
 public function test_bookings_page_is_available_when_classes_feature_is_enabled(): void
 {
     $response = $this->actingAs($member)
-        ->get('http://flexfitness.gym.software/member/bookings');
+        ->get('http://flexfitness.gyms.software/member/bookings');
 
     $response->assertOk();
     $response->assertSee('Upcoming classes');

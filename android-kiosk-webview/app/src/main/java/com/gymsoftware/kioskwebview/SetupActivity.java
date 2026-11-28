@@ -199,7 +199,7 @@ public class SetupActivity extends AppCompatActivity {
         pairingHandler.removeCallbacksAndMessages(null);
         activePairing = null;
         pairingKeyText.setText("\u2026");
-        pairingStatusText.setText("Asking Gym.Software for a key\u2026");
+        pairingStatusText.setText("Asking Gyms.Software for a key\u2026");
         newKeyButton.setEnabled(false);
 
         final String kioskType = getString(R.string.kiosk_pairing_type);
@@ -540,7 +540,7 @@ public class SetupActivity extends AppCompatActivity {
             // no code to type and either field may carry it.
             String base = value.isEmpty() ? String.valueOf(baseUrlInput.getText()).trim() : value;
             if (base.isEmpty()) {
-                Toast.makeText(this, "Enter your gym's address (e.g. https://your-gym.gym.software)", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Enter your gym's address (e.g. https://your-gym.gyms.software)", Toast.LENGTH_LONG).show();
                 return;
             }
 

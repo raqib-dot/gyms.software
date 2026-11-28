@@ -22,9 +22,9 @@ class TenantWebsiteTemplateContentOverridesTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -125,18 +125,18 @@ class TenantWebsiteTemplateContentOverridesTest extends TestCase
             'location' => 'Recovery Studio',
         ]);
 
-        $this->get('http://pageoverride.gym.software/classes')
+        $this->get('http://pageoverride.gyms.software/classes')
             ->assertOk()
             ->assertSeeText('Guided sessions for strength, recovery, and reset')
             ->assertSee('/storage/website/pageoverride/classes-hero.jpg', false)
             ->assertSee('--brand-accent: #c86f5d', false);
 
-        $this->get('http://pageoverride.gym.software/memberships')
+        $this->get('http://pageoverride.gyms.software/memberships')
             ->assertOk()
             ->assertSeeText('Memberships designed around access and care')
             ->assertSee('/storage/website/pageoverride/memberships-hero.jpg', false);
 
-        $this->get('http://pageoverride.gym.software/contact')
+        $this->get('http://pageoverride.gyms.software/contact')
             ->assertOk()
             ->assertSeeText('Speak with the wellness team')
             ->assertSee('/storage/website/pageoverride/contact-hero.jpg', false);

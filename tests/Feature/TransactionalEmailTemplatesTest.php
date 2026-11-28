@@ -17,7 +17,7 @@ class TransactionalEmailTemplatesTest extends TestCase
     public function test_transactional_template_renders_its_content_inside_the_shared_design(string $view, array $expected): void
     {
         config()->set('app.name', 'Gym Software');
-        config()->set('app.url', 'https://gym.software');
+        config()->set('app.url', 'https://gyms.software');
 
         $html = view('emails.'.$view, $this->viewData())->render();
 
@@ -48,7 +48,7 @@ class TransactionalEmailTemplatesTest extends TestCase
             'case replied' => ['member-support-case-replied', ['Support update', 'Our &lt;b&gt;reply&lt;/b&gt;', 'href="https://iron.example.test/support/42"']],
             'case status' => ['member-support-case-status-changed', ['Your case is being reviewed.', 'Current status: In progress']],
             'external reply' => ['member-support-external-reply', ['You have a reply from Iron &amp; Oak', 'Our &lt;b&gt;reply&lt;/b&gt;', 'reply to this email']],
-            'membership' => ['membership-activated', ['Your membership is now active', 'Growth package', '2026-10-15', 'href="https://gym.software/billing"']],
+            'membership' => ['membership-activated', ['Your membership is now active', 'Growth package', '2026-10-15', 'href="https://gyms.software/billing"']],
             'staff invitation' => ['staff-invite', ['You\'re invited to join Iron &amp; Oak', 'Receptionist', 'href="https://iron.example.test/accept"']],
             'platform support' => ['support-ticket-replied', ['You have a new support reply', 'Priority: High', 'Our &lt;b&gt;reply&lt;/b&gt;']],
             'password reset' => ['auth.reset-password-link', ['your Iron &amp; Oak account', 'href="https://iron.example.test/reset"', '30 minutes']],
@@ -175,8 +175,8 @@ class TransactionalEmailTemplatesTest extends TestCase
                 'package_name' => 'Growth package',
                 'trial_days' => 14,
                 'trial_ends_at' => '2026-10-15',
-                'dashboard_url' => 'https://gym.software/dashboard',
-                'billing_url' => 'https://gym.software/billing',
+                'dashboard_url' => 'https://gyms.software/dashboard',
+                'billing_url' => 'https://gyms.software/billing',
                 'activated_at' => '2026-10-01 09:00',
             ],
             'scheduleName' => 'Weekly overview',

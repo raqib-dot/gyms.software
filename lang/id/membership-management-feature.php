@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Contoh keanggotaan',
         'title' => 'Paket untuk setiap jenis anggota.',
-        'body' => 'Dari keanggotaan tanpa batas hingga kontrak berjangka tetap dan paket kelas, gym.software memberi fleksibilitas untuk membuat paket yang tepat bagi anggota Anda.',
+        'body' => 'Dari keanggotaan tanpa batas hingga kontrak berjangka tetap dan paket kelas, gyms.software memberi fleksibilitas untuk membuat paket yang tepat bagi anggota Anda.',
         'note' => 'Ilustrasi paket keanggotaan. Anda menetapkan harga sendiri.',
     ],
     'benefits' => [
         'eyebrow' => 'Dirancang untuk bisnis kebugaran',
-        'title' => 'Mengapa gym.software?',
+        'title' => 'Mengapa gyms.software?',
         'body' => 'Alat keanggotaan andal untuk membantu Anda berkembang, menghemat waktu, dan mempertahankan anggota lebih lama.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Coba gym.software',
+        'eyebrow' => 'Coba gyms.software',
         'title' => 'Mulai gunakan pengelolaan keanggotaan',
         'highlight' => 'selama 14 hari.',
         'body' => 'Jelajahi platform lengkap selama 14 hari. Akses semua fitur, tanpa biaya penyiapan, batalkan kapan saja.',

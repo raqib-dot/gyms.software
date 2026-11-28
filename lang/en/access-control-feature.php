@@ -67,7 +67,7 @@ return [
         ],
         [
             'id' => 'setup', 'eyebrow' => 'Flexible for any setup', 'title' => 'Access control for any business.',
-            'body' => 'Whether you run a single gym, multiple locations or need 24/7 access, gym.software has you covered.',
+            'body' => 'Whether you run a single gym, multiple locations or need 24/7 access, gyms.software has you covered.',
             'bullets' => ['Single-site facilities', 'Connected multi-site gyms', 'Flexible 24/7 member access'],
             'link' => 'See all solutions', 'anchor' => 'feat-access',
         ],

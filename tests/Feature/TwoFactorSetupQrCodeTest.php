@@ -24,17 +24,17 @@ class TwoFactorSetupQrCodeTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -59,7 +59,7 @@ class TwoFactorSetupQrCodeTest extends TestCase
         ]);
 
         $html = $this->actingAs($admin)
-            ->get('https://gym.software/two-factor')
+            ->get('https://gyms.software/two-factor')
             ->assertOk()
             ->getContent();
 

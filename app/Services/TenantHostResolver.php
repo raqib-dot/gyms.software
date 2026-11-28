@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Gym;
 use App\Models\ServerNode;
+use App\Support\LegacyPlatformDomain;
 use App\Support\TenantHostContext;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -97,6 +98,10 @@ class TenantHostResolver
             return null;
         }
 
+        if (LegacyPlatformDomain::domainOf($host) !== null) {
+            return null;
+        }
+
         return Gym::query()
             ->where('is_active', true)
             ->whereNotNull('custom_domain')
@@ -106,22 +111,32 @@ class TenantHostResolver
 
     private function resolvePlatformSubdomain(string $host): ?string
     {
-        $baseDomain = $this->baseDomain();
-        if ($baseDomain === null || $host === $baseDomain) {
-            return null;
+        // <gym>.<legacy domain> is the same gym as <gym>.<base domain>; its
+        // canonical host is on the base domain, so page visits move across.
+        $domains = array_merge(
+            array_filter([$this->baseDomain()]),
+            LegacyPlatformDomain::domains()
+        );
+
+        foreach ($domains as $domain) {
+            if ($host === $domain) {
+                return null;
+            }
+
+            $suffix = '.' . $domain;
+            if (!str_ends_with($host, $suffix)) {
+                continue;
+            }
+
+            $subdomain = substr($host, 0, -strlen($suffix));
+            if ($subdomain === false || $subdomain === '' || str_contains($subdomain, '.')) {
+                return null;
+            }
+
+            return $subdomain;
         }
 
-        $suffix = '.' . $baseDomain;
-        if (!str_ends_with($host, $suffix)) {
-            return null;
-        }
-
-        $subdomain = substr($host, 0, -strlen($suffix));
-        if ($subdomain === false || $subdomain === '' || str_contains($subdomain, '.')) {
-            return null;
-        }
-
-        return $subdomain;
+        return null;
     }
 
     private function canonicalHostForGym(Gym $gym, string $host): string
@@ -194,7 +209,13 @@ class TenantHostResolver
             return true;
         }
 
-        return strcasecmp($host, $masterHost) === 0;
+        if (strcasecmp($host, $masterHost) === 0) {
+            return true;
+        }
+
+        // The old apex (and its www) is still the platform: CanonicalHostRedirect
+        // moves page visits to the master host and serves webhooks in place.
+        return LegacyPlatformDomain::isApex($host);
     }
 
     private function masterHost(): ?string

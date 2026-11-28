@@ -142,8 +142,8 @@ class ReachIncomingEmailParserAttachmentsTest extends TestCase
     {
         $boundary = 'report-boundary';
         $parsed = (new ReachIncomingEmailParser())->parse(implode("\r\n", [
-            'From: Mail Delivery Subsystem <mailer-daemon@mail.gym.software>',
-            'To: Bounce Inbox <bounce@gym.software>',
+            'From: Mail Delivery Subsystem <mailer-daemon@mail.gyms.software>',
+            'To: Bounce Inbox <bounce@gyms.software>',
             'Subject: Delivery Status Notification (Failure)',
             'MIME-Version: 1.0',
             'Content-Type: multipart/report; report-type=delivery-status; boundary="'.$boundary.'"',

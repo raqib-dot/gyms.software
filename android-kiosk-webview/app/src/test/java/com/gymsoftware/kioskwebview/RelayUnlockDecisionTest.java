@@ -10,7 +10,7 @@ public class RelayUnlockDecisionTest {
     @Test
     public void triggersForSuccessfulPinCheckIn() {
         assertTrue(RelayUnlockDecision.shouldTrigger(
-                "https://flex-fitness.gym.software/api/kiosk/K9XYITJRVW/check-in/pin",
+                "https://flex-fitness.gyms.software/api/kiosk/K9XYITJRVW/check-in/pin",
                 "POST",
                 200,
                 "{\"success\":true,\"member\":{\"name\":\"A\"}}"

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Perisian pengurusan gim tinju | gym.software',
+    'title' => 'Perisian pengurusan gim tinju | gyms.software',
     'description' => 'Kendalikan studio tinju dengan keahlian, jadual kelas, latihan peribadi, pakej, pembayaran, jadual jurulatih dan komunikasi ahli yang terhubung dalam satu platform.',
     'featuresLabel' => 'Ciri pengurusan studio tinju',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Operasi studio yang mudah',
             'title' => 'Kendalikan studio tinju daripada satu papan pemuka.',
             'highlight' => 'satu papan pemuka.',
-            'body' => 'Lihat ahli, jurulatih, kelas dan hasil di satu tempat. gym.software memberikan kawalan penuh studio tinju di mana sahaja anda berada.',
+            'body' => 'Lihat ahli, jurulatih, kelas dan hasil di satu tempat. gyms.software memberikan kawalan penuh studio tinju di mana sahaja anda berada.',
             'bullets' => [
                 0 => 'Lihat kadar pengisian kelas dalam masa nyata',
                 1 => 'Urus jurulatih dan bilik',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software telah mengubah cara kami mengendalikan studio tinju. Tempahan, pembayaran dan pengurusan ahli kini semuanya mudah.',
+            'quote' => 'gyms.software telah mengubah cara kami mengendalikan studio tinju. Tempahan, pembayaran dan pengurusan ahli kini semuanya mudah.',
             'name' => 'James Carter',
             'role' => 'Pemilik, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Apa pun gaya latihan anda,',
         'highlight' => 'kendalikannya seperti profesional.',
-        'body' => 'Daripada gim tinju butik hingga studio berbilang lokasi, gym.software membantu anda kekal teratur dan memberikan pengalaman ahli lebih baik.',
+        'body' => 'Daripada gim tinju butik hingga studio berbilang lokasi, gyms.software membantu anda kekal teratur dan memberikan pengalaman ahli lebih baik.',
     ],
 ];

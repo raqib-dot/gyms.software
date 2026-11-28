@@ -39,7 +39,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('client-node-token'),
             'is_admin_node' => false,
@@ -100,7 +100,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $node = ServerNode::query()->create([
             'uuid' => $nodeId,
             'name' => 'Client Node 1',
-            'url' => 'https://client-1.gym.software',
+            'url' => 'https://client-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($plainToken),
             'api_token_encrypted' => encrypt($plainToken),
@@ -127,7 +127,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $node = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'europe-2',
-            'url' => 'https://europe-2.gym.software',
+            'url' => 'https://europe-2.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('client-node-token'),
             'is_admin_node' => false,
@@ -164,7 +164,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'master',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'api_token_hash' => bcrypt('admin-node-token'),
             'is_admin_node' => true,
             'status' => 'active',
@@ -173,7 +173,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $clientNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu',
             'api_token_hash' => bcrypt('client-node-token'),
             'is_admin_node' => false,
@@ -210,7 +210,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'api_token_hash' => bcrypt('token-1'),
             'api_token_encrypted' => encrypt('token-1'),
             'is_admin_node' => false,
@@ -219,7 +219,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
 
         $response = $this->post(route('admin.servers.store'), [
             'name' => 'Europe 01',
-            'url' => 'https://europe-02.gym.software',
+            'url' => 'https://europe-02.gyms.software',
             'region' => 'eu-west',
         ]);
 
@@ -236,7 +236,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'api_token_hash' => bcrypt('token-1'),
             'api_token_encrypted' => encrypt('token-1'),
             'is_admin_node' => false,
@@ -245,7 +245,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
 
         $response = $this->post(route('admin.servers.store'), [
             'name' => 'Europe 02',
-            'url' => 'https://europe-01.gym.software/',
+            'url' => 'https://europe-01.gyms.software/',
             'region' => 'eu-west',
         ]);
 
@@ -262,7 +262,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
             'is_admin_node' => true,
@@ -272,7 +272,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         config()->set('cluster.admin_node_uuid', (string) $adminNode->uuid);
 
         Http::fake([
-            'https://europe-03.gym.software/api/internal/ping*' => Http::response([
+            'https://europe-03.gyms.software/api/internal/ping*' => Http::response([
                 'ok' => true,
             ], 200),
         ]);
@@ -282,7 +282,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
 
         $response = $this->post(route('admin.servers.store'), [
             'name' => 'Europe 03',
-            'url' => 'https://europe-03.gym.software',
+            'url' => 'https://europe-03.gyms.software',
             'region' => 'eu-west',
         ]);
 
@@ -293,7 +293,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $response->assertSessionHas('success');
         $this->assertDatabaseHas('server_nodes', [
             'name' => 'Europe 03',
-            'url' => 'https://europe-03.gym.software',
+            'url' => 'https://europe-03.gyms.software',
             'is_admin_node' => false,
         ]);
     }
@@ -303,7 +303,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
             'is_admin_node' => true,
@@ -313,7 +313,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         config()->set('cluster.admin_node_uuid', (string) $adminNode->uuid);
 
         Http::fake([
-            'https://europe-04.gym.software/api/internal/ping*' => Http::response(['ok' => true], 200),
+            'https://europe-04.gyms.software/api/internal/ping*' => Http::response(['ok' => true], 200),
         ]);
 
         $admin = User::factory()->softwareAdmin()->create();
@@ -323,7 +323,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $response = $this->postJson(route('admin.servers.store'), [
             'uuid' => $uuid,
             'name' => '  Europe 04 ',
-            'url' => 'https://europe-04.gym.software/',
+            'url' => 'https://europe-04.gyms.software/',
             'region' => 'EU-West',
             'is_default_assignment' => true,
             'max_tenants' => 25,
@@ -348,7 +348,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $response->assertSessionHas('success');
 
         $this->assertSame('Europe 04', $node->name);
-        $this->assertSame('https://europe-04.gym.software', $node->url);
+        $this->assertSame('https://europe-04.gyms.software', $node->url);
         $this->assertSame('eu-west', $node->region);
         $this->assertSame('active', $node->status);
         $this->assertTrue($node->is_default_assignment);
@@ -376,7 +376,7 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'api_token_hash' => bcrypt('token-1'),
             'api_token_encrypted' => encrypt('token-1'),
             'is_admin_node' => false,
@@ -386,18 +386,18 @@ class AdminServerClusterCredentialsUiTest extends TestCase
         $this->postJson(route('admin.servers.store'), [
             'uuid' => 'not-a-uuid',
             'name' => 'europe 01',
-            'url' => 'https://europe-02.gym.software',
+            'url' => 'https://europe-02.gyms.software',
             'retry_attempts' => 99,
         ])->assertStatus(422)->assertJsonValidationErrors(['uuid', 'retry_attempts']);
 
         $this->postJson(route('admin.servers.store'), [
             'name' => 'europe 01',
-            'url' => 'https://europe-02.gym.software',
+            'url' => 'https://europe-02.gyms.software',
         ])->assertStatus(422)->assertJsonValidationErrors(['name']);
 
         $this->postJson(route('admin.servers.store'), [
             'name' => 'Europe 02',
-            'url' => 'https://EUROPE-01.gym.software/',
+            'url' => 'https://EUROPE-01.gyms.software/',
         ])->assertStatus(422)->assertJsonValidationErrors(['url']);
 
         $this->assertDatabaseCount('server_nodes', 1);

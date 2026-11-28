@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Operasional studio sederhana',
             'title' => 'Jalankan studio kebugaran dari satu dasbor.',
             'highlight' => 'satu dasbor.',
-            'body' => 'Lihat kelas, pelatih, pemesanan, dan pendapatan di satu tempat. gym.software memberi gambaran terhubung tentang studio kebugaran Anda di mana pun Anda berada.',
+            'body' => 'Lihat kelas, pelatih, pemesanan, dan pendapatan di satu tempat. gyms.software memberi gambaran terhubung tentang studio kebugaran Anda di mana pun Anda berada.',
             'bullets' => [
                 0 => 'Lihat keterisian kelas secara langsung',
                 1 => 'Kelola pelatih dan ruang studio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Pemesanan kelas',
             'title' => 'Mudahkan pemesanan kelas.',
-            'body' => 'Bantu anggota memesan kelas di perangkat apa pun dengan pengalaman pemesanan lancar. Dari sesi mendadak hingga daftar tunggu, gym.software membuatnya mudah.',
+            'body' => 'Bantu anggota memesan kelas di perangkat apa pun dengan pengalaman pemesanan lancar. Dari sesi mendadak hingga daftar tunggu, gyms.software membuatnya mudah.',
             'bullets' => [
                 0 => 'Pemesanan kelas dan sesi latihan online',
                 1 => 'Daftar tunggu dan kontrol kapasitas',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Mengapa studio kebugaran memilih gym.software',
+        'eyebrow' => 'Mengapa studio kebugaran memilih gyms.software',
         'title' => 'Dirancang untuk studio kebugaran modern.',
         'body' => 'Sederhana, fleksibel, dan dirancang untuk kelas, keanggotaan, serta pertumbuhan.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Apa pun gaya latihan Anda,',
         'highlight' => 'kelola secara profesional.',
-        'body' => 'Dari ruang kebugaran butik hingga studio performa yang berkembang, gym.software membantu Anda tetap teratur dan memberikan pengalaman anggota yang lebih baik.',
+        'body' => 'Dari ruang kebugaran butik hingga studio performa yang berkembang, gyms.software membantu Anda tetap teratur dan memberikan pengalaman anggota yang lebih baik.',
         'signature' => 'Kelas Anda. Komunitas Anda. Studio Anda.',
     ],
 ];

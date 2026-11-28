@@ -24,7 +24,7 @@ class NotificationEmailPresentationTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        config()->set('app.url', 'https://gym.software');
+        config()->set('app.url', 'https://gyms.software');
         config()->set('app.name', 'Gym Software');
         Storage::fake('local');
     }
@@ -66,7 +66,7 @@ class NotificationEmailPresentationTest extends TestCase
 
         $this->assertStringContainsString('class="email-shell"', $html);
         $this->assertStringContainsString('alt="Gym Software"', $html);
-        $this->assertStringContainsString('href="https://gym.software"', $html);
+        $this->assertStringContainsString('href="https://gyms.software"', $html);
         $this->assertStringNotContainsString('alt="Flex Fitness Gym"', $html);
         $this->assertSame(file_get_contents(public_path('images/logo-white.png')), $email->getAttachments()[0]->getBody());
     }
@@ -210,7 +210,7 @@ class NotificationEmailPresentationTest extends TestCase
     private function deliver(Notification $notification, User $member): Email
     {
         $mailer = new Mailer('presentation-test', app('view'), new ArrayTransport, new Dispatcher);
-        $mailer->alwaysFrom('noreply@gym.software', 'Gym Software');
+        $mailer->alwaysFrom('noreply@gyms.software', 'Gym Software');
         $factory = Mockery::mock(Factory::class);
         $factory->shouldReceive('mailer')->andReturn($mailer);
         $this->app->instance(Factory::class, $factory);

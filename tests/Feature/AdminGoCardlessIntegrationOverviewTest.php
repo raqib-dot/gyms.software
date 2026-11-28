@@ -51,7 +51,7 @@ class AdminGoCardlessIntegrationOverviewTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -988,7 +988,7 @@ class AdminGoCardlessIntegrationOverviewTest extends TestCase
             ], 201),
         ]);
 
-        app(GoCardlessBillingService::class)->startMemberRenewal($membership, 'flex-fitness.gym.software');
+        app(GoCardlessBillingService::class)->startMemberRenewal($membership, 'flex-fitness.gyms.software');
 
         Http::assertSent(fn (HttpRequest $request): bool => str_ends_with($request->url(), '/billing_requests')
             && data_get($request->data(), 'billing_requests.mandate_request.verify') === $level);

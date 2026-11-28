@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '필라테스 스튜디오 관리 소프트웨어 | gym.software',
+    'title' => '필라테스 스튜디오 관리 소프트웨어 | gyms.software',
     'description' => '간편한 수업 일정, 리포머 예약, 회원권, 패키지, 결제, 고객 관리로 필라테스 스튜디오를 운영하세요. 모두 하나의 대시보드에서 가능합니다.',
     'featuresLabel' => '필라테스 스튜디오 관리 기능',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => '필라테스 스튜디오가 gym.software를 선택하는 이유',
+        'eyebrow' => '필라테스 스튜디오가 gyms.software를 선택하는 이유',
         'title' => '현대적인 필라테스 스튜디오를 위한 설계.',
         'body' => '수업, 회원권 및 성장을 위한 간편하고 유연한 설계.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 덕분에 스튜디오 운영 방식이 달라졌습니다. 이제 예약, 결제, 고객 소통을 손쉽게 관리합니다.',
+            'quote' => 'gyms.software 덕분에 스튜디오 운영 방식이 달라졌습니다. 이제 예약, 결제, 고객 소통을 손쉽게 관리합니다.',
             'name' => 'Hannah Lewis',
             'role' => 'The Pilates Studio 운영자',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => '어떤 필라테스 스타일이든,',
         'highlight' => '전문적으로 운영하세요.',
-        'body' => '부티크 스튜디오부터 성장하는 필라테스 사업까지, gym.software는 체계적인 운영과 더 나은 고객 경험을 지원합니다.',
+        'body' => '부티크 스튜디오부터 성장하는 필라테스 사업까지, gyms.software는 체계적인 운영과 더 나은 고객 경험을 지원합니다.',
     ],
 ];

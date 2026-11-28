@@ -27,9 +27,9 @@ class TenantWebsiteSeoTitleEscapingTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -46,7 +46,7 @@ class TenantWebsiteSeoTitleEscapingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://titlegym.gym.software/memberships')->assertOk();
+        $response = $this->get('http://titlegym.gyms.software/memberships')->assertOk();
 
         $this->assertTitleEscapedOnce($response->getContent(), 'Memberships &amp; Pricing — Title Gym');
     }
@@ -63,7 +63,7 @@ class TenantWebsiteSeoTitleEscapingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://titlegym.gym.software/classes')->assertOk();
+        $response = $this->get('http://titlegym.gyms.software/classes')->assertOk();
 
         $this->assertTitleEscapedOnce($response->getContent(), 'Classes &amp; Training Sessions — Title Gym');
     }

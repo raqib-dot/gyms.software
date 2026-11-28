@@ -231,7 +231,7 @@ export function LocationMap() {
                 </span>
                 <span className="cp-map-pin-text">
                     <strong>{t("London, UK")}</strong>
-                    <small>gym.software</small>
+                    <small>gyms.software</small>
                 </span>
             </div>
         </div>

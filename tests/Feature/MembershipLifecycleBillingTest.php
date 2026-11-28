@@ -453,7 +453,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->assertTrue($membership->isExpired());
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberRenewal($membership, 'flexfitness.gym.software', ['surface' => 'staff_portal']);
+        $intent = $service->startMemberRenewal($membership, 'flexfitness.gyms.software', ['surface' => 'staff_portal']);
         $this->assertSame('renewal_payment_and_mandate', $intent->flow_type);
 
         $service->completeBillingIntent($intent, $this->providerData(['provider_payment_id' => 'PM_RENEW_1']));
@@ -484,7 +484,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->directDebitProfile($membership, ['subscription_status' => 'cancelled', 'next_billing_date' => null]);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberRenewal($membership, 'flexfitness.gym.software', ['surface' => 'staff_portal']);
+        $intent = $service->startMemberRenewal($membership, 'flexfitness.gyms.software', ['surface' => 'staff_portal']);
         $service->completeBillingIntent($intent, $this->providerData(['provider_payment_id' => 'PM_RENEW_2']));
 
         $fresh = $membership->fresh();
@@ -748,7 +748,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->directDebitProfile($membership);
 
         try {
-            app(GoCardlessBillingService::class)->startMemberPortalPlanPurchase($gym, $member, $planB, 'flexfitness.gym.software');
+            app(GoCardlessBillingService::class)->startMemberPortalPlanPurchase($gym, $member, $planB, 'flexfitness.gyms.software');
             $this->fail('The purchase should have been refused.');
         } catch (MembershipException $e) {
             $this->assertStringContainsString('ask at reception', $e->getMessage());
@@ -762,8 +762,8 @@ class MembershipLifecycleBillingTest extends TestCase
     {
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
         $this->fakeGoCardless();
@@ -778,7 +778,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->directDebitProfile($membership);
 
         $this->actingAs($member)
-            ->post('https://flexfitness.gym.software/member/billing/setup', ['plan_id' => $planB->id])
+            ->post('https://flexfitness.gyms.software/member/billing/setup', ['plan_id' => $planB->id])
             ->assertRedirect()
             ->assertSessionHasErrors('billing');
 
@@ -800,7 +800,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $profile = $this->directDebitProfile($membership, ['provider_subscription_id' => 'SB_OLD', 'subscription_status' => 'cancelled']);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $this->assertCount(1, $factory->calls['subscriptions.create'] ?? []);
@@ -825,7 +825,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $this->assertSame('mandate_only', $intent->flow_type);
         $this->assertStringContainsString('from 2026-04-05', (string) data_get($factory->calls['billing_requests.create'][0], 'params.mandate_request.description'));
 
@@ -867,7 +867,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ])->save();
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $this->assertSame('2026-04-04', $membership->fresh()->end_date->toDateString());
@@ -891,7 +891,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $switch = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $switch = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
 
         $this->assertSame('EUR', $switch->currency);
         $mandateRequest = data_get($factory->calls['billing_requests.create'][0], 'params.mandate_request');
@@ -899,7 +899,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->assertSame('sepa_core', $mandateRequest['scheme']);
 
         // Staff Pay & Renew goes through the same place.
-        $renewal = $service->startMemberRenewal($membership, 'flexfitness.gym.software', ['surface' => 'staff_portal']);
+        $renewal = $service->startMemberRenewal($membership, 'flexfitness.gyms.software', ['surface' => 'staff_portal']);
 
         $this->assertSame('EUR', $renewal->currency);
         $this->assertSame('EUR', data_get($factory->calls['billing_requests.create'][1], 'params.payment_request.currency'));
@@ -961,8 +961,8 @@ class MembershipLifecycleBillingTest extends TestCase
     {
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
         $factory = $this->fakeGoCardless();
@@ -979,7 +979,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $this->actingAs($member)
-            ->post('https://flexfitness.gym.software/member/billing/setup')
+            ->post('https://flexfitness.gyms.software/member/billing/setup')
             ->assertRedirect()
             ->assertSessionHasErrors(['billing' => 'We could not start your Direct Debit setup right now.']);
 
@@ -1011,7 +1011,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         // GoCardless needs a count of at least one, so asking for none meant
@@ -1035,7 +1035,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $this->assertSame('2026-06-01', $factory->calls['subscriptions.create'][0]['params']['start_date']);
@@ -1051,7 +1051,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $membership = $this->membershipOn($plan, ['payment_method' => 'card', 'next_billing_date' => '2026-03-18'], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $this->assertSame('2026-03-25', $factory->calls['subscriptions.create'][0]['params']['start_date']);
@@ -1074,7 +1074,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ]);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $metadata = $profile->fresh()->metadata;
@@ -2049,7 +2049,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->directDebitProfile($membership, ['subscription_status' => 'cancelled', 'next_billing_date' => null]);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberRenewal($membership, 'flexfitness.gym.software', ['surface' => 'staff_portal']);
+        $intent = $service->startMemberRenewal($membership, 'flexfitness.gyms.software', ['surface' => 'staff_portal']);
         $service->completeBillingIntent($intent, $this->providerData(['provider_payment_id' => 'PM_RENEW_3']));
 
         $fresh = $membership->fresh();
@@ -2077,7 +2077,7 @@ class MembershipLifecycleBillingTest extends TestCase
         ], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $this->assertSame('renewal_payment_and_mandate', $intent->flow_type);
         $service->completeBillingIntent($intent, $this->providerData(['provider_payment_id' => 'PM_SWITCH_1']));
 
@@ -2097,7 +2097,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $this->membershipOn($planA, ['payment_method' => 'card', 'auto_renew' => true], $member);
 
         try {
-            app(GoCardlessBillingService::class)->startMemberPortalPlanPurchase($gym, $member, $planB, 'flexfitness.gym.software');
+            app(GoCardlessBillingService::class)->startMemberPortalPlanPurchase($gym, $member, $planB, 'flexfitness.gyms.software');
             $this->fail('The purchase should have been refused.');
         } catch (MembershipException $e) {
             $this->assertStringContainsString('ask at reception', $e->getMessage());
@@ -2119,7 +2119,7 @@ class MembershipLifecycleBillingTest extends TestCase
         $membership = $this->membershipOn($plan, ['payment_method' => 'card', 'next_billing_date' => '2026-12-21'], $member);
 
         $service = app(GoCardlessBillingService::class);
-        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gym.software');
+        $intent = $service->startMemberSwitchToDirectDebit($membership, 'flexfitness.gyms.software');
         $service->completeBillingIntent($intent, $this->providerData());
 
         $this->assertSame('2027-01-02', $factory->calls['subscriptions.create'][0]['params']['start_date']);
@@ -2356,7 +2356,7 @@ class MembershipLifecycleBillingTest extends TestCase
             'next_billing_date' => null,
         ], $member);
         $service->completeBillingIntent(
-            $service->startMemberSwitchToDirectDebit($paidUp, 'flexfitness.gym.software'),
+            $service->startMemberSwitchToDirectDebit($paidUp, 'flexfitness.gyms.software'),
             $this->providerData(),
         );
 
@@ -2368,7 +2368,7 @@ class MembershipLifecycleBillingTest extends TestCase
             'next_billing_date' => null,
         ]);
         $service->completeBillingIntent(
-            $service->startMemberRenewal($lapsed, 'flexfitness.gym.software', ['surface' => 'staff_portal']),
+            $service->startMemberRenewal($lapsed, 'flexfitness.gyms.software', ['surface' => 'staff_portal']),
             $this->providerData(['provider_customer_id' => 'CU_LIFE_2', 'provider_mandate_id' => 'MD_LIFE_3', 'provider_payment_id' => 'PM_RENEW_1']),
         );
 

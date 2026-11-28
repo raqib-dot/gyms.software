@@ -23,9 +23,9 @@ class MemberPortalBookingsTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -69,7 +69,7 @@ class MemberPortalBookingsTest extends TestCase
             'status' => 'confirmed',
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/bookings');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/bookings');
 
         $response->assertOk();
         $response->assertSee('Upcoming sessions');
@@ -125,7 +125,7 @@ class MemberPortalBookingsTest extends TestCase
             'cancelled_at' => now()->subDays(10),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/bookings');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/bookings');
         $response->assertOk();
 
         preg_match(
@@ -169,7 +169,7 @@ class MemberPortalBookingsTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $dashboard = $this->actingAs($member)->get('https://flexfitness.gym.software/member/dashboard');
+        $dashboard = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/dashboard');
         $dashboard->assertOk();
 
         // The dashboard is a React page: assert against its JSON payload
@@ -186,7 +186,7 @@ class MemberPortalBookingsTest extends TestCase
         $this->assertNotContains('classes', array_column($payload['nav']['items'], 'key'));
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/bookings')
+            ->get('https://flexfitness.gyms.software/member/bookings')
             ->assertNotFound();
     }
 
@@ -198,7 +198,7 @@ class MemberPortalBookingsTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/bookings');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/bookings');
 
         $response->assertOk();
         $response->assertSee('No booked classes yet');
@@ -235,7 +235,7 @@ class MemberPortalBookingsTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)->postJson(
-            'https://flexfitness.gym.software/member/bookings/' . $booking->id . '/cancel',
+            'https://flexfitness.gyms.software/member/bookings/' . $booking->id . '/cancel',
             ['context' => 'bookings'],
         );
 

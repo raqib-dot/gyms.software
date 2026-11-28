@@ -29,7 +29,7 @@ function KioskHeader() {
   return (
     <header className="kiosk-header">
       <div className="kiosk-header-brand">
-        <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" />
+        <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" />
         <div className="kiosk-header-brand-meta">
           <div className="kiosk-header-brand-name">Iron Paradise · Bethnal Green</div>
           <div className="kiosk-header-brand-sub">{dateStr}</div>

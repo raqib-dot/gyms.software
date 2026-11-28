@@ -111,7 +111,7 @@ class NodePanelIngressService
         // domain plus every attached non-wildcard domain, and NodePanel points
         // the vhost at whichever certificate it issued last. Asking for a
         // per-domain certificate afterwards therefore narrows the vhost to that
-        // single name: that is how uk-london-1.gym.software lost its SAN on
+        // single name: that is how uk-london-1.gyms.software lost its SAN on
         // 2026-08-06 and failed cluster ping with a cURL 60. Only ever request
         // the site-level certificate, and never more than one per call.
         $sslHosts = [];

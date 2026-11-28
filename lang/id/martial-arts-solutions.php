@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Perangkat lunak pengelolaan gym bela diri | gym.software',
+    'title' => 'Perangkat lunak pengelolaan gym bela diri | gyms.software',
     'description' => 'Jalankan gym atau akademi bela diri dengan penjadwalan kelas, keanggotaan, perkembangan sabuk dan tingkat, pembayaran, kehadiran, serta komunikasi siswa yang terhubung.',
     'featuresLabel' => 'Fitur pengelolaan gym bela diri',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software mengubah cara kami menjalankan akademi. Pemesanan, pembayaran, dan perkembangan siswa mudah dikelola.',
+            'quote' => 'gyms.software mengubah cara kami menjalankan akademi. Pemesanan, pembayaran, dan perkembangan siswa mudah dikelola.',
             'name' => 'Daniel Kim',
             'role' => 'Pemilik, Rising Dragon BJJ',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Apa pun aliran bela diri Anda,',
         'highlight' => 'kelola secara profesional.',
-        'body' => 'Dari dojo satu disiplin hingga akademi berbagai aliran, gym.software membantu Anda tetap teratur dan memberikan pengalaman siswa yang lebih baik.',
+        'body' => 'Dari dojo satu disiplin hingga akademi berbagai aliran, gyms.software membantu Anda tetap teratur dan memberikan pengalaman siswa yang lebih baik.',
     ],
 ];

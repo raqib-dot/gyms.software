@@ -100,7 +100,7 @@ class AdminSettingsController extends Controller
             : [];
         $platformStatus = trim((string) data_get($platformProvisioning, 'status', 'not_provisioned'));
         $platformStatus = $platformStatus !== '' ? $platformStatus : 'not_provisioned';
-        $platformDomain = trim((string) data_get($platformProvisioning, 'domain', $settings['mailcow_inbound_platform_domain'] ?? 'gym.software'));
+        $platformDomain = trim((string) data_get($platformProvisioning, 'domain', $settings['mailcow_inbound_platform_domain'] ?? 'gyms.software'));
         $platformReplyMailbox = trim((string) data_get($platformProvisioning, 'reply_mailbox', $platformDomain !== '' ? 'reply@'.$platformDomain : ''));
         $platformMx = data_get($platformProvisioning, 'mx');
         $platformDkim = data_get($platformProvisioning, 'dkim');
@@ -205,7 +205,7 @@ class AdminSettingsController extends Controller
                 'action' => route('admin.settings.integrations.cloudflare-saas.update'),
                 'testAction' => route('admin.settings.test-integration', ['integration' => 'cloudflare_saas']),
                 'enabled' => (bool) ($settings['cloudflare_saas_enabled'] ?? false),
-                'baseDomainSample' => (string) ($settings['cloudflare_saas_base_domain'] ?? 'gym.software'),
+                'baseDomainSample' => (string) ($settings['cloudflare_saas_base_domain'] ?? 'gyms.software'),
                 'values' => [
                     'cloudflare_saas_zone_id' => (string) $field('cloudflare_saas_zone_id', $settings['cloudflare_saas_zone_id'] ?? ''),
                     'cloudflare_saas_base_domain' => (string) $field('cloudflare_saas_base_domain', $settings['cloudflare_saas_base_domain'] ?? ''),
@@ -337,7 +337,7 @@ class AdminSettingsController extends Controller
                     'status' => $platformStatus,
                     'statusLabel' => ucfirst(str_replace('_', ' ', $platformStatus)),
                     'provisioned' => $platformStatus === 'provisioned',
-                    'domain' => $platformDomain !== '' ? $platformDomain : 'gym.software',
+                    'domain' => $platformDomain !== '' ? $platformDomain : 'gyms.software',
                     'replyMailbox' => $platformReplyMailbox,
                     'catchAllAddress' => trim((string) data_get($platformProvisioning, 'catch_all_alias.address', $platformDomain !== '' ? '@'.$platformDomain : '')),
                     'catchAllGoto' => trim((string) data_get($platformProvisioning, 'catch_all_alias.goto', $platformReplyMailbox)),
@@ -543,7 +543,7 @@ class AdminSettingsController extends Controller
                 FILTER_VALIDATE_BOOLEAN
             ),
             'cloudflare_saas_zone_id' => (string) Setting::get('cluster.cloudflare.zone_id', config('cluster.cloudflare.zone_id', '')),
-            'cloudflare_saas_base_domain' => (string) Setting::get('cluster.cloudflare.base_domain', config('cluster.cloudflare.base_domain', 'gym.software')),
+            'cloudflare_saas_base_domain' => (string) Setting::get('cluster.cloudflare.base_domain', config('cluster.cloudflare.base_domain', 'gyms.software')),
             'cloudflare_saas_fallback_origin' => (string) Setting::get('cluster.cloudflare.fallback_origin', config('cluster.cloudflare.fallback_origin', '')),
             'cloudflare_saas_api_token_set' => $this->hasCloudflareApiTokenConfigured(),
             'cloudflare_tunnel_api_token_set' => $this->hasCloudflareTunnelApiTokenConfigured(),
@@ -630,7 +630,7 @@ class AdminSettingsController extends Controller
 
         Setting::set('cluster.cloudflare.enabled', $request->boolean('cloudflare_saas_enabled'), 'boolean');
         Setting::set('cluster.cloudflare.zone_id', trim((string) ($validated['cloudflare_saas_zone_id'] ?? '')));
-        Setting::set('cluster.cloudflare.base_domain', $this->normalizeBaseDomain((string) ($validated['cloudflare_saas_base_domain'] ?? 'gym.software')));
+        Setting::set('cluster.cloudflare.base_domain', $this->normalizeBaseDomain((string) ($validated['cloudflare_saas_base_domain'] ?? 'gyms.software')));
         Setting::set('cluster.cloudflare.fallback_origin', $this->normalizeFallbackOrigin((string) ($validated['cloudflare_saas_fallback_origin'] ?? '')));
         Setting::set('cluster.cloudflare.account_id', trim((string) ($validated['cloudflare_account_id'] ?? '')));
 
@@ -966,7 +966,7 @@ class AdminSettingsController extends Controller
 
         $domain = trim((string) (
             $validated['mailcow_inbound_platform_domain']
-            ?? Setting::get('mail.mailcow.inbound.platform_domain', 'gym.software')
+            ?? Setting::get('mail.mailcow.inbound.platform_domain', 'gyms.software')
         ));
 
         $result = $mailcowProvisioning->provisionPlatformDomain($domain !== '' ? $domain : null);
@@ -1014,7 +1014,7 @@ class AdminSettingsController extends Controller
 
         return redirect()
             ->route('admin.settings.integrations')
-            ->with('success', 'Platform outbound Mailcow mailer provisioned for '.($result['mailbox'] ?? 'noreply@gym.software').'.');
+            ->with('success', 'Platform outbound Mailcow mailer provisioned for '.($result['mailbox'] ?? 'noreply@gyms.software').'.');
     }
 
     public function updateMailOutbound(Request $request): RedirectResponse
@@ -1841,7 +1841,7 @@ class AdminSettingsController extends Controller
     {
         $candidate = strtolower(trim($raw));
         if ($candidate === '') {
-            return 'gym.software';
+            return 'gyms.software';
         }
 
         $candidate = preg_replace('#^https?://#i', '', $candidate) ?? $candidate;
@@ -1850,7 +1850,7 @@ class AdminSettingsController extends Controller
             $candidate = explode('/', $candidate, 2)[0];
         }
 
-        return $candidate !== '' ? $candidate : 'gym.software';
+        return $candidate !== '' ? $candidate : 'gyms.software';
     }
 
     private function normalizeFallbackOrigin(string $raw): string

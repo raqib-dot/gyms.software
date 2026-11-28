@@ -33,7 +33,7 @@ function Hero() {
             <div className="mk-laptop">
               <div className="mk-laptop-bar">
                 <div className="mk-dots"><span/><span/><span/></div>
-                <span>gym.software/dashboard</span>
+                <span>gyms.software/dashboard</span>
                 <span style={{opacity: 0.6}}>Iron Paradise</span>
               </div>
               <div className="mk-laptop-screen">

@@ -22,8 +22,8 @@ class MemberSignupCredentialsEmailTest extends TestCase
         parent::setUp();
 
         Mail::fake();
-        config(['mail.from.address' => 'no-reply@gym.software']);
-        config(['cluster.cloudflare.base_domain' => 'gym.software']);
+        config(['mail.from.address' => 'no-reply@gyms.software']);
+        config(['cluster.cloudflare.base_domain' => 'gyms.software']);
     }
 
     #[Test]
@@ -62,7 +62,7 @@ class MemberSignupCredentialsEmailTest extends TestCase
 
             return $mail->member->id === $member->id
                 && $mail->pinCode === $generatedPin
-                && $mail->loginUrl === 'https://flexfitness.gym.software/member/login'
+                && $mail->loginUrl === 'https://flexfitness.gyms.software/member/login'
                 && $mail->hasTo('newly.created@example.com');
         });
 

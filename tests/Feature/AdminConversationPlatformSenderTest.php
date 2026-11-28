@@ -25,7 +25,7 @@ class AdminConversationPlatformSenderTest extends TestCase
 
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.address', 'platform@gyms.software');
         config()->set('mail.from.name', 'Gym Software');
         app(MailManager::class)->forgetMailers();
     }
@@ -79,11 +79,11 @@ class AdminConversationPlatformSenderTest extends TestCase
 
     private function assertFromThePlatform(Email $email): void
     {
-        $this->assertSame('platform@gym.software', $email->getFrom()[0]->getAddress());
+        $this->assertSame('platform@gyms.software', $email->getFrom()[0]->getAddress());
         $this->assertSame('Gym Software', $email->getFrom()[0]->getName());
 
         $replyTo = array_map(fn ($address): string => $address->getAddress(), $email->getReplyTo());
-        $this->assertNotContains('ownergym@gym.software', $replyTo);
+        $this->assertNotContains('ownergym@gyms.software', $replyTo);
     }
 
     /**
@@ -98,7 +98,7 @@ class AdminConversationPlatformSenderTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'ownergym@gym.software',
+                        'address' => 'ownergym@gyms.software',
                     ],
                 ],
             ],
@@ -115,7 +115,7 @@ class AdminConversationPlatformSenderTest extends TestCase
     {
         return ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'support@gym.software',
+            'recipient_email' => 'support@gyms.software',
             'external_email' => $owner->email,
             'external_name' => 'Owner Gym',
             'subject' => 'Card reader offline',

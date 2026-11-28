@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Operação simples do estúdio',
             'title' => 'Gerencie seu estúdio de fitness em um único painel.',
             'highlight' => 'um único painel.',
-            'body' => 'Veja aulas, treinadores, reservas e receita em um só lugar. O gym.software oferece uma visão conectada do estúdio, onde você estiver.',
+            'body' => 'Veja aulas, treinadores, reservas e receita em um só lugar. O gyms.software oferece uma visão conectada do estúdio, onde você estiver.',
             'bullets' => [
                 0 => 'Veja a ocupação das aulas em tempo real',
                 1 => 'Gerencie treinadores e espaços do estúdio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Reservas de aulas',
             'title' => 'Torne as reservas de aulas simples.',
-            'body' => 'Ajude os alunos a reservar aulas em qualquer dispositivo com uma experiência fluida. De sessões de última hora a listas de espera, o gym.software simplifica tudo.',
+            'body' => 'Ajude os alunos a reservar aulas em qualquer dispositivo com uma experiência fluida. De sessões de última hora a listas de espera, o gyms.software simplifica tudo.',
             'bullets' => [
                 0 => 'Reserva online de aulas e sessões de treino',
                 1 => 'Listas de espera e controles de capacidade',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Por que estúdios de fitness escolhem gym.software',
+        'eyebrow' => 'Por que estúdios de fitness escolhem gyms.software',
         'title' => 'Feito para estúdios de fitness modernos.',
         'body' => 'Simples, flexível e pensado para aulas, planos e crescimento.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Seja qual for seu estilo de treino,',
         'highlight' => 'gerencie como um profissional.',
-        'body' => 'De espaços boutique de fitness a estúdios de performance em crescimento, o gym.software ajuda você a se organizar e oferecer uma experiência melhor aos alunos.',
+        'body' => 'De espaços boutique de fitness a estúdios de performance em crescimento, o gyms.software ajuda você a se organizar e oferecer uma experiência melhor aos alunos.',
         'signature' => 'Suas aulas. Sua comunidade. Seu estúdio.',
     ],
 ];

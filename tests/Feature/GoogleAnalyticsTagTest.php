@@ -154,7 +154,7 @@ class GoogleAnalyticsTagTest extends TestCase
         ]);
 
         foreach (['/', '/memberships', '/contact'] as $path) {
-            $response = $this->followingRedirects()->get('http://gatagged.gym.software'.$path)->assertOk();
+            $response = $this->followingRedirects()->get('http://gatagged.gyms.software'.$path)->assertOk();
 
             $this->assertTagRendered($response, 'G-GYMSITE01');
             $response->assertDontSee('G-PLATFORM01', false);
@@ -168,7 +168,7 @@ class GoogleAnalyticsTagTest extends TestCase
         $this->enablePlatformTag('G-PLATFORM01');
         $this->createPublishedGym('gauntagged');
 
-        $this->assertNoTag($this->followingRedirects()->get('http://gauntagged.gym.software/')->assertOk());
+        $this->assertNoTag($this->followingRedirects()->get('http://gauntagged.gyms.software/')->assertOk());
     }
 
     #[Test]
@@ -188,7 +188,7 @@ class GoogleAnalyticsTagTest extends TestCase
         ]);
 
         $this->assertTagRendered(
-            $this->get('http://gacheckout.gym.software/memberships/checkout')->assertOk(),
+            $this->get('http://gacheckout.gyms.software/memberships/checkout')->assertOk(),
             'G-GYMSITE01'
         );
     }
@@ -210,11 +210,11 @@ class GoogleAnalyticsTagTest extends TestCase
             ],
         ]);
 
-        $home = $this->followingRedirects()->get('http://gaoverride.gym.software/')->assertOk();
+        $home = $this->followingRedirects()->get('http://gaoverride.gyms.software/')->assertOk();
         $home->assertSee('data-owner-full-page-override="home"', false);
         $this->assertTagRendered($home, 'G-GYMSITE01');
 
-        $contact = $this->get('http://gaoverride.gym.software/contact')->assertOk();
+        $contact = $this->get('http://gaoverride.gyms.software/contact')->assertOk();
         $this->assertTagRendered($contact, 'G-GYMSITE01');
         $html = (string) $contact->getContent();
         $this->assertLessThan(strpos($html, '<h1>Owner contact</h1>'), strpos($html, self::TAG_SCRIPT));
@@ -234,11 +234,11 @@ class GoogleAnalyticsTagTest extends TestCase
         ]);
         $owner = User::factory()->gymOwner()->create(['gym_id' => $gym->id]);
 
-        $this->assertTagRendered($this->followingRedirects()->get('http://gapreview.gym.software/')->assertOk(), 'G-GYMSITE01');
+        $this->assertTagRendered($this->followingRedirects()->get('http://gapreview.gyms.software/')->assertOk(), 'G-GYMSITE01');
 
         $this->actingAs($owner);
-        $this->assertNoTag($this->get('http://gapreview.gym.software/settings/website/preview/home')->assertOk());
-        $this->assertNoTag($this->get('http://gapreview.gym.software/settings/website/preview/contact')->assertOk());
+        $this->assertNoTag($this->get('http://gapreview.gyms.software/settings/website/preview/home')->assertOk());
+        $this->assertNoTag($this->get('http://gapreview.gyms.software/settings/website/preview/contact')->assertOk());
     }
 
     private function assertTagRendered(TestResponse $response, string $measurementId): void
@@ -313,9 +313,9 @@ class GoogleAnalyticsTagTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }

@@ -214,7 +214,7 @@ class ReachAutomationEmailSendFailureTest extends TestCase
         $send = ReachAutomationSend::query()->withoutGlobalScopes()->sole();
         $this->assertSame('failed', $send->status);
         $this->assertNull($send->sent_at);
-        $this->assertSame('Gym.Software has paused this type of email.', $send->error_message);
+        $this->assertSame('Gyms.Software has paused this type of email.', $send->error_message);
 
         $switches->setEnabled('marketing_emails', true);
         $this->runJob();
@@ -233,7 +233,7 @@ class ReachAutomationEmailSendFailureTest extends TestCase
         $send = ReachAutomationSend::query()->withoutGlobalScopes()->sole();
         $this->assertSame('failed', $send->status);
         $this->assertNull($send->sent_at);
-        $this->assertSame('Gym.Software has paused all outgoing email.', $send->error_message);
+        $this->assertSame('Gyms.Software has paused all outgoing email.', $send->error_message);
     }
 
     public function test_the_job_waits_between_a_few_tries(): void

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Change the default seeded software administrator to use the approved credentials and ensure rerunning the seeder removes the legacy `admin@gym.software` login.
+Change the default seeded software administrator to use the approved credentials and ensure rerunning the seeder removes the legacy `admin@gyms.software` login.
 
 ## Account State
 
@@ -18,7 +18,7 @@ The plaintext password will remain limited to the seeder input and test assertio
 
 ## Migration Behavior
 
-`DatabaseSeeder` will look for the legacy `admin@gym.software` user before seeding the new account.
+`DatabaseSeeder` will look for the legacy `admin@gyms.software` user before seeding the new account.
 
 - If the legacy user exists and the new-email user does not, the legacy row will be updated in place. This removes the old login while preserving the user ID, UUID, and related records.
 - If the new-email user already exists, it will be updated with the required seeded-account state. Any separate legacy-email row will be deleted so the old login no longer exists.
@@ -34,7 +34,7 @@ Only the default software administrator portion of `DatabaseSeeder` and its focu
 
 A focused feature test will arrange a legacy seeded administrator, run `DatabaseSeeder`, and verify:
 
-- no user remains with `admin@gym.software`;
+- no user remains with `admin@gyms.software`;
 - exactly one user exists with `admin@gymsoftware.pro`;
 - the new account has role `software_admin`;
 - the supplied password matches the stored hash;

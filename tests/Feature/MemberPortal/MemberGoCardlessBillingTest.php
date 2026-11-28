@@ -25,8 +25,8 @@ class MemberGoCardlessBillingTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -41,7 +41,7 @@ class MemberGoCardlessBillingTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeMemberPortalGoCardlessClientFactory);
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/billing/setup');
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/billing/setup');
 
         $response->assertRedirect('https://pay-sandbox.gocardless.com/flow/member-billing-1');
         $this->assertDatabaseHas('billing_intents', [
@@ -62,7 +62,7 @@ class MemberGoCardlessBillingTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeMemberPortalGoCardlessClientFactory);
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/billing/setup');
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/billing/setup');
 
         $response->assertRedirect('https://pay-sandbox.gocardless.com/flow/member-billing-1');
         $this->assertDatabaseHas('billing_intents', [
@@ -109,7 +109,7 @@ class MemberGoCardlessBillingTest extends TestCase
             ], 201),
         ]);
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/billing/setup');
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/billing/setup');
 
         $response->assertRedirect('https://pay-sandbox.gocardless.com/flow/member-http-fallback-1');
 
@@ -143,7 +143,7 @@ class MemberGoCardlessBillingTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeMemberPortalGoCardlessClientFactory);
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/billing/setup', [
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/billing/setup', [
             'plan_id' => $plan->id,
         ]);
 
@@ -171,12 +171,12 @@ class MemberGoCardlessBillingTest extends TestCase
 
         // The website sends an existing member here with the plan they chose.
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/setup?plan='.$membership->membership_plan_id)
+            ->get('https://flexfitness.gyms.software/member/billing/setup?plan='.$membership->membership_plan_id)
             ->assertRedirect(route('member.billing', absolute: false))
             ->assertSessionHasErrors(['billing' => $message]);
 
         $this->actingAs($member)
-            ->post('https://flexfitness.gym.software/member/billing/setup', ['plan_id' => $membership->membership_plan_id])
+            ->post('https://flexfitness.gyms.software/member/billing/setup', ['plan_id' => $membership->membership_plan_id])
             ->assertSessionHasErrors(['billing' => $message]);
 
         $this->assertDatabaseCount('billing_intents', 0);
@@ -205,11 +205,11 @@ class MemberGoCardlessBillingTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakeMemberPortalGoCardlessClientFactory);
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/setup?plan='.$deleted->membership_plan_id)
+            ->get('https://flexfitness.gyms.software/member/billing/setup?plan='.$deleted->membership_plan_id)
             ->assertOk();
 
         $this->actingAs($member)
-            ->post('https://flexfitness.gym.software/member/billing/setup', ['plan_id' => $deleted->membership_plan_id])
+            ->post('https://flexfitness.gyms.software/member/billing/setup', ['plan_id' => $deleted->membership_plan_id])
             ->assertSessionHasNoErrors()
             ->assertRedirect('https://pay-sandbox.gocardless.com/flow/member-billing-1');
 
@@ -233,7 +233,7 @@ class MemberGoCardlessBillingTest extends TestCase
         // Today's Direct Debit takes this period. Changing bank details must
         // not take it a second time.
         $this->actingAs($member)
-            ->post('https://flexfitness.gym.software/member/billing/setup')
+            ->post('https://flexfitness.gyms.software/member/billing/setup')
             ->assertRedirect('https://pay-sandbox.gocardless.com/flow/member-billing-1');
 
         $this->assertDatabaseHas('billing_intents', [
@@ -266,7 +266,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'next_billing_date' => '2026-04-10',
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -283,7 +283,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'next_billing_date' => now()->addWeek()->toDateString(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -306,7 +306,7 @@ class MemberGoCardlessBillingTest extends TestCase
         data_set($settings, 'payments.surfaces.member_portal.methods', []);
         $gym->update(['settings' => $settings]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -335,7 +335,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'action_required' => false,
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -368,7 +368,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'action_reason' => null,
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -399,7 +399,7 @@ class MemberGoCardlessBillingTest extends TestCase
         data_set($settings, 'integrations.paypal.secret', 'paypal-secret');
         $gym->update(['settings' => $settings]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing');
 
         $response->assertOk();
         $payload = $this->decodeBillingProps($response->getContent());
@@ -455,7 +455,7 @@ class MemberGoCardlessBillingTest extends TestCase
             ],
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid);
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid);
 
         $response->assertRedirect('https://members.flexfitness.com/billing/gocardless/return?intent=' . $intent->uuid);
     }
@@ -490,7 +490,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_PENDING_DOMAIN_1',
             'provider_flow_id' => 'BRF_PENDING_DOMAIN_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'member_portal',
             ],
@@ -499,9 +499,9 @@ class MemberGoCardlessBillingTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakeMemberPortalGoCardlessReturnClientFactory);
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success');
+            ->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success');
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/billing');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/billing');
         $this->assertStringNotContainsString('members.flexfitness.com', (string) $response->headers->get('Location'));
 
         $intent->refresh();
@@ -541,7 +541,7 @@ class MemberGoCardlessBillingTest extends TestCase
             'next_billing_date' => now()->addDays(10)->toDateString(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/billing/setup');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/billing/setup');
 
         $response->assertOk();
         $response->assertSee('id="member-billing-setup-root"', false);
@@ -572,7 +572,7 @@ class MemberGoCardlessBillingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/setup?plan=' . $plan->id);
+            ->get('https://flexfitness.gyms.software/member/billing/setup?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee('id="member-billing-setup-root"', false);
@@ -603,7 +603,7 @@ class MemberGoCardlessBillingTest extends TestCase
         // The checkout page only leads to Direct Debit, which this gym does
         // not take, so its button could never work.
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/setup?plan='.$plan->id)
+            ->get('https://flexfitness.gyms.software/member/billing/setup?plan='.$plan->id)
             ->assertRedirect(route('member.billing', absolute: false))
             ->assertSessionHasErrors([
                 'billing' => 'Student Unlimited cannot be bought online from your account. To buy it, ask at reception.',
@@ -622,7 +622,7 @@ class MemberGoCardlessBillingTest extends TestCase
         GymPaymentConnection::query()->where('gym_id', $member->gym_id)->delete();
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/setup')
+            ->get('https://flexfitness.gyms.software/member/billing/setup')
             ->assertRedirect(route('member.billing', absolute: false))
             ->assertSessionHasErrors(['billing' => 'Direct Debit setup is not available right now.']);
     }

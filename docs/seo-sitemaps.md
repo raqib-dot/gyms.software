@@ -1,9 +1,9 @@
 # SEO sitemaps
 
 The public marketing site exposes an XML sitemap index at
-`https://gym.software/sitemap.xml`. The existing `public/robots.txt` advertises
+`https://gyms.software/sitemap.xml`. The existing `public/robots.txt` advertises
 this URL. After deployment, submit this index in the Sitemaps report for the
-gym.software property in Google Search Console and in Bing Webmaster Tools.
+gyms.software property in Google Search Console and in Bing Webmaster Tools.
 
 | Sitemap | Contents | URLs with 17 languages |
 | --- | --- | ---: |

@@ -121,7 +121,7 @@ class PaymentIntegrationSurfaceTest extends TestCase
                     'tunnel_id' => 'cf-tunnel-123',
                     'tunnel_token' => 'tunnel-token-xyz',
                     'fingerprint_engine_api_key' => 'engine-key-abc',
-                    'hostname' => 'bio-iron-paradise.gym.software',
+                    'hostname' => 'bio-iron-paradise.gyms.software',
                     'service_url' => 'http://127.0.0.1:8080',
                 ],
             ],
@@ -130,7 +130,7 @@ class PaymentIntegrationSurfaceTest extends TestCase
         $response = $this->actingAs($owner)->get(route('settings.access'));
 
         $response->assertOk();
-        $response->assertSee('bio-iron-paradise.gym.software');
+        $response->assertSee('bio-iron-paradise.gyms.software');
         $response->assertSee('cf-tunnel-123');
         $response->assertSee('tunnel-token-xyz');
         $response->assertSee('FINGERPRINT_ENGINE_API_KEY');
@@ -192,11 +192,11 @@ class PaymentIntegrationSurfaceTest extends TestCase
             'mail' => [
                 'managed_sender' => [
                     'status' => 'provisioned',
-                    'address' => 'shgym@gym.software',
+                    'address' => 'shgym@gyms.software',
                     'smtp' => [
                         'host' => 'ms01.gym.software',
                         'port' => 587,
-                        'username' => 'shgym@gym.software',
+                        'username' => 'shgym@gyms.software',
                         'scheme' => 'smtp',
                     ],
                 ],
@@ -207,9 +207,9 @@ class PaymentIntegrationSurfaceTest extends TestCase
 
         $response->assertOk();
         $response->assertSeeText('Outbox settings');
-        $response->assertSeeText('shgym@gym.software');
+        $response->assertSeeText('shgym@gyms.software');
         $this->assertMatchesRegularExpression(
-            '/"outbox".*shgym@gym\.software/s',
+            '/"outbox".*shgym@gyms\.software/s',
             $response->getContent()
         );
     }

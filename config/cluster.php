@@ -67,7 +67,7 @@ return [
     | registry/runtime context is available.
     |
     */
-    'admin_url' => env('CLUSTER_ADMIN_URL', env('APP_URL', 'https://gym.software')),
+    'admin_url' => env('CLUSTER_ADMIN_URL', env('APP_URL', 'https://gyms.software')),
 
     /*
     |--------------------------------------------------------------------------
@@ -207,7 +207,7 @@ return [
         'account_id' => env('CLOUDFLARE_ACCOUNT_ID', ''),
         'zone_id' => env('CLOUDFLARE_SAAS_ZONE_ID'),
         // A copy of the zone's Fallback Origin in Cloudflare (SSL/TLS > Custom
-        // Hostnames), e.g. "app.gym.software": where Cloudflare sends a custom
+        // Hostnames), e.g. "app.gyms.software": where Cloudflare sends a custom
         // hostname whose origin server is Default. Routing does not read this
         // value. A gym the admin node serves has its hostnames on Default, so
         // Cloudflare itself sends them to the zone's fallback origin, and a move
@@ -232,8 +232,25 @@ return [
         // Source: developers.cloudflare.com/cloudflare-for-platforms/
         // cloudflare-for-saas/reference/connection-details/
         'fallback_origin' => env('CLOUDFLARE_SAAS_FALLBACK_ORIGIN'),
-        'base_domain' => env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gym.software'),
+        'base_domain' => env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gyms.software'),
     ],
+
+    /*
+    | Domains the platform used to run on, comma separated (PLATFORM_LEGACY_DOMAINS,
+    | e.g. "gym.software" after the move to gyms.software). The apex, www and
+    | every <gym>.<legacy domain> still reach the same gym or the platform, so
+    | nothing pointed at the old name stops working:
+    |  - browser page visits (GET/HEAD) get a 301 to the same path on the
+    |    current domain (CanonicalHostRedirect);
+    |  - everything else is served where it landed: Stripe and GoCardless
+    |    webhooks (POSTs that never follow a redirect), /api/* for kiosk
+    |    tablets still linked to the old address (pairing, self-update, admin
+    |    PIN), and form posts from pages opened before the move.
+    */
+    'legacy_base_domains' => array_values(array_filter(array_map(
+        static fn (string $domain): string => strtolower(trim($domain, " \t\n\r\0\x0B.")),
+        explode(',', (string) env('PLATFORM_LEGACY_DOMAINS', ''))
+    ))),
 
     /*
     |--------------------------------------------------------------------------

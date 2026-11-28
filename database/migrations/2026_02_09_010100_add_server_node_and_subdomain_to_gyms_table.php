@@ -17,7 +17,7 @@ return new class extends Migration
                 ->constrained('server_nodes')
                 ->nullOnDelete();
 
-            // Subdomain for Cloudflare SaaS routing (e.g. "mygym" → mygym.gym.software).
+            // Subdomain for Cloudflare SaaS routing (e.g. "mygym" → mygym.gyms.software).
             // Defaults to the gym slug but can be customised.
             $table->string('subdomain')->nullable()->unique()->after('slug');
 

@@ -29,7 +29,7 @@ class WebsiteCheckoutMalformedPaymentMethodTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const HOST = 'https://countergym.gym.software';
+    private const HOST = 'https://countergym.gyms.software';
 
     protected function setUp(): void
     {
@@ -39,8 +39,8 @@ class WebsiteCheckoutMalformedPaymentMethodTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 

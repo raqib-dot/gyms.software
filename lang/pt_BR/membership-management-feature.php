@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Exemplos de planos',
         'title' => 'Planos para cada tipo de aluno.',
-        'body' => 'De planos ilimitados a contratos com prazo determinado e pacotes de aulas, o gym.software oferece flexibilidade para criar os planos certos para seus alunos.',
+        'body' => 'De planos ilimitados a contratos com prazo determinado e pacotes de aulas, o gyms.software oferece flexibilidade para criar os planos certos para seus alunos.',
         'note' => 'Planos ilustrativos. Você define seus próprios preços.',
     ],
     'benefits' => [
         'eyebrow' => 'Feito para negócios de fitness',
-        'title' => 'Por que gym.software?',
+        'title' => 'Por que gyms.software?',
         'body' => 'Ferramentas completas de planos para crescer, economizar tempo e manter os alunos por mais tempo.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Experimente gym.software',
+        'eyebrow' => 'Experimente gyms.software',
         'title' => 'Comece com a gestão de planos',
         'highlight' => 'por 14 dias.',
         'body' => 'Explore toda a plataforma por 14 dias. Acesso completo a todos os recursos, sem taxas de configuração, com cancelamento a qualquer momento.',

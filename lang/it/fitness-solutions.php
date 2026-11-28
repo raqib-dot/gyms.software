@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Gestione semplice dello studio',
             'title' => 'Gestisci lo studio fitness da un’unica dashboard.',
             'highlight' => 'un’unica dashboard.',
-            'body' => 'Visualizza corsi, allenatori, prenotazioni e ricavi in un posto. gym.software offre una visione collegata del tuo studio ovunque ti trovi.',
+            'body' => 'Visualizza corsi, allenatori, prenotazioni e ricavi in un posto. gyms.software offre una visione collegata del tuo studio ovunque ti trovi.',
             'bullets' => [
                 0 => 'Visualizza l’occupazione dei corsi in tempo reale',
                 1 => 'Gestisci allenatori e spazi dello studio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Prenotazioni dei corsi',
             'title' => 'Semplifica la prenotazione dei corsi.',
-            'body' => 'Aiuta gli iscritti a prenotare corsi su ogni dispositivo con un’esperienza fluida. Dalle sessioni dell’ultimo minuto alle liste d’attesa, gym.software semplifica tutto.',
+            'body' => 'Aiuta gli iscritti a prenotare corsi su ogni dispositivo con un’esperienza fluida. Dalle sessioni dell’ultimo minuto alle liste d’attesa, gyms.software semplifica tutto.',
             'bullets' => [
                 0 => 'Prenotazione online di corsi e sessioni di allenamento',
                 1 => 'Liste d’attesa e controlli della capienza',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Perché gli studi fitness scelgono gym.software',
+        'eyebrow' => 'Perché gli studi fitness scelgono gyms.software',
         'title' => 'Pensato per gli studi fitness moderni.',
         'body' => 'Semplice, flessibile e progettato per corsi, abbonamenti e crescita.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Qualunque sia il tuo stile di allenamento,',
         'highlight' => 'gestiscilo da professionista.',
-        'body' => 'Dagli spazi fitness boutique agli studi di performance in crescita, gym.software aiuta a organizzarti e offrire un’esperienza migliore agli iscritti.',
+        'body' => 'Dagli spazi fitness boutique agli studi di performance in crescita, gyms.software aiuta a organizzarti e offrire un’esperienza migliore agli iscritti.',
         'signature' => 'I tuoi corsi. La tua comunità. Il tuo studio.',
     ],
 ];

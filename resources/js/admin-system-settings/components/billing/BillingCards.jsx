@@ -269,7 +269,7 @@ export function InvoiceSettingsCard({ form, errors, saving, setField, onSave, ma
                 name="company_name"
                 errors={errors}
                 value={form.company_name}
-                placeholder="gym.software"
+                placeholder="gyms.software"
                 onChange={(value) => setField('company_name', value)}
             />
             <TextRow
@@ -289,7 +289,7 @@ export function InvoiceSettingsCard({ form, errors, saving, setField, onSave, ma
                 name="website"
                 errors={errors}
                 value={form.website}
-                placeholder="gym.software"
+                placeholder="gyms.software"
                 onChange={(value) => setField('website', value)}
             />
 

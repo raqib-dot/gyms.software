@@ -443,7 +443,7 @@ class EnquiryFlowTest extends TestCase
             'someone@example.test',
             'Invoice attached',
             'Please find our invoice attached.',
-            'accounts@gym.software',
+            'accounts@gyms.software',
         ));
 
         $this->assertNull(app(EnquiryInboundMailRouter::class)->handle($parsed));
@@ -495,7 +495,7 @@ class EnquiryFlowTest extends TestCase
         $before = $enquiry->messages()->count();
 
         $raw = "From: Dana Reeves <dana@northgate.test>\r\n"
-            . 'To: hello@gym.software' . "\r\n"
+            . 'To: hello@gyms.software' . "\r\n"
             . 'Subject: Re: Sales enquiry (' . $enquiry->reference() . ')' . "\r\n"
             . "Auto-Submitted: auto-replied\r\n"
             . "Content-Type: text/plain; charset=utf-8\r\n\r\n"
@@ -574,7 +574,7 @@ class EnquiryFlowTest extends TestCase
         return $enquiry;
     }
 
-    private function rawReply(string $from, string $subject, string $body, string $to = 'hello@gym.software'): string
+    private function rawReply(string $from, string $subject, string $body, string $to = 'hello@gyms.software'): string
     {
         return "From: Sender <{$from}>\r\n"
             . "To: {$to}\r\n"

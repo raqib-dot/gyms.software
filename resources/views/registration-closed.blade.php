@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     @php($message = $message ?? app(\App\Services\SignupAvailabilityService::class)->closedMessage())
-    <title>Signups closed — {{ config('app.name', 'gym.software') }}</title>
+    <title>Signups closed — {{ config('app.name', 'gyms.software') }}</title>
     <x-google-analytics />
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />

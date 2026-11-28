@@ -8,7 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * What the kiosk app talks to on gym.software while it is being set up:
+ * What the kiosk app talks to on gyms.software while it is being set up:
  * ask for a three-word key, then poll until a gym has linked it.
  */
 class KioskPairingController extends Controller

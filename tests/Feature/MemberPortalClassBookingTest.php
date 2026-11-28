@@ -26,9 +26,9 @@ class MemberPortalClassBookingTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -39,7 +39,7 @@ class MemberPortalClassBookingTest extends TestCase
         $member = $this->createMember($gym);
         $schedule = $this->createSchedule($gym, ['name' => 'HIIT Blast']);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/classes');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/classes');
 
         $response->assertOk();
         $response->assertSee('id="member-classes-root"', false);
@@ -68,7 +68,7 @@ class MemberPortalClassBookingTest extends TestCase
         $this->createSchedule($gym, ['name' => 'Morning Yoga']);
 
         $response = $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/classes/data');
+            ->getJson('https://flexfitness.gyms.software/member/classes/data');
 
         $response->assertOk();
         $response->assertJsonPath('browse.sessions.0.name', 'Morning Yoga');
@@ -81,7 +81,7 @@ class MemberPortalClassBookingTest extends TestCase
         $member = $this->createMember($gym);
 
         $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/classes/data')
+            ->getJson('https://flexfitness.gyms.software/member/classes/data')
             ->assertNotFound();
     }
 
@@ -92,7 +92,7 @@ class MemberPortalClassBookingTest extends TestCase
         $schedule = $this->createSchedule($gym, ['name' => 'Core Burn']);
 
         $response = $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
         $response->assertOk();
         $response->assertJsonPath('payload.browse.sessions.0.state', 'booked');
@@ -113,7 +113,7 @@ class MemberPortalClassBookingTest extends TestCase
         $schedule = $this->createSchedule($gym, ['name' => 'Core Burn']);
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book")
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book")
             ->assertOk();
 
         $booking = ClassBooking::query()
@@ -122,13 +122,13 @@ class MemberPortalClassBookingTest extends TestCase
             ->firstOrFail();
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel")
+            ->postJson("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel")
             ->assertOk();
 
         // Rebooking reuses the cancelled row instead of tripping the
         // unique_booking_per_user index.
         $response = $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
         $response->assertOk();
         $response->assertJsonPath('payload.browse.sessions.0.state', 'booked');
@@ -154,7 +154,7 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
         $response->assertStatus(422);
         $this->assertNotSame('', (string) $response->json('message'));
@@ -180,7 +180,7 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel");
+            ->postJson("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel");
 
         $response->assertOk();
         $response->assertJsonPath('payload.browse.sessions.0.state', 'book');
@@ -242,7 +242,7 @@ class MemberPortalClassBookingTest extends TestCase
             'confirmed_at' => now(),
         ]);
 
-        $page = $this->actingAs($member)->getJson('https://flexfitness.gym.software/member/classes/data');
+        $page = $this->actingAs($member)->getJson('https://flexfitness.gyms.software/member/classes/data');
 
         $page->assertOk();
         $session = collect($page->json('browse.sessions'))->firstWhere('id', $schedule->id);
@@ -251,7 +251,7 @@ class MemberPortalClassBookingTest extends TestCase
         $this->assertNotNull($page->json('rail.bookings.items.0.late_cancel_from'));
 
         $response = $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel", ['context' => 'bookings']);
+            ->postJson("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel", ['context' => 'bookings']);
 
         // "Booking cancelled." alone let members think they got the class back.
         $response->assertOk();
@@ -280,13 +280,13 @@ class MemberPortalClassBookingTest extends TestCase
             'confirmed_at' => now(),
         ]);
 
-        $page = $this->actingAs($member)->getJson('https://flexfitness.gym.software/member/classes/data');
+        $page = $this->actingAs($member)->getJson('https://flexfitness.gyms.software/member/classes/data');
         $session = collect($page->json('browse.sessions'))->firstWhere('id', $schedule->id);
         $this->assertNull($session['late_cancel_from']);
         $this->assertNull($session['late_cancel_warning']);
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel")
+            ->postJson("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel")
             ->assertOk()
             ->assertJsonPath('message', __('member_portal.classes.cancelled_message'));
     }
@@ -297,7 +297,7 @@ class MemberPortalClassBookingTest extends TestCase
         $member = $this->createMember($gym);
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/classes')
+            ->get('https://flexfitness.gyms.software/member/classes')
             ->assertNotFound();
     }
 
@@ -308,10 +308,10 @@ class MemberPortalClassBookingTest extends TestCase
         $schedule = $this->createSchedule($gym);
 
         $response = $this->actingAs($member)
-            ->from('https://flexfitness.gym.software/member/classes')
-            ->post("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->from('https://flexfitness.gyms.software/member/classes')
+            ->post("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/classes');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/classes');
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('class_bookings', [
@@ -331,10 +331,10 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->from('https://flexfitness.gym.software/member/classes')
-            ->post("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->from('https://flexfitness.gyms.software/member/classes')
+            ->post("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/classes');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/classes');
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('class_bookings', [
@@ -354,10 +354,10 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->from('https://flexfitness.gym.software/member/classes')
-            ->post("https://flexfitness.gym.software/member/classes/{$schedule->id}/book");
+            ->from('https://flexfitness.gyms.software/member/classes')
+            ->post("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book");
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/classes');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/classes');
         $response->assertSessionHasErrors('booking');
 
         $this->assertDatabaseMissing('class_bookings', [
@@ -381,10 +381,10 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->from('https://flexfitness.gym.software/member/bookings')
-            ->post("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel");
+            ->from('https://flexfitness.gyms.software/member/bookings')
+            ->post("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel");
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/bookings');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/bookings');
         $response->assertSessionHas('success');
 
         $this->assertDatabaseHas('class_bookings', [
@@ -409,7 +409,7 @@ class MemberPortalClassBookingTest extends TestCase
         ]);
 
         $this->actingAs($member)
-            ->post("https://flexfitness.gym.software/member/bookings/{$booking->id}/cancel")
+            ->post("https://flexfitness.gyms.software/member/bookings/{$booking->id}/cancel")
             ->assertNotFound();
 
         $this->assertDatabaseHas('class_bookings', [
@@ -425,7 +425,7 @@ class MemberPortalClassBookingTest extends TestCase
             'member_number' => 'IP-00042',
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/card');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/card');
 
         $response->assertOk();
         $response->assertSee('id="member-card-root"', false);
@@ -457,7 +457,7 @@ class MemberPortalClassBookingTest extends TestCase
         $gym = $this->createGymWithPackage(['classes_enabled' => true]);
         $member = $this->createMember($gym);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/card');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/card');
 
         $response->assertOk();
 
@@ -499,7 +499,7 @@ class MemberPortalClassBookingTest extends TestCase
             'checked_in_at' => now()->subHour(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/card');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/card');
 
         $response->assertOk();
 

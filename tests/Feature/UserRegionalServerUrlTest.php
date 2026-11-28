@@ -17,11 +17,11 @@ class UserRegionalServerUrlTest extends TestCase
     #[Test]
     public function it_prefers_custom_domain_over_platform_subdomain_for_remote_gyms(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::query()->create([
             'name' => 'Europe Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('token-eu'),
             'api_token_encrypted' => encrypt('token-eu'),
@@ -46,11 +46,11 @@ class UserRegionalServerUrlTest extends TestCase
     #[Test]
     public function it_falls_back_to_platform_subdomain_when_custom_domain_is_not_set(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::query()->create([
             'name' => 'Europe Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('token-eu'),
             'api_token_encrypted' => encrypt('token-eu'),
@@ -69,7 +69,7 @@ class UserRegionalServerUrlTest extends TestCase
             'gym_id' => $gym->id,
         ]);
 
-        $this->assertSame('https://fit-hub.gym.software', $user->regionalServerUrl());
+        $this->assertSame('https://fit-hub.gyms.software', $user->regionalServerUrl());
     }
 }
 

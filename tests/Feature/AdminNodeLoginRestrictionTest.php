@@ -26,15 +26,15 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         config([
             'cluster.auth_strategy' => 'legacy_sso',
-            'cluster.admin_url' => 'https://gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
 
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -55,7 +55,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -82,7 +82,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
         $this->assertGuest();
 
         $response->assertSessionHasErrors([
-            'email' => 'This account cannot sign in on the admin node. Please sign in on your regional server: https://europe-1.gym.software.',
+            'email' => 'This account cannot sign in on the admin node. Please sign in on your regional server: https://europe-1.gyms.software.',
         ]);
     }
 
@@ -143,7 +143,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -187,7 +187,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -225,7 +225,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -251,7 +251,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
             'role' => 'gym_owner',
             'gym_uuid' => $gym->uuid,
             'gym_name' => 'Flex Fitness',
-            'host_url' => 'https://flexfitness.gym.software',
+            'host_url' => 'https://flexfitness.gyms.software',
             'is_active' => true,
             'two_factor_enabled' => false,
         ]);
@@ -275,7 +275,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $handoffResponse->assertOk();
         $handoffResponse->assertSee('Flex Fitness');
-        $handoffResponse->assertSee('https://flexfitness.gym.software');
+        $handoffResponse->assertSee('https://flexfitness.gyms.software');
     }
 
     #[Test]
@@ -284,11 +284,11 @@ class AdminNodeLoginRestrictionTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('cluster.auth_strategy', 'local');
         config()->set('cluster.admin_hosts_tenants', false);
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -336,8 +336,8 @@ class AdminNodeLoginRestrictionTest extends TestCase
         $handoffResponse = $this->get($this->adminUrl('/gym/host'));
 
         $handoffResponse->assertOk();
-        $handoffResponse->assertSee('https://flexfitness.gym.software');
-        $handoffResponse->assertDontSee('https://europe-1.gym.software');
+        $handoffResponse->assertSee('https://flexfitness.gyms.software');
+        $handoffResponse->assertDontSee('https://europe-1.gyms.software');
     }
 
     #[Test]
@@ -377,7 +377,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -400,7 +400,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Flex Fitness');
-        $response->assertSee('https://flexfitness.gym.software');
+        $response->assertSee('https://flexfitness.gyms.software');
     }
 
     #[Test]
@@ -411,7 +411,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -450,7 +450,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -468,7 +468,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
         ]);
 
         $response = $this->withSession([
-            'cluster_redirect_url' => 'https://www.europe-1.gym.software',
+            'cluster_redirect_url' => 'https://www.europe-1.gyms.software',
         ])->post($this->adminUrl('/auth/cluster/login'), [
             'email' => $user->email,
             'password' => 'password',
@@ -478,7 +478,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
         $this->assertStringContainsString(
-            'redirect_url=https%3A%2F%2Feurope-1.gym.software',
+            'redirect_url=https%3A%2F%2Feurope-1.gyms.software',
             $location
         );
         $this->assertAuthenticatedAs($user);
@@ -494,13 +494,13 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://mumbai-1.gym.software');
+        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://mumbai-1.gyms.software');
 
         $response->assertRedirect();
 
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
-        $this->assertStringStartsWith('https://mumbai-1.gym.software/auth/cluster/callback?token=', $location);
+        $this->assertStringStartsWith('https://mumbai-1.gyms.software/auth/cluster/callback?token=', $location);
 
         $this->assertGuest();
     }
@@ -514,7 +514,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://mumbai-1.gym.software');
+        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://mumbai-1.gyms.software');
 
         $response->assertRedirect();
         $this->assertAuthenticatedAs($user);
@@ -525,7 +525,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
     {
         ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -539,13 +539,13 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://www.europe-1.gym.software');
+        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://www.europe-1.gyms.software');
 
         $response->assertRedirect();
 
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
-        $this->assertStringStartsWith('https://europe-1.gym.software/auth/cluster/callback?token=', $location);
+        $this->assertStringStartsWith('https://europe-1.gyms.software/auth/cluster/callback?token=', $location);
     }
 
     #[Test]
@@ -567,12 +567,12 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
         $this->actingAs($user);
 
-        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://europe-1.gym.software');
+        $response = $this->get('/auth/cluster/issue-token?redirect_url=https://europe-1.gyms.software');
 
         $response->assertRedirect();
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
-        $this->assertStringStartsWith('https://europe-1.gym.software/auth/cluster/callback?token=', $location);
+        $this->assertStringStartsWith('https://europe-1.gyms.software/auth/cluster/callback?token=', $location);
         $this->assertGuest();
     }
 
@@ -580,28 +580,28 @@ class AdminNodeLoginRestrictionTest extends TestCase
     public function client_node_cluster_redirect_to_admin_normalizes_www_redirect_url(): void
     {
         config()->set('cluster.node_role', 'client');
-        config()->set('cluster.admin_url', 'https://gym.software');
-        config()->set('app.url', 'https://www.europe-1.gym.software');
+        config()->set('cluster.admin_url', 'https://gyms.software');
+        config()->set('app.url', 'https://www.europe-1.gyms.software');
 
         ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
             'status' => 'active',
         ]);
 
-        $firstHop = $this->get('https://www.europe-1.gym.software/auth/cluster/redirect');
+        $firstHop = $this->get('https://www.europe-1.gyms.software/auth/cluster/redirect');
         $firstHop->assertStatus(301);
-        $firstHop->assertRedirect('https://europe-1.gym.software/auth/cluster/redirect');
+        $firstHop->assertRedirect('https://europe-1.gyms.software/auth/cluster/redirect');
 
-        $secondHop = $this->get('https://europe-1.gym.software/auth/cluster/redirect');
+        $secondHop = $this->get('https://europe-1.gyms.software/auth/cluster/redirect');
         $secondHop->assertRedirect();
         $location = $secondHop->headers->get('Location');
         $this->assertNotNull($location);
         $this->assertSame(
-            'https://gym.software/auth/cluster/login?redirect_url=https%3A%2F%2Feurope-1.gym.software',
+            'https://gyms.software/auth/cluster/login?redirect_url=https%3A%2F%2Feurope-1.gyms.software',
             $location
         );
     }
@@ -617,7 +617,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
         $userUuid = (string) Str::uuid();
         $localUser = User::factory()->gymOwner()->create([
             'uuid' => $userUuid,
-            'email' => 'ironparadise@gym.software',
+            'email' => 'ironparadise@gyms.software',
             'gym_id' => $otherGym->id,
             'approved_at' => now(),
             'is_active' => true,
@@ -631,7 +631,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
             'name' => 'Iron Paradise',
             'first_name' => 'Iron',
             'last_name' => 'Paradise',
-            'email' => 'ironparadise@gym.software',
+            'email' => 'ironparadise@gyms.software',
             'role' => 'gym_owner',
             'gym_uuid' => $targetGym->uuid,
             'is_active' => true,
@@ -660,7 +660,7 @@ class AdminNodeLoginRestrictionTest extends TestCase
 
     private function adminUrl(string $path): string
     {
-        return 'https://gym.software' . $path;
+        return 'https://gyms.software' . $path;
     }
 
 }

@@ -349,14 +349,14 @@ class AdminGymTenantMigrationFromAdminNodeTest extends TestCase
         // only falls back to config, so setting config alone left the gym
         // hostname on the .env domain, the guard silently unreachable, and this
         // test asserting a rejection it never triggered.
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
 
         $sourceNode = ServerNode::query()->create([
             'name' => 'Flex Dedicated',
-            'url' => 'https://flexfitness.gym.software',
+            'url' => 'https://flexfitness.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => Hash::make('source-token'),
             'api_token_encrypted' => encrypt('source-token'),
@@ -367,7 +367,7 @@ class AdminGymTenantMigrationFromAdminNodeTest extends TestCase
 
         $targetNode = ServerNode::query()->create([
             'name' => 'Europe Shared',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => Hash::make('target-token'),
             'api_token_encrypted' => encrypt('target-token'),
@@ -393,7 +393,7 @@ class AdminGymTenantMigrationFromAdminNodeTest extends TestCase
         $response->assertSessionHas(
             'error',
             'This gym cannot be migrated while the source node uses the same public hostname '
-            . '(flexfitness.gym.software). Rehome or decommission the source node first, then retry.'
+            . '(flexfitness.gyms.software). Rehome or decommission the source node first, then retry.'
         );
 
         $this->assertDatabaseHas('gyms', [

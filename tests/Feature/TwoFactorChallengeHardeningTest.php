@@ -21,17 +21,17 @@ class TwoFactorChallengeHardeningTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -58,7 +58,7 @@ class TwoFactorChallengeHardeningTest extends TestCase
 
     private function enterPassword(User $user): void
     {
-        $this->post('https://gym.software/admin/login', [
+        $this->post('https://gyms.software/admin/login', [
             'email' => $user->email,
             'password' => 'password',
         ])->assertRedirect('/two-factor-challenge');
@@ -72,7 +72,7 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $user = $this->adminWithTwoFactor();
         $this->enterPassword($user);
 
-        $response = $this->post('https://gym.software/two-factor-challenge', [
+        $response = $this->post('https://gyms.software/two-factor-challenge', [
             'code' => 'recovery1',
         ]);
 
@@ -89,7 +89,7 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $user = $this->adminWithTwoFactor();
         $this->enterPassword($user);
 
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '123456'])
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '123456'])
             ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($user, 'admin');
     }
@@ -103,14 +103,14 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $user->update(['two_factor_recovery_codes' => encrypt(json_encode([$recoveryCode]))]);
         $this->enterPassword($user);
 
-        $html = $this->get('https://gym.software/two-factor-challenge')->assertOk()->getContent();
+        $html = $this->get('https://gyms.software/two-factor-challenge')->assertOk()->getContent();
 
         // The 6-digit box cannot hold a recovery code, so there has to be a second one.
         $this->assertSame(1, preg_match('/<input[^>]*name="recovery_code"[^>]*>/', $html, $match));
         $this->assertStringNotContainsString('maxlength', $match[0]);
         $this->assertStringNotContainsString('pattern', $match[0]);
 
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '', 'recovery_code' => $recoveryCode])
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '', 'recovery_code' => $recoveryCode])
             ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($user, 'admin');
     }
@@ -123,7 +123,7 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $user = $this->adminWithTwoFactor();
         $this->enterPassword($user);
 
-        $this->get('https://gym.software/two-factor-challenge')
+        $this->get('https://gyms.software/two-factor-challenge')
             ->assertOk()
             ->assertDontSee('name="recovery_code"', false)
             ->assertDontSee(__('auth.two_factor.recovery_hint'));
@@ -136,20 +136,20 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $this->enterPassword($user);
 
         for ($i = 0; $i < 4; $i++) {
-            $this->post('https://gym.software/two-factor-challenge', ['code' => '000000'])
+            $this->post('https://gyms.software/two-factor-challenge', ['code' => '000000'])
                 ->assertRedirect('/two-factor-challenge');
         }
 
         $this->assertTrue(session()->has('2fa:user_id'));
 
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '000000'])
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '000000'])
             ->assertRedirect(route('admin.login'))
             ->assertSessionHasErrors('email');
 
         $this->assertFalse(session()->has('2fa:user_id'));
 
         // With the pending login gone, even a right code cannot finish sign-in.
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '123456']);
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '123456']);
         $this->assertGuest('admin');
     }
 
@@ -160,12 +160,12 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $this->enterPassword($user);
 
         for ($i = 0; $i < 5; $i++) {
-            $this->post('https://gym.software/two-factor-challenge', ['code' => '000000']);
+            $this->post('https://gyms.software/two-factor-challenge', ['code' => '000000']);
         }
 
         $this->enterPassword($user);
 
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '123456'])
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '123456'])
             ->assertRedirect(route('admin.login'));
         $this->assertGuest('admin');
     }
@@ -177,10 +177,10 @@ class TwoFactorChallengeHardeningTest extends TestCase
         $this->enterPassword($user);
 
         for ($i = 0; $i < 4; $i++) {
-            $this->post('https://gym.software/two-factor-challenge', ['code' => '000000']);
+            $this->post('https://gyms.software/two-factor-challenge', ['code' => '000000']);
         }
 
-        $this->post('https://gym.software/two-factor-challenge', ['code' => '123456'])
+        $this->post('https://gyms.software/two-factor-challenge', ['code' => '123456'])
             ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($user, 'admin');
     }

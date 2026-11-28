@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Toegangscontrole in de cloud voor sportscholen | gym.software',
+    'title' => 'Toegangscontrole in de cloud voor sportscholen | gyms.software',
     'description' => 'Beveilig de toegang tot je sportschool met PIN, QR, vingerafdruk en RFID. Beheer toegangsregels, bekijk toegangsfoto’s en zie wie er binnen is vanuit één clouddashboard.',
     'featuresLabel' => 'Functies voor toegangscontrole',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flexibel voor elke opzet',
             'title' => 'Toegangscontrole voor elk bedrijf.',
-            'body' => 'Of je nu één sportschool of meerdere vestigingen beheert of toegang 24/7 nodig hebt, gym.software biedt de oplossing.',
+            'body' => 'Of je nu één sportschool of meerdere vestigingen beheert of toegang 24/7 nodig hebt, gyms.software biedt de oplossing.',
             'bullets' => [
                 0 => 'Bedrijven met één vestiging',
                 1 => 'Verbonden sportscholen met meerdere vestigingen',

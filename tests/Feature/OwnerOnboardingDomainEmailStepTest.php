@@ -103,18 +103,18 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.mailbox_quota_mb', 1024);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([[
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([[
                 'type' => 'danger',
-                'msg' => ['object_exists', 'domain', 'gym.software'],
+                'msg' => ['object_exists', 'domain', 'gyms.software'],
             ]], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
         ]);
 
         $gym = Gym::factory()->create([
@@ -148,19 +148,19 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
 
         $this->assertSame('iron-works', (string) $gym->subdomain);
         $this->assertTrue((bool) data_get($gym->settings, 'owner_onboarding_wizard.domain_email.completed'));
-        $this->assertSame('iron-works.gym.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
-        $this->assertSame('ironworksgym@gym.software', data_get($gym->settings, 'mail.managed_sender.address'));
+        $this->assertSame('iron-works.gyms.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
+        $this->assertSame('ironworksgym@gyms.software', data_get($gym->settings, 'mail.managed_sender.address'));
     }
 
     public function test_subdomain_step_completes_with_a_warning_when_managed_email_provisioning_fails(): void
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/*' => Http::response([[
+            'https://ms01.gyms.software/api/v1/*' => Http::response([[
                 'type' => 'danger',
                 'msg' => 'mailcow is unavailable',
             ]], 500),
@@ -237,8 +237,8 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('3/4');
-        $response->assertDontSee('already.gym.software');
-        $response->assertDontSee('alreadygym@gym.software');
+        $response->assertDontSee('already.gyms.software');
+        $response->assertDontSee('alreadygym@gyms.software');
         $response->assertDontSee('hello@theirgym.com');
 
         $gym->refresh();
@@ -276,8 +276,8 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
         $gym->refresh();
 
         $this->assertTrue((bool) data_get($gym->settings, 'owner_onboarding_wizard.domain_email.completed'));
-        $this->assertSame('already.gym.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
-        $this->assertSame('alreadygym@gym.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.sender_email'));
+        $this->assertSame('already.gyms.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
+        $this->assertSame('alreadygym@gyms.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.sender_email'));
         $this->assertSame('hello@theirgym.com', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.catch_all_mailbox'));
     }
 
@@ -285,18 +285,18 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.mailbox_quota_mb', 1024);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([[
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([[
                 'type' => 'danger',
-                'msg' => ['object_exists', 'domain', 'gym.software'],
+                'msg' => ['object_exists', 'domain', 'gyms.software'],
             ]], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
         ]);
 
         $gym = Gym::factory()->create([
@@ -341,17 +341,17 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
 
         $this->assertSame('sh', (string) $gym->subdomain);
         $this->assertTrue((bool) data_get($gym->settings, 'owner_onboarding_wizard.domain_email.completed'));
-        $this->assertSame('sh.gym.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
-        $this->assertSame('shgym@gym.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.sender_email'));
+        $this->assertSame('sh.gyms.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.hostname'));
+        $this->assertSame('shgym@gyms.software', data_get($gym->settings, 'owner_onboarding_wizard.domain_email.sender_email'));
         $this->assertSame('provisioned', data_get($gym->settings, 'mail.managed_sender.status'));
         $this->assertSame('shgym', data_get($gym->settings, 'mail.managed_sender.local_part'));
-        $this->assertSame('shgym@gym.software', data_get($gym->settings, 'mail.managed_sender.address'));
+        $this->assertSame('shgym@gyms.software', data_get($gym->settings, 'mail.managed_sender.address'));
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/mailbox'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/mailbox'
                 && $request['local_part'] === 'shgym'
-                && $request['domain'] === 'gym.software';
+                && $request['domain'] === 'gyms.software';
         });
     }
 
@@ -359,19 +359,19 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.mailbox_quota_mb', 1024);
         config()->set('services.mailcow.provisioning.local_parts', ['reply']);
         config()->set('services.mailcow.provisioning.aliases', []);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/get/dkim/theirgym.com' => Http::response([
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/get/dkim/theirgym.com' => Http::response([
                 'dkim_txt' => 'v=DKIM1; k=rsa; p=abc123',
             ], 200),
         ]);
@@ -421,14 +421,14 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/mailbox'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/mailbox'
                 && $request['local_part'] === 'hello'
                 && $request['domain'] === 'theirgym.com';
         });
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/alias'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/alias'
                 && $request['address'] === '@theirgym.com'
                 && $request['goto'] === 'hello@theirgym.com';
         });
@@ -509,7 +509,7 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
      */
     public function test_subdomain_step_refuses_names_that_belong_to_platform_servers(): void
     {
-        \App\Models\Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        \App\Models\Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
         config()->set('cluster.node_role', 'admin');
         config()->set('cluster.admin_hosts_tenants', true);
         config()->set('services.mailcow.provisioning.enabled', false);
@@ -517,7 +517,7 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
         ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'UK London 1',
-            'url' => 'https://uk-london-1.gym.software',
+            'url' => 'https://uk-london-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('token'),
             'api_token_encrypted' => encrypt('token'),
@@ -578,7 +578,7 @@ class OwnerOnboardingDomainEmailStepTest extends TestCase
                     'managed_sender' => [
                         'status' => 'provisioned',
                         'local_part' => 'alreadygym',
-                        'address' => 'alreadygym@gym.software',
+                        'address' => 'alreadygym@gyms.software',
                     ],
                 ],
                 'mailcow' => [

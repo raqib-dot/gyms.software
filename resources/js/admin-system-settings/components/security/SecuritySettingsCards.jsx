@@ -173,7 +173,7 @@ export function AdminAuditCard({ form, setField, errors, routes }) {
                 label="Email Security Alerts"
                 type="email"
                 value={form.alerts_email}
-                placeholder="security@gym.software"
+                placeholder="security@gyms.software"
                 errors={errors}
                 name="alerts_email"
                 onChange={(next) => setField('alerts_email', next)}
@@ -183,7 +183,7 @@ export function AdminAuditCard({ form, setField, errors, routes }) {
                 label="Security Event Webhook URL"
                 type="url"
                 value={form.alerts_webhook_url}
-                placeholder="https://hooks.gym.software/security"
+                placeholder="https://hooks.gyms.software/security"
                 errors={errors}
                 name="alerts_webhook_url"
                 hint="Alerts are POSTed as JSON, signed with the webhook secret (X-GymSoftware-Signature)."

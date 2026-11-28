@@ -24,8 +24,8 @@ class PublicContactEnquiryConfirmationTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -33,7 +33,7 @@ class PublicContactEnquiryConfirmationTest extends TestCase
     public function test_visitor_sees_the_confirmation_after_sending_an_enquiry(): void
     {
         $gym = $this->createPublishedWebsiteGym();
-        $host = 'https://' . $gym->subdomain . '.gym.software';
+        $host = 'https://' . $gym->subdomain . '.gyms.software';
 
         $response = $this->post($host . '/en/contact/enquiry', [
             'full_name' => 'Jordan Prospect',
@@ -56,7 +56,7 @@ class PublicContactEnquiryConfirmationTest extends TestCase
     public function test_unprefixed_enquiry_post_also_lands_on_a_locale_prefixed_contact_page(): void
     {
         $gym = $this->createPublishedWebsiteGym();
-        $host = 'https://' . $gym->subdomain . '.gym.software';
+        $host = 'https://' . $gym->subdomain . '.gyms.software';
 
         $response = $this->post($host . '/contact/enquiry', [
             'full_name' => 'Jordan Prospect',
@@ -82,7 +82,7 @@ class PublicContactEnquiryConfirmationTest extends TestCase
     public function test_saved_contact_page_shows_the_confirmation_and_the_errors(): void
     {
         $gym = $this->createPublishedWebsiteGym($this->savedContactPage());
-        $host = 'https://' . $gym->subdomain . '.gym.software';
+        $host = 'https://' . $gym->subdomain . '.gyms.software';
 
         $this->get($host . '/en/contact')
             ->assertOk()
@@ -122,7 +122,7 @@ class PublicContactEnquiryConfirmationTest extends TestCase
     public function test_fixing_a_refused_enquiry_and_sending_again_at_once_goes_through(): void
     {
         $gym = $this->createPublishedWebsiteGym();
-        $host = 'https://' . $gym->subdomain . '.gym.software';
+        $host = 'https://' . $gym->subdomain . '.gyms.software';
         $enquiry = [
             'full_name' => 'Jordan Prospect',
             'email' => 'jordan.resend@example.test',
@@ -149,7 +149,7 @@ class PublicContactEnquiryConfirmationTest extends TestCase
     public function test_saved_contact_form_posts_in_the_language_the_visitor_is_reading(): void
     {
         $gym = $this->createPublishedWebsiteGym($this->savedContactPage());
-        $host = 'https://' . $gym->subdomain . '.gym.software';
+        $host = 'https://' . $gym->subdomain . '.gyms.software';
 
         $this->get($host . '/fr/contact')
             ->assertOk()

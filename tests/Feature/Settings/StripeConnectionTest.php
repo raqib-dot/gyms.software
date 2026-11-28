@@ -30,7 +30,7 @@ class StripeConnectionTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://uk-london.gym.software',
+            'url' => 'https://uk-london.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'api_token_encrypted' => encrypt('test-token'),
@@ -44,7 +44,7 @@ class StripeConnectionTest extends TestCase
             'cluster.node_role' => 'admin',
             'cluster.node_id' => (string) $this->adminNode->uuid,
             'cluster.admin_node_uuid' => (string) $this->adminNode->uuid,
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.url' => (string) $this->adminNode->url,
         ]);
         URL::forceRootUrl((string) $this->adminNode->url);
@@ -171,7 +171,7 @@ class StripeConnectionTest extends TestCase
 
         $callbackResponse->assertRedirect();
         $location = (string) $callbackResponse->headers->get('Location', '');
-        $this->assertStringStartsWith('https://flex-fitness-gym.gym.software/settings/integrations?', $location);
+        $this->assertStringStartsWith('https://flex-fitness-gym.gyms.software/settings/integrations?', $location);
         $this->assertStringContainsString('stripe_connect_result=success', $location);
         $this->assertStringContainsString('stripe_connect_message=Stripe%20connected%20successfully.', $location);
     }
@@ -264,7 +264,7 @@ class StripeConnectionTest extends TestCase
         $assignedNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe Node 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'api_token_encrypted' => encrypt('test-token'),
@@ -279,7 +279,7 @@ class StripeConnectionTest extends TestCase
             'subdomain' => 'flex-fitness-gym',
         ]);
 
-        $response = $this->actingAs($owner)->post('https://flex-fitness-gym.gym.software/settings/integrations/stripe/connect', [
+        $response = $this->actingAs($owner)->post('https://flex-fitness-gym.gyms.software/settings/integrations/stripe/connect', [
             'environment' => 'sandbox',
         ]);
 

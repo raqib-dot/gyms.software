@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Ví dụ gói hội viên',
         'title' => 'Gói dành cho mọi loại hội viên.',
-        'body' => 'Từ gói không giới hạn đến hợp đồng có thời hạn và gói lớp, gym.software cho bạn sự linh hoạt để tạo gói phù hợp với hội viên.',
+        'body' => 'Từ gói không giới hạn đến hợp đồng có thời hạn và gói lớp, gyms.software cho bạn sự linh hoạt để tạo gói phù hợp với hội viên.',
         'note' => 'Gói hội viên minh họa. Bạn tự đặt giá.',
     ],
     'benefits' => [
         'eyebrow' => 'Dành cho cơ sở kinh doanh thể hình',
-        'title' => 'Vì sao chọn gym.software?',
+        'title' => 'Vì sao chọn gyms.software?',
         'body' => 'Công cụ hội viên mạnh mẽ giúp phát triển, tiết kiệm thời gian và giữ hội viên lâu hơn.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Dùng thử gym.software',
+        'eyebrow' => 'Dùng thử gyms.software',
         'title' => 'Bắt đầu quản lý gói hội viên',
         'highlight' => 'trong 14 ngày.',
         'body' => 'Khám phá toàn bộ nền tảng trong 14 ngày. Truy cập đầy đủ tính năng, không phí thiết lập, hủy bất cứ lúc nào.',

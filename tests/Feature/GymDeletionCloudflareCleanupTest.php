@@ -20,7 +20,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
         $cloudflare->shouldReceive('isEnabled')->once()->andReturn(true);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('deleteCustomHostname')
             ->once()
             ->with('cf-platform-123')
@@ -48,7 +48,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
         $cloudflare->shouldReceive('isEnabled')->once()->andReturn(true);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('deleteCustomHostnameBySubdomain')
             ->once()
             ->with('sh')
@@ -84,7 +84,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
         $cloudflare->shouldReceive('isEnabled')->andReturn(true);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('deleteCustomHostname')
             ->once()
             ->with('cf-platform-123')
@@ -121,7 +121,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
         $cloudflare->shouldReceive('isEnabled')->andReturn(true);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('deleteCustomHostnameBySubdomain')->with('ironworks')->andReturn(['success' => true]);
         $cloudflare->shouldReceive('deleteDnsRecordsBySubdomain')->with('ironworks')->andReturn(['success' => true]);
         $cloudflare->shouldReceive('deleteCustomHostnameByHostname')
@@ -160,9 +160,9 @@ class GymDeletionCloudflareCleanupTest extends TestCase
             $method = strtoupper($request->method());
 
             if (str_starts_with($url, 'https://api.cloudflare.com/client/v4/zones/db-zone/dns_records?') && $method === 'GET'
-                && str_contains(urldecode($url), 'name=bio-ironworks.gym.software')) {
+                && str_contains(urldecode($url), 'name=bio-ironworks.gyms.software')) {
                 return Http::response(['success' => true, 'result' => [
-                    ['id' => 'dns-bio-1', 'type' => 'CNAME', 'name' => 'bio-ironworks.gym.software'],
+                    ['id' => 'dns-bio-1', 'type' => 'CNAME', 'name' => 'bio-ironworks.gyms.software'],
                 ]], 200);
             }
 
@@ -223,7 +223,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 
     private function gymWithBiometricTunnel(): Gym
@@ -238,7 +238,7 @@ class GymDeletionCloudflareCleanupTest extends TestCase
                         'zone_id' => 'db-zone',
                         'tunnel_id' => 'tunnel-abc',
                         'tunnel_name' => 'gym-1-biometric-ironworks',
-                        'hostname' => 'bio-ironworks.gym.software',
+                        'hostname' => 'bio-ironworks.gyms.software',
                     ],
                 ],
             ],

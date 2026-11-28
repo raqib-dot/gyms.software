@@ -29,8 +29,8 @@ class PublicContactEnquiryTicketingTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -42,7 +42,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
             'phone' => '+447700900101',
         ]);
 
-        $response = $this->get('https://' . $gym->subdomain . '.gym.software/contact');
+        $response = $this->get('https://' . $gym->subdomain . '.gyms.software/contact');
 
         $response->assertOk();
         $response->assertSee('Send us a message');
@@ -59,7 +59,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
     {
         [$gym] = $this->createPublishedWebsiteGymScenario();
 
-        $response = $this->post('https://' . $gym->subdomain . '.gym.software/en/contact/enquiry', [
+        $response = $this->post('https://' . $gym->subdomain . '.gyms.software/en/contact/enquiry', [
             'full_name' => 'Jordan Prospect',
             'email' => 'jordan.prospect@example.test',
             'phone' => '+447700900202',
@@ -68,7 +68,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
             'transactional_consent' => true,
         ]);
 
-        $response->assertRedirect('https://' . $gym->subdomain . '.gym.software/en/contact');
+        $response->assertRedirect('https://' . $gym->subdomain . '.gyms.software/en/contact');
         $response->assertSessionHas('success');
 
         $ticket = SupportTicket::query()->where('gym_id', $gym->id)->firstOrFail();
@@ -124,7 +124,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
         ]);
 
         $response = $this->actingAs($owner)->post(
-            'https://' . $gym->subdomain . '.gym.software/gym/support/members/' . $ticket->id . '/reply',
+            'https://' . $gym->subdomain . '.gyms.software/gym/support/members/' . $ticket->id . '/reply',
             [
                 'message' => 'Absolutely. Our Starter Strength plan is ideal and includes onboarding sessions.',
             ]
@@ -158,7 +158,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
         $ticket = $this->createPublicEnquiryTicket($gym);
 
         $this->actingAs($owner)->post(
-            'https://' . $gym->subdomain . '.gym.software/gym/support/members/' . $ticket->id . '/reply',
+            'https://' . $gym->subdomain . '.gyms.software/gym/support/members/' . $ticket->id . '/reply',
             [
                 'message' => 'Timetable attached.',
                 'attachments' => [UploadedFile::fake()->create('timetable.pdf', 20, 'application/pdf')],
@@ -200,19 +200,19 @@ class PublicContactEnquiryTicketingTest extends TestCase
                 [
                     'disk' => 'public',
                     'path' => $folder . 'first.pdf',
-                    'url' => 'https://gym.software/storage/' . $folder . 'first.pdf',
+                    'url' => 'https://gyms.software/storage/' . $folder . 'first.pdf',
                     'original_name' => 'Brochure one.pdf',
                 ],
                 [
                     'disk' => 'public',
                     'path' => $folder . 'second.pdf',
-                    'url' => 'https://gym.software/storage/' . $folder . 'second.pdf',
+                    'url' => 'https://gyms.software/storage/' . $folder . 'second.pdf',
                     'original_name' => 'Brochure two.pdf',
                 ],
                 [
                     'disk' => 'public',
                     'path' => $folder . 'deleted.pdf',
-                    'url' => 'https://gym.software/storage/' . $folder . 'deleted.pdf',
+                    'url' => 'https://gyms.software/storage/' . $folder . 'deleted.pdf',
                     'original_name' => 'Deleted.pdf',
                 ],
             ],
@@ -225,7 +225,7 @@ class PublicContactEnquiryTicketingTest extends TestCase
         $this->assertFalse($mail->hasAttachmentFromStorageDisk('public', $folder . 'deleted.pdf', 'Deleted.pdf'));
 
         $mail->assertSeeInHtml('too big to attach');
-        $mail->assertSeeInHtml('href="https://gym.software/storage/' . $folder . 'second.pdf"', false);
+        $mail->assertSeeInHtml('href="https://gyms.software/storage/' . $folder . 'second.pdf"', false);
         $mail->assertSeeInHtml('Brochure two.pdf');
         $mail->assertDontSeeInHtml('Deleted.pdf');
     }

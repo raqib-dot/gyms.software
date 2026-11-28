@@ -1,6 +1,6 @@
 # VIP gym invitation email
 
-The admin's Gym Invitation starter uses a centred midnight header, white Gym.Software logo, gold VIP invitation label and a large serif headline. An ivory letter body contains the personal greeting and a gold-outlined invitation card with the gym name, sign-up email, expiry and a gold acceptance button. The light footer uses the black platform logo. Copy does not promise VIP perks, scarcity or additional services.
+The admin's Gym Invitation starter uses a centred midnight header, white Gyms.Software logo, gold VIP invitation label and a large serif headline. An ivory letter body contains the personal greeting and a gold-outlined invitation card with the gym name, sign-up email, expiry and a gold acceptance button. The light footer uses the black platform logo. Copy does not promise VIP perks, scarcity or additional services.
 
 The dedicated raw HTML resource is loaded through `ReachEmailTemplateLibrary` and remains editable in Reach. Both logo tokens are filled by the invitation sender and Reach preview/test sends. The existing subject, signed signup link, expiry, sender and unsubscribe delivery are preserved. Only platform templates named Gym Invitation with no editor state and HTML exactly matching one of the five previous shipped starters are automatically refreshed. Customised HTML, subjects and saved editor designs are preserved.
 

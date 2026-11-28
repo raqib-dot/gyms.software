@@ -48,7 +48,7 @@ const phoneClasses = [
 
 const testimonials = [
     {
-        quote: 'gym.software has completely transformed how we run our gym. It’s intuitive, powerful and our members love it.',
+        quote: 'gyms.software has completely transformed how we run our gym. It’s intuitive, powerful and our members love it.',
         name: 'James Carter', role: 'Owner, FitWorks Gym',
     },
     {
@@ -79,7 +79,7 @@ function Hero({ payload }) {
         <div className="sp-hero-copy">
             <Eyebrow>{t("Solutions for every fitness business")}</Eyebrow>
             <h1 id="sp-hero-title">{t("Software solutions for")}<br /><span>{t("every fitness business.")}</span></h1>
-            <p className="sp-lede">{t("Whether you run a gym, studio, PT business or multi-location brand, gym.software gives you the tools to grow, manage and delight your members — all in one powerful platform.")}</p>
+            <p className="sp-lede">{t("Whether you run a gym, studio, PT business or multi-location brand, gyms.software gives you the tools to grow, manage and delight your members — all in one powerful platform.")}</p>
             <div className="sp-actions">
                 <a className="sp-btn sp-btn-primary" href="#solutions">{t("Explore all solutions ")}<ArrowRight size={16} /></a>
                 <a className="sp-btn sp-btn-secondary" href={payload.contactUrl}>{t("Book a demo")}</a>
@@ -138,7 +138,7 @@ function SolutionsGrid({ solutions }) {
 function FeatureStrip() {
     return <section className="sp-section sp-container" aria-labelledby="sp-features-title">
         <header className="sp-section-head">
-            <Eyebrow>{t("Why gym.software")}</Eyebrow>
+            <Eyebrow>{t("Why gyms.software")}</Eyebrow>
             <h2 id="sp-features-title">{t("More than booking ")}<span>{t("software.")}</span></h2>
             <p>{t("Powerful features to help you run, grow and streamline your business, whatever your fitness focus.")}</p>
         </header>
@@ -172,7 +172,7 @@ function DemoSection({ payload }) {
             <div className="sp-demo-copy">
                 <Eyebrow>{t("See it in action")}</Eyebrow>
                 <h2 id="sp-demo-title">{t("A platform that fits ")}<span>{t("your world.")}</span></h2>
-                <p>{t("Take a live walkthrough of gym.software and see how it can work for your business.")}</p>
+                <p>{t("Take a live walkthrough of gyms.software and see how it can work for your business.")}</p>
                 <ul className="sp-demo-list">
                     {demoChecklist.map(item => <li key={item}><span className="sp-check"><Check size={12} strokeWidth={3.2} /></span>{t(item)}</li>)}
                 </ul>
@@ -200,7 +200,7 @@ function Testimonials() {
         <div className="sp-testimonial-copy">
             <Eyebrow>{t("Trusted by fitness businesses")}</Eyebrow>
             <h2 id="sp-testimonials-title">{t("Real businesses. ")}<span>{t("Real results.")}</span></h2>
-            <p>{t("Join thousands of gym owners, studio operators and fitness professionals using gym.software to build stronger businesses.")}</p>
+            <p>{t("Join thousands of gym owners, studio operators and fitness professionals using gyms.software to build stronger businesses.")}</p>
         </div>
         <figure className="sp-quote">
             <Quote className="sp-quote-mark" size={26} aria-hidden="true" />
@@ -225,7 +225,7 @@ function FinalCta() {
     return <section className="sp-section sp-container" aria-labelledby="sp-final-title">
         <div className="sp-final">
             <h2 id="sp-final-title">{t("Ready to find your perfect solution?")}</h2>
-            <p>{t("Join thousands of fitness businesses already growing with gym.software.")}</p>
+            <p>{t("Join thousands of fitness businesses already growing with gyms.software.")}</p>
             <a className="sp-btn sp-btn-primary" href="#solutions">{t("Explore all solutions ")}<ArrowRight size={16} /></a>
         </div>
     </section>;

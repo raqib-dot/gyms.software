@@ -4,7 +4,7 @@ $text = [
     'Contact us',
     'We’re here',
     'to help.',
-    'Have a question, need support, or want to discuss how gym.software fits your gym? Our team is ready to help.',
+    'Have a question, need support, or want to discuss how gyms.software fits your gym? Our team is ready to help.',
     'Real people',
     'One business day',
     'Straight answers',
@@ -18,7 +18,7 @@ $text = [
     'Already a customer? Get help with your account, setup or something that is not working.',
     'Sign in to support',
     'Partnerships',
-    'Interested in integrations or reselling gym.software?',
+    'Interested in integrations or reselling gyms.software?',
     'Partner with us',
     'Our location',
     'Based in the UK. Supporting gyms',
@@ -26,7 +26,7 @@ $text = [
     'We are a UK-based team working with gyms around the world. Whether you are nearby or across the globe, we are here to help.',
     'Prefer to look first?',
     'See how the platform works',
-    'Walkthroughs, pricing and honest ways to size up gym.software before you talk to us.',
+    'Walkthroughs, pricing and honest ways to size up gyms.software before you talk to us.',
     'Explore the platform',
     'Sales enquiries',
     'Talk to our team about your requirements',
@@ -96,7 +96,7 @@ $text = [
     'security check',
     'submission token',
     'Contact Sales & Support | Gym Software',
-    'Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.',
+    'Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.',
     'Contact Gym Software',
     'Contact Gym Software about pricing, product support, partnerships and general enquiries.',
     'contact gym software support',
@@ -112,5 +112,5 @@ $text = [
 
 return ['text' => array_replace(array_combine($text, $text), [
     'Contact Sales & Support | Gym Software' => 'Contact Gym Software | Sales & Support for Gym Owners',
-    'Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.' => 'Talk to Gym Software about memberships, billing, access control and class bookings. Get pricing advice and support for your gym or fitness studio.',
+    'Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.' => 'Talk to Gym Software about memberships, billing, access control and class bookings. Get pricing advice and support for your gym or fitness studio.',
 ])];

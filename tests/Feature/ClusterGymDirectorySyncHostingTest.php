@@ -239,7 +239,7 @@ class ClusterGymDirectorySyncHostingTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($token),
             'api_token_encrypted' => encrypt($token),

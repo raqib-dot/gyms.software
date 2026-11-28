@@ -1618,7 +1618,7 @@ class AuthenticatedSessionController extends Controller
         }
 
         $subdomain = strtolower(trim((string) ($gym->subdomain ?? ''), '.'));
-        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.'));
+        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.'));
         if ($subdomain !== '' && $baseDomain !== '') {
             return 'https://'.$subdomain.'.'.$baseDomain;
         }
@@ -1983,7 +1983,7 @@ class AuthenticatedSessionController extends Controller
             return false;
         }
 
-        $baseDomain = config('cluster.cloudflare.base_domain', 'gym.software');
+        $baseDomain = config('cluster.cloudflare.base_domain', 'gyms.software');
 
         if (str_ends_with($host, '.'.$baseDomain)) {
             return true;

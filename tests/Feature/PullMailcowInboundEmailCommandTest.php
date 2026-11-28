@@ -65,12 +65,12 @@ class PullMailcowInboundEmailCommandTest extends TestCase
         config()->set('cluster.node_role', 'admin');
 
         Setting::set('mail.inbound_provider', 'mailcow');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
-        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
+        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gyms.software');
         Setting::set('mail.mailcow.inbound.platform_provisioning', [
             'status' => 'provisioned',
-            'domain' => 'reply.gym.software',
-            'reply_mailbox' => 'reply@reply.gym.software',
+            'domain' => 'reply.gyms.software',
+            'reply_mailbox' => 'reply@reply.gyms.software',
         ], 'json');
     }
 
@@ -79,7 +79,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
         return implode("\r\n", [
             "Message-ID: <{$messageId}@example.com>",
             'From: Member <member@example.com>',
-            'To: Reply <reply@reply.gym.software>',
+            'To: Reply <reply@reply.gyms.software>',
             "Subject: Pulled inbound test {$messageId}",
             '',
             'Hello from the mailbox.',
@@ -103,7 +103,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
             ->expectsOutputToContain('Pulled 2 inbound message(s).')
             ->assertSuccessful();
 
-        $this->assertSame(['reply@reply.gym.software'], $client->logins);
+        $this->assertSame(['reply@reply.gyms.software'], $client->logins);
         $this->assertSame([1, 2], $client->deleted);
         $this->assertTrue($client->quitCalled);
 
@@ -111,7 +111,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
         $this->assertDatabaseHas('reach_conversation_ingress_events', [
             'scope' => 'platform',
             'route_status' => 'active',
-            'recipient_email' => 'reply@reply.gym.software',
+            'recipient_email' => 'reply@reply.gyms.software',
         ]);
 
         Bus::assertDispatchedTimes(ProcessReachInboundEmailJob::class, 2);
@@ -123,7 +123,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
         Bus::fake();
         config()->set('cluster.node_role', 'admin');
         Setting::set('mail.inbound_provider', 'mailcow');
-        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gym.software');
+        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gyms.software');
 
         $client = new FakePop3Client;
         $client->messages = [1 => $this->rawMime('never-pulled')];
@@ -173,7 +173,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
             1 => implode("\r\n", [
                 "Message-ID: <{$longMessageId}>",
                 'From: Someone <someone@example.com>',
-                "To: {$longAddress}, Reply <reply@reply.gym.software>",
+                "To: {$longAddress}, Reply <reply@reply.gyms.software>",
                 'Subject: Long headers',
                 '',
                 'Hello.',
@@ -190,7 +190,7 @@ class PullMailcowInboundEmailCommandTest extends TestCase
         $this->assertDatabaseCount('reach_conversation_ingress_events', 2);
         $this->assertDatabaseHas('reach_conversation_ingress_events', [
             'provider_message_id' => 'message-id-'.hash('sha256', $longMessageId),
-            'recipient_email' => 'reply@reply.gym.software',
+            'recipient_email' => 'reply@reply.gyms.software',
         ]);
     }
 

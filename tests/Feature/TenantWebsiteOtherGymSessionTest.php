@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 /**
- * On the admin node the session cookie is shared by every *.gym.software
+ * On the admin node the session cookie is shared by every *.gyms.software
  * host, so someone signed in to gym A still carries that session when they
  * open gym B's public website. B's public pages must still show B's data.
  */
@@ -31,9 +31,9 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_hosts_tenants' => true,
         ]);
@@ -59,7 +59,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         ]);
 
         $this->actingAs($staffOfA)
-            ->get('http://othergymb.gym.software/en/memberships')
+            ->get('http://othergymb.gyms.software/en/memberships')
             ->assertOk()
             ->assertSeeText('Gym B Unlimited');
     }
@@ -83,7 +83,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         ]);
 
         $this->actingAs($memberOfA)
-            ->post('http://enquiryb.gym.software/en/contact/enquiry', [
+            ->post('http://enquiryb.gyms.software/en/contact/enquiry', [
                 'full_name' => 'Jordan Prospect',
                 'email' => 'jordan.prospect@example.test',
                 'subject' => 'Interested in joining',
@@ -111,7 +111,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         $ownerOfB = User::factory()->gymOwner()->create(['gym_id' => $gymB->id, 'approved_at' => now(), 'is_active' => true]);
 
         $this->actingAs($ownerOfA)
-            ->post('http://sharedenqb.gym.software/en/contact/enquiry', [
+            ->post('http://sharedenqb.gyms.software/en/contact/enquiry', [
                 'full_name' => 'Jordan Prospect',
                 'email' => 'jordan.shared@example.test',
                 'subject' => 'Interested in joining',
@@ -144,7 +144,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         $ownerOfA = User::factory()->gymOwner()->create(['gym_id' => $gymA->id, 'approved_at' => now()]);
 
         $this->actingAs($ownerOfA)
-            ->postJson('http://sharedcob.gym.software/en/memberships/checkout/email-check', [
+            ->postJson('http://sharedcob.gyms.software/en/memberships/checkout/email-check', [
                 'email' => 'Existing.B@example.test',
                 'plan_id' => $plan->id,
             ])
@@ -158,9 +158,9 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         // Starting checkout with that email sends them to sign in, rather than
         // making a second member at B.
         $this->actingAs($ownerOfA)
-            ->from('http://sharedcob.gym.software/en/memberships/checkout')
-            ->post('http://sharedcob.gym.software/en/memberships/checkout', $this->checkoutPayload($plan, 'existing.b@example.test'))
-            ->assertRedirect('http://sharedcob.gym.software/en/memberships/checkout')
+            ->from('http://sharedcob.gyms.software/en/memberships/checkout')
+            ->post('http://sharedcob.gyms.software/en/memberships/checkout', $this->checkoutPayload($plan, 'existing.b@example.test'))
+            ->assertRedirect('http://sharedcob.gyms.software/en/memberships/checkout')
             ->assertSessionHas('existing_member_detected', true);
 
         $this->assertSame(1, User::query()->withoutGlobalScopes()->where('email', 'existing.b@example.test')->count());
@@ -180,7 +180,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
         $memberOfA = User::factory()->member()->create(['gym_id' => $gymA->id]);
 
         $this->actingAs($memberOfA, 'member')
-            ->postJson('http://memberb.gym.software/en/memberships/checkout/email-check', [
+            ->postJson('http://memberb.gyms.software/en/memberships/checkout/email-check', [
                 'email' => 'member.of.b@example.test',
                 'plan_id' => $plan->id,
             ])
@@ -188,7 +188,7 @@ class TenantWebsiteOtherGymSessionTest extends TestCase
             ->assertJsonPath('exists', true);
 
         $this->actingAs($memberOfA, 'member')
-            ->post('http://memberb.gym.software/en/contact/enquiry', [
+            ->post('http://memberb.gyms.software/en/contact/enquiry', [
                 'full_name' => 'Jordan Prospect',
                 'email' => 'jordan.member@example.test',
                 'subject' => 'Interested in joining',

@@ -41,7 +41,7 @@ function Sidebar({ active = "Dashboard", onNavigate }) {
     <aside className="app-sidebar" aria-label="primary">
       <div className="app-brand">
         <div className="app-brand-badge">
-          <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" />
+          <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" />
         </div>
         <div>
           <div className="app-brand-tagline">Gym Software</div>

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Phần mềm quản lý phòng tập boxing | gym.software',
+    'title' => 'Phần mềm quản lý phòng tập boxing | gyms.software',
     'description' => 'Vận hành studio boxing với gói hội viên, lịch lớp, tập cá nhân, gói tập, thanh toán, lịch huấn luyện viên và liên lạc hội viên kết nối trên một nền tảng.',
     'featuresLabel' => 'Tính năng quản lý studio boxing',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Vận hành studio đơn giản',
             'title' => 'Vận hành studio boxing từ một bảng điều khiển.',
             'highlight' => 'một bảng điều khiển.',
-            'body' => 'Xem hội viên, huấn luyện viên, lớp và doanh thu tại một nơi. gym.software cho bạn toàn quyền quản lý studio boxing dù ở đâu.',
+            'body' => 'Xem hội viên, huấn luyện viên, lớp và doanh thu tại một nơi. gyms.software cho bạn toàn quyền quản lý studio boxing dù ở đâu.',
             'bullets' => [
                 0 => 'Xem số chỗ được sử dụng trong lớp theo thời gian thực',
                 1 => 'Quản lý huấn luyện viên và phòng',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software đã thay đổi cách chúng tôi vận hành studio boxing. Giờ đây, đặt chỗ, thanh toán và quản lý hội viên đều dễ dàng.',
+            'quote' => 'gyms.software đã thay đổi cách chúng tôi vận hành studio boxing. Giờ đây, đặt chỗ, thanh toán và quản lý hội viên đều dễ dàng.',
             'name' => 'James Carter',
             'role' => 'Chủ cơ sở, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Dù phong cách tập luyện của bạn là gì,',
         'highlight' => 'hãy vận hành chuyên nghiệp.',
-        'body' => 'Từ phòng boxing boutique đến studio nhiều chi nhánh, gym.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm hội viên tốt hơn.',
+        'body' => 'Từ phòng boxing boutique đến studio nhiều chi nhánh, gyms.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm hội viên tốt hơn.',
     ],
 ];

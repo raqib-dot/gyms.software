@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Kontrol Akses Cloud untuk Gym | gym.software',
+    'title' => 'Kontrol Akses Cloud untuk Gym | gyms.software',
     'description' => 'Amankan pintu masuk gym dengan PIN, QR, sidik jari, dan RFID. Kelola aturan akses, tinjau foto masuk, dan lihat siapa yang ada di fasilitas Anda dari satu dasbor cloud.',
     'featuresLabel' => 'Fitur kontrol akses',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Fleksibel untuk setiap pengaturan',
             'title' => 'Kontrol akses untuk setiap bisnis.',
-            'body' => 'Baik Anda mengelola satu gym, beberapa cabang, atau membutuhkan akses 24/7, gym.software siap membantu.',
+            'body' => 'Baik Anda mengelola satu gym, beberapa cabang, atau membutuhkan akses 24/7, gyms.software siap membantu.',
             'bullets' => [
                 0 => 'Fasilitas satu cabang',
                 1 => 'Gym beberapa cabang yang terhubung',

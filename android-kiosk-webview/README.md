@@ -117,7 +117,7 @@ the top of the installed app, which keeps the app's data, and the link to the gy
 
 What the app does, about every six hours and thirty seconds after it starts:
 
-1. Asks its own gym's address — not gym.software — `GET /api/kiosk-app/update?type=<type>&version_code=<installed>`,
+1. Asks its own gym's address — not gyms.software — `GET /api/kiosk-app/update?type=<type>&version_code=<installed>`,
    with the licence secret it was linked with in an `X-Kiosk-Secret` header. The builds are not
    public (the marketing downloads page has a password, the owner page a sign-in), so the secret
    is what proves the tablet may have one. It works on every node: a client node relays the list
@@ -179,15 +179,15 @@ This wrapper no longer hardcodes any per-gym kiosk URL.
 
 On first launch (or when app storage is cleared) the app shows **Link this kiosk** with a
 three-word **kiosk key** (for example `amber tiger kiosk`) that it fetched from
-`https://gym.software/api/kiosk/pairing`.
+`https://gyms.software/api/kiosk/pairing`.
 
 1) On the gym's site open **Settings → Terminals** (`/settings/kiosk/links`).
 2) Issue (or pick) the licence for this kiosk type and type the three words under **Link a kiosk**.
-3) The kiosk, which polls gym.software every few seconds, receives that licence's sign-in URL,
+3) The kiosk, which polls gyms.software every few seconds, receives that licence's sign-in URL,
    secret and the gym's turnstile relay settings, stores them and opens the kiosk page.
 
 Keys expire after 15 minutes; **New key** asks for another. The kiosk only ever talks to
-gym.software for this, so it works for gyms on their own node or custom domain without typing
+gyms.software for this, so it works for gyms on their own node or custom domain without typing
 a URL. The pairing server can be overridden for testing with
 `adb shell am start -n <appId>/com.gymsoftware.kioskwebview.SetupActivity --es pairing_server_url http://<host>:<port>`
 (persisted until `pm clear`).
@@ -221,7 +221,7 @@ In the Laravel app:
 
 If you type the setup code on the tablet, you’ll also need:
 
-- the **server base URL** (e.g. `https://gym.software` or your own domain)
+- the **server base URL** (e.g. `https://gyms.software` or your own domain)
 - the **kiosk secret**
 
 The app stores base URL/setup code/secret locally after successful setup.

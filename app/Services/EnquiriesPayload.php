@@ -43,7 +43,7 @@ class EnquiriesPayload
         return [
             'meta' => [
                 'title' => 'Enquiries',
-                'subtitle' => 'Everything sent through the contact form and the registration waitlist on gym.software.',
+                'subtitle' => 'Everything sent through the contact form and the registration waitlist on gyms.software.',
                 'generatedAt' => now()->toIso8601String(),
                 'timezone' => config('app.timezone', 'UTC'),
             ],

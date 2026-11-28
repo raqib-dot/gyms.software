@@ -30,9 +30,9 @@ public class KioskSetupFlowTest {
     @Test
     public void aTillLinkedBeforeTheMoveOpensTheNewTillWithoutBeingLinkedAgain() {
         assertEquals(
-                "https://ironparadise.gym.software/pos",
+                "https://ironparadise.gyms.software/pos",
                 KioskSetupFlow.entryUrlForStoredUrl(
-                        "https://ironparadise.gym.software/kiosk/AB12CD/pos?secret=s3cr3t",
+                        "https://ironparadise.gyms.software/kiosk/AB12CD/pos?secret=s3cr3t",
                         "/pos"
                 )
         );
@@ -45,14 +45,14 @@ public class KioskSetupFlowTest {
     @Test
     public void aTillAlreadyOnTheNewAddressIsLeftAlone() {
         assertEquals(
-                "https://ironparadise.gym.software/pos",
-                KioskSetupFlow.entryUrlForStoredUrl("https://ironparadise.gym.software/pos", "/pos")
+                "https://ironparadise.gyms.software/pos",
+                KioskSetupFlow.entryUrlForStoredUrl("https://ironparadise.gyms.software/pos", "/pos")
         );
     }
 
     @Test
     public void aKioskFlavorKeepsItsTokenAddress() {
-        String stored = "https://ironparadise.gym.software/kiosk/AB12CD?secret=s3cr3t";
+        String stored = "https://ironparadise.gyms.software/kiosk/AB12CD?secret=s3cr3t";
 
         assertEquals(stored, KioskSetupFlow.entryUrlForStoredUrl(stored, ""));
         assertEquals(stored, KioskSetupFlow.entryUrlForStoredUrl(stored, null));
@@ -62,7 +62,7 @@ public class KioskSetupFlowTest {
     public void theTillIsOpenedWithTheLicenceSecretInAHeader() {
         assertEquals(
                 java.util.Collections.singletonMap("X-Kiosk-Secret", "s3cr3t"),
-                KioskSetupFlow.tillSignInHeaders("https://ironparadise.gym.software/pos", " s3cr3t ", "/pos")
+                KioskSetupFlow.tillSignInHeaders("https://ironparadise.gyms.software/pos", " s3cr3t ", "/pos")
         );
     }
 
@@ -70,12 +70,12 @@ public class KioskSetupFlowTest {
     public void nothingElseIsSentTheSecretInAHeader() {
         // A kiosk page on a token reads the secret its own way.
         assertTrue(KioskSetupFlow.tillSignInHeaders(
-                "https://ironparadise.gym.software/kiosk/AB12CD/pos", "s3cr3t", "/pos").isEmpty());
+                "https://ironparadise.gyms.software/kiosk/AB12CD/pos", "s3cr3t", "/pos").isEmpty());
         // Every other flavor has no entry path.
         assertTrue(KioskSetupFlow.tillSignInHeaders(
-                "https://ironparadise.gym.software/kiosk/AB12CD", "s3cr3t", "").isEmpty());
+                "https://ironparadise.gyms.software/kiosk/AB12CD", "s3cr3t", "").isEmpty());
         // A till linked by hand without a secret has nothing to send.
-        assertTrue(KioskSetupFlow.tillSignInHeaders("https://ironparadise.gym.software/pos", "", "/pos").isEmpty());
+        assertTrue(KioskSetupFlow.tillSignInHeaders("https://ironparadise.gyms.software/pos", "", "/pos").isEmpty());
         assertTrue(KioskSetupFlow.tillSignInHeaders(null, "s3cr3t", "/pos").isEmpty());
     }
 

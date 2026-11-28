@@ -43,7 +43,7 @@ export default function ServerLaunchApp({ payload = {} }) {
     const launchDefaults = payload.launchDefaults || {};
     const regionOptions = payload.regionOptions || [];
     const vultrRegionMap = payload.vultrRegionMap || {};
-    const baseDomain = asString(payload.cloudflareBaseDomain) || 'gym.software';
+    const baseDomain = asString(payload.cloudflareBaseDomain) || 'gyms.software';
 
     const [form, setForm] = useState(() => buildFormState(payload.form));
     const [errors, setErrors] = useState({});

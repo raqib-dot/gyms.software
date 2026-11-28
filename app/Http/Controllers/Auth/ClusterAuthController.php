@@ -445,7 +445,7 @@ class ClusterAuthController extends Controller
             return false;
         }
 
-        $baseDomain = config('cluster.cloudflare.base_domain', 'gym.software');
+        $baseDomain = config('cluster.cloudflare.base_domain', 'gyms.software');
 
         // Allow any subdomain of the base domain.
         if (str_ends_with($host, '.' . $baseDomain)) {

@@ -177,16 +177,16 @@ class SmsPathsRegressionTest extends TestCase
     {
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
         [$gym, , $member] = $this->createOwnerAndMember();
         $gym->forceFill(['subdomain' => 'flexfitness', 'is_active' => true])->save();
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/contact', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/contact', [
             'phone' => '+447700900999',
         ])->assertOk();
 
@@ -200,9 +200,9 @@ class SmsPathsRegressionTest extends TestCase
     {
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
@@ -210,17 +210,17 @@ class SmsPathsRegressionTest extends TestCase
         $gym->forceFill(['subdomain' => 'flexfitness', 'is_active' => true])->save();
 
         // The same number typed with spaces: texts carry on.
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/contact', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/contact', [
             'phone' => '+44 7700 900123',
         ])->assertOk()->assertJsonPath('message', 'Contact details saved.');
 
         // A different number: texts stop until the gym checks it.
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/contact', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/contact', [
             'phone' => '+447700900999',
         ])->assertOk()->assertJsonPath('message', 'Contact details saved. Texts from the gym are paused until the gym checks your new number.');
 
         // Nothing left to pause on the next change.
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/contact', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/contact', [
             'phone' => '+447700900888',
         ])->assertOk()->assertJsonPath('message', 'Contact details saved.');
     }
@@ -391,14 +391,14 @@ class SmsPathsRegressionTest extends TestCase
 
     public function test_a_client_node_gives_twilio_its_own_address_not_the_shared_admin_url(): void
     {
-        config(['cluster.node_role' => 'client', 'app.url' => 'https://node-7.gym.software']);
+        config(['cluster.node_role' => 'client', 'app.url' => 'https://node-7.gyms.software']);
 
         $config = Mockery::mock(TwilioConfigService::class);
         $config->shouldNotReceive('resolveConfig');
 
         $this->assertSame([
-            'sms_url' => 'https://node-7.gym.software/webhooks/twilio/inbound',
-            'status_callback' => 'https://node-7.gym.software/webhooks/twilio/status',
+            'sms_url' => 'https://node-7.gyms.software/webhooks/twilio/inbound',
+            'status_callback' => 'https://node-7.gyms.software/webhooks/twilio/status',
         ], TwilioWebhookUrls::forThisNode($config));
 
         config(['cluster.node_role' => 'admin']);
@@ -406,15 +406,15 @@ class SmsPathsRegressionTest extends TestCase
         $admin->shouldReceive('resolveConfig')->andReturn([
             'account_sid' => 'AC1',
             'auth_token' => 'token',
-            'webhook_base_url' => 'https://admin.gym.software',
+            'webhook_base_url' => 'https://admin.gyms.software',
         ]);
 
-        $this->assertSame('https://admin.gym.software/webhooks/twilio/status', TwilioWebhookUrls::forThisNode($admin)['status_callback']);
+        $this->assertSame('https://admin.gyms.software/webhooks/twilio/status', TwilioWebhookUrls::forThisNode($admin)['status_callback']);
 
         // No Webhook Base URL: the admin node's own address, never the host of
         // the request, which can be a gym's address that redirects elsewhere.
-        config(['app.url' => 'https://gym.software']);
-        URL::forceRootUrl('https://flexfitness.gym.software');
+        config(['app.url' => 'https://gyms.software']);
+        URL::forceRootUrl('https://flexfitness.gyms.software');
         $blank = Mockery::mock(TwilioConfigService::class);
         $blank->shouldReceive('resolveConfig')->andReturn([
             'account_sid' => 'AC1',
@@ -422,7 +422,7 @@ class SmsPathsRegressionTest extends TestCase
             'webhook_base_url' => '',
         ]);
 
-        $this->assertSame('https://gym.software/webhooks/twilio/inbound', TwilioWebhookUrls::forThisNode($blank)['sms_url']);
+        $this->assertSame('https://gyms.software/webhooks/twilio/inbound', TwilioWebhookUrls::forThisNode($blank)['sms_url']);
     }
 
     public function test_repair_command_points_only_this_nodes_gyms_at_this_node(): void
@@ -433,7 +433,7 @@ class SmsPathsRegressionTest extends TestCase
         $config->shouldReceive('resolveConfig')->andReturn([
             'account_sid' => 'AC1',
             'auth_token' => 'token',
-            'webhook_base_url' => 'https://admin.gym.software',
+            'webhook_base_url' => 'https://admin.gyms.software',
         ]);
         $this->app->instance(TwilioConfigService::class, $config);
 
@@ -491,8 +491,8 @@ class SmsPathsRegressionTest extends TestCase
         ]);
 
         $urls = [
-            'sms_url' => 'https://admin.gym.software/webhooks/twilio/inbound',
-            'status_callback' => 'https://admin.gym.software/webhooks/twilio/status',
+            'sms_url' => 'https://admin.gyms.software/webhooks/twilio/inbound',
+            'status_callback' => 'https://admin.gyms.software/webhooks/twilio/status',
         ];
         $twilio = Mockery::mock(TwilioService::class);
         $twilio->shouldReceive('updateWebhooks')->once()->with('PNHERE', 'MGHERE', $urls);

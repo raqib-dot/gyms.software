@@ -25,7 +25,7 @@ class EmailBranding
     public function forGym(?Gym $gym): array
     {
         if ($gym === null) {
-            $home = rtrim((string) config('app.url', 'https://gym.software'), '/');
+            $home = rtrim((string) config('app.url', 'https://gyms.software'), '/');
 
             return [
                 'platform' => true,

@@ -82,7 +82,7 @@
 
     <x-seo-meta
         :title="$contactText('Contact Sales & Support | Gym Software')"
-        :description="$contactText('Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.')"
+        :description="$contactText('Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.')"
         :keywords="$contactKeywords"
         image="images/og/contact.jpg"
         image-alt="An envelope, conversation bubbles and a calendar representing contact and demos"
@@ -123,7 +123,7 @@
                     <span class="mk-eyebrow">{{ $contactText('Contact us') }}</span>
                     <h1 class="mk-h1">{{ $contactText('We’re here') }} <span class="mk-gradient">{{ $contactText('to help.') }}</span></h1>
                     <p class="mk-lede">
-                        {{ $contactText('Have a question, need support, or want to discuss how gym.software fits your gym? Our team is ready to help.') }}
+                        {{ $contactText('Have a question, need support, or want to discuss how gyms.software fits your gym? Our team is ready to help.') }}
                     </p>
 
                     @if($errors->any())

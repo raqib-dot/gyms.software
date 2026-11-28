@@ -52,8 +52,8 @@ class MemberCredentialsEmailTest extends TestCase
     {
         $this->withoutMiddleware(EnsureGymHasCurrentPlan::class);
         Mail::fake();
-        config(['mail.from.address' => 'no-reply@gym.software']);
-        config(['cluster.cloudflare.base_domain' => 'gym.software']);
+        config(['mail.from.address' => 'no-reply@gyms.software']);
+        config(['cluster.cloudflare.base_domain' => 'gyms.software']);
 
         $gym = Gym::factory()->create([
             'subdomain' => 'flexfitness',
@@ -96,8 +96,8 @@ class MemberCredentialsEmailTest extends TestCase
             $sentTempPassword = $mail->tempPassword;
 
             return $mail->pinCode === $generatedPin
-                && $mail->loginUrl === 'https://flexfitness.gym.software/member/login'
-                && $mail->hasFrom('no-reply@gym.software', $gym->name)
+                && $mail->loginUrl === 'https://flexfitness.gyms.software/member/login'
+                && $mail->hasFrom('no-reply@gyms.software', $gym->name)
                 && $mail->hasTo($member->email);
         });
 
@@ -196,7 +196,7 @@ class MemberCredentialsEmailTest extends TestCase
     #[Test]
     public function credentials_email_embeds_the_qr_as_an_inline_png_not_inline_svg(): void
     {
-        config(['mail.from.address' => 'no-reply@gym.software']);
+        config(['mail.from.address' => 'no-reply@gyms.software']);
 
         // Gmail strips inline <svg>, so the QR must ship as a CID-embedded
         // PNG. Local PHP may lack GD, so stub the PNG writer.
@@ -221,7 +221,7 @@ class MemberCredentialsEmailTest extends TestCase
             pinCode: '13525',
             signInQrPayload: 'qr-payload',
             signInQrSvg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
-            loginUrl: 'https://flexfitness.gym.software/member/login',
+            loginUrl: 'https://flexfitness.gyms.software/member/login',
         ));
 
         $messages = app('mail.manager')->mailer()->getSymfonyTransport()->messages();
@@ -241,7 +241,7 @@ class MemberCredentialsEmailTest extends TestCase
     #[Test]
     public function credentials_email_falls_back_to_inline_svg_when_png_rendering_is_unavailable(): void
     {
-        config(['mail.from.address' => 'no-reply@gym.software']);
+        config(['mail.from.address' => 'no-reply@gyms.software']);
 
         $this->swap(QrCodeService::class, new class extends QrCodeService
         {
@@ -264,7 +264,7 @@ class MemberCredentialsEmailTest extends TestCase
             pinCode: '13525',
             signInQrPayload: 'qr-payload',
             signInQrSvg: '<svg xmlns="http://www.w3.org/2000/svg"></svg>',
-            loginUrl: 'https://flexfitness.gym.software/member/login',
+            loginUrl: 'https://flexfitness.gyms.software/member/login',
         ));
 
         $messages = app('mail.manager')->mailer()->getSymfonyTransport()->messages();
@@ -279,7 +279,7 @@ class MemberCredentialsEmailTest extends TestCase
     {
         $this->withoutMiddleware(EnsureGymHasCurrentPlan::class);
         Mail::fake();
-        config(['mail.from.address' => 'no-reply@gym.software']);
+        config(['mail.from.address' => 'no-reply@gyms.software']);
 
         $gym = Gym::factory()->create();
         $owner = User::factory()->gymOwner()->create([
@@ -312,7 +312,7 @@ class MemberCredentialsEmailTest extends TestCase
             return $mail->subjectLine === 'Manual follow-up'
                 && $mail->subject === 'Manual follow-up'
                 && $mail->hasTo($member->email)
-                && $mail->hasFrom('no-reply@gym.software', $gym->name)
+                && $mail->hasFrom('no-reply@gyms.software', $gym->name)
                 && str_contains($rendered, e('Your membership check-in looked great today.'))
                 && str_contains($rendered, 'Message from ' . e($gym->name));
         });

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Perangkat lunak pengelolaan studio Pilates | gym.software',
+    'title' => 'Perangkat lunak pengelolaan studio Pilates | gyms.software',
     'description' => 'Jalankan studio Pilates dengan penjadwalan kelas, pemesanan Reformer, keanggotaan, paket, pembayaran, dan pengelolaan klien yang sederhana. Semua dalam satu dasbor.',
     'featuresLabel' => 'Fitur pengelolaan studio Pilates',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Mengapa studio Pilates memilih gym.software',
+        'eyebrow' => 'Mengapa studio Pilates memilih gyms.software',
         'title' => 'Dirancang untuk studio Pilates modern.',
         'body' => 'Sederhana, fleksibel, dan dirancang untuk kelas, keanggotaan, serta pertumbuhan.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software mengubah cara kami menjalankan studio. Pemesanan, pembayaran, dan komunikasi klien kini mudah.',
+            'quote' => 'gyms.software mengubah cara kami menjalankan studio. Pemesanan, pembayaran, dan komunikasi klien kini mudah.',
             'name' => 'Hannah Lewis',
             'role' => 'Pemilik, The Pilates Studio',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'Apa pun gaya Pilates Anda,',
         'highlight' => 'kelola secara profesional.',
-        'body' => 'Dari studio butik hingga bisnis Pilates yang berkembang, gym.software membantu Anda tetap teratur dan memberikan pengalaman klien yang lebih baik.',
+        'body' => 'Dari studio butik hingga bisnis Pilates yang berkembang, gyms.software membantu Anda tetap teratur dan memberikan pengalaman klien yang lebih baik.',
     ],
 ];

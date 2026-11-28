@@ -1081,11 +1081,11 @@ class MailcastService
 
     private function platformWorkspaceName(): string
     {
-        $appName = trim((string) config('app.name', 'Gym.Software'));
+        $appName = trim((string) config('app.name', 'Gyms.Software'));
 
         return $appName !== ''
             ? $appName . ' Admin Reach'
-            : 'Gym.Software Admin Reach';
+            : 'Gyms.Software Admin Reach';
     }
 
     private function platformWorkspaceSlug(): string

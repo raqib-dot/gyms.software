@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Software de gestão de academias de boxe | gym.software',
+    'title' => 'Software de gestão de academias de boxe | gyms.software',
     'description' => 'Gerencie seu estúdio de boxe com planos, horários de aulas, personal training, pacotes, pagamentos, agendas de treinadores e comunicação com alunos conectados em uma só plataforma.',
     'featuresLabel' => 'Recursos de gestão para estúdios de boxe',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Operação simples do estúdio',
             'title' => 'Gerencie seu estúdio de boxe em um único painel.',
             'highlight' => 'um único painel.',
-            'body' => 'Veja alunos, treinadores, aulas e receita em um só lugar. O gym.software dá controle completo do seu estúdio de boxe, onde você estiver.',
+            'body' => 'Veja alunos, treinadores, aulas e receita em um só lugar. O gyms.software dá controle completo do seu estúdio de boxe, onde você estiver.',
             'bullets' => [
                 0 => 'Veja a ocupação das aulas em tempo real',
                 1 => 'Gerencie treinadores e salas',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'O gym.software transformou a forma como gerenciamos nosso estúdio de boxe. Reservas, pagamentos e gestão de alunos ficaram muito fáceis.',
+            'quote' => 'O gyms.software transformou a forma como gerenciamos nosso estúdio de boxe. Reservas, pagamentos e gestão de alunos ficaram muito fáceis.',
             'name' => 'James Carter',
             'role' => 'Proprietário, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Seja qual for seu estilo de treino,',
         'highlight' => 'gerencie como um profissional.',
-        'body' => 'De academias boutique de boxe a estúdios com várias unidades, o gym.software ajuda você a se organizar e oferecer uma experiência melhor aos alunos.',
+        'body' => 'De academias boutique de boxe a estúdios com várias unidades, o gyms.software ajuda você a se organizar e oferecer uma experiência melhor aos alunos.',
     ],
 ];

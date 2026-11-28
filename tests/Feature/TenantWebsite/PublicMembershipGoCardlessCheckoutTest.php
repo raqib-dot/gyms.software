@@ -41,8 +41,8 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -53,7 +53,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteGoCardlessClientFactory);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan)
         );
 
@@ -88,15 +88,15 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         [, $plan] = $this->createPublishedCheckoutScenario();
 
         $response = $this
-            ->from('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)
+            ->from('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)
             ->post(
-                'https://flexfitness.gym.software/memberships/checkout',
+                'https://flexfitness.gyms.software/memberships/checkout',
                 $this->publicCheckoutPayload($plan, [
                     'transactional_consent' => false,
                 ])
             );
 
-        $response->assertRedirect('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response->assertRedirect('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $response->assertSessionHasErrors(['transactional_consent']);
         $this->assertDatabaseCount('billing_intents', 0);
     }
@@ -129,7 +129,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ], now()->addMinutes(30));
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'name' => 'Jordan Rivers',
                 'first_name' => 'Jordan',
@@ -161,7 +161,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteGoCardlessClientFactory);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'email' => 'public-deferred@example.test',
             ])
@@ -185,7 +185,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $returnResponse = $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid);
+        $returnResponse = $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid);
         $returnResponse->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
         $member = User::query()
@@ -224,7 +224,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_KIOSK_SUCCESS_1',
             'provider_flow_id' => 'BRF_KIOSK_SUCCESS_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'kiosk_handoff' => true,
@@ -249,7 +249,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         Mail::fake();
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $response = $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success');
+        $response = $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success');
 
         $response->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
@@ -304,7 +304,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_KIOSK_SUCCESS_1',
             'provider_flow_id' => 'BRF_KIOSK_SUCCESS_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'kiosk_handoff' => true,
@@ -322,7 +322,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
         $this->actingAs($signedInElsewhere, 'member')
-            ->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success')
+            ->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success')
             ->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
         $member = User::withoutGlobalScopes()
@@ -375,7 +375,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_KIOSK_SUCCESS_1',
             'provider_flow_id' => 'BRF_KIOSK_SUCCESS_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'kiosk_handoff' => true,
@@ -392,7 +392,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         Mail::fake();
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success')
+        $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=success')
             ->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
         $intent->refresh();
@@ -421,7 +421,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_KIOSK_EXIT_1',
             'provider_flow_id' => 'BRF_KIOSK_EXIT_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'kiosk_handoff' => true,
@@ -438,7 +438,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         Mail::fake();
 
-        $response = $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=exit');
+        $response = $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid . '&state=exit');
 
         $response->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
         $this->assertDatabaseMissing('users', [
@@ -467,13 +467,13 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->from('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)
+        $response = $this->from('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)
             ->post(
-                'https://flexfitness.gym.software/memberships/checkout',
+                'https://flexfitness.gyms.software/memberships/checkout',
                 $this->publicCheckoutPayload($plan)
             );
 
-        $response->assertRedirect('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response->assertRedirect('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $response->assertSessionHasErrors(['email']);
         $response->assertSessionHas('existing_member_checkout_url');
 
@@ -491,7 +491,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
     {
         [, $plan] = $this->createPublishedCheckoutScenario(connectGoCardless: false);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertDontSee('Direct Debit');
@@ -506,7 +506,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         data_set($settings, 'payments.surfaces.public_website.methods', []);
         $gym->update(['settings' => $settings]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertDontSee('Direct Debit');
@@ -526,7 +526,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         data_set($settings, 'integrations.paypal.secret', 'paypal-secret');
         $gym->update(['settings' => $settings]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $content = (string) $response->getContent();
 
         $response->assertOk();
@@ -558,7 +558,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
         $this->attachStripeConnection($gym, 'acct_test_public_checkout');
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee('Pay by Bank');
@@ -580,7 +580,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
         $this->attachStripeConnection($gym, 'acct_test_public_checkout');
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertDontSee('Online checkout is not active yet');
@@ -603,7 +603,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
 
         $response = $this->followingRedirects()
-            ->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+            ->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee('data-boutique-checkout="application"', false);
@@ -641,7 +641,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $this->attachStripeConnection($gym, 'acct_test_public_checkout');
 
         $response = $this->followingRedirects()
-            ->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+            ->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $content = (string) $response->getContent();
 
         $response->assertOk();
@@ -703,7 +703,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
             ])
@@ -771,7 +771,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
             ])
@@ -799,15 +799,15 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
         $this->attachStripeConnection($gym, 'acct_test_public_checkout', [], '');
 
-        $response = $this->from('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+        $response = $this->from('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)->post(
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
                 'email' => 'stripe-gym-secret@example.test',
             ])
         );
 
-        $response->assertRedirect('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response->assertRedirect('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $response->assertSessionHasErrors([
             'payment_method' => 'Stripe is not currently available for online checkout at this gym.',
         ]);
@@ -847,7 +847,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
                 'email' => 'stripe-email-check@example.test',
@@ -860,7 +860,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ]);
 
         $response = $this->postJson(
-            'https://flexfitness.gym.software/memberships/checkout/email-check',
+            'https://flexfitness.gyms.software/memberships/checkout/email-check',
             [
                 'email' => 'stripe-email-check@example.test',
                 'plan_id' => $plan->id,
@@ -905,7 +905,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'paypal',
             ])
@@ -958,7 +958,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
             ])
@@ -1013,7 +1013,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
             ])
@@ -1035,7 +1035,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteGoCardlessClientFactory);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'direct_debit',
             ])
@@ -1070,7 +1070,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
 
         $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, ['payment_method' => 'cash', 'email' => 'counter@example.test'])
         )->assertStatus(303);
 
@@ -1101,13 +1101,13 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         $gym->update(['settings' => $settings]);
 
         $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, ['payment_method' => 'cash', 'email' => 'counter-page@example.test'])
         )->assertStatus(303);
 
         $member = User::query()->where('gym_id', $gym->id)->where('email', 'counter-page@example.test')->firstOrFail();
         $intent = BillingIntent::query()->where('user_id', $member->id)->where('provider', 'cash')->firstOrFail();
-        $returnUrl = 'https://flexfitness.gym.software/memberships/checkout/return?intent=' . $intent->uuid;
+        $returnUrl = 'https://flexfitness.gyms.software/memberships/checkout/return?intent=' . $intent->uuid;
 
         $page = $this->get($returnUrl);
 
@@ -1164,7 +1164,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 18.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'stripe',
@@ -1187,7 +1187,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ],
         ]);
 
-        $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=stripe&status=success&session_id=cs_paid_at_the_kiosk');
 
@@ -1231,7 +1231,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 18.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'stripe',
@@ -1257,7 +1257,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
                 ],
             ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=stripe&status=success&session_id=cs_public_return_1');
 
@@ -1321,7 +1321,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'payment_method' => 'stripe',
                 'email' => 'stripe-deferred@example.test',
@@ -1361,7 +1361,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
                 ],
             ]);
 
-        $returnResponse = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $returnResponse = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=stripe&status=success&session_id=cs_public_checkout_deferred_1');
 
@@ -1434,7 +1434,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 18.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'paypal',
@@ -1470,7 +1470,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ], 201),
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=paypal&status=success&token=ORDER_PUBLIC_RETURN_1');
 
@@ -1603,7 +1603,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 18.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'stripe',
@@ -1627,7 +1627,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
                 ],
             ]);
 
-        $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=stripe&status=success&session_id=cs_tokyo_day_pass')
             ->assertOk();
@@ -1700,7 +1700,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 15.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'paypal',
@@ -1730,7 +1730,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             ], 201),
         ]);
 
-        $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent='
+        $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent='
             . urlencode((string) $intent->uuid)
             . '&provider=paypal&status=success&token=' . $order)
             ->assertOk();
@@ -1767,7 +1767,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
     {
         [, $plan] = $this->createPublishedCheckoutScenario();
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee("const form = document.getElementById('website-checkout-form');", false);
@@ -1780,7 +1780,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
     {
         [, $plan] = $this->createPublishedCheckoutScenario();
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee('class="checkout-layout"', false);
@@ -1819,7 +1819,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $selectedPlan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $selectedPlan->id);
 
         $response->assertOk();
         $response->assertSee('data-plan-choice="' . $defaultPlan->id . '"', false);
@@ -1843,7 +1843,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'auto_renew' => false,
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
 
         $response->assertOk();
         $response->assertSee('id="summary-cost-label">One-time cost', false);
@@ -1864,7 +1864,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ]);
 
         $response = $this->postJson(
-            'https://flexfitness.gym.software/memberships/checkout/email-check',
+            'https://flexfitness.gyms.software/memberships/checkout/email-check',
             [
                 'email' => 'jordan@example.test',
                 'plan_id' => $plan->id,
@@ -1900,7 +1900,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'first_name' => 'Jordan',
                 'last_name' => 'HTTP',
@@ -1974,7 +1974,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
         ]);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->publicCheckoutPayload($plan, [
                 'email' => 'handoff-ibp-oneoff@example.test',
                 'handoff_token' => $handoffToken,
@@ -2010,9 +2010,9 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeFailingGoCardlessClientFactory);
 
-        $response = $this->from('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)
+        $response = $this->from('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)
             ->post(
-                'https://flexfitness.gym.software/memberships/checkout',
+                'https://flexfitness.gyms.software/memberships/checkout',
                 $this->publicCheckoutPayload($plan, [
                     'first_name' => 'Jordan',
                     'last_name' => 'Failing',
@@ -2021,7 +2021,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
                 ])
             );
 
-        $response->assertRedirect('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id);
+        $response->assertRedirect('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id);
         $response->assertSessionHasErrors(['checkout']);
     }
 
@@ -2055,14 +2055,14 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'completed',
             'amount' => 49.99,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
             ],
             'completed_at' => now(),
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent=' . $intent->uuid);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent=' . $intent->uuid);
 
         $response->assertOk();
         $response->assertSee("You're all set");
@@ -2092,13 +2092,13 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'pending',
             'amount' => 49.99,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
             ],
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent=' . $intent->uuid);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent=' . $intent->uuid);
 
         $response->assertOk();
         $response->assertSee('Payment pending');
@@ -2119,7 +2119,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'failed',
             'amount' => 49.99,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'pending_member_profile' => [
@@ -2137,7 +2137,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'failed_at' => now(),
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout/return?intent=' . $intent->uuid);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout/return?intent=' . $intent->uuid);
 
         $response->assertOk();
         $response->assertSee('Try checkout again');
@@ -2158,7 +2158,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'status' => 'failed',
             'amount' => 49.99,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'direct_debit',
@@ -2182,7 +2182,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'failed_at' => now(),
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/memberships/checkout?retry_intent=' . $intent->uuid);
+        $response = $this->get('https://flexfitness.gyms.software/memberships/checkout?retry_intent=' . $intent->uuid);
 
         $response->assertOk();
         $response->assertSee('id="plan_id" value="' . $plan->id . '"', false);
@@ -2212,7 +2212,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_PUBLIC_RETURN_1',
             'provider_flow_id' => 'BRF_PUBLIC_RETURN_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
             ],
@@ -2225,7 +2225,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $response = $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid);
+        $response = $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid);
 
         $response->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
         $this->assertDatabaseHas('memberships', [
@@ -2260,7 +2260,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_PUBLIC_RETURN_2',
             'provider_flow_id' => 'BRF_PUBLIC_RETURN_2',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
             ],
@@ -2268,7 +2268,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid)
+        $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid)
             ->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
         $membership = Membership::query()
@@ -2308,7 +2308,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_PUBLIC_RETURN_3',
             'provider_flow_id' => 'BRF_PUBLIC_RETURN_3',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
             ],
@@ -2316,7 +2316,7 @@ class PublicMembershipGoCardlessCheckoutTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakePublicWebsiteReturnClientFactory);
 
-        $this->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid)
+        $this->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid)
             ->assertRedirect('/memberships/checkout/return?intent=' . $intent->uuid);
 
         $membership = Membership::query()

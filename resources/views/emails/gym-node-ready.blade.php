@@ -3,7 +3,7 @@
 @php
     $ownerName = trim((string) ($owner->first_name ?: $owner->name ?: 'there'));
     $gymName = trim((string) ($gym->name ?? 'your gym'));
-    $supportEmail = (string) config('mail.from.address', 'support@gym.software');
+    $supportEmail = (string) config('mail.from.address', 'support@gyms.software');
     $host = (string) (parse_url($loginUrl, PHP_URL_HOST) ?: $loginUrl);
     $origin = (string) (parse_url($loginUrl, PHP_URL_SCHEME) ?: 'https').'://'.$host;
     $resetUrl = $origin.'/forgot-password?surface=gym';

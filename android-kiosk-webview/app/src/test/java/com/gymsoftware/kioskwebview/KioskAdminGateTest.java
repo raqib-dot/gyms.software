@@ -73,33 +73,33 @@ public class KioskAdminGateTest {
 
     @Test
     public void aPostToLogoutOnTheLinkedSiteIsASignOut() {
-        String linked = "https://ironparadise.gym.software/pos";
+        String linked = "https://ironparadise.gyms.software/pos";
 
-        assertTrue(KioskAdminGate.isSignOut("POST", "https://ironparadise.gym.software/logout", linked));
-        assertTrue(KioskAdminGate.isSignOut("post", "https://ironparadise.gym.software/logout/", linked));
+        assertTrue(KioskAdminGate.isSignOut("POST", "https://ironparadise.gyms.software/logout", linked));
+        assertTrue(KioskAdminGate.isSignOut("post", "https://ironparadise.gyms.software/logout/", linked));
     }
 
     @Test
     public void anythingElseIsNotASignOut() {
-        String linked = "https://ironparadise.gym.software/pos";
+        String linked = "https://ironparadise.gyms.software/pos";
 
-        assertFalse(KioskAdminGate.isSignOut("GET", "https://ironparadise.gym.software/logout", linked));
-        assertFalse(KioskAdminGate.isSignOut("POST", "https://ironparadise.gym.software/pos/sales", linked));
+        assertFalse(KioskAdminGate.isSignOut("GET", "https://ironparadise.gyms.software/logout", linked));
+        assertFalse(KioskAdminGate.isSignOut("POST", "https://ironparadise.gyms.software/pos/sales", linked));
         assertFalse(KioskAdminGate.isSignOut("POST", "https://elsewhere.example/logout", linked));
-        assertFalse(KioskAdminGate.isSignOut("POST", "https://ironparadise.gym.software/logout", null));
-        assertFalse(KioskAdminGate.isSignOut(null, "https://ironparadise.gym.software/logout", linked));
+        assertFalse(KioskAdminGate.isSignOut("POST", "https://ironparadise.gyms.software/logout", null));
+        assertFalse(KioskAdminGate.isSignOut(null, "https://ironparadise.gyms.software/logout", linked));
     }
 
     @Test
     public void onlyTheGymsOwnPageMayAskForASignOut() {
-        String linked = "https://ironparadise.gym.software/pos";
+        String linked = "https://ironparadise.gyms.software/pos";
 
-        assertTrue(KioskAdminGate.isOwnSite("https://ironparadise.gym.software/pos", linked));
-        assertTrue(KioskAdminGate.isOwnSite("HTTPS://IronParadise.gym.software/pos?open=products", linked));
+        assertTrue(KioskAdminGate.isOwnSite("https://ironparadise.gyms.software/pos", linked));
+        assertTrue(KioskAdminGate.isOwnSite("HTTPS://IronParadise.gyms.software/pos?open=products", linked));
         assertFalse(KioskAdminGate.isOwnSite("https://checkout.stripe.com/pay", linked));
-        assertFalse(KioskAdminGate.isOwnSite("http://ironparadise.gym.software/pos", linked));
+        assertFalse(KioskAdminGate.isOwnSite("http://ironparadise.gyms.software/pos", linked));
         assertFalse(KioskAdminGate.isOwnSite("about:blank", linked));
         assertFalse(KioskAdminGate.isOwnSite(null, linked));
-        assertFalse(KioskAdminGate.isOwnSite("https://ironparadise.gym.software/pos", null));
+        assertFalse(KioskAdminGate.isOwnSite("https://ironparadise.gyms.software/pos", null));
     }
 }

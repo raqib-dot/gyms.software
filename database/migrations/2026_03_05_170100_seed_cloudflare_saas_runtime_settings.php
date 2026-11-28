@@ -25,7 +25,7 @@ return new class extends Migration
                 'type' => 'string',
             ],
             'cluster.cloudflare.base_domain' => [
-                'value' => (string) env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gym.software'),
+                'value' => (string) env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gyms.software'),
                 'type' => 'string',
             ],
             'cluster.cloudflare.fallback_origin' => [

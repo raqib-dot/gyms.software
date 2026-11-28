@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Beheersoftware voor Pilatesstudio’s | gym.software',
+    'title' => 'Beheersoftware voor Pilatesstudio’s | gyms.software',
     'description' => 'Beheer je Pilatesstudio met eenvoudige lesplanning, Reformer-boekingen, lidmaatschappen, pakketten, betalingen en klantbeheer. Alles in één dashboard.',
     'featuresLabel' => 'Beheerfuncties voor Pilatesstudio’s',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Waarom Pilatesstudio’s kiezen voor gym.software',
+        'eyebrow' => 'Waarom Pilatesstudio’s kiezen voor gyms.software',
         'title' => 'Gemaakt voor moderne Pilatesstudio’s.',
         'body' => 'Eenvoudig, flexibel en ontworpen voor lessen, lidmaatschappen en groei.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software heeft veranderd hoe we onze studio runnen. Boekingen, betalingen en klantcommunicatie verlopen nu moeiteloos.',
+            'quote' => 'gyms.software heeft veranderd hoe we onze studio runnen. Boekingen, betalingen en klantcommunicatie verlopen nu moeiteloos.',
             'name' => 'Hannah Lewis',
             'role' => 'Eigenaar, The Pilates Studio',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'Wat je Pilatesstijl ook is,',
         'highlight' => 'organiseer het als een professional.',
-        'body' => 'Van boetiekstudio’s tot groeiende Pilatesbedrijven: gym.software helpt je georganiseerd te blijven en een betere klantervaring te bieden.',
+        'body' => 'Van boetiekstudio’s tot groeiende Pilatesbedrijven: gyms.software helpt je georganiseerd te blijven en een betere klantervaring te bieden.',
     ],
 ];

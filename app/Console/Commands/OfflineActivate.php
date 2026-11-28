@@ -19,7 +19,7 @@ class OfflineActivate extends Command
 {
     protected $signature = 'offline:activate
         {--code= : The three-word activation code, made with offline:hub-code on the gym’s server}
-        {--cloud= : The gym’s address, e.g. https://ironparadise.gym.software}
+        {--cloud= : The gym’s address, e.g. https://ironparadise.gyms.software}
         {--lan= : What the tablets should call this PC, e.g. http://192.168.1.50}
         {--label= : A name for this PC, shown to the gym}
         {--force : Activate again even though this PC is already connected}';

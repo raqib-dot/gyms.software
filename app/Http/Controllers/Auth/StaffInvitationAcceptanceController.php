@@ -184,7 +184,7 @@ class StaffInvitationAcceptanceController extends Controller
         $loginUrl = null;
 
         if ($invitation && $invitation->gym) {
-            $baseDomain = trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.');
+            $baseDomain = trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.');
             $subdomain = trim((string) ($invitation->gym->subdomain ?? ''), '.');
             $customDomain = trim((string) ($invitation->gym->custom_domain ?? ''), '.');
 

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const BASE_URL = process.env.CAPTURE_BASE_URL ?? 'https://gym.software';
+const BASE_URL = process.env.CAPTURE_BASE_URL ?? 'https://gyms.software';
 const USERNAME = process.env.CAPTURE_USERNAME ?? '';
 const PASSWORD = process.env.CAPTURE_PASSWORD ?? '';
 const CAPTURE_DIR = path.resolve(process.cwd(), 'output/playwright/help-centre-owner-docs');

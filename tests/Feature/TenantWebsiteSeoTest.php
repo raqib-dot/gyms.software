@@ -19,9 +19,9 @@ class TenantWebsiteSeoTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
         $this->withoutVite();
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -59,12 +59,12 @@ class TenantWebsiteSeoTest extends TestCase
         ]);
         $this->createGym('second-gym', 'Second Gym');
 
-        $contact = $this->metadata('https://first-gym.gym.software/contact');
+        $contact = $this->metadata('https://first-gym.gyms.software/contact');
         $this->assertStringContainsString('Contact', $contact['title']);
         $this->assertNotSame('Home only.', $contact['description']);
-        $this->assertSame('https://first-gym.gym.software/storage/website/first-og.jpg', $contact['og:image']);
+        $this->assertSame('https://first-gym.gyms.software/storage/website/first-og.jpg', $contact['og:image']);
 
-        $other = $this->metadata('https://second-gym.gym.software/');
+        $other = $this->metadata('https://second-gym.gyms.software/');
         $this->assertSame('Second Gym', $other['title']);
         $this->assertStringContainsString('Second Gym is a serious strength', $other['description']);
         $this->assertStringContainsString('/images/og-banner.jpg', $other['og:image']);
@@ -76,7 +76,7 @@ class TenantWebsiteSeoTest extends TestCase
             'image' => ' ',
             'pages' => ['home' => ['title' => ' ', 'description' => '', 'keywords' => ' ']],
         ]);
-        $meta = $this->metadata('https://blank-seo.gym.software/');
+        $meta = $this->metadata('https://blank-seo.gyms.software/');
         $this->assertSame('Blank SEO Gym', $meta['title']);
         $this->assertStringContainsString('Blank SEO Gym is a serious strength', $meta['description']);
         $this->assertStringContainsString('strength and conditioning gym', $meta['keywords']);
@@ -117,7 +117,7 @@ class TenantWebsiteSeoTest extends TestCase
         $this->createGym('blank-icons', 'Blank Icons', ['favicon_path' => ' ']);
 
         foreach (['default-icons', 'blank-icons'] as $subdomain) {
-            $origin = 'https://'.$subdomain.'.gym.software';
+            $origin = 'https://'.$subdomain.'.gyms.software';
             $response = $this->followingRedirects()->get($origin.'/')->assertOk();
             $response->assertSee('href="'.$origin.'/favicon-32x32.png', false);
             $response->assertSee('<link rel="manifest" href="'.$origin.'/site.webmanifest', false);

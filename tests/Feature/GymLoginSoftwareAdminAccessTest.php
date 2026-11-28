@@ -19,9 +19,9 @@ class GymLoginSoftwareAdminAccessTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
             'app.soft_maintenance_mode' => false,
         ]);
@@ -29,7 +29,7 @@ class GymLoginSoftwareAdminAccessTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -56,7 +56,7 @@ class GymLoginSoftwareAdminAccessTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin, 'admin')
-            ->get('https://gym.software/gym/login');
+            ->get('https://gyms.software/gym/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -71,7 +71,7 @@ class GymLoginSoftwareAdminAccessTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin, 'web')
-            ->get('https://gym.software/gym/login');
+            ->get('https://gyms.software/gym/login');
 
         $response->assertOk();
         $response->assertSee('Email address');
@@ -98,7 +98,7 @@ class GymLoginSoftwareAdminAccessTest extends TestCase
         ]);
 
         $response = $this->actingAs($admin, 'admin')
-            ->get('https://flexfitness.gym.software/gym/login');
+            ->get('https://flexfitness.gyms.software/gym/login');
 
         $response->assertOk();
         $response->assertSee('Email address');

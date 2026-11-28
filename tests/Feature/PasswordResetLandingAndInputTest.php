@@ -27,19 +27,19 @@ class PasswordResetLandingAndInputTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
             'cluster.node_role' => 'admin',
         ]);
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
-        // gym.software only counts as the platform host once the admin node is registered.
+        // gyms.software only counts as the platform host once the admin node is registered.
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -63,7 +63,7 @@ class PasswordResetLandingAndInputTest extends TestCase
     /**
      * @param  array<string, mixed>  $extra
      */
-    private function resetWithoutSurface(User $user, string $origin = 'https://gym.software', array $extra = []): \Illuminate\Testing\TestResponse
+    private function resetWithoutSurface(User $user, string $origin = 'https://gyms.software', array $extra = []): \Illuminate\Testing\TestResponse
     {
         $token = Password::broker()->createToken($user);
 
@@ -86,11 +86,11 @@ class PasswordResetLandingAndInputTest extends TestCase
 
         $response = $this->resetWithoutSurface($owner);
 
-        $response->assertRedirect('https://gym.software/gym/login');
+        $response->assertRedirect('https://gyms.software/gym/login');
         $response->assertSessionHas('status');
         $this->assertTrue(Hash::check('BrandNew#2026x', (string) $owner->fresh()->password));
 
-        $this->get('https://gym.software/gym/login')->assertOk();
+        $this->get('https://gyms.software/gym/login')->assertOk();
     }
 
     #[Test]
@@ -102,7 +102,7 @@ class PasswordResetLandingAndInputTest extends TestCase
         ]);
 
         $this->resetWithoutSurface($admin)
-            ->assertRedirect('https://gym.software/admin/login');
+            ->assertRedirect('https://gyms.software/admin/login');
 
         $this->assertTrue(Hash::check('BrandNew#2026x', (string) $admin->fresh()->password));
     }
@@ -116,7 +116,7 @@ class PasswordResetLandingAndInputTest extends TestCase
         ]);
 
         $this->resetWithoutSurface($member)
-            ->assertRedirect('https://flexfitness.gym.software/member/login');
+            ->assertRedirect('https://flexfitness.gyms.software/member/login');
     }
 
     #[Test]
@@ -128,8 +128,8 @@ class PasswordResetLandingAndInputTest extends TestCase
             'email' => 'member.landing@example.test',
         ]);
 
-        $this->resetWithoutSurface($member, 'http://flexfitness.gym.software')
-            ->assertRedirect('http://flexfitness.gym.software/member/login');
+        $this->resetWithoutSurface($member, 'http://flexfitness.gyms.software')
+            ->assertRedirect('http://flexfitness.gyms.software/member/login');
 
         $this->assertTrue(Hash::check('BrandNew#2026x', (string) $member->fresh()->password));
     }
@@ -146,8 +146,8 @@ class PasswordResetLandingAndInputTest extends TestCase
             'email' => 'admin.gymhost@example.test',
         ]);
 
-        $this->resetWithoutSurface($admin, 'http://flexfitness.gym.software')
-            ->assertRedirect('https://gym.software/admin/login');
+        $this->resetWithoutSurface($admin, 'http://flexfitness.gyms.software')
+            ->assertRedirect('https://gyms.software/admin/login');
 
         $this->assertTrue(Hash::check('BrandNew#2026x', (string) $admin->fresh()->password));
     }
@@ -197,9 +197,9 @@ class PasswordResetLandingAndInputTest extends TestCase
             'surface' => ['member'],
         ])->assertRedirect()->assertSessionHasErrors('surface');
 
-        $this->resetWithoutSurface($owner, 'https://gym.software', ['account' => [(string) $owner->uuid]])
+        $this->resetWithoutSurface($owner, 'https://gyms.software', ['account' => [(string) $owner->uuid]])
             ->assertRedirect()->assertSessionHasErrors('account');
-        $this->resetWithoutSurface($owner, 'https://gym.software', ['surface' => ['gym']])
+        $this->resetWithoutSurface($owner, 'https://gyms.software', ['surface' => ['gym']])
             ->assertRedirect()->assertSessionHasErrors('surface');
 
         $this->assertTrue(Hash::check('OwnerOld#2026', (string) $owner->fresh()->password));

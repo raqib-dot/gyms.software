@@ -23,9 +23,9 @@ class MemberPortalVisitsTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -67,7 +67,7 @@ class MemberPortalVisitsTest extends TestCase
             'checked_in_at' => now()->setTime(8, 0),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/visits');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/visits');
 
         $response->assertOk();
         $response->assertSee('data-member-portal-shell="visits"', false);
@@ -115,7 +115,7 @@ class MemberPortalVisitsTest extends TestCase
         }
 
         $firstPage = $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/visits/data')
+            ->getJson('https://flexfitness.gyms.software/member/visits/data')
             ->assertOk()
             ->json();
 
@@ -125,7 +125,7 @@ class MemberPortalVisitsTest extends TestCase
         $this->assertSame(10, $firstPage['total']);
 
         $secondPage = $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/visits/data?page=2')
+            ->getJson('https://flexfitness.gyms.software/member/visits/data?page=2')
             ->assertOk()
             ->json();
 
@@ -145,17 +145,17 @@ class MemberPortalVisitsTest extends TestCase
         $othersCheckIn = $this->createCheckInWithPhoto($gym, $otherMember, 'captures/other.jpg');
 
         $response = $this->actingAs($member)
-            ->get("https://flexfitness.gym.software/member/visits/{$ownCheckIn->id}/photo");
+            ->get("https://flexfitness.gyms.software/member/visits/{$ownCheckIn->id}/photo");
 
         $response->assertOk();
         $this->assertSame('image/jpeg', $response->headers->get('Content-Type'));
 
         $this->actingAs($member)
-            ->get("https://flexfitness.gym.software/member/visits/{$othersCheckIn->id}/photo")
+            ->get("https://flexfitness.gyms.software/member/visits/{$othersCheckIn->id}/photo")
             ->assertNotFound();
 
         $payload = $this->decodeJsonIslandProps(
-            $this->actingAs($member)->get('https://flexfitness.gym.software/member/visits')->getContent(),
+            $this->actingAs($member)->get('https://flexfitness.gyms.software/member/visits')->getContent(),
             'member-visits-props'
         );
 

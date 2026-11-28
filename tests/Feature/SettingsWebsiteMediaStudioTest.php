@@ -21,7 +21,7 @@ class SettingsWebsiteMediaStudioTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
+            'app.url' => 'https://gyms.software',
         ]);
     }
 

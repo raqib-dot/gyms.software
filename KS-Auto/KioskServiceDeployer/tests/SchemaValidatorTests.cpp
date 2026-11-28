@@ -525,7 +525,7 @@ TEST(SchemaValidatorTests, AddonMissingIsWarning) {
 TEST(SchemaValidatorTests, OfflineDatabaseUsesTheLoaderRules) {
   json manifest = Filled();
   manifest["components"]["database"]["enabled"] = true;
-  manifest["components"]["database"]["cloud_url"] = "https://ironparadise.gym.software";
+  manifest["components"]["database"]["cloud_url"] = "https://ironparadise.gyms.software";
 
   const IssueList placeholders = SchemaValidator::Validate(manifest);
   EXPECT_TRUE(HasAnyOnField(placeholders, IssueSeverity::Error, "components.database.mysql.password"));

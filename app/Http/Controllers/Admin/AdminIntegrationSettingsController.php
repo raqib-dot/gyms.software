@@ -1420,9 +1420,9 @@ class AdminIntegrationSettingsController extends AdminSettingsController
                     $bool('cloudflare_saas_enabled', 'Cloudflare SaaS enabled', (bool) $this->enabledState('cloudflare_saas')),
                     $text('cloudflare_saas_zone_id', 'Zone ID', (string) (Setting::get('cluster.cloudflare.zone_id', config('cluster.cloudflare.zone_id', '')) ?? '')),
                     $text('cloudflare_account_id', 'Account ID', (string) (Setting::get('cluster.cloudflare.account_id', config('cluster.cloudflare.account_id', '')) ?? '')),
-                    $text('cloudflare_saas_base_domain', 'Base Domain', (string) Setting::get('cluster.cloudflare.base_domain', config('cluster.cloudflare.base_domain', 'gym.software'))),
+                    $text('cloudflare_saas_base_domain', 'Base Domain', (string) Setting::get('cluster.cloudflare.base_domain', config('cluster.cloudflare.base_domain', 'gyms.software'))),
                     $text('cloudflare_saas_fallback_origin', 'Fallback Origin', (string) (Setting::get('cluster.cloudflare.fallback_origin', config('cluster.cloudflare.fallback_origin', '')) ?? ''), [
-                        'help' => 'The zone\'s Fallback Origin as set in Cloudflare under SSL/TLS → Custom Hostnames, for example app.gym.software. Gyms on the admin node reach it through Cloudflare\'s Default origin server, so change it in Cloudflare first and copy the name here.',
+                        'help' => 'The zone\'s Fallback Origin as set in Cloudflare under SSL/TLS → Custom Hostnames, for example app.gyms.software. Gyms on the admin node reach it through Cloudflare\'s Default origin server, so change it in Cloudflare first and copy the name here.',
                     ]),
                     $secret('cloudflare_saas_api_token', 'API Token', $this->hasCloudflareApiTokenConfigured(), ['clearName' => 'cloudflare_saas_api_token_clear']),
                     $secret('cloudflare_tunnel_api_token', 'Tunnel API Token', $this->hasCloudflareTunnelApiTokenConfigured(), ['clearName' => 'cloudflare_tunnel_api_token_clear']),

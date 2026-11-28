@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => '회원권 예시',
         'title' => '모든 유형의 회원을 위한 요금제.',
-        'body' => '무제한 회원권부터 기간 약정과 수업 패스까지, gym.software는 회원에게 적합한 요금제를 만들 수 있는 유연성을 제공합니다.',
+        'body' => '무제한 회원권부터 기간 약정과 수업 패스까지, gyms.software는 회원에게 적합한 요금제를 만들 수 있는 유연성을 제공합니다.',
         'note' => '회원권 예시입니다. 가격은 직접 설정합니다.',
     ],
     'benefits' => [
         'eyebrow' => '피트니스 사업을 위한 설계',
-        'title' => '왜 gym.software인가요?',
+        'title' => '왜 gyms.software인가요?',
         'body' => '사업 성장, 시간 절약 및 장기 회원 유지를 돕는 강력한 회원권 도구.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'gym.software 체험하기',
+        'eyebrow' => 'gyms.software 체험하기',
         'title' => '회원권 관리 시작하기',
         'highlight' => '14일 동안.',
         'body' => '14일 동안 전체 플랫폼을 체험하세요. 모든 기능 이용, 초기 설정비 없음, 언제든 해지 가능.',

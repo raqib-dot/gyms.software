@@ -52,46 +52,46 @@ function pressClose({ href, referrer = '', historyLength = 1 }) {
     return new URL(replacedWith, page.href);
 }
 
-const receipt = 'https://flex.gym.software/pos/sales/123/receipt';
+const receipt = 'https://flex.gyms.software/pos/sales/123/receipt';
 
 test('Close keeps staff on the gym site when return_to hides another host behind a dot segment', () => {
-    for (const returnTo of ['/.//evil.example/login', 'https://flex.gym.software//evil.example/login', '/..//evil.example/login']) {
+    for (const returnTo of ['/.//evil.example/login', 'https://flex.gyms.software//evil.example/login', '/..//evil.example/login']) {
         const landed = pressClose({ href: `${receipt}?return_to=${encodeURIComponent(returnTo)}` });
 
-        assert.equal(landed.origin, 'https://flex.gym.software', `return_to=${returnTo} left the gym site for ${landed.href}`);
+        assert.equal(landed.origin, 'https://flex.gyms.software', `return_to=${returnTo} left the gym site for ${landed.href}`);
     }
 });
 
 test('Close keeps staff on the gym site when return_url or a stuck back navigation is used', () => {
     const viaReturnUrl = pressClose({ href: `${receipt}?return_url=${encodeURIComponent('/.//evil.example/login')}` });
-    assert.equal(viaReturnUrl.origin, 'https://flex.gym.software');
+    assert.equal(viaReturnUrl.origin, 'https://flex.gyms.software');
 
     const viaHistory = pressClose({ href: `${receipt}?return_to=${encodeURIComponent('/.//evil.example/login')}`, historyLength: 3 });
-    assert.equal(viaHistory.origin, 'https://flex.gym.software');
+    assert.equal(viaHistory.origin, 'https://flex.gyms.software');
 });
 
 test('Close keeps staff on the gym site when the referring page path starts with two slashes', () => {
-    const landed = pressClose({ href: receipt, referrer: 'https://flex.gym.software//evil.example/login' });
+    const landed = pressClose({ href: receipt, referrer: 'https://flex.gyms.software//evil.example/login' });
 
-    assert.equal(landed.origin, 'https://flex.gym.software');
+    assert.equal(landed.origin, 'https://flex.gyms.software');
 });
 
 test('Close still goes to a same-site return_to, the referring page, the kiosk till or the dashboard', () => {
     assert.equal(
         pressClose({ href: `${receipt}?return_to=${encodeURIComponent('/pos/orders?page=2#latest')}` }).href,
-        'https://flex.gym.software/pos/orders?page=2#latest',
+        'https://flex.gyms.software/pos/orders?page=2#latest',
     );
     assert.equal(
-        pressClose({ href: receipt, referrer: 'https://flex.gym.software/pos/orders?page=2' }).href,
-        'https://flex.gym.software/pos/orders?page=2',
+        pressClose({ href: receipt, referrer: 'https://flex.gyms.software/pos/orders?page=2' }).href,
+        'https://flex.gyms.software/pos/orders?page=2',
     );
     assert.equal(
-        pressClose({ href: 'https://flex.gym.software/kiosk/abc123/pos/transactions/9/receipt' }).href,
-        'https://flex.gym.software/kiosk/abc123/pos',
+        pressClose({ href: 'https://flex.gyms.software/kiosk/abc123/pos/transactions/9/receipt' }).href,
+        'https://flex.gyms.software/kiosk/abc123/pos',
     );
-    assert.equal(pressClose({ href: receipt }).href, 'https://flex.gym.software/dashboard');
+    assert.equal(pressClose({ href: receipt }).href, 'https://flex.gyms.software/dashboard');
     assert.equal(
         pressClose({ href: `${receipt}?return_to=${encodeURIComponent('https://evil.example/login')}` }).href,
-        'https://flex.gym.software/dashboard',
+        'https://flex.gyms.software/dashboard',
     );
 });

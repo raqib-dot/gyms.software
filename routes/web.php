@@ -152,6 +152,9 @@ Route::get('/acceptable-use', function () {
         'locale' => app(LocaleResolver::class)->toUrlSegment(app()->getLocale()),
     ]);
 })->middleware('route.surface:master')->name('acceptable-use');
+// Domain ownership notice for the registrar (Spaceship). Served at the bare
+// path with no locale redirect so the checker gets a 200 on the exact URL.
+Route::view('/domainowner', 'marketing.domain-owner')->middleware('route.surface:master')->name('domain-owner');
 Route::get('/contact', [TenantWebsiteController::class, 'contact'])->name('contact');
 Route::get('/gyms/{gym}/public-logo', [GymMediaController::class, 'publicLogo'])->name('gyms.logo.public');
 Route::get('/gyms/{gym}/public-logo-light', [GymMediaController::class, 'publicLightLogo'])->name('gyms.logo.light.public');
@@ -603,7 +606,7 @@ Route::middleware(['auth', 'auth.ip_block', 'staff.portal', 'password.change.req
         Route::post('/register', [WebAuthnController::class, 'register'])->name('register');
     });
 
-    // Gym Packages (subscription packages gyms buy from Gym.Software)
+    // Gym Packages (subscription packages gyms buy from Gyms.Software)
     Route::prefix('packages')->name('packages.')->group(function () {
         Route::get('/', [AdminGymPackageController::class, 'index'])->name('index');
         Route::get('/create', [AdminGymPackageController::class, 'create'])->name('create');
@@ -1441,7 +1444,7 @@ Route::middleware(['auth', 'auth.ip_block', 'password.change.required', 'verifie
 
 // Software Admin Routes
 Route::middleware(['auth', 'auth.ip_block', 'password.change.required', 'verified', 'can:access-admin-panel', 'cluster.role:admin', '2fa.enroll'])->prefix('admin')->name('admin.')->group(function () {
-    // Packages Management (Gym.Software subscription packages)
+    // Packages Management (Gyms.Software subscription packages)
     Route::prefix('packages')->name('packages.')->group(function () {
         Route::get('/', [AdminGymPackageController::class, 'index'])->name('index');
         Route::get('/create', [AdminGymPackageController::class, 'create'])->name('create');
@@ -1899,7 +1902,7 @@ Route::middleware(['auth', 'auth.ip_block', 'password.change.required', 'verifie
             ->name('update-status');
     });
 
-    // Enquiries (messages from the public gym.software contact form).
+    // Enquiries (messages from the public gyms.software contact form).
     // /data, /export and /bulk come first so /{enquiry} does not swallow them.
     Route::prefix('enquiries')->name('enquiries.')->group(function () {
         Route::get('/', [AdminEnquiryController::class, 'index'])->name('index');

@@ -30,7 +30,7 @@ class AdminNodeLaunchesIndexTest extends TestCase
         return ServerNode::query()->create(array_merge([
             'uuid' => (string) Str::uuid(),
             'name' => 'Flex Fitness Manchester',
-            'url' => 'https://man-flexfitness.gym.software',
+            'url' => 'https://man-flexfitness.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => 'hash',
             'api_token_encrypted' => encrypt('token'),
@@ -78,7 +78,7 @@ class AdminNodeLaunchesIndexTest extends TestCase
                 && $row !== null
                 && $row['node']['name'] === 'Flex Fitness Manchester'
                 && $row['server']['id'] === $node->id
-                && $row['server']['host'] === 'man-flexfitness.gym.software'
+                && $row['server']['host'] === 'man-flexfitness.gyms.software'
                 && $row['durationSeconds'] === 720
                 && $row['statusLabel'] === 'Completed'
                 && $payload['urls']['data'] === route('admin.servers.launches.data')
@@ -141,8 +141,8 @@ class AdminNodeLaunchesIndexTest extends TestCase
     {
         $this->actingAsAdmin();
 
-        $nodeA = $this->makeNode(['name' => 'Alpha Node', 'url' => 'https://alpha.gym.software']);
-        $nodeB = $this->makeNode(['name' => 'Beta Node', 'url' => 'https://beta.gym.software']);
+        $nodeA = $this->makeNode(['name' => 'Alpha Node', 'url' => 'https://alpha.gyms.software']);
+        $nodeB = $this->makeNode(['name' => 'Beta Node', 'url' => 'https://beta.gyms.software']);
         $gym = Gym::factory()->create(['name' => 'Iron Paradise Gym']);
 
         $alpha = $this->makeLaunch(['server_node_id' => $nodeA->id, 'request_payload' => ['name' => 'Alpha Node', 'node_subdomain' => 'alpha']]);

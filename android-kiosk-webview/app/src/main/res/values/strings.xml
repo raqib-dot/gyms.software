@@ -17,7 +17,7 @@
     <string name="kiosk_pairing_type">check_in</string>
 
     <!-- Platform address an unconfigured kiosk asks for its three-word pairing key. -->
-    <string name="kiosk_pairing_server_url">https://gym.software</string>
+    <string name="kiosk_pairing_server_url">https://gyms.software</string>
 
     <!-- Kiosk URL is configured at runtime via pairing key / QR scan / setup code; nothing is hardcoded here. -->
 

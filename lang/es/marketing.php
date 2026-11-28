@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Planes y precios de software para gimnasios',
-    'seo_description' => 'Compare planes, características y límites de Gym.Software. Elija el mejor paquete para membresías, clases, registros, facturación y crecimiento en múltiples sitios.',
+    'seo_description' => 'Compare planes, características y límites de Gyms.Software. Elija el mejor paquete para membresías, clases, registros, facturación y crecimiento en múltiples sitios.',
     'hero_badge' => 'Planes',
     'hero_heading' => 'Encuentre el plan adecuado para su negocio de fitness',
     'hero_description' => 'Creado para gimnasios de un solo sitio, estudios en crecimiento y operadores de múltiples ubicaciones. Cada plan funciona con la misma plataforma (membresías, clases, registros, POS e informes) con límites y capacidades que se adaptan a su etapa.',

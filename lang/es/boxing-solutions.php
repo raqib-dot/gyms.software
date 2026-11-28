@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Software de gestión de gimnasios de boxeo | gym.software',
+    'title' => 'Software de gestión de gimnasios de boxeo | gyms.software',
     'description' => 'Gestiona tu estudio de boxeo con membresías, horarios de clases, entrenamiento personal, paquetes, pagos, agendas de entrenadores y comunicación con socios conectados en una sola plataforma.',
     'featuresLabel' => 'Funciones de gestión para estudios de boxeo',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Operaciones sencillas del estudio',
             'title' => 'Gestiona tu estudio de boxeo desde un solo panel.',
             'highlight' => 'un solo panel.',
-            'body' => 'Consulta socios, entrenadores, clases e ingresos en un lugar. gym.software te da el control completo de tu estudio de boxeo, estés donde estés.',
+            'body' => 'Consulta socios, entrenadores, clases e ingresos en un lugar. gyms.software te da el control completo de tu estudio de boxeo, estés donde estés.',
             'bullets' => [
                 0 => 'Consulta la ocupación de las clases en tiempo real',
                 1 => 'Gestiona entrenadores y salas',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software ha transformado la gestión de nuestro estudio de boxeo. Ahora las reservas, los pagos y la gestión de socios son muy fáciles.',
+            'quote' => 'gyms.software ha transformado la gestión de nuestro estudio de boxeo. Ahora las reservas, los pagos y la gestión de socios son muy fáciles.',
             'name' => 'James Carter',
             'role' => 'Propietario, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Sea cual sea tu estilo de entrenamiento,',
         'highlight' => 'gestiónalo como un profesional.',
-        'body' => 'Desde gimnasios boutique de boxeo hasta estudios con varios centros, gym.software te ayuda a organizarte y ofrecer una experiencia mejor a tus socios.',
+        'body' => 'Desde gimnasios boutique de boxeo hasta estudios con varios centros, gyms.software te ayuda a organizarte y ofrecer una experiencia mejor a tus socios.',
     ],
 ];

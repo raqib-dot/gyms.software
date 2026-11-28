@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Perangkat lunak pengelolaan gym tinju | gym.software',
+    'title' => 'Perangkat lunak pengelolaan gym tinju | gyms.software',
     'description' => 'Jalankan studio tinju dengan keanggotaan, jadwal kelas, latihan pribadi, paket, pembayaran, jadwal pelatih, dan komunikasi anggota yang terhubung dalam satu platform.',
     'featuresLabel' => 'Fitur pengelolaan studio tinju',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Operasional studio sederhana',
             'title' => 'Jalankan studio tinju dari satu dasbor.',
             'highlight' => 'satu dasbor.',
-            'body' => 'Lihat anggota, pelatih, kelas, dan pendapatan di satu tempat. gym.software memberi kendali penuh atas studio tinju Anda di mana pun Anda berada.',
+            'body' => 'Lihat anggota, pelatih, kelas, dan pendapatan di satu tempat. gyms.software memberi kendali penuh atas studio tinju Anda di mana pun Anda berada.',
             'bullets' => [
                 0 => 'Lihat keterisian kelas secara langsung',
                 1 => 'Kelola pelatih dan ruangan',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software mengubah cara kami menjalankan studio tinju. Pemesanan, pembayaran, dan pengelolaan anggota kini semuanya mudah.',
+            'quote' => 'gyms.software mengubah cara kami menjalankan studio tinju. Pemesanan, pembayaran, dan pengelolaan anggota kini semuanya mudah.',
             'name' => 'James Carter',
             'role' => 'Pemilik, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Apa pun gaya latihan Anda,',
         'highlight' => 'kelola secara profesional.',
-        'body' => 'Dari gym tinju butik hingga studio multicabang, gym.software membantu Anda tetap teratur dan memberikan pengalaman anggota yang lebih baik.',
+        'body' => 'Dari gym tinju butik hingga studio multicabang, gyms.software membantu Anda tetap teratur dan memberikan pengalaman anggota yang lebih baik.',
     ],
 ];

@@ -24,7 +24,7 @@ std::size_t Count(const std::string& haystack, const std::string& needle) {
 HubOptions SampleHub() {
   HubOptions hub;
   hub.appDir = L"C:\\GymSoftware\\app";
-  hub.cloudUrl = "https://ironparadise.gym.software/";
+  hub.cloudUrl = "https://ironparadise.gyms.software/";
   hub.label = "Front desk PC";
   hub.httpPort = 8080;
   hub.mysql.port = 3307;
@@ -243,7 +243,7 @@ TEST(OfflineHubTests, AppEnv_MakesThisPcAHubOfOneGymNeverTheAdminNode) {
   EXPECT_EQ(value("QUEUE_CONNECTION"), "sync");
   EXPECT_EQ(value("APP_URL"), "http://192.168.1.50:8080");
   EXPECT_EQ(value("OFFLINE_HUB_LAN_URL"), "http://192.168.1.50:8080");
-  EXPECT_EQ(value("OFFLINE_CLOUD_URL"), "https://ironparadise.gym.software");
+  EXPECT_EQ(value("OFFLINE_CLOUD_URL"), "https://ironparadise.gyms.software");
   EXPECT_EQ(value("OFFLINE_HUB_LABEL"), "Front desk PC");
   EXPECT_EQ(value("DB_PORT"), "3307");
   EXPECT_EQ(value("DB_PASSWORD"), "app-Password_123");
@@ -319,7 +319,7 @@ TEST(OfflineHubTests, ActivateScript_AsksForTheCodeAndFetchesTheGym) {
   ActivateScriptContext context;
   context.phpExecutable = L"C:\\tools\\php85\\php.exe";
   context.appDir = L"C:\\GymSoftware\\app";
-  context.cloudUrl = "https://ironparadise.gym.software";
+  context.cloudUrl = "https://ironparadise.gyms.software";
   context.lanUrl = "http://192.168.1.50:8080";
   context.label = "Bob's desk";
 

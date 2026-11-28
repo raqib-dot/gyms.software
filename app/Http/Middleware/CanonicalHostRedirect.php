@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\Gym;
 use App\Support\ClientIp;
+use App\Support\LegacyPlatformDomain;
 use App\Support\TenantHostContext;
 use Closure;
 use Illuminate\Http\Request;
@@ -26,6 +27,29 @@ class CanonicalHostRedirect
 
         if ($isOnTenantCustomDomain) {
             $this->rememberLiveCustomDomain($request, $context->gym, $host);
+        }
+
+        // The domain the platform used to run on. Page visits move to the same
+        // path on the current domain; webhooks, form posts and the kiosk app's
+        // API calls are answered here, because they cannot follow a redirect.
+        if (LegacyPlatformDomain::domainOf($host) !== null
+            && $context instanceof TenantHostContext
+            && ($context->isTenantHost() || $context->isMasterHost())) {
+            if (LegacyPlatformDomain::servesInPlace($request)) {
+                return $next($request);
+            }
+
+            $targetHost = $context->isTenantHost()
+                ? (string) $context->canonicalHost
+                : strtolower((string) parse_url((string) config('app.url', ''), PHP_URL_HOST));
+
+            if ($targetHost === '' || strcasecmp($targetHost, $host) === 0) {
+                return $next($request);
+            }
+
+            $scheme = $request->isSecure() ? 'https' : 'http';
+
+            return redirect()->to($scheme . '://' . $targetHost . $request->getRequestUri(), 301);
         }
 
         // A gym whose custom domain is saved as www.example.com is found by that

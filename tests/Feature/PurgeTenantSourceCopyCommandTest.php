@@ -338,7 +338,7 @@ class PurgeTenantSourceCopyCommandTest extends TestCase
         $this->artisan('tenant:purge-source-copy', ['migration_id' => $migration->id, '--force' => true])
             ->assertExitCode(0);
 
-        Http::assertSent(fn (Request $request): bool => str_starts_with($request->url(), 'https://client-source.gym.software/api/internal/tenants/purge-single-db')
+        Http::assertSent(fn (Request $request): bool => str_starts_with($request->url(), 'https://client-source.gyms.software/api/internal/tenants/purge-single-db')
             && $request['gym_uuid'] === $gym->uuid);
     }
 
@@ -392,7 +392,7 @@ class PurgeTenantSourceCopyCommandTest extends TestCase
             '--force' => true,
         ])->assertExitCode(0);
 
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gym.software/api/internal/tenants/purge-single-db'));
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gyms.software/api/internal/tenants/purge-single-db'));
     }
 
     #[Test]
@@ -668,7 +668,7 @@ class PurgeTenantSourceCopyCommandTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

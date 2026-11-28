@@ -59,12 +59,12 @@ class ClusterVerifyCredentialsTest extends TestCase
     public function verify_credentials_is_available_in_local_auth_mode(): void
     {
         config()->set('cluster.auth_strategy', 'local');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
         $this->withoutMiddleware(ValidateInternalApiRequest::class);
 
         $node = ServerNode::create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -97,7 +97,7 @@ class ClusterVerifyCredentialsTest extends TestCase
                 'uuid' => $owner->uuid,
                 'email' => $owner->email,
                 'gym_name' => 'Flex Fitness',
-                'host_url' => 'https://flexfitness.gym.software',
+                'host_url' => 'https://flexfitness.gyms.software',
             ],
         ]);
     }

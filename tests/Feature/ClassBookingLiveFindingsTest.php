@@ -41,9 +41,9 @@ class ClassBookingLiveFindingsTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
@@ -407,7 +407,7 @@ class ClassBookingLiveFindingsTest extends TestCase
         $this->service()->book($full->id, $this->memberWithMembership()->id);
 
         $session = collect($this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/classes/data')
+            ->getJson('https://flexfitness.gyms.software/member/classes/data')
             ->assertOk()
             ->json('browse.sessions'))
             ->firstWhere('id', $full->id);
@@ -416,7 +416,7 @@ class ClassBookingLiveFindingsTest extends TestCase
         $this->assertSame('No class credits left', $session['state_note']);
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$full->id}/book")
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$full->id}/book")
             ->assertStatus(422)
             ->assertExactJson(['message' => BookingException::noClassCreditsLeft()->getMessage()]);
     }
@@ -433,7 +433,7 @@ class ClassBookingLiveFindingsTest extends TestCase
         $member = $this->member();
 
         $session = collect($this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/classes/data')
+            ->getJson('https://flexfitness.gyms.software/member/classes/data')
             ->assertOk()
             ->json('browse.sessions'))
             ->firstWhere('id', $schedule->id);
@@ -442,7 +442,7 @@ class ClassBookingLiveFindingsTest extends TestCase
         $this->assertSame('Needs an active membership', $session['state_note']);
 
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book")
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book")
             ->assertStatus(422)
             ->assertExactJson(['message' => BookingException::noActiveMembership()->getMessage()]);
     }
@@ -461,7 +461,7 @@ class ClassBookingLiveFindingsTest extends TestCase
         $this->service()->book($this->schedule($class, now()->addDays(10))->id, $member->id);
 
         $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/classes/data')
+            ->getJson('https://flexfitness.gyms.software/member/classes/data')
             ->assertOk()
             ->assertJsonPath('rail.credits.used_label', '2 of 4 used this period, including 1 class booked for a later date');
     }

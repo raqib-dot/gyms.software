@@ -12,7 +12,7 @@
 
 ## Scope Check
 
-This plan covers one subsystem family: Stripe partner-connect for gym-owner member billing and related admin/node orchestration. It does not replace platform Stripe billing for gym.software subscription charging.
+This plan covers one subsystem family: Stripe partner-connect for gym-owner member billing and related admin/node orchestration. It does not replace platform Stripe billing for gyms.software subscription charging.
 
 ## File Structure
 
@@ -78,7 +78,7 @@ This plan covers one subsystem family: Stripe partner-connect for gym-owner memb
 
 - Do not add fallback-to-admin/master behavior for gym payment runtime.
 - Any node discrepancy must return explicit blocking errors.
-- Keep existing platform Stripe billing (`StripeBillingConfigService`) intact for gym.software subscription charging unless explicitly targeted in a task below.
+- Keep existing platform Stripe billing (`StripeBillingConfigService`) intact for gyms.software subscription charging unless explicitly targeted in a task below.
 - Queue-backed sync behavior for admin->client config propagation must remain first-class.
 
 ## Chunk 1: Stripe Partner Config Foundation

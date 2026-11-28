@@ -239,7 +239,7 @@ class StripeWebhookMissedReturnTest extends TestCase
         $this->verifiedPayNow($membership, 'cs_paynow_3', 'pi_paynow_3');
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/card/return?pay=1&session_id=cs_paynow_3')
+            ->get('https://flexfitness.gyms.software/member/billing/card/return?pay=1&session_id=cs_paynow_3')
             ->assertRedirectContains('/member/billing')
             ->assertSessionHas('billing_status', 'pay_now_already_recorded');
 
@@ -254,7 +254,7 @@ class StripeWebhookMissedReturnTest extends TestCase
         $this->verifiedPayNow($membership, 'cs_paynow_4', 'pi_paynow_4');
 
         $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing/card/return?pay=1&session_id=cs_paynow_4')
+            ->get('https://flexfitness.gyms.software/member/billing/card/return?pay=1&session_id=cs_paynow_4')
             ->assertRedirectContains('/member/billing')
             ->assertSessionHas('billing_status', 'pay_now_recorded');
 
@@ -1170,9 +1170,9 @@ class StripeWebhookMissedReturnTest extends TestCase
     {
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }

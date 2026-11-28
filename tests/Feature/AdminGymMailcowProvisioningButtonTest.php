@@ -79,17 +79,17 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.local_parts', ['reply']);
         config()->set('services.mailcow.provisioning.aliases', []);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/get/dkim/theirgym.com' => Http::response([
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/get/dkim/theirgym.com' => Http::response([
                 'dkim_txt' => 'v=DKIM1; k=rsa; p=abc123',
             ], 200),
         ]);
@@ -110,7 +110,7 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/alias'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/alias'
                 && $request['address'] === '@theirgym.com'
                 && $request['goto'] === 'reply@theirgym.com';
         });
@@ -120,17 +120,17 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.local_parts', ['reply']);
         config()->set('services.mailcow.provisioning.aliases', []);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/get/dkim/theirgym.com' => Http::response([
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/get/dkim/theirgym.com' => Http::response([
                 'dkim_txt' => 'v=DKIM1; k=rsa; p=abc123',
             ], 200),
         ]);
@@ -154,14 +154,14 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/mailbox'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/mailbox'
                 && $request['local_part'] === 'hello'
                 && $request['domain'] === 'theirgym.com';
         });
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/add/alias'
+                && $request->url() === 'https://ms01.gyms.software/api/v1/add/alias'
                 && $request['address'] === '@theirgym.com'
                 && $request['goto'] === 'hello@theirgym.com';
         });
@@ -171,7 +171,7 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
 
         Http::fake();
@@ -194,18 +194,18 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         config()->set('services.mailcow.provisioning.enabled', true);
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
         config()->set('services.mailcow.provisioning.local_parts', ['reply']);
         config()->set('services.mailcow.provisioning.aliases', []);
 
         Http::fake([
-            'https://ms01.gym.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/delete/mailbox' => Http::response([['type' => 'success']], 200),
-            'https://ms01.gym.software/api/v1/get/dkim/theirgym.com' => Http::response([
+            'https://ms01.gyms.software/api/v1/add/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/edit/domain' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/add/alias' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/delete/mailbox' => Http::response([['type' => 'success']], 200),
+            'https://ms01.gyms.software/api/v1/get/dkim/theirgym.com' => Http::response([
                 'dkim_txt' => 'v=DKIM1; k=rsa; p=abc123',
             ], 200),
         ]);
@@ -217,7 +217,7 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'shgym@gym.software',
+                        'address' => 'shgym@gyms.software',
                     ],
                 ],
             ],
@@ -233,8 +233,8 @@ class AdminGymMailcowProvisioningButtonTest extends TestCase
 
         Http::assertSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'POST'
-                && $request->url() === 'https://ms01.gym.software/api/v1/delete/mailbox'
-                && $request['items'] === ['shgym@gym.software'];
+                && $request->url() === 'https://ms01.gyms.software/api/v1/delete/mailbox'
+                && $request['items'] === ['shgym@gyms.software'];
         });
     }
 }

@@ -73,7 +73,7 @@ try {
                     description = catalog['pricing-page'].meta.description;
                 } else if (spec.slug === 'solutions') {
                     heading = `${catalog['marketing-ui']['Software solutions for']} ${catalog['marketing-ui']['every fitness business.']}`;
-                    description = catalog['marketing-shell'].text['Tailored gym.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'];
+                    description = catalog['marketing-shell'].text['Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'];
                 }
                 else {
                     const copy = catalog[spec.slug === 'features' ? 'features-index' : namespace(spec)];

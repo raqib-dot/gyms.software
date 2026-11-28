@@ -19,7 +19,7 @@ const ZONE_ID_INFO = (
 
 const BASE_DOMAIN_INFO = (
     <>
-        <p>The domain gym subdomains sit under. Enter it without a protocol or trailing slash, for example <code>gym.software</code>.</p>
+        <p>The domain gym subdomains sit under. Enter it without a protocol or trailing slash, for example <code>gyms.software</code>.</p>
         <p>This must be the same domain as the Zone ID above, added to Cloudflare and using Cloudflare's nameservers.</p>
     </>
 );
@@ -28,7 +28,7 @@ const FALLBACK_ORIGIN_INFO = (
     <>
         <p>The server tenant traffic is sent to when a gym has no server of its own.</p>
         <p><strong>Set this in Cloudflare first.</strong> Open the domain, go to <strong>SSL/TLS → Custom Hostnames</strong> and set the Fallback Origin there. Cloudflare rejects custom hostnames until that fallback origin shows <strong>Active</strong>, which can take a few minutes after you add it.</p>
-        <p>Then put the same value here — a hostname such as <code>origin.gym.software</code>, or the admin node's public IPv4. A port is allowed: <code>origin.gym.software:8443</code>.</p>
+        <p>Then put the same value here — a hostname such as <code>origin.gyms.software</code>, or the admin node's public IPv4. A port is allowed: <code>origin.gyms.software:8443</code>.</p>
         <p>If you enter an IP address, a proxied <code>origin-&lt;gym&gt;.&lt;base domain&gt;</code> A record is created in Cloudflare for you and used as the origin instead.</p>
     </>
 );

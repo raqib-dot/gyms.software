@@ -9,7 +9,7 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * The public gym.software contact form.
+ * The public gyms.software contact form.
  *
  * Field names match the form on /contact: first name, last name, email
  * address, a subject picked from the enquiry types, and the message.

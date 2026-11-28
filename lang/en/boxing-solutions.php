@@ -25,7 +25,7 @@ return [
         [
             'id' => 'operations', 'eyebrow' => 'Simple studio operations',
             'title' => 'Run your boxing studio from one dashboard.', 'highlight' => 'one dashboard.',
-            'body' => 'See your members, coaches, classes and revenue in one place. gym.software gives you complete control of your boxing studio, wherever you are.',
+            'body' => 'See your members, coaches, classes and revenue in one place. gyms.software gives you complete control of your boxing studio, wherever you are.',
             'bullets' => ['See class occupancy in real time', 'Manage coaches and rooms', 'Track memberships and class packs', 'Monitor member attendance', 'Access your studio from anywhere'],
             'link' => 'See the platform', 'anchor' => 'feat-classes',
         ],
@@ -64,7 +64,7 @@ return [
     ],
     // Mockup stories and figures are presented as illustrative examples on the page.
     'stories' => [
-        ['quote' => 'gym.software has transformed how we run our boxing studio. Bookings, payments and member management are all effortless now.', 'name' => 'James Carter', 'role' => 'Owner, Knockout Boxing', 'initials' => 'JC'],
+        ['quote' => 'gyms.software has transformed how we run our boxing studio. Bookings, payments and member management are all effortless now.', 'name' => 'James Carter', 'role' => 'Owner, Knockout Boxing', 'initials' => 'JC'],
         ['quote' => 'Our class attendance is up 36% since switching. The platform is intuitive and our members love how easy it is to book.', 'name' => 'Sophie Reynolds', 'role' => 'Founder, FightLab Studios', 'initials' => 'SR'],
         ['quote' => 'It saves us hours each week and gives us the tools to grow. Essential for any modern boxing studio.', 'name' => 'Marcus Bell', 'role' => 'Studio Manager, Urban Box', 'initials' => 'MB'],
     ],
@@ -84,6 +84,6 @@ return [
     ],
     'closing' => [
         'title' => 'Whatever your training style,', 'highlight' => 'run it like a pro.',
-        'body' => 'From boutique boxing gyms to multi-site studios, gym.software helps you stay organised and deliver a better member experience.',
+        'body' => 'From boutique boxing gyms to multi-site studios, gyms.software helps you stay organised and deliver a better member experience.',
     ],
 ];

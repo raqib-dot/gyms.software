@@ -961,8 +961,8 @@ class KioskPerTerminalSettingsTest extends TestCase
     #[Test]
     public function settings_kiosk_links_render_tenant_host_urls_even_when_opened_from_node_host(): void
     {
-        config()->set('app.url', 'https://europe-01.gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://europe-01.gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $gym = $this->createGymWithTerminalPackage();
         $gym->update([
@@ -983,15 +983,15 @@ class KioskPerTerminalSettingsTest extends TestCase
             ],
         ]);
 
-        $response = $this->actingAs($owner)->get('https://europe-01.gym.software/settings/kiosk/links');
+        $response = $this->actingAs($owner)->get('https://europe-01.gyms.software/settings/kiosk/links');
 
         $checkInLink->refresh();
         $resolvedToken = (KioskLink::supportsShortCode() ? ($checkInLink->short_code ?: null) : null) ?: $checkInLink->token();
         $this->assertIsString($resolvedToken);
         $this->assertNotSame('', trim($resolvedToken));
 
-        $expectedTenantUrl = 'https://flex-fitness.gym.software/kiosk/'.$resolvedToken;
-        $unexpectedNodeUrl = 'https://europe-01.gym.software/kiosk/'.$resolvedToken;
+        $expectedTenantUrl = 'https://flex-fitness.gyms.software/kiosk/'.$resolvedToken;
+        $unexpectedNodeUrl = 'https://europe-01.gyms.software/kiosk/'.$resolvedToken;
 
         $response->assertOk()
             ->assertSee('value="'.$expectedTenantUrl.'"', false)

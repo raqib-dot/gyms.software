@@ -20,7 +20,7 @@ class SyncMailcowDeliveryFailuresCommandTest extends TestCase
         parent::setUp();
 
         config()->set('cluster.node_role', 'admin');
-        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        config()->set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         config()->set('services.mailcow.provisioning.api_key', 'mailcow-api-key');
     }
 
@@ -51,7 +51,7 @@ class SyncMailcowDeliveryFailuresCommandTest extends TestCase
 
         // Mailcow returns the newest line first.
         Http::fake([
-            'ms01.gym.software/api/v1/get/logs/postfix/*' => Http::response(array_reverse($rows)),
+            'ms01.gyms.software/api/v1/get/logs/postfix/*' => Http::response(array_reverse($rows)),
         ]);
     }
 
@@ -62,7 +62,7 @@ class SyncMailcowDeliveryFailuresCommandTest extends TestCase
         $delivered = $this->sentLog('delivered@example.com', '984B037D7DB');
 
         $this->fakePostfixLog([
-            '64B5137D827: from=<noreply@gym.software>, size=55375, nrcpt=1 (queue active)',
+            '64B5137D827: from=<noreply@gyms.software>, size=55375, nrcpt=1 (queue active)',
             '64B5137D827: to=<rejected@example.com>, relay=gmail-smtp-in.l.google.com[172.217.218.27]:25, delay=1.4, delays=0.05/0/1.1/0.27, dsn=5.7.25, status=bounced ('.self::GMAIL_REJECTION.')',
             '64B5137D827: removed',
             '984B037D7DB: to=<delivered@example.com>, relay=gmail-smtp-in.l.google.com[172.217.218.27]:25, delay=0.87, delays=0.32/0.06/0.16/0.33, dsn=2.0.0, status=sent (250 2.0.0 OK  1791032031 - gsmtp)',
@@ -92,7 +92,7 @@ class SyncMailcowDeliveryFailuresCommandTest extends TestCase
         $this->fakePostfixLog([
             'AAAA11111111: to=<expired@example.com>, relay=none, delay=432000, delays=431999/0.01/1/0, dsn=4.4.1, status=deferred (connect to mx.example.com[203.0.113.9]:25: Connection timed out)',
             'BBBB22222222: to=<retrying@example.com>, relay=none, delay=600, delays=599/0.01/1/0, dsn=4.4.1, status=deferred (connect to mx.example.com[203.0.113.9]:25: Connection timed out)',
-            'AAAA11111111: from=<noreply@gym.software>, status=expired, returned to sender',
+            'AAAA11111111: from=<noreply@gyms.software>, status=expired, returned to sender',
         ]);
 
         $this->artisan('mail:sync-mailcow-delivery')->assertSuccessful();
@@ -114,7 +114,7 @@ class SyncMailcowDeliveryFailuresCommandTest extends TestCase
         // Mailcow's timestamps only go down to the second.
         $this->fakePostfixLog([
             'DDDD44444444: to=<expired@example.com>, relay=none, delay=432000, delays=431999/0.01/1/0, dsn=4.4.1, status=deferred (connect to mx.example.com[203.0.113.9]:25: Connection timed out)',
-            'DDDD44444444: from=<noreply@gym.software>, status=expired, returned to sender',
+            'DDDD44444444: from=<noreply@gyms.software>, status=expired, returned to sender',
             'DDDD44444444: sender non-delivery notification: EEEE55555555',
         ], sameSecond: true);
 

@@ -30,7 +30,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         $node = ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -52,8 +52,8 @@ class AdminGymMagicLoginTest extends TestCase
         $payload = $this->adminGymsPayload($response->getContent());
         $row = $payload['table']['rows'][0];
 
-        $this->assertSame('flexfitness.gym.software', $row['hostname']);
-        $this->assertSame('https://flexfitness.gym.software', $row['hostnameUrl']);
+        $this->assertSame('flexfitness.gyms.software', $row['hostname']);
+        $this->assertSame('https://flexfitness.gyms.software', $row['hostnameUrl']);
         $this->assertSame('Europe-1', $row['server']);
         $this->assertArrayHasKey('ssoLogin', $row['actions']);
         $this->assertStringContainsString('/magic-login?expires=', $row['actions']['ssoLogin']);
@@ -70,7 +70,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         $node = ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -87,7 +87,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -98,7 +98,7 @@ class AdminGymMagicLoginTest extends TestCase
         $response->assertRedirect();
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
-        $this->assertStringStartsWith('https://flexfitness.gym.software/auth/cluster/callback?token=', $location);
+        $this->assertStringStartsWith('https://flexfitness.gyms.software/auth/cluster/callback?token=', $location);
     }
 
     public function test_admin_magic_login_prefers_platform_subdomain_callback_when_custom_domain_is_also_present(): void
@@ -112,7 +112,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         $node = ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -130,7 +130,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -141,7 +141,7 @@ class AdminGymMagicLoginTest extends TestCase
         $response->assertRedirect();
         $location = $response->headers->get('Location');
         $this->assertNotNull($location);
-        $this->assertStringStartsWith('https://flexfitness.gym.software/auth/cluster/callback?token=', $location);
+        $this->assertStringStartsWith('https://flexfitness.gyms.software/auth/cluster/callback?token=', $location);
     }
 
     public function test_admin_magic_login_signed_route_can_generate_json_url_for_react_modal(): void
@@ -160,7 +160,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -170,9 +170,9 @@ class AdminGymMagicLoginTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonStructure(['loginUrl', 'tenantUrl', 'targetUrl', 'expiresAt', 'expiresIn', 'audit']);
-        $response->assertJsonPath('tenantUrl', 'https://flexfitness.gym.software');
+        $response->assertJsonPath('tenantUrl', 'https://flexfitness.gyms.software');
         $this->assertStringStartsWith(
-            'https://flexfitness.gym.software/auth/cluster/callback?token=',
+            'https://flexfitness.gyms.software/auth/cluster/callback?token=',
             (string) $response->json('loginUrl')
         );
     }
@@ -188,7 +188,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         $admin = User::factory()->softwareAdmin()->create([
             'gym_id' => null,
-            'email' => 'support-agent@gym.software',
+            'email' => 'support-agent@gyms.software',
         ]);
 
         $gym = Gym::factory()->create([
@@ -198,7 +198,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -220,8 +220,8 @@ class AdminGymMagicLoginTest extends TestCase
         $this->assertSame($gym->id, (int) $row->gym_id);
         $this->assertSame(Gym::class, $row->auditable_type);
         $this->assertSame($gym->id, (int) $row->auditable_id);
-        $this->assertSame('support-agent@gym.software', $row->new_values['admin_email']);
-        $this->assertSame('owner@flexfitness.gym.software', $row->new_values['owner_email']);
+        $this->assertSame('support-agent@gyms.software', $row->new_values['admin_email']);
+        $this->assertSame('owner@flexfitness.gyms.software', $row->new_values['owner_email']);
         $this->assertNotEmpty($row->new_values['token_id']);
         $this->assertNotSame($rows->first()->new_values['token_id'], $rows->last()->new_values['token_id']);
     }
@@ -244,7 +244,7 @@ class AdminGymMagicLoginTest extends TestCase
         ]);
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -261,7 +261,7 @@ class AdminGymMagicLoginTest extends TestCase
         $this->actingAs($admin)
             ->getJson($magicLink)
             ->assertOk()
-            ->assertJsonPath('tenantUrl', 'https://flexfitness.gym.software');
+            ->assertJsonPath('tenantUrl', 'https://flexfitness.gyms.software');
     }
 
     /**
@@ -281,7 +281,7 @@ class AdminGymMagicLoginTest extends TestCase
         ]);
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => now(),
             'is_active' => true,
         ]);
@@ -295,10 +295,10 @@ class AdminGymMagicLoginTest extends TestCase
         $response = $this->actingAs($admin)->postJson(strtok($magicLink, '?'));
 
         $response->assertOk();
-        $response->assertJsonPath('tenantUrl', 'https://flexfitness.gym.software');
+        $response->assertJsonPath('tenantUrl', 'https://flexfitness.gyms.software');
         $response->assertJsonPath('audit.actingAdminId', $admin->id);
         $this->assertStringStartsWith(
-            'https://flexfitness.gym.software/auth/cluster/callback?token=',
+            'https://flexfitness.gyms.software/auth/cluster/callback?token=',
             (string) $response->json('loginUrl')
         );
         $this->assertSame(1, AuditLog::query()->where('event', 'admin_magic_login')->count());
@@ -352,7 +352,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         $node = ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu',
             'api_token_hash' => Hash::make('node-token'),
             'api_token_encrypted' => encrypt('node-token'),
@@ -369,7 +369,7 @@ class AdminGymMagicLoginTest extends TestCase
 
         User::factory()->gymOwner()->create([
             'gym_id' => $gym->id,
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'approved_at' => null,
             'is_active' => true,
         ]);
@@ -446,7 +446,7 @@ class AdminGymMagicLoginTest extends TestCase
             'name' => 'Flex Owner',
             'first_name' => 'Flex',
             'last_name' => 'Owner',
-            'email' => 'owner@flexfitness.gym.software',
+            'email' => 'owner@flexfitness.gyms.software',
             'role' => 'gym_owner',
             'gym_uuid' => $targetGym->uuid,
             'is_active' => true,
@@ -495,8 +495,8 @@ class AdminGymMagicLoginTest extends TestCase
     private function usePlatformBaseDomain(): void
     {
         config()->set('cluster.node_role', 'admin');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Controllo accessi cloud per palestre | gym.software',
+    'title' => 'Controllo accessi cloud per palestre | gyms.software',
     'description' => 'Proteggi l’ingresso in palestra con PIN, QR, impronta digitale e RFID. Gestisci le regole di accesso, controlla le foto d’ingresso e scopri chi è presente da un’unica dashboard cloud.',
     'featuresLabel' => 'Funzionalità di controllo accessi',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flessibile per ogni configurazione',
             'title' => 'Controllo accessi per ogni attività.',
-            'body' => 'Che tu gestisca una palestra, più sedi o abbia bisogno di accesso 24/7, gym.software risponde alle tue esigenze.',
+            'body' => 'Che tu gestisca una palestra, più sedi o abbia bisogno di accesso 24/7, gyms.software risponde alle tue esigenze.',
             'bullets' => [
                 0 => 'Strutture con una sola sede',
                 1 => 'Palestre collegate con più sedi',

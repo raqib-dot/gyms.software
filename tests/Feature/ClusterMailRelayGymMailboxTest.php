@@ -34,7 +34,7 @@ class ClusterMailRelayGymMailboxTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.mailers.cluster_relay.admin_mailer', 'array');
-        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gym.software');
+        Setting::set('mail.mailcow.inbound.mx_host', 'mail.gyms.software');
 
         $test = $this;
         $this->mailManager = new class($this->app, $test) extends MailManager
@@ -121,7 +121,7 @@ class ClusterMailRelayGymMailboxTest extends TestCase
         $this->relayOtpFrom('reply@theirgym.com')->assertOk()->assertJson(['success' => true]);
 
         $this->assertCount(1, $this->built);
-        $this->assertSame('mail.gym.software', $this->built[0]['host']);
+        $this->assertSame('mail.gyms.software', $this->built[0]['host']);
         $this->assertSame(587, $this->built[0]['port']);
         $this->assertSame('reply@theirgym.com', $this->built[0]['username']);
         $this->assertSame(
@@ -147,7 +147,7 @@ class ClusterMailRelayGymMailboxTest extends TestCase
 
     public function test_relay_falls_back_to_the_platform_sender_when_the_mailbox_login_fails(): void
     {
-        config()->set('mail.mailers.array.username', 'noreply@gym.software');
+        config()->set('mail.mailers.array.username', 'noreply@gyms.software');
         $this->provisionedGym($this->node);
         $this->gymSmtpFails = true;
 
@@ -155,7 +155,7 @@ class ClusterMailRelayGymMailboxTest extends TestCase
 
         $this->assertCount(1, $this->built);
         $sent = $this->platformMessages()->first();
-        $this->assertSame('noreply@gym.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
+        $this->assertSame('noreply@gyms.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
         $this->assertSame('reply@theirgym.com', $sent->getOriginalMessage()->getReplyTo()[0]->getAddress());
     }
 }

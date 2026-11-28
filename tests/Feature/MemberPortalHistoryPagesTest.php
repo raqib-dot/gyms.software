@@ -22,9 +22,9 @@ class MemberPortalHistoryPagesTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -70,7 +70,7 @@ class MemberPortalHistoryPagesTest extends TestCase
         ]);
 
         $visitsResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/visits')
+            ->get('https://flexfitness.gyms.software/member/visits')
             ->assertOk()
             ->assertSee('id="member-visits-root"', false);
 
@@ -78,7 +78,7 @@ class MemberPortalHistoryPagesTest extends TestCase
         $this->assertSame('Front Desk', $visitsPayload['recent']['rows'][0]['location']);
 
         $billingResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk()
             ->assertSee('id="member-billing-root"', false);
 
@@ -89,7 +89,7 @@ class MemberPortalHistoryPagesTest extends TestCase
         $this->assertSame('Paid', $billingPayload['payments']['rows'][0]['status']['label']);
 
         $profileResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/profile')
+            ->get('https://flexfitness.gyms.software/member/profile')
             ->assertOk()
             ->assertSee('id="member-profile-root"', false);
 
@@ -123,7 +123,7 @@ class MemberPortalHistoryPagesTest extends TestCase
         ]);
 
         $emptyVisitsResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/visits')
+            ->get('https://flexfitness.gyms.software/member/visits')
             ->assertOk();
 
         $emptyVisitsPayload = $this->decodeJsonIslandProps($emptyVisitsResponse->getContent(), 'member-visits-props');
@@ -131,7 +131,7 @@ class MemberPortalHistoryPagesTest extends TestCase
         $this->assertStringContainsString('No visits yet', $emptyVisitsPayload['t']['empty']);
 
         $emptyBillingResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk();
 
         $emptyBillingPayload = $this->decodeJsonIslandProps($emptyBillingResponse->getContent(), 'member-billing-props');

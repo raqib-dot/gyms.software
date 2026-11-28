@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
  *   3. The kiosk, polling with its private poll token, receives them (poll)
  *      and connects itself.
  *
- * All of this lives on the admin node (gym.software) so a kiosk only ever
+ * All of this lives on the admin node (gyms.software) so a kiosk only ever
  * needs to know one address, whatever node or custom domain its gym is on.
  */
 class KioskPairingService

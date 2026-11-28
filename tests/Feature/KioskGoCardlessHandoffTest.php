@@ -27,8 +27,8 @@ class KioskGoCardlessHandoffTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -55,7 +55,7 @@ class KioskGoCardlessHandoffTest extends TestCase
             'success' => true,
             'provider' => 'gocardless_handoff',
         ]);
-        $response->assertJsonPath('handoff_url', fn (mixed $value): bool => is_string($value) && str_contains($value, 'https://flexfitness.gym.software/memberships/checkout?handoff='));
+        $response->assertJsonPath('handoff_url', fn (mixed $value): bool => is_string($value) && str_contains($value, 'https://flexfitness.gyms.software/memberships/checkout?handoff='));
         $response->assertJsonPath('qr_svg', fn (mixed $value): bool => is_string($value) && str_contains($value, '<svg'));
         $response->assertJsonMissing(['checkout_url' => null]);
 
@@ -153,7 +153,7 @@ class KioskGoCardlessHandoffTest extends TestCase
         $response = $startHandoff();
         $response->assertOk();
         $this->assertStringStartsWith(
-            'https://flexfitness.gym.software/memberships/checkout?handoff=',
+            'https://flexfitness.gyms.software/memberships/checkout?handoff=',
             (string) $response->json('handoff_url')
         );
 
@@ -217,7 +217,7 @@ class KioskGoCardlessHandoffTest extends TestCase
         $handoff = $this->startHandoff($link, $plan);
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->handoffCheckoutPayload($plan, (string) $handoff['handoff_token'])
         );
 
@@ -248,7 +248,7 @@ class KioskGoCardlessHandoffTest extends TestCase
         $page->assertDontSee('Online checkout is not active yet');
 
         $response = $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->handoffCheckoutPayload($plan, (string) $handoff['handoff_token'])
         );
 
@@ -256,12 +256,12 @@ class KioskGoCardlessHandoffTest extends TestCase
         $this->assertDatabaseHas('billing_intents', ['gym_id' => $gym->id, 'provider' => 'gocardless']);
 
         // A visitor without a handoff still gets only what the website offers.
-        $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)
+        $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)
             ->assertOk()
             ->assertDontSee('value="direct_debit"', false);
-        $this->from('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)
+        $this->from('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)
             ->post(
-                'https://flexfitness.gym.software/memberships/checkout',
+                'https://flexfitness.gyms.software/memberships/checkout',
                 $this->handoffCheckoutPayload($plan, '')
             )
             ->assertSessionHasErrors(['payment_method']);
@@ -271,10 +271,10 @@ class KioskGoCardlessHandoffTest extends TestCase
     {
         [, $plan] = $this->createHandoffScenario(websiteStatus: 'draft');
 
-        $this->get('https://flexfitness.gym.software/memberships/checkout?plan=' . $plan->id)->assertNotFound();
-        $this->get('https://flexfitness.gym.software/memberships/checkout?handoff=not-a-handoff')->assertNotFound();
+        $this->get('https://flexfitness.gyms.software/memberships/checkout?plan=' . $plan->id)->assertNotFound();
+        $this->get('https://flexfitness.gyms.software/memberships/checkout?handoff=not-a-handoff')->assertNotFound();
         $this->post(
-            'https://flexfitness.gym.software/memberships/checkout',
+            'https://flexfitness.gyms.software/memberships/checkout',
             $this->handoffCheckoutPayload($plan, 'not-a-handoff')
         )->assertNotFound();
         $this->assertDatabaseCount('billing_intents', 0);

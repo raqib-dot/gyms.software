@@ -38,9 +38,9 @@
     "sol.swap.eyebrow": "The swap",
     "sol.swap.h2.a": "Stop the stack.",
     "sol.swap.h2.b": "Start the system.",
-    "sol.swap.sub": "What an owner's week looks like before and after the move to gym.software.",
+    "sol.swap.sub": "What an owner's week looks like before and after the move to gyms.software.",
     "sol.before.h": "Before — the stack",
-    "sol.after.h":  "After — gym.software",
+    "sol.after.h":  "After — gyms.software",
     "sol.b1": "Member list in MindBody. Billing in GoCardless. Schedule in Calendly. Reports in Excel. Reconciled on Sundays.",
     "sol.b2": "Failed direct debits chased by hand. £300+/month written off each location.",
     "sol.b3": "Front-desk queues at 6pm — staff manually checking in 80 members.",
@@ -165,7 +165,7 @@
     "re.h1.b": "from people who run gyms.",
     "re.lede": "Owner-to-owner playbooks for retention, billing, classes, and the operational fundamentals. Plus support resources, customer stories, and the platform status page.",
     "re.featured.eyebrow": "New · Playbook",
-    "re.featured.h": "The 14-day swap: from MindBody to gym.software, with zero downtime.",
+    "re.featured.h": "The 14-day swap: from MindBody to gyms.software, with zero downtime.",
     "re.featured.p": "A day-by-day plan for moving a single-location gym off a SaaS stack. Includes the parallel-run checklist, the customer-comms templates, and the cut-over script we hand owners on day 11.",
     "re.featured.cta": "Read the playbook",
     "re.cat.browse": "Browse",
@@ -189,7 +189,7 @@
     "re.final.eyebrow": "Stop reading. Start running.",
     "re.final.h2.a": "Two weeks",
     "re.final.h2.b": "is all it takes.",
-    "re.final.p": "The playbooks help. The product does the work. Try gym.software free for 14 days.",
+    "re.final.p": "The playbooks help. The product does the work. Try gyms.software free for 14 days.",
   };
 
   // Compact overrides per locale. Anything missing falls back to EN.
@@ -206,8 +206,8 @@
     "sol.p4.title":"Fuerza y acondicionamiento", "sol.p4.copy":"Programación dirigida por coach, seguimiento de atletas, sesiones programadas.",
     "sol.p.more":"Leer más", "sol.swap.eyebrow":"El cambio",
     "sol.swap.h2.a":"Deja el stack.", "sol.swap.h2.b":"Empieza el sistema.",
-    "sol.swap.sub":"Así se ve la semana de un dueño antes y después de pasarse a gym.software.",
-    "sol.before.h":"Antes — el stack", "sol.after.h":"Después — gym.software",
+    "sol.swap.sub":"Así se ve la semana de un dueño antes y después de pasarse a gyms.software.",
+    "sol.before.h":"Antes — el stack", "sol.after.h":"Después — gyms.software",
     "sol.b1":"Lista de miembros en MindBody. Cobros en GoCardless. Horarios en Calendly. Informes en Excel. Cuadrado los domingos.",
     "sol.b2":"Domiciliaciones fallidas perseguidas a mano. Más de £300/mes en pérdidas por local.",
     "sol.b3":"Colas en recepción a las 18:00 — el equipo registrando manualmente a 80 miembros.",
@@ -271,7 +271,7 @@
     // Resources ES
     "re.h1.a":"Guías, historias y respuestas", "re.h1.b":"de gente que opera gimnasios.",
     "re.lede":"Playbooks de dueño a dueño sobre retención, cobros, clases y los fundamentos operativos. Más el centro de ayuda, historias de clientes y la página de estado.",
-    "re.featured.eyebrow":"Nuevo · Playbook", "re.featured.h":"El cambio de 14 días: de MindBody a gym.software sin caídas.",
+    "re.featured.eyebrow":"Nuevo · Playbook", "re.featured.h":"El cambio de 14 días: de MindBody a gyms.software sin caídas.",
     "re.featured.p":"Plan día a día para sacar un gimnasio de un local de un stack SaaS. Incluye el checklist de paralelo, las plantillas de comunicación al cliente y el script de cut-over que entregamos el día 11.",
     "re.featured.cta":"Leer el playbook",
     "re.cat.browse":"Navegar", "re.cat.h2.a":"¿De qué quieres", "re.cat.h2.b":"aprender?",
@@ -285,7 +285,7 @@
     "re.cat.status.ok":"Todos los sistemas operativos",
     "re.list.eyebrow":"Reciente", "re.list.h2.a":"Playbooks de dueño e", "re.list.h2.b":"historias de clientes.",
     "re.final.eyebrow":"Deja de leer. Empieza a operar.", "re.final.h2.a":"Dos semanas", "re.final.h2.b":"es todo lo que toma.",
-    "re.final.p":"Los playbooks ayudan. El producto hace el trabajo. Prueba gym.software gratis 14 días.",
+    "re.final.p":"Los playbooks ayudan. El producto hace el trabajo. Prueba gyms.software gratis 14 días.",
   };
 
   const FR = {
@@ -301,8 +301,8 @@
     "sol.p4.title":"Force & conditionnement", "sol.p4.copy":"Programmation dirigée par coach, suivi d'athlètes, séances programmées.",
     "sol.p.more":"Lire la suite", "sol.swap.eyebrow":"Le basculement",
     "sol.swap.h2.a":"Arrêtez le stack.", "sol.swap.h2.b":"Démarrez le système.",
-    "sol.swap.sub":"À quoi ressemble la semaine d'un gérant avant et après le passage à gym.software.",
-    "sol.before.h":"Avant — le stack", "sol.after.h":"Après — gym.software",
+    "sol.swap.sub":"À quoi ressemble la semaine d'un gérant avant et après le passage à gyms.software.",
+    "sol.before.h":"Avant — le stack", "sol.after.h":"Après — gyms.software",
     "sol.b1":"Liste de membres dans MindBody. Prélèvements dans GoCardless. Planning dans Calendly. Rapports dans Excel. Réconciliation le dimanche.",
     "sol.b2":"Prélèvements échoués chassés à la main. Plus de 300 £/mois passés en pertes par site.",
     "sol.b3":"File d'attente à l'accueil à 18 h — l'équipe enregistrant 80 membres à la main.",
@@ -366,7 +366,7 @@
     // Resources FR
     "re.h1.a":"Guides, histoires et réponses", "re.h1.b":"de gens qui gèrent des salles.",
     "re.lede":"Playbooks gérant-à-gérant sur la rétention, les prélèvements, les cours et les fondamentaux opérationnels. Plus le centre d'aide, les histoires clients et la page de statut.",
-    "re.featured.eyebrow":"Nouveau · Playbook", "re.featured.h":"Le basculement en 14 jours : de MindBody à gym.software, sans interruption.",
+    "re.featured.eyebrow":"Nouveau · Playbook", "re.featured.h":"Le basculement en 14 jours : de MindBody à gyms.software, sans interruption.",
     "re.featured.p":"Plan jour par jour pour sortir une salle d'un stack SaaS. Inclut la checklist de tournée en parallèle, les modèles de comms client et le script de cut-over qu'on remet aux gérants le jour 11.",
     "re.featured.cta":"Lire le playbook",
     "re.cat.browse":"Parcourir", "re.cat.h2.a":"Que voulez-vous", "re.cat.h2.b":"apprendre ?",
@@ -380,7 +380,7 @@
     "re.cat.status.ok":"Tous les systèmes opérationnels",
     "re.list.eyebrow":"Récent", "re.list.h2.a":"Playbooks gérant &", "re.list.h2.b":"histoires clients.",
     "re.final.eyebrow":"Arrêtez de lire. Commencez à gérer.", "re.final.h2.a":"Deux semaines", "re.final.h2.b":"suffisent.",
-    "re.final.p":"Les playbooks aident. Le produit fait le travail. Essayez gym.software gratuit 14 jours.",
+    "re.final.p":"Les playbooks aident. Le produit fait le travail. Essayez gyms.software gratuit 14 jours.",
   };
 
   const DE = {
@@ -396,8 +396,8 @@
     "sol.p4.title":"Kraft & Konditionierung", "sol.p4.copy":"Coach-getriebene Programmierung, Athleten-Tracking, programmierte Sessions.",
     "sol.p.more":"Mehr lesen", "sol.swap.eyebrow":"Der Wechsel",
     "sol.swap.h2.a":"Lass den Stack.", "sol.swap.h2.b":"Starte das System.",
-    "sol.swap.sub":"So sieht die Woche eines Betreibers vor und nach dem Umstieg auf gym.software aus.",
-    "sol.before.h":"Vorher — der Stack", "sol.after.h":"Nachher — gym.software",
+    "sol.swap.sub":"So sieht die Woche eines Betreibers vor und nach dem Umstieg auf gyms.software aus.",
+    "sol.before.h":"Vorher — der Stack", "sol.after.h":"Nachher — gyms.software",
     "sol.b1":"Mitgliederliste in MindBody. Lastschrift in GoCardless. Plan in Calendly. Reports in Excel. Sonntags abgeglichen.",
     "sol.b2":"Fehlgeschlagene Lastschriften per Hand verfolgt. £300+/Monat pro Standort abgeschrieben.",
     "sol.b3":"Schlangen am Empfang um 18 Uhr — Personal checkt 80 Mitglieder manuell ein.",
@@ -461,7 +461,7 @@
     // Resources DE
     "re.h1.a":"Guides, Geschichten und Antworten", "re.h1.b":"von Leuten, die Studios betreiben.",
     "re.lede":"Betreiber-zu-Betreiber-Playbooks für Retention, Lastschrift, Kurse und operative Grundlagen. Plus Hilfe-Center, Kundengeschichten und die Statusseite.",
-    "re.featured.eyebrow":"Neu · Playbook", "re.featured.h":"Der 14-Tage-Wechsel: von MindBody zu gym.software, ohne Ausfallzeit.",
+    "re.featured.eyebrow":"Neu · Playbook", "re.featured.h":"Der 14-Tage-Wechsel: von MindBody zu gyms.software, ohne Ausfallzeit.",
     "re.featured.p":"Tag-für-Tag-Plan, um ein Einzelstandort-Studio aus einem SaaS-Stack zu holen. Mit Parallel-Run-Checkliste, Kundenkomm-Vorlagen und dem Cut-over-Skript, das wir Betreibern am Tag 11 geben.",
     "re.featured.cta":"Playbook lesen",
     "re.cat.browse":"Stöbern", "re.cat.h2.a":"Worüber willst du", "re.cat.h2.b":"mehr lernen?",
@@ -475,7 +475,7 @@
     "re.cat.status.ok":"Alle Systeme funktionsfähig",
     "re.list.eyebrow":"Neueste", "re.list.h2.a":"Betreiber-Playbooks &", "re.list.h2.b":"Kundengeschichten.",
     "re.final.eyebrow":"Hör auf zu lesen. Fang an zu betreiben.", "re.final.h2.a":"Zwei Wochen", "re.final.h2.b":"reichen.",
-    "re.final.p":"Die Playbooks helfen. Das Produkt erledigt die Arbeit. Teste gym.software 14 Tage kostenlos.",
+    "re.final.p":"Die Playbooks helfen. Das Produkt erledigt die Arbeit. Teste gyms.software 14 Tage kostenlos.",
   };
 
   // Compact overrides for PT-BR, IT, NL — full coverage focused on headlines & key copy.
@@ -492,8 +492,8 @@
     "sol.p4.title":"Força e condicionamento", "sol.p4.copy":"Programação dirigida por coach, acompanhamento de atletas, sessões programadas.",
     "sol.p.more":"Ler mais", "sol.swap.eyebrow":"A troca",
     "sol.swap.h2.a":"Pare a pilha.", "sol.swap.h2.b":"Comece o sistema.",
-    "sol.swap.sub":"Como é a semana de um dono antes e depois de migrar para o gym.software.",
-    "sol.before.h":"Antes — a pilha", "sol.after.h":"Depois — gym.software",
+    "sol.swap.sub":"Como é a semana de um dono antes e depois de migrar para o gyms.software.",
+    "sol.before.h":"Antes — a pilha", "sol.after.h":"Depois — gyms.software",
     "sol.final.eyebrow":"Teste grátis de 14 dias", "sol.final.h2.a":"Escolha seu formato.", "sol.final.h2.b":"Faça a troca.",
     "sol.final.p":"Grátis configurar. Grátis importar. Grátis por 14 dias. Se não for a plataforma tudo-em-um que prometemos, sai sem cartão.",
     "feat.h1.a":"Sete módulos.", "feat.h1.b":"Uma plataforma.",
@@ -525,12 +525,12 @@
     "cu.final.p":"Grátis por 14 dias. Grátis para importar. Se a troca tudo-em-um não for real, seus logins antigos ainda funcionam.",
     "re.h1.a":"Guias, histórias e respostas", "re.h1.b":"de quem opera academia.",
     "re.lede":"Playbooks dono-para-dono sobre retenção, cobrança, aulas e fundamentos operacionais. Mais o centro de ajuda, histórias de clientes e a página de status.",
-    "re.featured.eyebrow":"Novo · Playbook", "re.featured.h":"A troca de 14 dias: do MindBody ao gym.software, sem downtime.",
+    "re.featured.eyebrow":"Novo · Playbook", "re.featured.h":"A troca de 14 dias: do MindBody ao gyms.software, sem downtime.",
     "re.featured.cta":"Ler o playbook",
     "re.cat.browse":"Navegar", "re.cat.h2.a":"Sobre o quê", "re.cat.h2.b":"quer aprender?",
     "re.cat.status.ok":"Todos os sistemas operacionais",
     "re.final.eyebrow":"Pare de ler. Comece a operar.", "re.final.h2.a":"Duas semanas", "re.final.h2.b":"é só o que precisa.",
-    "re.final.p":"Os playbooks ajudam. O produto faz o trabalho. Teste o gym.software grátis por 14 dias.",
+    "re.final.p":"Os playbooks ajudam. O produto faz o trabalho. Teste o gyms.software grátis por 14 dias.",
   };
 
   const IT = {
@@ -544,7 +544,7 @@
     "sol.p3.title":"Multi-sede", "sol.p4.title":"Forza e condizionamento",
     "sol.p.more":"Leggi di più", "sol.swap.eyebrow":"Il cambio",
     "sol.swap.h2.a":"Basta stack.", "sol.swap.h2.b":"Inizia il sistema.",
-    "sol.before.h":"Prima — lo stack", "sol.after.h":"Dopo — gym.software",
+    "sol.before.h":"Prima — lo stack", "sol.after.h":"Dopo — gyms.software",
     "sol.final.eyebrow":"Prova gratis 14 giorni", "sol.final.h2.a":"Scegli la tua forma.", "sol.final.h2.b":"Fai il cambio.",
     "sol.final.p":"Setup gratis. Import gratis. Gratis per 14 giorni. Se non è la piattaforma all-in-one che diciamo, vai via — senza carta.",
     "feat.h1.a":"Sette moduli.", "feat.h1.b":"Una piattaforma.",
@@ -572,7 +572,7 @@
     "re.cat.browse":"Sfoglia", "re.cat.h2.a":"Su cosa vuoi", "re.cat.h2.b":"imparare?",
     "re.cat.status.ok":"Tutti i sistemi operativi",
     "re.final.eyebrow":"Smetti di leggere. Inizia a operare.", "re.final.h2.a":"Due settimane", "re.final.h2.b":"sono tutto quello che serve.",
-    "re.final.p":"I playbook aiutano. Il prodotto fa il lavoro. Prova gym.software gratis 14 giorni.",
+    "re.final.p":"I playbook aiutano. Il prodotto fa il lavoro. Prova gyms.software gratis 14 giorni.",
   };
 
   const NL = {
@@ -586,7 +586,7 @@
     "sol.p3.title":"Multi-locatie", "sol.p4.title":"Kracht & conditie",
     "sol.p.more":"Lees verder", "sol.swap.eyebrow":"De wissel",
     "sol.swap.h2.a":"Stop de stack.", "sol.swap.h2.b":"Start het systeem.",
-    "sol.before.h":"Voor — de stack", "sol.after.h":"Na — gym.software",
+    "sol.before.h":"Voor — de stack", "sol.after.h":"Na — gyms.software",
     "sol.final.eyebrow":"14 dagen gratis", "sol.final.h2.a":"Kies je vorm.", "sol.final.h2.b":"Maak de wissel.",
     "sol.final.p":"Gratis inrichten. Gratis importeren. 14 dagen gratis. Als het niet het alles-in-één gym-platform is dat we beloven, loop je weg — geen kaart nodig.",
     "feat.h1.a":"Zeven modules.", "feat.h1.b":"Eén platform.",
@@ -614,7 +614,7 @@
     "re.cat.browse":"Bladeren", "re.cat.h2.a":"Waarover wil je", "re.cat.h2.b":"leren?",
     "re.cat.status.ok":"Alle systemen operationeel",
     "re.final.eyebrow":"Stop met lezen. Begin met runnen.", "re.final.h2.a":"Twee weken", "re.final.h2.b":"is alles wat het kost.",
-    "re.final.p":"De playbooks helpen. Het product doet het werk. Probeer gym.software 14 dagen gratis.",
+    "re.final.p":"De playbooks helpen. Het product doet het werk. Probeer gyms.software 14 dagen gratis.",
   };
 
 
@@ -627,7 +627,7 @@
     "auth.remember":"Keep me signed in", "auth.session":"Single-device session",
     "auth.signin":"Sign in", "auth.or":"Or",
     "auth.google":"Continue with Google", "auth.magic":"Email me a magic link",
-    "auth.newhere":"New to gym.software?", "auth.starttrial":"Start a 14-day trial",
+    "auth.newhere":"New to gyms.software?", "auth.starttrial":"Start a 14-day trial",
   };
   const AUTH_ES = {
     "auth.gym.eyebrow":"Dueño de gimnasio",
@@ -637,7 +637,7 @@
     "auth.remember":"Mantenerme conectado", "auth.session":"Sesión de un solo dispositivo",
     "auth.signin":"Iniciar sesión", "auth.or":"O",
     "auth.google":"Continuar con Google", "auth.magic":"Envíame un enlace mágico",
-    "auth.newhere":"¿Nuevo en gym.software?", "auth.starttrial":"Empezar prueba de 14 días",
+    "auth.newhere":"¿Nuevo en gyms.software?", "auth.starttrial":"Empezar prueba de 14 días",
   };
   const AUTH_FR = {
     "auth.gym.eyebrow":"Gérant de salle",
@@ -647,7 +647,7 @@
     "auth.remember":"Rester connecté", "auth.session":"Session sur un seul appareil",
     "auth.signin":"Se connecter", "auth.or":"Ou",
     "auth.google":"Continuer avec Google", "auth.magic":"Envoyez-moi un lien magique",
-    "auth.newhere":"Nouveau sur gym.software ?", "auth.starttrial":"Démarrer l'essai 14 jours",
+    "auth.newhere":"Nouveau sur gyms.software ?", "auth.starttrial":"Démarrer l'essai 14 jours",
   };
   const AUTH_DE = {
     "auth.gym.eyebrow":"Studio-Betreiber",
@@ -657,7 +657,7 @@
     "auth.remember":"Angemeldet bleiben", "auth.session":"Sitzung auf einem Gerät",
     "auth.signin":"Anmelden", "auth.or":"Oder",
     "auth.google":"Mit Google fortfahren", "auth.magic":"Magic-Link per E-Mail",
-    "auth.newhere":"Neu bei gym.software?", "auth.starttrial":"14 Tage kostenlos starten",
+    "auth.newhere":"Neu bei gyms.software?", "auth.starttrial":"14 Tage kostenlos starten",
   };
   const AUTH_PT_BR = {
     "auth.gym.eyebrow":"Dono de academia",
@@ -667,7 +667,7 @@
     "auth.remember":"Manter conectado", "auth.session":"Sessão em um dispositivo",
     "auth.signin":"Entrar", "auth.or":"Ou",
     "auth.google":"Continuar com Google", "auth.magic":"Me envie um link mágico",
-    "auth.newhere":"Novo no gym.software?", "auth.starttrial":"Iniciar teste de 14 dias",
+    "auth.newhere":"Novo no gyms.software?", "auth.starttrial":"Iniciar teste de 14 dias",
   };
   const AUTH_IT = {
     "auth.gym.eyebrow":"Gestore palestra",
@@ -677,7 +677,7 @@
     "auth.remember":"Mantienimi connesso", "auth.session":"Sessione su un dispositivo",
     "auth.signin":"Accedi", "auth.or":"O",
     "auth.google":"Continua con Google", "auth.magic":"Inviami un magic link",
-    "auth.newhere":"Nuovo su gym.software?", "auth.starttrial":"Inizia prova 14 giorni",
+    "auth.newhere":"Nuovo su gyms.software?", "auth.starttrial":"Inizia prova 14 giorni",
   };
   const AUTH_NL = {
     "auth.gym.eyebrow":"Gym-eigenaar",
@@ -687,7 +687,7 @@
     "auth.remember":"Ingelogd blijven", "auth.session":"Sessie op één apparaat",
     "auth.signin":"Inloggen", "auth.or":"Of",
     "auth.google":"Doorgaan met Google", "auth.magic":"Stuur me een magic link",
-    "auth.newhere":"Nieuw bij gym.software?", "auth.starttrial":"Start 14-daagse proef",
+    "auth.newhere":"Nieuw bij gyms.software?", "auth.starttrial":"Start 14-daagse proef",
   };
   Object.assign(EN, AUTH_EN); Object.assign(ES, AUTH_ES); Object.assign(FR, AUTH_FR);
   Object.assign(DE, AUTH_DE); Object.assign(PT_BR, AUTH_PT_BR);

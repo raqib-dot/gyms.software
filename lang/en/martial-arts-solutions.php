@@ -64,7 +64,7 @@ return [
     ],
     // These academy stories and figures are illustrative examples.
     'stories' => [
-        ['quote' => 'gym.software has transformed how we run our academy. Bookings, payments and student progress are effortless to manage.', 'name' => 'Daniel Kim', 'role' => 'Owner, Rising Dragon BJJ', 'initials' => 'DK'],
+        ['quote' => 'gyms.software has transformed how we run our academy. Bookings, payments and student progress are effortless to manage.', 'name' => 'Daniel Kim', 'role' => 'Owner, Rising Dragon BJJ', 'initials' => 'DK'],
         ['quote' => 'Attendance is up and our instructors save hours every week. Families find the booking experience simple and clear.', 'name' => 'Sarah Mitchell', 'role' => 'Head Coach, Elite Martial Arts', 'initials' => 'SM'],
         ['quote' => 'It gives us everything we need to grow while keeping students engaged from their first trial to their next grading.', 'name' => 'Marcus Lee', 'role' => 'Owner, Unity Kickboxing', 'initials' => 'ML'],
     ],
@@ -84,6 +84,6 @@ return [
     ],
     'closing' => [
         'title' => 'Whatever your martial arts style,', 'highlight' => 'run it like a pro.',
-        'body' => 'From single-discipline dojos to multi-style academies, gym.software helps you stay organised and deliver a better student experience.',
+        'body' => 'From single-discipline dojos to multi-style academies, gyms.software helps you stay organised and deliver a better student experience.',
     ],
 ];

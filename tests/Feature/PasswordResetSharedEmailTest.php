@@ -31,13 +31,13 @@ class PasswordResetSharedEmailTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
         // Gym::tenantBaseUrl() reads the base domain from settings first.
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 
     /**
@@ -182,7 +182,7 @@ class PasswordResetSharedEmailTest extends TestCase
         [$member] = $this->memberAndOwnerSharingAnEmail();
         Notification::fake();
 
-        $this->post('http://flexfitness.gym.software/forgot-password', [
+        $this->post('http://flexfitness.gyms.software/forgot-password', [
             'email' => self::EMAIL,
             'surface' => 'member',
         ])->assertRedirect();
@@ -192,7 +192,7 @@ class PasswordResetSharedEmailTest extends TestCase
 
         $resetUrl = $this->renderResetUrlAsQueueWorker($sent, $member);
 
-        $this->assertStringStartsWith('http://flexfitness.gym.software/reset-password/', $resetUrl);
+        $this->assertStringStartsWith('http://flexfitness.gyms.software/reset-password/', $resetUrl);
     }
 
     #[Test]
@@ -208,7 +208,7 @@ class PasswordResetSharedEmailTest extends TestCase
 
         $resetUrl = $this->renderResetUrlAsQueueWorker($sent, $member);
 
-        $this->assertStringStartsWith('https://flexfitness.gym.software/reset-password/', $resetUrl);
+        $this->assertStringStartsWith('https://flexfitness.gyms.software/reset-password/', $resetUrl);
     }
 
     #[Test]
@@ -217,7 +217,7 @@ class PasswordResetSharedEmailTest extends TestCase
         [$member] = $this->memberAndOwnerSharingAnEmail();
         $token = Password::broker()->createToken($member);
 
-        $response = $this->post('https://gym.software/reset-password', [
+        $response = $this->post('https://gyms.software/reset-password', [
             'token' => $token,
             'email' => self::EMAIL,
             'surface' => 'member',
@@ -226,7 +226,7 @@ class PasswordResetSharedEmailTest extends TestCase
             'password_confirmation' => 'MemberNew#2026x',
         ]);
 
-        $response->assertRedirect('https://flexfitness.gym.software/member/login');
+        $response->assertRedirect('https://flexfitness.gyms.software/member/login');
         $this->assertTrue(Hash::check('MemberNew#2026x', (string) $member->fresh()->password));
     }
 

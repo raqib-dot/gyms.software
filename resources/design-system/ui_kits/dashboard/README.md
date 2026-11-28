@@ -1,4 +1,4 @@
-# Dashboard UI Kit — gym.software
+# Dashboard UI Kit — gyms.software
 
 Recreations of the signed-in owner/staff dashboard from `resources/views/layouts/partials/sidebar.blade.php`, `resources/views/layouts/partials/header.blade.php`, and `resources/views/dashboard/index.blade.php`. Clean white surfaces, Tailwind-style neutral borders, stroke icons.
 

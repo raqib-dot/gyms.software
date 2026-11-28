@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Operasi studio yang mudah',
             'title' => 'Kendalikan studio kecergasan daripada satu papan pemuka.',
             'highlight' => 'satu papan pemuka.',
-            'body' => 'Lihat kelas, jurulatih, tempahan dan hasil di satu tempat. gym.software memberikan gambaran studio kecergasan yang terhubung di mana sahaja anda berada.',
+            'body' => 'Lihat kelas, jurulatih, tempahan dan hasil di satu tempat. gyms.software memberikan gambaran studio kecergasan yang terhubung di mana sahaja anda berada.',
             'bullets' => [
                 0 => 'Lihat kadar pengisian kelas dalam masa nyata',
                 1 => 'Urus jurulatih dan ruang studio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Tempahan kelas',
             'title' => 'Jadikan tempahan kelas mudah.',
-            'body' => 'Bantu ahli menempah kelas pada sebarang peranti dengan pengalaman lancar. Daripada sesi saat akhir hingga senarai menunggu, gym.software memudahkannya.',
+            'body' => 'Bantu ahli menempah kelas pada sebarang peranti dengan pengalaman lancar. Daripada sesi saat akhir hingga senarai menunggu, gyms.software memudahkannya.',
             'bullets' => [
                 0 => 'Tempahan kelas dan sesi latihan dalam talian',
                 1 => 'Senarai menunggu dan kawalan kapasiti',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Mengapa studio kecergasan memilih gym.software',
+        'eyebrow' => 'Mengapa studio kecergasan memilih gyms.software',
         'title' => 'Dibina untuk studio kecergasan moden.',
         'body' => 'Mudah, fleksibel dan direka untuk kelas, keahlian serta pertumbuhan.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Apa pun gaya latihan anda,',
         'highlight' => 'kendalikannya seperti profesional.',
-        'body' => 'Daripada ruang kecergasan butik hingga studio prestasi yang berkembang, gym.software membantu anda kekal teratur dan memberikan pengalaman ahli lebih baik.',
+        'body' => 'Daripada ruang kecergasan butik hingga studio prestasi yang berkembang, gyms.software membantu anda kekal teratur dan memberikan pengalaman ahli lebih baik.',
         'signature' => 'Kelas anda. Komuniti anda. Studio anda.',
     ],
 ];

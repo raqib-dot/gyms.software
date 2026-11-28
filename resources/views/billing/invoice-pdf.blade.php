@@ -248,9 +248,9 @@
                 <tr>
                     <td class="brand-cell">
                         @if(data_get($invoice, 'brand.logo_data_uri'))
-                            <img class="logo" src="{{ data_get($invoice, 'brand.logo_data_uri') }}" alt="{{ data_get($invoice, 'brand.name', 'gym.software') }}">
+                            <img class="logo" src="{{ data_get($invoice, 'brand.logo_data_uri') }}" alt="{{ data_get($invoice, 'brand.name', 'gyms.software') }}">
                         @else
-                            <div class="brand-name">{{ data_get($invoice, 'brand.name', 'gym.software') }}</div>
+                            <div class="brand-name">{{ data_get($invoice, 'brand.name', 'gyms.software') }}</div>
                         @endif
                         <div class="muted">Professional gym management, membership, kiosk and billing software.</div>
                         <div class="muted">{{ data_get($invoice, 'brand.email') }} | {{ data_get($invoice, 'brand.website') }}</div>
@@ -479,7 +479,7 @@
         </div>
 
         <div class="footer">
-            This invoice uses the standard gym.software billing template. The first recurring package and add-on charge begins after the launch trial unless the subscription is cancelled before that date.
+            This invoice uses the standard gyms.software billing template. The first recurring package and add-on charge begins after the launch trial unless the subscription is cancelled before that date.
         </div>
     </div>
 </body>

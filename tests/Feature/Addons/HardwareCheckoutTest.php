@@ -321,8 +321,8 @@ class HardwareCheckoutTest extends TestCase
             'url' => 'https://checkout.stripe.com/c/pay/cs_from_client',
         ]);
 
-        $successUrl = 'https://client-eu-01.gym.software/hardware/orders/'.$order->uuid.'/paid?session_id={CHECKOUT_SESSION_ID}';
-        $cancelUrl = 'https://client-eu-01.gym.software/hardware/orders/'.$order->uuid.'/cancelled';
+        $successUrl = 'https://client-eu-01.gyms.software/hardware/orders/'.$order->uuid.'/paid?session_id={CHECKOUT_SESSION_ID}';
+        $cancelUrl = 'https://client-eu-01.gyms.software/hardware/orders/'.$order->uuid.'/cancelled';
 
         $this->signedPost($clientNode, 'client-token', '/api/internal/shop/hardware/orders/'.$order->uuid.'/checkout', [
             'gym_uuid' => $gym->uuid,
@@ -526,7 +526,7 @@ class HardwareCheckoutTest extends TestCase
         $admin = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'admin-01',
-            'url' => 'https://admin-01.gym.software',
+            'url' => 'https://admin-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -540,7 +540,7 @@ class HardwareCheckoutTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'client-eu-01',
-            'url' => 'https://client-eu-01.gym.software',
+            'url' => 'https://client-eu-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($token),
             'api_token_encrypted' => encrypt($token),

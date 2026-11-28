@@ -56,8 +56,8 @@ Whitelist every active node origin with:
 - `<node-origin>/settings/integrations/gocardless/connect/callback`
 
 Example:
-- `https://gym.software/settings/integrations/gocardless/connect/callback`
-- `https://europe-01.gym.software/settings/integrations/gocardless/connect/callback`
+- `https://gyms.software/settings/integrations/gocardless/connect/callback`
+- `https://europe-01.gyms.software/settings/integrations/gocardless/connect/callback`
 
 If this is not whitelisted, connect fails with:
 - `HTTP 400`

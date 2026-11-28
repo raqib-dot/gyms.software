@@ -612,9 +612,9 @@ Pushing to master auto-deploys to production via the existing NodePanel webhook.
 - [ ] **Step 4: Post-deploy verification**
 
 ```bash
-curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://gym.software/pricing
-curl -s https://gym.software/fr/pricing | grep -o 'lang="fr"'
-curl -s https://gym.software/ar/pricing | grep -o 'dir="rtl"'
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://gyms.software/pricing
+curl -s https://gyms.software/fr/pricing | grep -o 'lang="fr"'
+curl -s https://gyms.software/ar/pricing | grep -o 'dir="rtl"'
 ```
 
 Expected: `/pricing` → 301/302 to `/en/pricing` (from a UK IP); `/fr/pricing` renders with `lang="fr"`; `/ar/pricing` renders RTL. Report the results to the user, including which browser checks (desktop + mobile nav, LTR + RTL, homepage/pricing/feature/solution/resource page) remain for them to eyeball, or perform them via the in-app browser if asked.

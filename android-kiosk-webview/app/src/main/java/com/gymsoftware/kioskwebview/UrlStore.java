@@ -134,7 +134,7 @@ public final class UrlStore {
 
     /**
      * Where an unconfigured kiosk asks for its pairing key. Empty means the
-     * platform default (https://gym.software); only changed for testing
+     * platform default (https://gyms.software); only changed for testing
      * against another server.
      */
     @Nullable

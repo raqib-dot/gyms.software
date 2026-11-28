@@ -597,7 +597,7 @@ function DomainDnsRecords({ setup, formState, baseDomain, integrationsUrl }) {
 }
 
 function DomainPanel({ domain, errors, formState, setField, routes, setup = {} }) {
-    const baseDomain = domain?.baseDomain || 'gym.software';
+    const baseDomain = domain?.baseDomain || 'gyms.software';
     const hasSubdomain = formState.subdomain.trim() !== '';
     const platformPreview = hasSubdomain ? `${normalizedHost(formState.subdomain)}.${baseDomain}` : 'Not configured yet';
     const activeLoginUrl = formState.domain_mode === 'custom_domain'
@@ -963,7 +963,7 @@ function LinkedGymsPanel({ linkedGyms, formState, setField, baseDomain }) {
                             />
                             <span>
                                 <strong>{gym.name}</strong>
-                                <small>{gym.subdomain ? `${gym.subdomain}.${baseDomain || 'gym.software'}` : (gym.tenantDatabase || 'No hostname configured')}</small>
+                                <small>{gym.subdomain ? `${gym.subdomain}.${baseDomain || 'gyms.software'}` : (gym.tenantDatabase || 'No hostname configured')}</small>
                             </span>
                             <ArrowRight size={16} aria-hidden="true" />
                         </label>

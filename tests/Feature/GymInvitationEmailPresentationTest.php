@@ -18,14 +18,14 @@ class GymInvitationEmailPresentationTest extends TestCase
 {
     public function test_invitation_delivers_the_platform_logo_and_preserves_personalised_links(): void
     {
-        config()->set('app.url', 'https://gym.software');
-        $inviteUrl = 'https://gym.software/register/invite/test-token';
-        $unsubscribeUrl = 'https://gym.software/email/unsubscribe?email=owner%40example.test&signature=test';
+        config()->set('app.url', 'https://gyms.software');
+        $inviteUrl = 'https://gyms.software/register/invite/test-token';
+        $unsubscribeUrl = 'https://gyms.software/email/unsubscribe?email=owner%40example.test&signature=test';
         $html = ReachEmailPersonalization::renderHtml(ReachEmailTemplateLibrary::gymInvitationTemplate()['html'], [
             ...AdminReachTemplateController::buildPreviewTokens(),
             'owner_full_name' => 'Jamie <Rivers>',
             'gym_name' => 'Iron & Oak',
-            'platform_name' => 'Gym.Software',
+            'platform_name' => 'Gyms.Software',
             'invite_email' => 'owner@example.test',
             'invite_expires_at' => 'October 16, 2026',
             'invite_url' => $inviteUrl,
@@ -37,7 +37,7 @@ class GymInvitationEmailPresentationTest extends TestCase
             app(InlineEmailImageService::class)->embedHostedImages($event->message);
         });
         $mailer = new Mailer('invitation-test', app('view'), new ArrayTransport, $events);
-        $mailer->alwaysFrom('hello@gym.software', 'Gym.Software');
+        $mailer->alwaysFrom('hello@gyms.software', 'Gyms.Software');
         $sent = $mailer->send((new ReachCampaignMail('Your invitation', $html, $unsubscribeUrl))->to('owner@example.test'));
         $email = $sent->getSymfonySentMessage()->getOriginalMessage();
 
@@ -56,10 +56,10 @@ class GymInvitationEmailPresentationTest extends TestCase
         $this->assertCount(2, $inlineIds);
         foreach ($images as $image) {
             $this->assertContains($image->getAttribute('src'), $inlineIds);
-            $this->assertSame('Gym.Software', $image->getAttribute('alt'));
+            $this->assertSame('Gyms.Software', $image->getAttribute('alt'));
         }
 
-        $this->assertStringContainsString('alt="Gym.Software"', $email->getHtmlBody());
+        $this->assertStringContainsString('alt="Gyms.Software"', $email->getHtmlBody());
         $this->assertStringContainsString('src="cid:', $email->getHtmlBody());
         $this->assertCount(2, $email->getAttachments());
         $this->assertSame(file_get_contents(public_path('images/logo-white.png')), $email->getAttachments()[0]->getBody());

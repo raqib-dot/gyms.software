@@ -44,8 +44,8 @@ class WebsitePayPalReturnRefreshTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
@@ -257,7 +257,7 @@ class WebsitePayPalReturnRefreshTest extends TestCase
             'status' => 'pending',
             'amount' => 18.00,
             'currency' => 'GBP',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'public_website',
                 'payment_method' => 'paypal',
@@ -268,7 +268,7 @@ class WebsitePayPalReturnRefreshTest extends TestCase
 
     private function returnFromPayPal(BillingIntent $intent, string $token): \Illuminate\Testing\TestResponse
     {
-        return $this->get('https://flexfitness.gym.software/memberships/checkout/return?'.http_build_query([
+        return $this->get('https://flexfitness.gyms.software/memberships/checkout/return?'.http_build_query([
             'intent' => (string) $intent->uuid,
             'provider' => 'paypal',
             'status' => 'success',

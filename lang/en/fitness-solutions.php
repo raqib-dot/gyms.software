@@ -24,14 +24,14 @@ return [
         [
             'id' => 'operations', 'eyebrow' => 'Simple studio operations',
             'title' => 'Run your fitness studio from one dashboard.', 'highlight' => 'one dashboard.',
-            'body' => 'See your classes, trainers, bookings and revenue in one place. gym.software gives you a connected view of your fitness studio, wherever you are.',
+            'body' => 'See your classes, trainers, bookings and revenue in one place. gyms.software gives you a connected view of your fitness studio, wherever you are.',
             'bullets' => ['See class occupancy in real time', 'Manage trainers and studio spaces', 'Track memberships and class allowances', 'Access your studio from anywhere'],
             'link' => 'See the platform', 'anchor' => 'feat-classes',
         ],
         [
             'id' => 'bookings', 'eyebrow' => 'Class bookings',
             'title' => 'Make class booking effortless.',
-            'body' => 'Help your members reserve classes on any device, with a seamless booking experience. From last-minute sessions to waitlists, gym.software makes it simple.',
+            'body' => 'Help your members reserve classes on any device, with a seamless booking experience. From last-minute sessions to waitlists, gyms.software makes it simple.',
             'bullets' => ['Online class and training session booking', 'Waitlists and capacity controls', 'Bookings linked to member profiles', 'In-studio and member self-service access'],
             'link' => 'Learn more', 'anchor' => 'feat-classes',
         ],
@@ -51,7 +51,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Why fitness studios choose gym.software',
+        'eyebrow' => 'Why fitness studios choose gyms.software',
         'title' => 'Built for modern fitness studios.',
         'body' => 'Simple, flexible and designed for classes, memberships and growth.',
         'items' => [
@@ -79,7 +79,7 @@ return [
     'closing' => [
         'title' => 'Whatever your training style,',
         'highlight' => 'run it like a pro.',
-        'body' => 'From boutique fitness spaces to growing performance studios, gym.software helps you stay organised and deliver a better member experience.',
+        'body' => 'From boutique fitness spaces to growing performance studios, gyms.software helps you stay organised and deliver a better member experience.',
         'signature' => 'Your classes. Your community. Your studio.',
     ],
 ];

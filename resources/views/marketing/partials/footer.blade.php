@@ -28,7 +28,7 @@
             @endforeach
         </div>
         <div class="mk-footer-bottom">
-            <span>&copy; {{ now()->year }} gym.software</span>
+            <span>&copy; {{ now()->year }} gyms.software</span>
             <span>{{ $shellText('All rights reserved.') }}</span>
         </div>
     </div>

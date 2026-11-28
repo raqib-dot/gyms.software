@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Vận hành studio đơn giản',
             'title' => 'Vận hành studio thể hình từ một bảng điều khiển.',
             'highlight' => 'một bảng điều khiển.',
-            'body' => 'Xem lớp, huấn luyện viên, lịch đặt và doanh thu tại một nơi. gym.software cho bạn cái nhìn kết nối về studio dù ở đâu.',
+            'body' => 'Xem lớp, huấn luyện viên, lịch đặt và doanh thu tại một nơi. gyms.software cho bạn cái nhìn kết nối về studio dù ở đâu.',
             'bullets' => [
                 0 => 'Xem số chỗ được sử dụng trong lớp theo thời gian thực',
                 1 => 'Quản lý huấn luyện viên và không gian studio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Đặt lớp',
             'title' => 'Đặt lớp không còn mất công.',
-            'body' => 'Giúp hội viên đặt lớp trên mọi thiết bị với trải nghiệm liền mạch. Từ buổi đặt sát giờ đến danh sách chờ, gym.software đều giúp đơn giản hóa.',
+            'body' => 'Giúp hội viên đặt lớp trên mọi thiết bị với trải nghiệm liền mạch. Từ buổi đặt sát giờ đến danh sách chờ, gyms.software đều giúp đơn giản hóa.',
             'bullets' => [
                 0 => 'Đặt lớp và buổi tập trực tuyến',
                 1 => 'Danh sách chờ và kiểm soát sức chứa',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Vì sao studio thể hình chọn gym.software',
+        'eyebrow' => 'Vì sao studio thể hình chọn gyms.software',
         'title' => 'Dành cho studio thể hình hiện đại.',
         'body' => 'Đơn giản, linh hoạt, dành cho lớp, gói hội viên và phát triển kinh doanh.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Dù phong cách tập luyện của bạn là gì,',
         'highlight' => 'hãy vận hành chuyên nghiệp.',
-        'body' => 'Từ không gian thể hình boutique đến studio huấn luyện thành tích đang phát triển, gym.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm hội viên tốt hơn.',
+        'body' => 'Từ không gian thể hình boutique đến studio huấn luyện thành tích đang phát triển, gyms.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm hội viên tốt hơn.',
         'signature' => 'Lớp của bạn. Cộng đồng của bạn. Studio của bạn.',
     ],
 ];

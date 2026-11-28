@@ -88,7 +88,7 @@
             '@type' => 'CollectionPage',
             'name' => $customerText('Customer stories — Gym Software'),
             'url' => $canonicalUrl,
-            'description' => $customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gym.software.'),
+            'description' => $customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
@@ -126,7 +126,7 @@
 
     <x-seo-meta
         :title="$customerText('Customer Stories | Gym Software')"
-        :description="$customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gym.software.')"
+        :description="$customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.')"
         :keywords="$keywords"
         image="images/og/customers.jpg"
         :image-alt="$customerText('A gym reception desk and connected member cards illustrating gym and studio workflows')"
@@ -160,7 +160,7 @@
                 <div class="cust-hero-grid">
                     <div class="cust-hero-copy">
                         <span class="mk-eyebrow">{{ $customerText('Customer stories') }}</span>
-                        <h1 class="cust-hero-title">{!! strtr(e($customerText('What changes when a gym :open_1:moves onto gym.software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
+                        <h1 class="cust-hero-title">{!! strtr(e($customerText('What changes when a gym :open_1:moves onto gyms.software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
                         <p class="mk-lede">{{ $customerText('Check-ins, member records, billing, classes and follow-ups stop being scattered across tabs, notebooks and spreadsheets.') }}</p>
                         <div class="mk-hero-actions">
                             <a href="#featured" class="mk-btn mk-btn-primary">{{ $customerText('Read the stories') }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -308,7 +308,7 @@
             <div class="mk-container">
                 <div class="mk-section-head" style="margin-bottom:32px">
                     <span class="mk-eyebrow">{{ $customerText('Customer workflows') }}</span>
-                    <h2 class="mk-h2">{!! strtr(e($customerText('How different gyms :open_1:use gym.software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
+                    <h2 class="mk-h2">{!! strtr(e($customerText('How different gyms :open_1:use gyms.software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
                     <p>{{ $customerText('Different gyms switch on different modules first. The pattern is the same: fewer manual checks, cleaner member records and a front desk that can answer a question without leaving the screen.') }}</p>
                 </div>
 
@@ -348,9 +348,9 @@
                         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
                     </div>
                     <div class="cust-final-body">
-                        <span class="mk-eyebrow">{{ $customerText('Switching to gym.software') }}</span>
-                        <h2 class="mk-h2">{!! strtr(e($customerText('Switch to gym.software :open_1:without closing the front desk.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
-                        <p>{{ $customerText('Import members, set up payment methods, connect kiosks and keep your current process running while gym.software is prepared for launch.') }}</p>
+                        <span class="mk-eyebrow">{{ $customerText('Switching to gyms.software') }}</span>
+                        <h2 class="mk-h2">{!! strtr(e($customerText('Switch to gyms.software :open_1:without closing the front desk.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
+                        <p>{{ $customerText('Import members, set up payment methods, connect kiosks and keep your current process running while gyms.software is prepared for launch.') }}</p>
                     </div>
                     <div class="cust-final-actions">
                         <a href="{{ $contactLocalizedUrl }}" class="mk-btn mk-btn-primary mk-btn-lg">{{ $customerText('Plan your switch') }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

@@ -20,8 +20,8 @@ class ClassSessionCancelledNotificationTest extends TestCase
     {
         // The email is built on the queue, where url() is the node's own
         // address. Members can only sign in on their gym's host.
-        config()->set('app.url', 'https://node-3.gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://node-3.gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $gym = Gym::factory()->create([
             'subdomain' => 'flexfitness',
@@ -36,13 +36,13 @@ class ClassSessionCancelledNotificationTest extends TestCase
 
         $mail = (new ClassSessionCancelledNotification($schedule, 'Studio maintenance'))->toMail($member);
 
-        $this->assertSame('https://flexfitness.gym.software/member/bookings', $mail->actionUrl);
+        $this->assertSame('https://flexfitness.gyms.software/member/bookings', $mail->actionUrl);
     }
 
     #[Test]
     public function a_gym_with_its_own_domain_gets_links_on_that_domain(): void
     {
-        config()->set('app.url', 'https://node-3.gym.software');
+        config()->set('app.url', 'https://node-3.gyms.software');
 
         $gym = Gym::factory()->create([
             'subdomain' => 'flexfitness',
@@ -66,8 +66,8 @@ class ClassSessionCancelledNotificationTest extends TestCase
     {
         // Saved by an admin before the owner has added the DNS records. The
         // subdomain is the address that works until the domain goes live.
-        config()->set('app.url', 'https://node-3.gym.software');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('app.url', 'https://node-3.gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $gym = Gym::factory()->create([
             'subdomain' => 'flexfitness',
@@ -82,6 +82,6 @@ class ClassSessionCancelledNotificationTest extends TestCase
 
         $mail = (new ClassSessionCancelledNotification($schedule, ''))->toMail($member);
 
-        $this->assertSame('https://flexfitness.gym.software/member/bookings', $mail->actionUrl);
+        $this->assertSame('https://flexfitness.gyms.software/member/bookings', $mail->actionUrl);
     }
 }

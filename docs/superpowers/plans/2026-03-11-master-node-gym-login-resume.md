@@ -80,7 +80,7 @@ public function test_master_host_gym_login_page_renders(): void
 {
     config(['cluster.node_role' => 'admin']);
 
-    $response = $this->get('https://gym.software/gym/login');
+    $response = $this->get('https://gyms.software/gym/login');
 
     $response->assertOk();
     $response->assertSee('Email address');

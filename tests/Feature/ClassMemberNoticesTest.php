@@ -139,7 +139,7 @@ class ClassMemberNoticesTest extends TestCase
     #[Test]
     public function the_promotion_email_names_the_class_links_to_the_gym_and_asks_an_unpaid_drop_in_to_pay(): void
     {
-        config(['cluster.cloudflare.base_domain' => 'gym.software']);
+        config(['cluster.cloudflare.base_domain' => 'gyms.software']);
 
         $class = $this->gymClass(['name' => 'Morning Spin']);
         $schedule = $this->schedule($class, now()->addDay()->setTime(7, 30));
@@ -158,7 +158,7 @@ class ClassMemberNoticesTest extends TestCase
         $lines = implode("\n", $mail->introLines).implode("\n", $mail->outroLines);
 
         $this->assertSame('You have a place in Morning Spin', $mail->subject);
-        $this->assertSame('https://noticesgym.gym.software/member/bookings', $mail->actionUrl);
+        $this->assertSame('https://noticesgym.gyms.software/member/bookings', $mail->actionUrl);
         $this->assertStringContainsString('7:30 AM', $lines);
         $this->assertStringContainsString('Please pay at the desk when you arrive.', $lines);
 

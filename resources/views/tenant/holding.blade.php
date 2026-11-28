@@ -68,12 +68,12 @@
             </section>
 
             <footer class="flex items-end justify-center">
-                <div class="inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm text-slate-600 shadow-sm backdrop-blur-xl" aria-label="Powered by gym.software">
+                <div class="inline-flex min-h-12 items-center gap-3 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm text-slate-600 shadow-sm backdrop-blur-xl" aria-label="Powered by gyms.software">
                     <span class="text-[0.68rem] font-extrabold uppercase tracking-[0.3em] text-slate-400">Powered by</span>
                     @if ($platformLogoUrl)
-                        <img src="{{ $platformLogoUrl }}" alt="gym.software logo" class="max-h-4 w-auto">
+                        <img src="{{ $platformLogoUrl }}" alt="gyms.software logo" class="max-h-4 w-auto">
                     @else
-                        <span class="font-semibold text-slate-700">gym.software</span>
+                        <span class="font-semibold text-slate-700">gyms.software</span>
                     @endif
                 </div>
             </footer>

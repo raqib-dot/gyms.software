@@ -26,10 +26,10 @@ class MemberCredentialsMail extends Mailable
 
     public function build(): self
     {
-        $fromAddress = (string) config('mail.from.address', 'no-reply@gym.software');
+        $fromAddress = (string) config('mail.from.address', 'no-reply@gyms.software');
         $fromName = trim((string) $this->gym->name) !== ''
             ? trim((string) $this->gym->name)
-            : (string) config('mail.from.name', 'Gym.Software');
+            : (string) config('mail.from.name', 'Gyms.Software');
 
         // Gmail (and most clients) strip inline <svg>, so the QR must go out
         // as a CID-embedded PNG; the SVG stays as a fallback for when GD is

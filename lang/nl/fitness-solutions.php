@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Eenvoudige studiobedrijfsvoering',
             'title' => 'Beheer je fitnessstudio vanuit één dashboard.',
             'highlight' => 'één dashboard.',
-            'body' => 'Bekijk lessen, trainers, boekingen en omzet op één plek. gym.software biedt een verbonden overzicht van je fitnessstudio, waar je ook bent.',
+            'body' => 'Bekijk lessen, trainers, boekingen en omzet op één plek. gyms.software biedt een verbonden overzicht van je fitnessstudio, waar je ook bent.',
             'bullets' => [
                 0 => 'Bekijk lesbezetting in realtime',
                 1 => 'Beheer trainers en studioruimtes',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Lesboekingen',
             'title' => 'Maak lessen boeken moeiteloos.',
-            'body' => 'Help leden soepel lessen boeken op elk apparaat. Van lastminutesessies tot wachtlijsten: gym.software maakt het eenvoudig.',
+            'body' => 'Help leden soepel lessen boeken op elk apparaat. Van lastminutesessies tot wachtlijsten: gyms.software maakt het eenvoudig.',
             'bullets' => [
                 0 => 'Online lessen en trainingssessies boeken',
                 1 => 'Wachtlijsten en capaciteitsbeheer',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Waarom fitnessstudio’s voor gym.software kiezen',
+        'eyebrow' => 'Waarom fitnessstudio’s voor gyms.software kiezen',
         'title' => 'Gemaakt voor moderne fitnessstudio’s.',
         'body' => 'Eenvoudig, flexibel en ontworpen voor lessen, lidmaatschappen en groei.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Wat je trainingsstijl ook is,',
         'highlight' => 'organiseer het als een professional.',
-        'body' => 'Van boutique-fitnessruimtes tot groeiende performancestudio’s: gym.software helpt je georganiseerd te blijven en een betere ledenervaring te bieden.',
+        'body' => 'Van boutique-fitnessruimtes tot groeiende performancestudio’s: gyms.software helpt je georganiseerd te blijven en een betere ledenervaring te bieden.',
         'signature' => 'Jouw lessen. Jouw community. Jouw studio.',
     ],
 ];

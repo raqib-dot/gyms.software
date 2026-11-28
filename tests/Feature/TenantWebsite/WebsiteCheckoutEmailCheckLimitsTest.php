@@ -22,7 +22,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const HOST = 'https://limitgym.gym.software';
+    private const HOST = 'https://limitgym.gyms.software';
 
     protected function setUp(): void
     {
@@ -32,8 +32,8 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -123,7 +123,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 
         // The same IP signing up at a different gym on this server is not
         // turned away because of the first gym's busy hour.
-        $otherHost = 'https://othergym.gym.software';
+        $otherHost = 'https://othergym.gyms.software';
         $this->from($otherHost.'/en/memberships/checkout')
             ->post($otherHost.'/en/memberships/checkout', $this->checkoutPayload($otherPlan, 'sarah@example.test'))
             ->assertSessionHasErrors('email')
@@ -148,7 +148,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
                 }
                 $sent++;
 
-                $this->postJson("https://{$subdomain}.gym.software/en/memberships/checkout/email-check", [
+                $this->postJson("https://{$subdomain}.gyms.software/en/memberships/checkout/email-check", [
                     'email' => "probe{$sent}@example.test",
                     'plan_id' => $plans[$subdomain]->id,
                 ])->assertOk();
@@ -158,7 +158,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 
         // A fourth gym has its own hourly allowance untouched, but the same
         // address is refused because it has used up the cross-gym one.
-        $this->postJson('https://gymfour.gym.software/en/memberships/checkout/email-check', [
+        $this->postJson('https://gymfour.gyms.software/en/memberships/checkout/email-check', [
             'email' => 'probe61@example.test',
             'plan_id' => $plans['gymfour']->id,
         ])
@@ -167,7 +167,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 
         // Someone on a different network is not affected.
         $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.20'])
-            ->postJson('https://gymfour.gym.software/en/memberships/checkout/email-check', [
+            ->postJson('https://gymfour.gyms.software/en/memberships/checkout/email-check', [
                 'email' => 'probe62@example.test',
                 'plan_id' => $plans['gymfour']->id,
             ])->assertOk();
@@ -187,7 +187,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
         // The starts are spread out so the per-minute limit never trips.
         $sent = 0;
         foreach (['gymone', 'gymtwo', 'gymthree', 'gymfour'] as $subdomain) {
-            $host = "https://{$subdomain}.gym.software";
+            $host = "https://{$subdomain}.gyms.software";
             for ($attempt = 1; $attempt <= 50; $attempt++) {
                 if ($sent > 0 && $sent % 10 === 0) {
                     $this->travel(61)->seconds();
@@ -204,7 +204,7 @@ class WebsiteCheckoutEmailCheckLimitsTest extends TestCase
 
         // A fifth gym has its own hourly allowance untouched, but the same
         // address is refused because it has used up the cross-gym one.
-        $fifthHost = 'https://gymfive.gym.software';
+        $fifthHost = 'https://gymfive.gyms.software';
         $this->from($fifthHost.'/en/memberships/checkout')
             ->post($fifthHost.'/en/memberships/checkout', $this->checkoutPayload($plans['gymfive'], 'sarah@example.test'))
             ->assertSessionHasErrors(['checkout' => 'Too many attempts. Please wait a few minutes and try again.']);

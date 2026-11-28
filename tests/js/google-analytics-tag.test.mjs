@@ -25,23 +25,23 @@ function runTag({ href, referrer = '' }) {
 
 test('the tag reports page URLs without hand-off tokens but keeps campaign parameters', () => {
     const [, measurementId, config] = runTag({
-        href: 'https://flex.gym.software/memberships/checkout?handoff=secret-token&retry_intent=abc&plan=4&utm_source=newsletter&utm_campaign=spring_offer&gclid=xyz',
+        href: 'https://flex.gyms.software/memberships/checkout?handoff=secret-token&retry_intent=abc&plan=4&utm_source=newsletter&utm_campaign=spring_offer&gclid=xyz',
     });
 
     assert.equal(measurementId, 'G-TEST12345');
     assert.equal(
         config.page_location,
-        'https://flex.gym.software/memberships/checkout?utm_source=newsletter&utm_campaign=spring_offer&gclid=xyz',
+        'https://flex.gyms.software/memberships/checkout?utm_source=newsletter&utm_campaign=spring_offer&gclid=xyz',
     );
     assert.equal('page_referrer' in config, false);
 });
 
 test('the tag strips query strings from the referrer too', () => {
     const [, , config] = runTag({
-        href: 'https://flex.gym.software/',
-        referrer: 'https://flex.gym.software/memberships/checkout/return?intent=0f5e7c2a-uuid',
+        href: 'https://flex.gyms.software/',
+        referrer: 'https://flex.gyms.software/memberships/checkout/return?intent=0f5e7c2a-uuid',
     });
 
-    assert.equal(config.page_location, 'https://flex.gym.software/');
-    assert.equal(config.page_referrer, 'https://flex.gym.software/memberships/checkout/return');
+    assert.equal(config.page_location, 'https://flex.gyms.software/');
+    assert.equal(config.page_referrer, 'https://flex.gyms.software/memberships/checkout/return');
 });

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '武道・格闘技ジム管理ソフトウェア | gym.software',
+    'title' => '武道・格闘技ジム管理ソフトウェア | gyms.software',
     'description' => 'クラス予定、会員プラン、帯・級段位の進捗、決済、出席、生徒への連絡を連携し、武道・格闘技ジムや道場を運営できます。',
     'featuresLabel' => '武道・格闘技ジム管理機能',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software で道場の運営が変わりました。予約、決済、生徒の進捗を手間なく管理できます。',
+            'quote' => 'gyms.software で道場の運営が変わりました。予約、決済、生徒の進捗を手間なく管理できます。',
             'name' => 'Daniel Kim',
             'role' => 'Rising Dragon BJJ オーナー',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'どの武道・格闘技の流派でも、',
         'highlight' => 'プロの運営を。',
-        'body' => '単一種目の道場から複数種目のアカデミーまで、gym.software は運営を整理し、より良い生徒体験を提供するお手伝いをします。',
+        'body' => '単一種目の道場から複数種目のアカデミーまで、gyms.software は運営を整理し、より良い生徒体験を提供するお手伝いをします。',
     ],
 ];

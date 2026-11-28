@@ -61,13 +61,13 @@ class BrandedResetPasswordNotification extends Notification implements ShouldQue
             : URL::route('password.reset', $parameters);
 
         return (new MailMessage)
-            ->subject('Reset your ' . config('app.name', 'Gym.Software') . ' password')
+            ->subject('Reset your ' . config('app.name', 'Gyms.Software') . ' password')
             ->view('emails.auth.reset-password-link', [
                 'notifiable' => $notifiable,
                 'resetUrl' => $resetUrl,
                 'expiryMinutes' => $expiryMinutes,
                 'expiresAt' => $expiresAt,
-                'platformName' => config('app.name', 'Gym.Software'),
+                'platformName' => config('app.name', 'Gyms.Software'),
             ]);
     }
 }

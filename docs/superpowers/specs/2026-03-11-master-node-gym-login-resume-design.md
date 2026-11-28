@@ -6,7 +6,7 @@ Gym owners who start self-signup on the master host can get stranded after email
 
 **Approved Outcome**
 
-- `https://gym.software/gym/login` becomes a master-host gym-owner auth entrypoint.
+- `https://gyms.software/gym/login` becomes a master-host gym-owner auth entrypoint.
 - Pre-onboarding gym owners who have not yet been assigned a hosting node resume the registration flow on the master host.
 - Provisioned gym owners who authenticate on the master host see a branded handoff page with their tenant URL and are told to use that URL for future sign-in.
 - No other master-host `/gym/*` pages become available through this change.

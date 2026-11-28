@@ -20,13 +20,13 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Talks to the platform (gym.software) while this kiosk is being set up:
+ * Talks to the platform (gyms.software) while this kiosk is being set up:
  * asks for a three-word pairing key, then polls until a gym has linked it
  * from its Terminals page and hands back the kiosk URL, secret and relay.
  */
 public final class KioskPairingClient {
 
-    public static final String DEFAULT_SERVER_URL = "https://gym.software";
+    public static final String DEFAULT_SERVER_URL = "https://gyms.software";
 
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 15_000;

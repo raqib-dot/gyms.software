@@ -18,7 +18,7 @@ class AdminServerNodeEditTest extends TestCase
         return ServerNode::query()->create(array_merge([
             'uuid' => (string) Str::uuid(),
             'name' => 'Flex Fitness Gym man',
-            'url' => 'https://man-flexfitness.gym.software',
+            'url' => 'https://man-flexfitness.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('client-node-token'),
             'api_token_encrypted' => encrypt('client-node-token'),
@@ -64,7 +64,7 @@ class AdminServerNodeEditTest extends TestCase
 
         $response = $this->putJson(route('admin.servers.update', $node), [
             'name' => 'Flex Fitness Manchester',
-            'url' => 'https://man-flexfitness.gym.software/',
+            'url' => 'https://man-flexfitness.gyms.software/',
             'region' => 'EU-West',
             'status' => 'maintenance',
             'is_default_assignment' => true,
@@ -82,7 +82,7 @@ class AdminServerNodeEditTest extends TestCase
         $response->assertOk();
         $response->assertJsonPath('message', 'Server node saved.');
         $response->assertJsonPath('payload.node.name', 'Flex Fitness Manchester');
-        $response->assertJsonPath('payload.node.url', 'https://man-flexfitness.gym.software');
+        $response->assertJsonPath('payload.node.url', 'https://man-flexfitness.gyms.software');
         $response->assertJsonPath('payload.node.region', 'eu-west');
         $response->assertJsonPath('payload.node.status', 'maintenance');
         $response->assertJsonPath('payload.node.isDefaultAssignment', true);
@@ -189,7 +189,7 @@ class AdminServerNodeEditTest extends TestCase
         $node = $this->makeNode();
         $this->makeNode([
             'name' => 'Other Node',
-            'url' => 'https://other.gym.software',
+            'url' => 'https://other.gyms.software',
         ]);
 
         $response = $this->putJson(route('admin.servers.update', $node), [
@@ -202,7 +202,7 @@ class AdminServerNodeEditTest extends TestCase
 
         $response = $this->putJson(route('admin.servers.update', $node), [
             'name' => $node->name,
-            'url' => 'https://OTHER.gym.software/',
+            'url' => 'https://OTHER.gyms.software/',
             'status' => 'active',
         ]);
         $response->assertStatus(422);

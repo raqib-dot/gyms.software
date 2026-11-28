@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
  * The settings name these files three ways: a disk path
  * (website/1/library/a.png), a /storage URL (/storage/website/1/branding/x,
  * the favicons' folder) or a full URL on the old node's host
- * (https://node.gym.software/storage/website/1/library/a.png, which is what
+ * (https://node.gyms.software/storage/website/1/library/a.png, which is what
  * the library saves). After the move each one names the target's folder, and
  * a full URL becomes a /storage URL: the old node's host may be gone, and
  * whichever host serves the gym serves its /storage files.

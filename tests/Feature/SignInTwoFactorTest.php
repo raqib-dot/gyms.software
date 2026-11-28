@@ -19,17 +19,17 @@ class SignInTwoFactorTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -53,7 +53,7 @@ class SignInTwoFactorTest extends TestCase
             'two_factor_confirmed_at' => now(),
         ]);
 
-        $response = $this->post('https://gym.software/admin/login', [
+        $response = $this->post('https://gyms.software/admin/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
@@ -74,13 +74,13 @@ class SignInTwoFactorTest extends TestCase
         ]);
 
         // Simulate login attempt
-        $this->post('https://gym.software/admin/login', [
+        $this->post('https://gyms.software/admin/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
 
         // Mock a valid TOTP code (for simplicity, assume '123456' is valid)
-        $response = $this->post('https://gym.software/two-factor-challenge', [
+        $response = $this->post('https://gyms.software/two-factor-challenge', [
             'code' => '123456', // In real test, generate valid TOTP
         ]);
 
@@ -100,12 +100,12 @@ class SignInTwoFactorTest extends TestCase
         ]);
 
         // Simulate login attempt
-        $this->post('https://gym.software/admin/login', [
+        $this->post('https://gyms.software/admin/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
 
-        $response = $this->post('https://gym.software/two-factor-challenge', [
+        $response = $this->post('https://gyms.software/two-factor-challenge', [
             'code' => 'invalid',
         ]);
 
@@ -126,12 +126,12 @@ class SignInTwoFactorTest extends TestCase
         ]);
 
         // Simulate login attempt
-        $this->post('https://gym.software/admin/login', [
+        $this->post('https://gyms.software/admin/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
 
-        $response = $this->post('https://gym.software/two-factor-challenge', [
+        $response = $this->post('https://gyms.software/two-factor-challenge', [
             'recovery_code' => 'recovery1',
         ]);
 

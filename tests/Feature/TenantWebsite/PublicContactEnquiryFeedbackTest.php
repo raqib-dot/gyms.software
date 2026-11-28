@@ -19,7 +19,7 @@ class PublicContactEnquiryFeedbackTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const HOST = 'https://feedbackgym.gym.software';
+    private const HOST = 'https://feedbackgym.gyms.software';
 
     protected function setUp(): void
     {
@@ -27,8 +27,8 @@ class PublicContactEnquiryFeedbackTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }

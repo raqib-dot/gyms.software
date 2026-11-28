@@ -160,7 +160,7 @@ class ShopAddonAccessTest extends TestCase
                             'price' => 189.00,
                             'currency' => 'GBP',
                             'sku' => 'ADM-SCAN',
-                            'image_url' => 'https://admin.gym.software/storage/shop/products/scanner.png',
+                            'image_url' => 'https://admin.gyms.software/storage/shop/products/scanner.png',
                             'is_featured' => true,
                             'display_order' => 1,
                         ],
@@ -193,7 +193,7 @@ class ShopAddonAccessTest extends TestCase
         $this->assertSame('Admin Hardware', $catalog['categories']->first()->name);
         $this->assertSame('Admin Fingerprint Scanner', $catalog['categories']->first()->activeProducts->first()->name);
         $this->assertSame('<section><h2>Synced rich scanner details</h2></section>', $catalog['categories']->first()->activeProducts->first()->description_html);
-        $this->assertSame('https://admin.gym.software/storage/shop/products/scanner.png', $catalog['categories']->first()->activeProducts->first()->image_url);
+        $this->assertSame('https://admin.gyms.software/storage/shop/products/scanner.png', $catalog['categories']->first()->activeProducts->first()->image_url);
         $this->assertSame('Admin Tablet Stand', $catalog['uncategorized']->first()->name);
     }
 

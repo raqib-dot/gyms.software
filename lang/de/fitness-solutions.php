@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Einfacher Studiobetrieb',
             'title' => 'Ihr Fitnessstudio über eine zentrale Übersicht führen.',
             'highlight' => 'eine zentrale Übersicht.',
-            'body' => 'Kurse, Trainer, Buchungen und Umsätze an einem Ort sehen. gym.software bietet Ihnen einen vernetzten Überblick über Ihr Fitnessstudio — von überall.',
+            'body' => 'Kurse, Trainer, Buchungen und Umsätze an einem Ort sehen. gyms.software bietet Ihnen einen vernetzten Überblick über Ihr Fitnessstudio — von überall.',
             'bullets' => [
                 0 => 'Kursauslastung in Echtzeit sehen',
                 1 => 'Trainer und Studioräume verwalten',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Kursbuchungen',
             'title' => 'Kursbuchungen mühelos machen.',
-            'body' => 'Ermöglichen Sie Ihren Mitgliedern reibungslose Kursbuchungen auf jedem Gerät. Von kurzfristigen Terminen bis zu Wartelisten macht gym.software alles einfach.',
+            'body' => 'Ermöglichen Sie Ihren Mitgliedern reibungslose Kursbuchungen auf jedem Gerät. Von kurzfristigen Terminen bis zu Wartelisten macht gyms.software alles einfach.',
             'bullets' => [
                 0 => 'Kurse und Trainingseinheiten online buchen',
                 1 => 'Wartelisten und Kapazitätssteuerung',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Warum Fitnessstudios gym.software wählen',
+        'eyebrow' => 'Warum Fitnessstudios gyms.software wählen',
         'title' => 'Für moderne Fitnessstudios entwickelt.',
         'body' => 'Einfach, flexibel und auf Kurse, Mitgliedschaften und Wachstum ausgerichtet.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Egal, wie Sie trainieren —',
         'highlight' => 'organisieren Sie es professionell.',
-        'body' => 'Vom Boutique-Fitnessstudio bis zum wachsenden Leistungszentrum hilft Ihnen gym.software, den Überblick zu behalten und Ihren Mitgliedern ein besseres Erlebnis zu bieten.',
+        'body' => 'Vom Boutique-Fitnessstudio bis zum wachsenden Leistungszentrum hilft Ihnen gyms.software, den Überblick zu behalten und Ihren Mitgliedern ein besseres Erlebnis zu bieten.',
         'signature' => 'Ihre Kurse. Ihre Community. Ihr Studio.',
     ],
 ];

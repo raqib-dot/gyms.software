@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Kawalan Akses Awan untuk Gim | gym.software',
+    'title' => 'Kawalan Akses Awan untuk Gim | gyms.software',
     'description' => 'Kemasukan gim yang selamat dengan PIN, QR, cap jari dan RFID. Urus peraturan akses, semak foto kemasukan dan lihat siapa berada di premis melalui satu papan pemuka awan.',
     'featuresLabel' => 'Ciri kawalan akses',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Fleksibel untuk sebarang persediaan',
             'title' => 'Kawalan akses untuk setiap perniagaan.',
-            'body' => 'Sama ada anda mengendalikan satu gim, berbilang lokasi atau memerlukan akses 24/7, gym.software sedia membantu.',
+            'body' => 'Sama ada anda mengendalikan satu gim, berbilang lokasi atau memerlukan akses 24/7, gyms.software sedia membantu.',
             'bullets' => [
                 0 => 'Premis satu lokasi',
                 1 => 'Gim berbilang lokasi yang terhubung',

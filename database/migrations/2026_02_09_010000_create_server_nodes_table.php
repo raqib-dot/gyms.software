@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->string('name');
-            $table->string('url');                         // Base URL of the node (e.g. https://eu1.gym.software)
+            $table->string('url');                         // Base URL of the node (e.g. https://eu1.gyms.software)
             $table->string('region')->nullable();           // e.g. "eu-west", "us-east"
             $table->string('api_token_hash');               // bcrypt hash of the node's API token
             $table->boolean('is_admin_node')->default(false);

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php($page = $page ?? app(\App\Services\MaintenanceModeService::class)->pagePayload())
-    <title>Maintenance — {{ config('app.name', 'gym.software') }}</title>
+    <title>Maintenance — {{ config('app.name', 'gyms.software') }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
     @vite(['resources/css/app.css'])

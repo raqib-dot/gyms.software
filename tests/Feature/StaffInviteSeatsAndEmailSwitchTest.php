@@ -24,8 +24,8 @@ class StaffInviteSeatsAndEmailSwitchTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
     }
 

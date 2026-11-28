@@ -23,7 +23,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function unmatched_clean_inbound_email_is_persisted_as_platform_conversation_on_admin_node(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $rawMime = implode("\r\n", [
             'From: Sender Example <sender@example.com>',
@@ -64,7 +64,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
         $this->assertSame('processed', $event->status);
         $this->assertSame('fallback_platform', $event->route_status);
         $this->assertSame('platform', $event->scope);
-        $this->assertSame('reply.gym.software', $event->inbound_domain);
+        $this->assertSame('reply.gyms.software', $event->inbound_domain);
         $this->assertNotNull($event->processed_at);
         $this->assertNotNull($event->raw_deleted_at);
         $this->assertSame([['local-mailcow', 'mailcow/2026/04/16/unmatched.eml']], $storage->deleted);
@@ -89,7 +89,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function unmatched_clean_inbound_email_is_ignored_on_client_node(): void
     {
         config()->set('cluster.node_role', 'client');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $rawMime = implode("\r\n", [
             'From: Sender Example <sender@example.com>',
@@ -137,7 +137,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function spam_failed_inbound_email_is_stored_in_junk_for_platform_admin(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $rawMime = implode("\r\n", [
             'From: Sender Example <sender@example.com>',
@@ -196,22 +196,22 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function inbound_delivery_status_bounce_suppresses_the_failed_recipient(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         EmailLog::query()->create([
             'recipient_email' => 'failed.member@example.com',
             'email_type' => EmailLog::TYPE_TRANSACTIONAL,
             'source_type' => EmailLog::SOURCE_MAILABLE,
             'subject' => 'Membership renewal',
-            'message_id' => 'renewal-1@gym.software',
+            'message_id' => 'renewal-1@gyms.software',
             'status' => EmailLog::STATUS_SENT,
             'sent_at' => now()->subMinutes(5),
         ]);
 
         $boundary = 'bounce-boundary';
         $rawMime = implode("\r\n", [
-            'From: Mail Delivery Subsystem <mailer-daemon@mail.gym.software>',
-            'To: Bounce Inbox <bounce@gym.software>',
+            'From: Mail Delivery Subsystem <mailer-daemon@mail.gyms.software>',
+            'To: Bounce Inbox <bounce@gyms.software>',
             'Subject: Delivery Status Notification (Failure)',
             'Message-ID: <bounce-1@example.com>',
             'Return-Path: <>',
@@ -234,10 +234,10 @@ class ProcessReachInboundEmailJobTest extends TestCase
             '--'.$boundary,
             'Content-Type: text/rfc822-headers',
             '',
-            'From: Gym <hello@gym.software>',
+            'From: Gym <hello@gyms.software>',
             'To: failed.member@example.com',
             'Subject: Membership renewal',
-            'Message-ID: <renewal-1@gym.software>',
+            'Message-ID: <renewal-1@gyms.software>',
             '',
             '--'.$boundary.'--',
             '',
@@ -251,14 +251,14 @@ class ProcessReachInboundEmailJobTest extends TestCase
             'scope' => 'platform',
             'status' => 'queued',
             'route_status' => 'fallback_platform',
-            'recipient_email' => 'bounce@gym.software',
+            'recipient_email' => 'bounce@gyms.software',
             'bucket' => 'local-mailcow',
             'object_key' => 'mailcow/2026/05/04/bounce.eml',
             'spam_verdict' => 'PASS',
             'virus_verdict' => 'PASS',
             'mail_metadata' => [
-                'source' => 'mailer-daemon@mail.gym.software',
-                'destination' => ['bounce@gym.software'],
+                'source' => 'mailer-daemon@mail.gyms.software',
+                'destination' => ['bounce@gyms.software'],
             ],
             'receipt_metadata' => [],
             'queued_at' => now(),
@@ -285,8 +285,8 @@ class ProcessReachInboundEmailJobTest extends TestCase
         $this->assertNotNull($conversation);
         $this->assertSame('platform', $conversation->scope);
         $this->assertNull($conversation->gym_id);
-        $this->assertSame('bounce@gym.software', $conversation->recipient_email);
-        $this->assertSame('mailer-daemon@mail.gym.software', $conversation->external_email);
+        $this->assertSame('bounce@gyms.software', $conversation->recipient_email);
+        $this->assertSame('mailer-daemon@mail.gyms.software', $conversation->external_email);
         $this->assertSame('Delivery Status Notification (Failure)', $conversation->subject);
 
         $message = ReachConversationMessage::query()->first();
@@ -308,7 +308,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function inbound_delivery_delay_notice_does_not_suppress_the_recipient(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         EmailLog::query()->create([
             'recipient_email' => 'slow.member@example.com',
@@ -321,8 +321,8 @@ class ProcessReachInboundEmailJobTest extends TestCase
 
         $boundary = 'delay-boundary';
         $rawMime = implode("\r\n", [
-            'From: Mail Delivery Subsystem <mailer-daemon@mail.gym.software>',
-            'To: Bounce Inbox <bounce@gym.software>',
+            'From: Mail Delivery Subsystem <mailer-daemon@mail.gyms.software>',
+            'To: Bounce Inbox <bounce@gyms.software>',
             'Subject: Delivery Status Notification (Delay)',
             'Message-ID: <delay-1@example.com>',
             'Return-Path: <>',
@@ -337,7 +337,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
             '--'.$boundary,
             'Content-Type: message/delivery-status',
             '',
-            'Reporting-MTA: dns; mail.gym.software',
+            'Reporting-MTA: dns; mail.gyms.software',
             'Arrival-Date: Sat, 26 Sep 2026 10:00:00 +0100',
             '',
             'Final-Recipient: rfc822; slow.member@example.com',
@@ -357,14 +357,14 @@ class ProcessReachInboundEmailJobTest extends TestCase
             'scope' => 'platform',
             'status' => 'queued',
             'route_status' => 'fallback_platform',
-            'recipient_email' => 'bounce@gym.software',
+            'recipient_email' => 'bounce@gyms.software',
             'bucket' => 'local-mailcow',
             'object_key' => 'mailcow/2026/09/26/delay.eml',
             'spam_verdict' => 'PASS',
             'virus_verdict' => 'PASS',
             'mail_metadata' => [
-                'source' => 'mailer-daemon@mail.gym.software',
-                'destination' => ['bounce@gym.software'],
+                'source' => 'mailer-daemon@mail.gyms.software',
+                'destination' => ['bounce@gyms.software'],
             ],
             'receipt_metadata' => [],
             'queued_at' => now(),
@@ -384,7 +384,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function inbound_bounce_for_logged_gym_email_routes_to_that_gym_and_suppresses_recipient(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $gym = Gym::factory()->create([
             'name' => 'FLEX Fitness',
@@ -416,8 +416,8 @@ class ProcessReachInboundEmailJobTest extends TestCase
 
         $boundary = 'gym-bounce-boundary';
         $rawMime = implode("\r\n", [
-            'From: Mail Delivery Subsystem <mailer-daemon@mail.gym.software>',
-            'To: Bounce Inbox <bounce@gym.software>',
+            'From: Mail Delivery Subsystem <mailer-daemon@mail.gyms.software>',
+            'To: Bounce Inbox <bounce@gyms.software>',
             'Subject: Delivery Status Notification (Failure)',
             'Message-ID: <bounce-flex-1@example.com>',
             'Return-Path: <>',
@@ -460,14 +460,14 @@ class ProcessReachInboundEmailJobTest extends TestCase
             'scope' => 'platform',
             'status' => 'queued',
             'route_status' => 'fallback_platform',
-            'recipient_email' => 'bounce@gym.software',
+            'recipient_email' => 'bounce@gyms.software',
             'bucket' => 'local-mailcow',
             'object_key' => 'mailcow/2026/05/04/bounce-flex.eml',
             'spam_verdict' => 'PASS',
             'virus_verdict' => 'PASS',
             'mail_metadata' => [
-                'source' => 'mailer-daemon@mail.gym.software',
-                'destination' => ['bounce@gym.software'],
+                'source' => 'mailer-daemon@mail.gyms.software',
+                'destination' => ['bounce@gyms.software'],
             ],
             'receipt_metadata' => [],
             'queued_at' => now(),
@@ -492,7 +492,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
         $this->assertNotNull($conversation);
         $this->assertSame('gym', $conversation->scope);
         $this->assertSame($gym->id, $conversation->gym_id);
-        $this->assertSame('bounce@gym.software', $conversation->recipient_email);
+        $this->assertSame('bounce@gyms.software', $conversation->recipient_email);
 
         $message = ReachConversationMessage::query()->first();
         $this->assertNotNull($message);
@@ -505,7 +505,7 @@ class ProcessReachInboundEmailJobTest extends TestCase
     public function an_email_with_a_subject_sender_name_and_message_id_over_255_characters_is_stored_cut_to_fit(): void
     {
         config()->set('cluster.node_role', 'admin');
-        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gym.software');
+        Setting::set('mail.mailcow.inbound.platform_domain', 'reply.gyms.software');
 
         $subject = 'Fwd: '.str_repeat('membership renewal notice ', 12);
         $name = str_repeat('Accounts Payable Team ', 14);

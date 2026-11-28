@@ -43,7 +43,7 @@ class GoCardlessConnectionTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'api_token_encrypted' => encrypt('test-token'),
@@ -87,12 +87,12 @@ class GoCardlessConnectionTest extends TestCase
 
     public function test_platform_subdomain_connect_flow_uses_node_callback_origin(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
-        config()->set('app.url', 'https://europe-01.gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('app.url', 'https://europe-01.gyms.software');
 
         $owner = $this->createOwner();
 
-        $response = $this->actingAs($owner)->post('https://flex-fitness.gym.software/settings/integrations/gocardless/connect', [
+        $response = $this->actingAs($owner)->post('https://flex-fitness.gyms.software/settings/integrations/gocardless/connect', [
             'environment' => 'sandbox',
         ]);
 
@@ -105,21 +105,21 @@ class GoCardlessConnectionTest extends TestCase
         parse_str((string) ($parts['query'] ?? ''), $query);
 
         $this->assertSame(
-            'https://europe-01.gym.software/settings/integrations/gocardless/connect/callback',
+            'https://europe-01.gyms.software/settings/integrations/gocardless/connect/callback',
             (string) ($query['redirect_uri'] ?? '')
         );
     }
 
     public function test_platform_subdomain_connect_flow_blocks_when_gym_assignment_differs_from_current_node(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $owner = $this->createOwner();
 
         $assignedNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe Node 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'api_token_encrypted' => encrypt('test-token'),
@@ -134,7 +134,7 @@ class GoCardlessConnectionTest extends TestCase
             'subdomain' => 'flex-fitness',
         ]);
 
-        $response = $this->actingAs($owner)->post('https://flex-fitness.gym.software/settings/integrations/gocardless/connect', [
+        $response = $this->actingAs($owner)->post('https://flex-fitness.gyms.software/settings/integrations/gocardless/connect', [
             'environment' => 'sandbox',
         ]);
 
@@ -149,7 +149,7 @@ class GoCardlessConnectionTest extends TestCase
         $assignedNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe Node 01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'api_token_encrypted' => encrypt('test-token'),
@@ -248,7 +248,7 @@ class GoCardlessConnectionTest extends TestCase
 
     public function test_callback_can_complete_without_authenticated_user_when_state_cache_exists(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake([
             'https://connect-sandbox.gocardless.com/oauth/access_token' => Http::response([
@@ -293,7 +293,7 @@ class GoCardlessConnectionTest extends TestCase
         $callbackResponse->assertRedirect();
 
         $location = (string) $callbackResponse->headers->get('Location', '');
-        $this->assertStringStartsWith('https://flex-fitness.gym.software/settings/integrations?', $location);
+        $this->assertStringStartsWith('https://flex-fitness.gyms.software/settings/integrations?', $location);
         $this->assertStringContainsString('gocardless_connect_result=success', $location);
         $this->assertStringContainsString('gocardless_connect_message=GoCardless%20connected%20successfully.', $location);
 
@@ -309,7 +309,7 @@ class GoCardlessConnectionTest extends TestCase
 
     public function test_authenticated_callback_on_node_host_redirects_back_to_gym_host_integrations(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake([
             'https://connect-sandbox.gocardless.com/oauth/access_token' => Http::response([
@@ -340,9 +340,9 @@ class GoCardlessConnectionTest extends TestCase
         $state = (string) session('gocardless_connect_state', '');
         $this->assertNotSame('', $state);
 
-        $callbackResponse = $this->actingAs($owner)->get('https://uk-london.gym.software/settings/integrations/gocardless/connect/callback?code=oauth_code_sandbox&state=' . urlencode($state));
+        $callbackResponse = $this->actingAs($owner)->get('https://uk-london.gyms.software/settings/integrations/gocardless/connect/callback?code=oauth_code_sandbox&state=' . urlencode($state));
 
-        $callbackResponse->assertRedirect('https://i4i-gym.gym.software/settings/integrations');
+        $callbackResponse->assertRedirect('https://i4i-gym.gyms.software/settings/integrations');
         $callbackResponse->assertSessionHas('success');
     }
 
@@ -937,7 +937,7 @@ class GoCardlessConnectionTest extends TestCase
         $response->assertOk();
         $response->assertSee('Partner Connect');
         $response->assertSee('own GoCardless account for Direct Debit setup', false);
-        $response->assertDontSee('gym.software acts as the platform partner', false);
+        $response->assertDontSee('gyms.software acts as the platform partner', false);
         $response->assertDontSee('You do not enter API keys on this page', false);
         $response->assertDontSee('Legacy raw token settings are no longer used', false);
         $response->assertDontSee('Save GoCardless Settings');
@@ -1290,19 +1290,19 @@ class GoCardlessConnectionTest extends TestCase
 
     public function test_integrations_page_csp_form_action_includes_logged_in_gym_canonical_origin(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $owner = $this->createOwner();
         $owner->gym()->update([
             'subdomain' => 'flex-fitness',
         ]);
 
-        $response = $this->actingAs($owner)->get('https://europe-01.gym.software/settings/integrations');
+        $response = $this->actingAs($owner)->get('https://europe-01.gyms.software/settings/integrations');
 
         $response->assertOk();
         $csp = (string) $response->headers->get('Content-Security-Policy', '');
         $this->assertStringContainsString("form-action 'self'", $csp);
-        $this->assertStringContainsString('https://europe-01.gym.software', $csp);
+        $this->assertStringContainsString('https://europe-01.gyms.software', $csp);
     }
 
     public function test_connect_start_bootstraps_missing_gocardless_storage_tables_automatically(): void

@@ -143,7 +143,7 @@ class SupportTicketShowPayload
                 'key' => 'assignee',
                 'label' => 'Handled by',
                 'value' => $this->userName($ticket->assignee) ?? 'Support Team',
-                'sub' => $ticket->assignee ? 'Assigned agent' : 'gym.software support',
+                'sub' => $ticket->assignee ? 'Assigned agent' : 'gyms.software support',
             ],
             [
                 'key' => 'response',

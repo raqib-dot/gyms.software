@@ -31,10 +31,10 @@ class KioskRegistrationEmailVerificationMail extends Mailable
 
     public function build(): self
     {
-        $fromAddress = (string) config('mail.from.address', 'no-reply@gym.software');
+        $fromAddress = (string) config('mail.from.address', 'no-reply@gyms.software');
         $fromName = trim((string) $this->gym->name) !== ''
             ? trim((string) $this->gym->name)
-            : (string) config('mail.from.name', 'Gym.Software');
+            : (string) config('mail.from.name', 'Gyms.Software');
 
         return $this
             ->from($fromAddress, $fromName)

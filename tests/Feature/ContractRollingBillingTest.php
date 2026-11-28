@@ -47,8 +47,8 @@ class ContractRollingBillingTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
     }
 
@@ -787,7 +787,7 @@ class ContractRollingBillingTest extends TestCase
         $membership->forceFill(['next_billing_date' => today()->addDays(12)->toDateString()])->save();
 
         $this->actingAs($member)
-            ->postJson('https://flexfit.gym.software/member/billing/renewal', ['mode' => 'at_gym'])
+            ->postJson('https://flexfit.gyms.software/member/billing/renewal', ['mode' => 'at_gym'])
             ->assertOk()
             ->assertJsonPath('mode', 'at_gym');
 

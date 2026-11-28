@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'ピラティススタジオ管理ソフトウェア | gym.software',
+    'title' => 'ピラティススタジオ管理ソフトウェア | gyms.software',
     'description' => 'クラス予定、リフォーマー予約、会員プラン、パッケージ、決済、顧客管理をシンプルに。ピラティススタジオを1つのダッシュボードで運営できます。',
     'featuresLabel' => 'ピラティススタジオ管理機能',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'ピラティススタジオが gym.software を選ぶ理由',
+        'eyebrow' => 'ピラティススタジオが gyms.software を選ぶ理由',
         'title' => '現代のピラティススタジオ向けに設計。',
         'body' => 'クラス、会員資格、成長のためのシンプルで柔軟な設計。',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software でスタジオの運営が変わりました。今では予約、決済、顧客への連絡を手間なく管理できます。',
+            'quote' => 'gyms.software でスタジオの運営が変わりました。今では予約、決済、顧客への連絡を手間なく管理できます。',
             'name' => 'Hannah Lewis',
             'role' => 'The Pilates Studio オーナー',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'どのピラティススタイルでも、',
         'highlight' => 'プロの運営を。',
-        'body' => 'ブティックスタジオから成長するピラティス事業まで、gym.software は運営を整理し、より良い顧客体験を提供するお手伝いをします。',
+        'body' => 'ブティックスタジオから成長するピラティス事業まで、gyms.software は運営を整理し、より良い顧客体験を提供するお手伝いをします。',
     ],
 ];

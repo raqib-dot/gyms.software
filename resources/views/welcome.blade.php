@@ -81,14 +81,14 @@
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
             'name' => 'Gym Software',
-            'alternateName' => 'gym.software',
+            'alternateName' => 'gyms.software',
             'url' => $homeLocalizedUrl,
             'logo' => asset('images/logo-blue.png'),
             'description' => __('public-seo.home.description'),
             'contactPoint' => [[
                 '@type' => 'ContactPoint',
                 'contactType' => 'sales',
-                'email' => 'web@gym.software',
+                'email' => 'web@gyms.software',
                 'url' => $contactLocalizedUrl,
                 'availableLanguage' => array_map(
                     static fn (string $locale): string => app(\App\Services\LocaleResolver::class)->toHreflang($locale),

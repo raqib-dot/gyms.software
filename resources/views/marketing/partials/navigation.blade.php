@@ -295,9 +295,12 @@
             if (event.target.closest('a')) closeDesktopMenus();
         });
         nav.addEventListener('focusout', event => {
-            // During pointer focus changes, activeElement can briefly be body.
-            // Check the incoming focus target so links stay visible until clicked.
-            if (!nav.contains(event.relatedTarget)) closeDesktopMenus();
+            // Close only when focus moves to something outside the nav, as when
+            // tabbing away. A click on the panel's empty space, or on a link in
+            // Safari and Firefox on Mac (which don't focus links on click), moves
+            // focus to nothing; closing then hid the link before the click landed.
+            // Clicks outside the nav are handled by the pointerdown listener above.
+            if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeDesktopMenus();
         });
 
         // The drawer lives outside the nav now, so look it up on the document.

@@ -17,9 +17,9 @@ class MemberPortalAccessTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -28,7 +28,7 @@ class MemberPortalAccessTest extends TestCase
     {
         config(['cluster.node_role' => 'admin']);
 
-        $response = $this->get('https://gym.software/member/dashboard');
+        $response = $this->get('https://gyms.software/member/dashboard');
 
         $response->assertNotFound();
     }
@@ -43,9 +43,9 @@ class MemberPortalAccessTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/member/dashboard');
+        $response = $this->get('http://flexfitness.gyms.software/member/dashboard');
 
-        $response->assertRedirect('http://flexfitness.gym.software/member/login');
+        $response->assertRedirect('http://flexfitness.gyms.software/member/login');
     }
 
     public function test_authenticated_owner_is_redirected_away_from_member_portal(): void
@@ -63,7 +63,7 @@ class MemberPortalAccessTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($owner)->get('http://flexfitness.gym.software/member/dashboard');
+        $response = $this->actingAs($owner)->get('http://flexfitness.gyms.software/member/dashboard');
 
         $response->assertRedirect('/gym/dashboard');
     }
@@ -83,7 +83,7 @@ class MemberPortalAccessTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($member)->get('http://flexfitness.gym.software/member/dashboard');
+        $response = $this->actingAs($member)->get('http://flexfitness.gyms.software/member/dashboard');
 
         $response->assertOk();
         $response->assertSee('id="member-dashboard-root"', false);
@@ -106,7 +106,7 @@ class MemberPortalAccessTest extends TestCase
             'password' => bcrypt('TempPass123!'),
         ]);
 
-        $loginResponse = $this->post('http://flexfitness.gym.software/member/login', [
+        $loginResponse = $this->post('http://flexfitness.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'TempPass123!',
         ]);
@@ -115,12 +115,12 @@ class MemberPortalAccessTest extends TestCase
         $this->assertAuthenticatedAs($member, 'member');
 
         $dashboardResponse = $this->actingAs($member)
-            ->get('http://flexfitness.gym.software/member/dashboard');
+            ->get('http://flexfitness.gyms.software/member/dashboard');
 
         $dashboardResponse->assertRedirect('/member/profile');
 
         $profileResponse = $this->actingAs($member)
-            ->get('http://flexfitness.gym.software/member/profile');
+            ->get('http://flexfitness.gyms.software/member/profile');
 
         $profileResponse->assertOk();
         $profileResponse->assertSee('id="member-profile-root"', false);
@@ -142,7 +142,7 @@ class MemberPortalAccessTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/dashboard');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/dashboard');
 
         $response->assertRedirect('https://members.flexfitness.com/member/dashboard');
     }
@@ -158,7 +158,7 @@ class MemberPortalAccessTest extends TestCase
         ]);
 
         foreach (['/profile', '/dashboard/activity', '/members', '/gym/memberships'] as $path) {
-            $response = $this->actingAs($member)->get("http://flexfitness.gym.software{$path}");
+            $response = $this->actingAs($member)->get("http://flexfitness.gyms.software{$path}");
             $response->assertRedirect('/member/dashboard');
         }
     }
@@ -178,7 +178,7 @@ class MemberPortalAccessTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $response = $this->actingAs($member)->post("http://flexfitness.gym.software/members/{$target->id}/send-credentials-email");
+        $response = $this->actingAs($member)->post("http://flexfitness.gyms.software/members/{$target->id}/send-credentials-email");
 
         $response->assertForbidden();
     }

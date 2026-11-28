@@ -4,7 +4,7 @@
     $isAdminRecipient = ($recipientType ?? 'owner') === 'admin';
     $ownerName = trim((string) ($owner->first_name ?? $owner->name ?? 'there'));
     $gymName = trim((string) ($gym->name ?? 'your gym'));
-    $supportEmail = (string) config('mail.from.address', 'support@gym.software');
+    $supportEmail = (string) config('mail.from.address', 'support@gyms.software');
 
     $packageName = (string) ($details['package_name'] ?? 'Selected package');
     $trialDays = (int) ($details['trial_days'] ?? 14);

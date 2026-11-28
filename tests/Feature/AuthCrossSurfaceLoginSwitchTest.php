@@ -18,9 +18,9 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'client',
             'app.soft_maintenance_mode' => false,
         ]);
@@ -28,7 +28,7 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -61,7 +61,7 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $ownerLogin = $this->post('http://flexfitness.gym.software/gym/login', [
+        $ownerLogin = $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ]);
@@ -73,7 +73,7 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
         $memberLogin = $this->withSession([
             '2fa:user_id' => 999999,
             '2fa:login_surface' => 'member',
-        ])->post('http://flexfitness.gym.software/member/login', [
+        ])->post('http://flexfitness.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ]);
@@ -106,18 +106,18 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://flexfitness.gym.software/gym/login', [
+        $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
 
-        $this->post('http://flexfitness.gym.software/member/login', [
+        $this->post('http://flexfitness.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ])->assertRedirect('/member/dashboard');
 
-        $logout = $this->from('http://flexfitness.gym.software/member/dashboard')
-            ->post('http://flexfitness.gym.software/logout');
+        $logout = $this->from('http://flexfitness.gyms.software/member/dashboard')
+            ->post('http://flexfitness.gyms.software/logout');
 
         $logout->assertRedirect('/');
         $this->assertGuest('member');
@@ -148,13 +148,13 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $adminLogin = $this->post('http://gym.software/admin/login', [
+        $adminLogin = $this->post('http://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'admin-password',
         ]);
         $adminLogin->assertRedirect('/dashboard');
 
-        $ownerLogin = $this->post('http://flexfitness.gym.software/gym/login', [
+        $ownerLogin = $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ]);
@@ -163,11 +163,11 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
         $this->assertAuthenticatedAs($admin, 'admin');
         $this->assertAuthenticatedAs($owner, 'web');
 
-        $masterDashboard = $this->get('http://gym.software/dashboard');
+        $masterDashboard = $this->get('http://gyms.software/dashboard');
         $masterDashboard->assertOk();
         $masterDashboard->assertViewIs('dashboard.admin');
 
-        $tenantDashboard = $this->get('http://flexfitness.gym.software/gym/dashboard');
+        $tenantDashboard = $this->get('http://flexfitness.gyms.software/gym/dashboard');
         $tenantDashboard->assertOk();
         $tenantDashboard->assertViewIs('dashboard.index');
     }
@@ -196,24 +196,24 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://gym.software/admin/login', [
+        $this->post('http://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'admin-password',
         ])->assertRedirect('/dashboard');
 
-        $this->post('http://flexfitness.gym.software/gym/login', [
+        $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
 
-        $logout = $this->from('http://flexfitness.gym.software/gym/dashboard')
-            ->post('http://flexfitness.gym.software/logout');
+        $logout = $this->from('http://flexfitness.gyms.software/gym/dashboard')
+            ->post('http://flexfitness.gyms.software/logout');
 
         $logout->assertRedirect('/');
         $this->assertGuest('web');
         $this->assertAuthenticatedAs($admin, 'admin');
 
-        $masterDashboard = $this->get('http://gym.software/dashboard');
+        $masterDashboard = $this->get('http://gyms.software/dashboard');
         $masterDashboard->assertOk();
         $masterDashboard->assertViewIs('dashboard.admin');
     }
@@ -242,24 +242,24 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://gym.software/admin/login', [
+        $this->post('http://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'admin-password',
         ])->assertRedirect('/dashboard');
 
-        $this->post('http://flexfitness.gym.software/gym/login', [
+        $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
 
-        $logout = $this->from('http://gym.software/dashboard')
-            ->post('http://gym.software/logout');
+        $logout = $this->from('http://gyms.software/dashboard')
+            ->post('http://gyms.software/logout');
 
         $logout->assertRedirect('/');
         $this->assertGuest('admin');
         $this->assertAuthenticatedAs($owner, 'web');
 
-        $tenantDashboard = $this->get('http://flexfitness.gym.software/gym/dashboard');
+        $tenantDashboard = $this->get('http://flexfitness.gyms.software/gym/dashboard');
         $tenantDashboard->assertOk();
         $tenantDashboard->assertViewIs('dashboard.index');
     }
@@ -294,12 +294,12 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://alphagym.gym.software/member/login', [
+        $this->post('http://alphagym.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ])->assertRedirect('/member/dashboard');
 
-        $ownerLogin = $this->post('http://bravogym.gym.software/gym/login', [
+        $ownerLogin = $this->post('http://bravogym.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ]);
@@ -347,17 +347,17 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'two_factor_confirmed_at' => now(),
         ]);
 
-        $this->post('http://alphagym.gym.software/member/login', [
+        $this->post('http://alphagym.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ])->assertRedirect('/member/dashboard');
 
-        $this->post('http://bravogym.gym.software/gym/login', [
+        $this->post('http://bravogym.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/two-factor-challenge');
 
-        $this->post('http://bravogym.gym.software/two-factor-challenge', [
+        $this->post('http://bravogym.gyms.software/two-factor-challenge', [
             'code' => '123456',
         ])->assertRedirect('/gym/dashboard');
 
@@ -395,12 +395,12 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://bravogym.gym.software/gym/login', [
+        $this->post('http://bravogym.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
 
-        $memberLogin = $this->post('http://alphagym.gym.software/member/login', [
+        $memberLogin = $this->post('http://alphagym.gyms.software/member/login', [
             'email' => $member->email,
             'password' => 'member-password',
         ]);
@@ -435,12 +435,12 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://flexfitness.gym.software/gym/login', [
+        $this->post('http://flexfitness.gyms.software/gym/login', [
             'email' => $owner->email,
             'password' => 'owner-password',
         ])->assertRedirect('/gym/dashboard');
 
-        $adminLogin = $this->post('http://gym.software/admin/login', [
+        $adminLogin = $this->post('http://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'admin-password',
         ]);
@@ -469,23 +469,23 @@ class AuthCrossSurfaceLoginSwitchTest extends TestCase
             'approved_at' => now(),
         ]);
 
-        $this->post('http://gym.software/admin/login', [
+        $this->post('http://gyms.software/admin/login', [
             'email' => $admin->email,
             'password' => 'admin-password',
         ])->assertRedirect('/dashboard');
 
         // Tenant website roots redirect to their locale-prefixed URL
         // (TenantLocalePrefixRedirect), so follow the redirect to the page.
-        $tenantWebsite = $this->get('http://flexfitness.gym.software/');
+        $tenantWebsite = $this->get('http://flexfitness.gyms.software/');
         $tenantWebsite->assertStatus(302);
-        $tenantWebsite->assertRedirect('http://flexfitness.gym.software/en');
+        $tenantWebsite->assertRedirect('http://flexfitness.gyms.software/en');
 
-        $tenantHome = $this->get('http://flexfitness.gym.software/en');
+        $tenantHome = $this->get('http://flexfitness.gyms.software/en');
         $tenantHome->assertOk();
 
         $this->assertAuthenticatedAs($admin, 'admin');
 
-        $masterDashboard = $this->get('http://gym.software/dashboard');
+        $masterDashboard = $this->get('http://gyms.software/dashboard');
         $masterDashboard->assertOk();
         $masterDashboard->assertViewIs('dashboard.admin');
     }

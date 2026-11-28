@@ -21,9 +21,9 @@ class TenantLocalePrefixRedirectTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'client',
         ]);
 
@@ -36,10 +36,10 @@ class TenantLocalePrefixRedirectTest extends TestCase
 
     public function test_tenant_root_redirects_temporarily_and_forbids_caching(): void
     {
-        $response = $this->get('http://flexfitness.gym.software/');
+        $response = $this->get('http://flexfitness.gyms.software/');
 
         $response->assertStatus(302);
-        $response->assertRedirect('http://flexfitness.gym.software/en');
+        $response->assertRedirect('http://flexfitness.gyms.software/en');
 
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
         $this->assertStringContainsString('Accept-Language', (string) $response->headers->get('Vary'));
@@ -47,17 +47,17 @@ class TenantLocalePrefixRedirectTest extends TestCase
 
     public function test_tenant_public_pages_redirect_temporarily_too(): void
     {
-        $response = $this->get('http://flexfitness.gym.software/classes');
+        $response = $this->get('http://flexfitness.gyms.software/classes');
 
         $response->assertStatus(302);
-        $response->assertRedirect('http://flexfitness.gym.software/en/classes');
+        $response->assertRedirect('http://flexfitness.gyms.software/en/classes');
     }
 
     public function test_the_redirect_target_follows_the_language_the_visitor_asks_for(): void
     {
-        $response = $this->get('http://flexfitness.gym.software/?locale=fr');
+        $response = $this->get('http://flexfitness.gyms.software/?locale=fr');
 
         $response->assertStatus(302);
-        $response->assertRedirect('http://flexfitness.gym.software/fr?locale=fr');
+        $response->assertRedirect('http://flexfitness.gyms.software/fr?locale=fr');
     }
 }

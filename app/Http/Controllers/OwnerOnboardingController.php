@@ -1124,7 +1124,7 @@ class OwnerOnboardingController extends Controller
         $legacySsoEnabled = (string) config('cluster.auth_strategy', 'local') === 'legacy_sso';
 
         if (! $legacySsoEnabled) {
-            // The node's own hostname (uk-london-1.gym.software) is an
+            // The node's own hostname (uk-london-1.gyms.software) is an
             // infrastructure address: it is neither the master host nor a
             // tenant host, so /gym/login is not routed there and 404s. Send the
             // owner to the gym's own host, which Cloudflare points at this node.
@@ -1408,9 +1408,9 @@ class OwnerOnboardingController extends Controller
 
     private function platformBaseDomain(): string
     {
-        $baseDomain = trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gym.software'), '.');
+        $baseDomain = trim((string) Setting::get('mail.mailcow.inbound.platform_domain', 'gyms.software'), '.');
 
-        return $baseDomain !== '' ? $baseDomain : 'gym.software';
+        return $baseDomain !== '' ? $baseDomain : 'gyms.software';
     }
 
     /**

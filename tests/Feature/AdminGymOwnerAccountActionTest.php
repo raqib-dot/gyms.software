@@ -26,7 +26,7 @@ class AdminGymOwnerAccountActionTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => 'c8a1197c-0061-40de-98d0-867cdfc212a8',
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'api_token_hash' => Hash::make('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
             'is_admin_node' => true,

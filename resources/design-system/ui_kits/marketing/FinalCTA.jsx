@@ -33,7 +33,7 @@ function Footer() {
       <div className="mk-container">
         <div className="mk-footer-grid">
           <div>
-            <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" style={{ height: 36 }} />
+            <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" style={{ height: 36 }} />
             <p style={{ marginTop: 14, color: "var(--gs-muted)", fontSize: 14, lineHeight: 1.55, maxWidth: 320 }}>
               The all-in-one gym platform — built for owners who'd rather run the gym than the software.
             </p>
@@ -46,7 +46,7 @@ function Footer() {
           ))}
         </div>
         <div className="mk-footer-bottom">
-          <span>© {new Date().getFullYear()} gym.software</span>
+          <span>© {new Date().getFullYear()} gyms.software</span>
           <span>Made for serious gym operators · UK · EU · US</span>
         </div>
       </div>

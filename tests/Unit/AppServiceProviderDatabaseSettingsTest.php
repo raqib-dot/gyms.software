@@ -28,13 +28,13 @@ class AppServiceProviderDatabaseSettingsTest extends TestCase
         config()->set('mail.mailers.mailcow.local_domain', 'example.com');
 
         Setting::set('mail.platform_mailer', 'mailcow');
-        Setting::set('mail.mailers.mailcow.host', 'mail.gym.software');
+        Setting::set('mail.mailers.mailcow.host', 'mail.gyms.software');
         Setting::set('mail.mailers.mailcow.port', 465, 'integer');
-        Setting::set('mail.mailers.mailcow.username', 'noreply@gym.software');
+        Setting::set('mail.mailers.mailcow.username', 'noreply@gyms.software');
         Setting::set('mail.mailers.mailcow.password', 'db-mailcow-secret', 'encrypted');
         Setting::set('mail.mailers.mailcow.scheme', 'smtps');
         Setting::set('mail.mailers.mailcow.timeout', 45, 'integer');
-        Setting::set('mail.mailers.mailcow.local_domain', 'gym.software');
+        Setting::set('mail.mailers.mailcow.local_domain', 'gyms.software');
 
         $provider = new class($this->app) extends AppServiceProvider
         {
@@ -49,12 +49,12 @@ class AppServiceProviderDatabaseSettingsTest extends TestCase
         $this->assertSame('mailcow', config('mail.default'));
         $this->assertNull(config('mail.driver'));
         $this->assertSame('mailcow', config('mail.mailers.cluster_relay.admin_mailer'));
-        $this->assertSame('mail.gym.software', config('mail.mailers.mailcow.host'));
+        $this->assertSame('mail.gyms.software', config('mail.mailers.mailcow.host'));
         $this->assertSame(465, config('mail.mailers.mailcow.port'));
-        $this->assertSame('noreply@gym.software', config('mail.mailers.mailcow.username'));
+        $this->assertSame('noreply@gyms.software', config('mail.mailers.mailcow.username'));
         $this->assertSame('db-mailcow-secret', config('mail.mailers.mailcow.password'));
         $this->assertSame('smtps', config('mail.mailers.mailcow.scheme'));
         $this->assertSame(45, config('mail.mailers.mailcow.timeout'));
-        $this->assertSame('gym.software', config('mail.mailers.mailcow.local_domain'));
+        $this->assertSame('gyms.software', config('mail.mailers.mailcow.local_domain'));
     }
 }

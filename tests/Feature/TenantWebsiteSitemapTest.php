@@ -21,9 +21,9 @@ class TenantWebsiteSitemapTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -44,7 +44,7 @@ class TenantWebsiteSitemapTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('http://ironshift.gym.software/sitemap.xml')->assertOk();
+        $response = $this->get('http://ironshift.gyms.software/sitemap.xml')->assertOk();
         $this->assertStringStartsWith('application/xml', (string) $response->headers->get('Content-Type'));
 
         $document = new DOMDocument;
@@ -62,22 +62,22 @@ class TenantWebsiteSitemapTest extends TestCase
         // classes and its owner switched the contact page off, so both 404.
         $expected = [];
         foreach (app(LocaleResolver::class)->supportedLocaleSegments() as $segment) {
-            $expected[] = 'http://ironshift.gym.software/'.$segment;
-            $expected[] = 'http://ironshift.gym.software/'.$segment.'/facilities';
-            $expected[] = 'http://ironshift.gym.software/'.$segment.'/memberships';
+            $expected[] = 'http://ironshift.gyms.software/'.$segment;
+            $expected[] = 'http://ironshift.gyms.software/'.$segment.'/facilities';
+            $expected[] = 'http://ironshift.gyms.software/'.$segment.'/memberships';
         }
         $this->assertEqualsCanonicalizing($expected, $locations);
 
         $this->assertSame(
-            'http://ironshift.gym.software/en/memberships',
-            $xml->evaluate('string(/s:urlset/s:url[s:loc="http://ironshift.gym.software/fr/memberships"]/x:link[@hreflang="x-default"]/@href)'),
+            'http://ironshift.gyms.software/en/memberships',
+            $xml->evaluate('string(/s:urlset/s:url[s:loc="http://ironshift.gyms.software/fr/memberships"]/x:link[@hreflang="x-default"]/@href)'),
         );
 
         foreach (['/en', '/en/facilities', '/en/memberships'] as $listed) {
-            $this->get('http://ironshift.gym.software'.$listed)->assertOk();
+            $this->get('http://ironshift.gyms.software'.$listed)->assertOk();
         }
         foreach (['/en/classes', '/en/contact'] as $leftOut) {
-            $this->get('http://ironshift.gym.software'.$leftOut)->assertNotFound();
+            $this->get('http://ironshift.gyms.software'.$leftOut)->assertNotFound();
         }
     }
 
@@ -85,18 +85,18 @@ class TenantWebsiteSitemapTest extends TestCase
     {
         $this->createWebsiteGym('draft');
 
-        $this->get('http://ironshift.gym.software/sitemap.xml')->assertNotFound();
+        $this->get('http://ironshift.gyms.software/sitemap.xml')->assertNotFound();
     }
 
     public function test_a_gym_host_never_serves_the_platform_sitemaps(): void
     {
         $this->createWebsiteGym('published');
 
-        $this->get('http://ironshift.gym.software/sitemap.xml')
+        $this->get('http://ironshift.gyms.software/sitemap.xml')
             ->assertOk()
             ->assertDontSee('sitemapindex', false)
             ->assertDontSee('/pricing', false);
-        $this->get('http://ironshift.gym.software/sitemap-pages.xml')->assertNotFound();
+        $this->get('http://ironshift.gyms.software/sitemap-pages.xml')->assertNotFound();
     }
 
     /**

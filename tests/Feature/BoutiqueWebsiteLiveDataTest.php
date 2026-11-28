@@ -29,9 +29,9 @@ class BoutiqueWebsiteLiveDataTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -98,7 +98,7 @@ class BoutiqueWebsiteLiveDataTest extends TestCase
             'display_order' => 3,
         ]);
 
-        $html = (string) $this->get('http://liveboutique.gym.software/en/classes')
+        $html = (string) $this->get('http://liveboutique.gyms.software/en/classes')
             ->assertOk()
             ->assertSeeText('HIIT Surge')
             ->assertSeeText('Afterwork Power')
@@ -140,11 +140,11 @@ class BoutiqueWebsiteLiveDataTest extends TestCase
         $london->forceFill(['timezone' => 'Europe/London'])->save();
         $this->createClassWithSessions($london, 'Late Lift', ['2026-07-15 19:30:00', '2026-07-16 19:30:00']);
 
-        $newYorkHtml = (string) $this->get('http://nycboutique.gym.software/en/classes')->assertOk()->getContent();
+        $newYorkHtml = (string) $this->get('http://nycboutique.gyms.software/en/classes')->assertOk()->getContent();
         $newYorkRow = $this->scheduleRow($newYorkHtml, 'Evening Burn');
         $this->assertStringContainsString('Wed 15 Jul, 6:00pm', $newYorkRow);
 
-        $londonHtml = (string) $this->get('http://ldnboutique.gym.software/en/classes')->assertOk()->getContent();
+        $londonHtml = (string) $this->get('http://ldnboutique.gyms.software/en/classes')->assertOk()->getContent();
         $londonRow = $this->scheduleRow($londonHtml, 'Late Lift');
         $this->assertStringContainsString('Thu 16 Jul, 7:30pm', $londonRow);
         $this->assertStringNotContainsString('Wed 15 Jul', $londonRow);
@@ -162,7 +162,7 @@ class BoutiqueWebsiteLiveDataTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('http://ironboutique.gym.software/en/memberships/checkout')
+        $this->get('http://ironboutique.gyms.software/en/memberships/checkout')
             ->assertOk()
             ->assertSeeText('Secure your place at Iron Boutique Fitness')
             ->assertDontSeeText('Flex Fitness');

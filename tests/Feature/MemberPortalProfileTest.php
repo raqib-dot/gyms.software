@@ -30,9 +30,9 @@ class MemberPortalProfileTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -88,7 +88,7 @@ class MemberPortalProfileTest extends TestCase
             'processed_at' => now()->subDays(2),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile');
 
         $response->assertOk();
         $response->assertSee('id="member-profile-root"', false);
@@ -131,7 +131,7 @@ class MemberPortalProfileTest extends TestCase
     {
         $member = $this->createMember();
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/details', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/details', [
             'first_name' => 'Saqib',
             'last_name' => 'Khan',
             'date_of_birth' => '1992-08-12',
@@ -166,7 +166,7 @@ class MemberPortalProfileTest extends TestCase
         $shown = $this->shownProfileGender($member);
         $this->assertSame('Male', $shown);
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/details', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/details', [
             'first_name' => 'Saqib',
             'last_name' => 'Khan',
             'gender' => $shown,
@@ -186,7 +186,7 @@ class MemberPortalProfileTest extends TestCase
         $shown = $this->shownProfileGender($member);
         $this->assertNull($shown);
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/details', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/details', [
             'first_name' => 'Saqib',
             'last_name' => 'Khan',
             'gender' => $shown,
@@ -203,7 +203,7 @@ class MemberPortalProfileTest extends TestCase
         $member = $this->createMember();
         $member->forceFill(['gender' => 'Female'])->save();
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/details', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/details', [
             'first_name' => 'Saqib',
             'last_name' => 'Khan',
             'gender' => null,
@@ -216,7 +216,7 @@ class MemberPortalProfileTest extends TestCase
     {
         $member = $this->createMember();
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/details', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/details', [
             'first_name' => '',
             'last_name' => 'Khan',
             'date_of_birth' => now()->addYear()->toDateString(),
@@ -231,7 +231,7 @@ class MemberPortalProfileTest extends TestCase
     {
         $member = $this->createMember();
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/contact', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/contact', [
             'phone' => '07123456789',
             'emergency_contact_name' => 'Ayesha Khan',
             'emergency_contact_relationship' => 'Spouse',
@@ -251,7 +251,7 @@ class MemberPortalProfileTest extends TestCase
     {
         $member = $this->createMember();
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/preferences', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/preferences', [
             'email_notifications' => true,
             'sms_alerts' => true,
             'marketing_updates' => true,
@@ -266,7 +266,7 @@ class MemberPortalProfileTest extends TestCase
         $this->assertNotNull($member->sms_consent_given_at);
         $this->assertNull($member->sms_opted_out_at);
 
-        $optOut = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/preferences', [
+        $optOut = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/preferences', [
             'email_notifications' => true,
             'sms_alerts' => false,
             'marketing_updates' => false,
@@ -285,7 +285,7 @@ class MemberPortalProfileTest extends TestCase
 
         $member = $this->createMember();
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/preferences', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/preferences', [
             'email_notifications' => true,
             'sms_alerts' => false,
             'marketing_updates' => false,
@@ -306,7 +306,7 @@ class MemberPortalProfileTest extends TestCase
         // A real 1x1 PNG so the "image" validation rule passes without the GD extension.
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/profile/photo', [
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/profile/photo', [
             'photo' => UploadedFile::fake()->createWithContent('me.png', $png),
         ], ['Accept' => 'application/json']);
 
@@ -332,14 +332,14 @@ class MemberPortalProfileTest extends TestCase
         $member->forceFill(['photo_path' => $photo, 'avatar_path' => null])->save();
 
         $payload = $this->decodeJsonIslandProps(
-            $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile')->assertOk()->getContent(),
+            $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile')->assertOk()->getContent(),
             'member-profile-props'
         );
 
         $url = (string) $payload['overview']['photo_url'];
         $this->assertStringStartsWith('/member/profile/photo', $url);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software'.$url);
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software'.$url);
         $response->assertOk();
         $this->assertSame('kiosk-photo-bytes', $response->streamedContent());
         $this->assertSame('image/jpeg', $response->headers->get('Content-Type'));
@@ -350,9 +350,9 @@ class MemberPortalProfileTest extends TestCase
         Storage::disk('local')->put($otherGymsFile, 'another-gym');
         $member->forceFill(['photo_path' => $otherGymsFile])->save();
 
-        $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile/photo')->assertNotFound();
+        $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile/photo')->assertNotFound();
         $payload = $this->decodeJsonIslandProps(
-            $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile')->assertOk()->getContent(),
+            $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile')->assertOk()->getContent(),
             'member-profile-props'
         );
         $this->assertNull($payload['overview']['photo_url']);
@@ -365,12 +365,12 @@ class MemberPortalProfileTest extends TestCase
         $member = $this->createMember();
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
 
-        $this->actingAs($member)->post('https://flexfitness.gym.software/member/profile/photo', [
+        $this->actingAs($member)->post('https://flexfitness.gyms.software/member/profile/photo', [
             'photo' => UploadedFile::fake()->createWithContent('first.png', $png),
         ], ['Accept' => 'application/json'])->assertOk();
         $first = $member->refresh()->avatar_path;
 
-        $this->actingAs($member)->post('https://flexfitness.gym.software/member/profile/photo', [
+        $this->actingAs($member)->post('https://flexfitness.gyms.software/member/profile/photo', [
             'photo' => UploadedFile::fake()->createWithContent('second.png', $png),
         ], ['Accept' => 'application/json'])->assertOk();
         $second = $member->refresh()->avatar_path;
@@ -390,7 +390,7 @@ class MemberPortalProfileTest extends TestCase
         $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
             . str_repeat("\0", 2100 * 1024);
 
-        $response = $this->actingAs($member)->post('https://flexfitness.gym.software/member/profile/photo', [
+        $response = $this->actingAs($member)->post('https://flexfitness.gyms.software/member/profile/photo', [
             'photo' => UploadedFile::fake()->createWithContent('big.png', $png),
         ], ['Accept' => 'application/json']);
 
@@ -400,7 +400,7 @@ class MemberPortalProfileTest extends TestCase
 
         // The page checks the size itself before uploading.
         $payload = $this->decodeJsonIslandProps(
-            $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile')->getContent(),
+            $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile')->getContent(),
             'member-profile-props'
         );
         $this->assertSame(2048, $payload['overview']['photo']['max_kb']);
@@ -411,7 +411,7 @@ class MemberPortalProfileTest extends TestCase
     {
         $member = $this->createMember();
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/preferences', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/preferences', [
             'email_notifications' => false,
             'sms_alerts' => false,
             'marketing_updates' => false,
@@ -425,13 +425,13 @@ class MemberPortalProfileTest extends TestCase
         $this->assertContains('mail', (new MembershipExpiringSoon(new Membership()))->via($member));
 
         $payload = $this->decodeJsonIslandProps(
-            $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile')->getContent(),
+            $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile')->getContent(),
             'member-profile-props'
         );
         $toggles = collect($payload['preferences']['toggles'])->keyBy('key');
         $this->assertFalse($toggles['email_notifications']['on']);
 
-        $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/preferences', [
+        $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/preferences', [
             'email_notifications' => true,
             'sms_alerts' => false,
             'marketing_updates' => false,
@@ -465,7 +465,7 @@ class MemberPortalProfileTest extends TestCase
 
         // The profile page carries the member's door PIN; Back after logging
         // out must not show it again.
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile');
 
         $response->assertOk();
         $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
@@ -476,7 +476,7 @@ class MemberPortalProfileTest extends TestCase
         $member = $this->createMember();
         $member->update(['must_change_password' => true]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile');
 
         $response->assertOk();
         $payload = $this->decodeJsonIslandProps($response->getContent(), 'member-profile-props');
@@ -493,7 +493,7 @@ class MemberPortalProfileTest extends TestCase
             'must_change_password' => true,
         ]);
 
-        $mismatched = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/password', [
+        $mismatched = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/password', [
             'password' => 'NewPassword99!',
             'password_confirmation' => 'SomethingElse99!',
         ]);
@@ -501,7 +501,7 @@ class MemberPortalProfileTest extends TestCase
         $mismatched->assertStatus(422);
         $mismatched->assertJsonValidationErrors(['password']);
 
-        $response = $this->actingAs($member)->putJson('https://flexfitness.gym.software/member/profile/password', [
+        $response = $this->actingAs($member)->putJson('https://flexfitness.gyms.software/member/profile/password', [
             'password' => 'NewPassword99!',
             'password_confirmation' => 'NewPassword99!',
         ]);
@@ -524,7 +524,7 @@ class MemberPortalProfileTest extends TestCase
 
         // The member.portal middleware turns non-members away with a redirect.
         $this->actingAs($staff)
-            ->put('https://flexfitness.gym.software/member/profile/details', [
+            ->put('https://flexfitness.gyms.software/member/profile/details', [
                 'first_name' => 'Nope',
                 'last_name' => 'Nope',
             ])
@@ -545,7 +545,7 @@ class MemberPortalProfileTest extends TestCase
 
     private function shownProfileGender(User $member): ?string
     {
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/profile');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/profile');
         $response->assertOk();
 
         return $this->decodeJsonIslandProps($response->getContent(), 'member-profile-props')['details']['fields']['gender'];

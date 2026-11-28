@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Planos e preços de software para academias',
-    'seo_description' => 'Compare planos, recursos e limites de Gym.Software. Escolha o melhor pacote para assinaturas, aulas, check-ins, cobrança e crescimento de vários sites.',
+    'seo_description' => 'Compare planos, recursos e limites de Gyms.Software. Escolha o melhor pacote para assinaturas, aulas, check-ins, cobrança e crescimento de vários sites.',
     'hero_badge' => 'Planos',
     'hero_heading' => 'Encontre o plano certo para o seu negócio de fitness',
     'hero_description' => 'Desenvolvido para academias de um único local, estúdios em crescimento e operadoras com vários locais. Cada plano é alimentado pela mesma plataforma – associações, aulas, check-ins, PDV e relatórios – com limites e recursos adequados ao seu estágio.',

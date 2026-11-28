@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '普拉提工作室管理软件 | gym.software',
+    'title' => '普拉提工作室管理软件 | gyms.software',
     'description' => '轻松管理课程排期、核心床预约、会籍、套餐、支付和客户，通过一个控制台运营普拉提工作室。',
     'featuresLabel' => '普拉提工作室管理功能',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => '普拉提工作室选择 gym.software 的理由',
+        'eyebrow' => '普拉提工作室选择 gyms.software 的理由',
         'title' => '专为现代普拉提工作室打造。',
         'body' => '简单灵活，专为课程、会籍和业务增长设计。',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 改变了我们工作室的运营方式，如今预约、支付和客户沟通都轻松便捷。',
+            'quote' => 'gyms.software 改变了我们工作室的运营方式，如今预约、支付和客户沟通都轻松便捷。',
             'name' => 'Hannah Lewis',
             'role' => 'The Pilates Studio 经营者',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => '无论您的普拉提风格如何，',
         'highlight' => '都能专业运营。',
-        'body' => '从精品工作室到不断发展的普拉提业务，gym.software 帮助您有序运营，提供更好的客户体验。',
+        'body' => '从精品工作室到不断发展的普拉提业务，gyms.software 帮助您有序运营，提供更好的客户体验。',
     ],
 ];

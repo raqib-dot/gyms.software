@@ -23,7 +23,7 @@
         'solutions' => [
             'eyebrow' => 'Solutions for gym owners',
             'title' => 'Run access control, member management, billing, marketing and the member app from one platform.',
-            'description' => 'Stop paying for six tools that almost talk to each other. Gym.software runs turnstile access control with photo verification, member CRM, classes, Stripe and GoCardless billing, email and SMS marketing, POS, reports and a branded member app — all on one monthly bill.',
+            'description' => 'Stop paying for six tools that almost talk to each other. Gyms.software runs turnstile access control with photo verification, member CRM, classes, Stripe and GoCardless billing, email and SMS marketing, POS, reports and a branded member app — all on one monthly bill.',
             'intro' => 'Lead enquiry, sign-up, first class, billing, renewal — every step happens in the same platform.',
             'sections' => [
                 ['title' => 'Front-desk work stops being duplicate work', 'body' => 'Your team stops typing the same thing twice. Members stop being asked for their details five times. The data captured at sign-up is the data the kiosk reads, the billing engine charges and the marketing tool sends from.'],
@@ -59,7 +59,7 @@
         'resources' => [
             'eyebrow' => 'Resources for owners',
             'title' => 'Walkthrough. Trial. Pricing. Hardware. Pick one.',
-            'description' => 'Every honest way to evaluate gym.software before you commit. A live screen-share with our team, the full feature tour, the pricing breakdown, the hardware conversation, and the £9.99 14-day trial on real members.',
+            'description' => 'Every honest way to evaluate gyms.software before you commit. A live screen-share with our team, the full feature tour, the pricing breakdown, the hardware conversation, and the £9.99 14-day trial on real members.',
             'intro' => 'No long forms before you can see the product. No marketing-list signup. Pick whichever option fits where you are.',
             'sections' => [
                 ['title' => 'See it live', 'body' => 'Book a 30-minute screen-share with our team. We set up a sample of your gym and walk through the modules you actually need — no slides, no recording to chase later.'],

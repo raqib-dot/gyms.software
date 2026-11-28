@@ -26,7 +26,7 @@ class StaffInvitation extends Mailable
 
     public function build(): self
     {
-        $subject = $this->subjectLineOverride ?: "You're invited to {$this->gym->name} on Gym.Software";
+        $subject = $this->subjectLineOverride ?: "You're invited to {$this->gym->name} on Gyms.Software";
 
         if ($this->htmlContentOverride !== null) {
             return $this

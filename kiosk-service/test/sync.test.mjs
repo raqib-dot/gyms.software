@@ -397,7 +397,7 @@ test('the reconnect check reads the server address from the app and treats a pro
   const probe = createCloudProbe({
     config,
     env: {},
-    readFile: () => 'APP_ENV=production\nOFFLINE_CLOUD_URL="https://ironparadise.gym.software/"\n',
+    readFile: () => 'APP_ENV=production\nOFFLINE_CLOUD_URL="https://ironparadise.gyms.software/"\n',
     fetchImpl: async (url) => {
       asked.push(url);
       return answer;
@@ -405,19 +405,19 @@ test('the reconnect check reads the server address from the app and treats a pro
   });
 
   assert.equal(await probe(), true);
-  assert.deepEqual(asked, ['https://ironparadise.gym.software/up']);
+  assert.deepEqual(asked, ['https://ironparadise.gyms.software/up']);
 
   answer.status = 502;
   assert.equal(await probe(), false);
 
-  const override = createCloudProbe({ config, env: { DATABASE_SYNC_CLOUD_URL: 'https://other.gym.software' }, readFile: () => '', fetchImpl: async (url) => { asked.push(url); return { status: 200 }; } });
+  const override = createCloudProbe({ config, env: { DATABASE_SYNC_CLOUD_URL: 'https://other.gyms.software' }, readFile: () => '', fetchImpl: async (url) => { asked.push(url); return { status: 200 }; } });
   assert.equal(await override(), true);
-  assert.equal(asked.at(-1), 'https://other.gym.software/up');
+  assert.equal(asked.at(-1), 'https://other.gyms.software/up');
 
   const notActivated = createCloudProbe({ config, env: {}, readFile: () => 'APP_ENV=production\n', fetchImpl: async () => ({ status: 200 }) });
   assert.equal(await notActivated(), false);
 
-  const down = createCloudProbe({ config, env: {}, readFile: () => 'OFFLINE_CLOUD_URL=https://x.gym.software', fetchImpl: async () => { throw new TypeError('fetch failed'); } });
+  const down = createCloudProbe({ config, env: {}, readFile: () => 'OFFLINE_CLOUD_URL=https://x.gyms.software', fetchImpl: async () => { throw new TypeError('fetch failed'); } });
   assert.equal(await down(), false);
 });
 

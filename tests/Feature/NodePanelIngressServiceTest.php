@@ -13,8 +13,8 @@ use Tests\TestCase;
  * NodePanel issues one site-level certificate covering the primary domain plus
  * every attached domain, and points the vhost at whichever certificate it
  * issued last. A per-domain certificate therefore narrows the vhost to a single
- * name — which on 2026-08-06 left uk-london-1.gym.software serving a cert whose
- * only SAN was origin-uk-london-1.gym.software, and cluster ping failed on it.
+ * name — which on 2026-08-06 left uk-london-1.gyms.software serving a cert whose
+ * only SAN was origin-uk-london-1.gyms.software, and cluster ping failed on it.
  */
 class NodePanelIngressServiceTest extends TestCase
 {

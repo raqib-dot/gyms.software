@@ -15,9 +15,9 @@ class AuthSurfaceSessionRedirectTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -41,7 +41,7 @@ class AuthSurfaceSessionRedirectTest extends TestCase
     {
         config(['cluster.node_role' => 'admin']);
 
-        $response = $this->get('https://gym.software/dashboard');
+        $response = $this->get('https://gyms.software/dashboard');
 
         $response->assertRedirect(route('admin.login'));
     }
@@ -70,8 +70,8 @@ class AuthSurfaceSessionRedirectTest extends TestCase
         config(['cluster.node_role' => 'admin']);
 
         $response = $this->withMiddleware()
-            ->from('https://gym.software/dashboard')
-            ->post('https://gym.software/logout', [
+            ->from('https://gyms.software/dashboard')
+            ->post('https://gyms.software/logout', [
                 '_token' => 'stale-token',
             ]);
 
@@ -80,6 +80,6 @@ class AuthSurfaceSessionRedirectTest extends TestCase
 
     private function tenantUrl(Gym $gym, string $path): string
     {
-        return 'https://' . $gym->subdomain . '.gym.software' . $path;
+        return 'https://' . $gym->subdomain . '.gyms.software' . $path;
     }
 }

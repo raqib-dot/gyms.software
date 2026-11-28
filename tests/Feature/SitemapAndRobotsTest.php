@@ -60,6 +60,6 @@ class SitemapAndRobotsTest extends TestCase
         $this->assertStringContainsString('Disallow: /dashboard', $robots);
         $this->assertStringContainsString('Disallow: /settings/', $robots);
         $this->assertStringContainsString('Disallow: /kiosk/', $robots);
-        $this->assertStringContainsString('Sitemap: https://gym.software/sitemap.xml', $robots);
+        $this->assertStringContainsString('Sitemap: https://gyms.software/sitemap.xml', $robots);
     }
 }

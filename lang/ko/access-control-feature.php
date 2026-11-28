@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '헬스장 클라우드 출입 관리 | gym.software',
+    'title' => '헬스장 클라우드 출입 관리 | gyms.software',
     'description' => 'PIN, QR, 지문, RFID로 헬스장에 안전하게 출입하세요. 하나의 클라우드 대시보드에서 출입 규칙을 관리하고, 입장 사진을 확인하며, 시설 내 이용자를 파악할 수 있습니다.',
     'featuresLabel' => '출입 관리 기능',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => '어떤 운영 환경에도 유연하게 대응',
             'title' => '모든 사업장을 위한 출입 관리.',
-            'body' => '단일 헬스장, 여러 지점 또는 24/7 출입이 필요하든 gym.software가 지원합니다.',
+            'body' => '단일 헬스장, 여러 지점 또는 24/7 출입이 필요하든 gyms.software가 지원합니다.',
             'bullets' => [
                 0 => '단일 지점 시설',
                 1 => '연결된 다지점 헬스장',

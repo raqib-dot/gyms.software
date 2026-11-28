@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Phần mềm quản lý studio Pilates | gym.software',
+    'title' => 'Phần mềm quản lý studio Pilates | gyms.software',
     'description' => 'Vận hành studio Pilates với xếp lịch lớp, đặt Reformer, gói hội viên, gói tập, thanh toán và quản lý khách hàng đơn giản. Tất cả trong một bảng điều khiển.',
     'featuresLabel' => 'Tính năng quản lý studio Pilates',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Vì sao studio Pilates chọn gym.software',
+        'eyebrow' => 'Vì sao studio Pilates chọn gyms.software',
         'title' => 'Dành cho studio Pilates hiện đại.',
         'body' => 'Đơn giản, linh hoạt, dành cho lớp, gói hội viên và phát triển kinh doanh.',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software đã thay đổi cách chúng tôi vận hành studio. Giờ đây đặt chỗ, thanh toán và liên lạc khách hàng đều dễ dàng.',
+            'quote' => 'gyms.software đã thay đổi cách chúng tôi vận hành studio. Giờ đây đặt chỗ, thanh toán và liên lạc khách hàng đều dễ dàng.',
             'name' => 'Hannah Lewis',
             'role' => 'Chủ cơ sở, The Pilates Studio',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => 'Dù phong cách Pilates của bạn là gì,',
         'highlight' => 'hãy vận hành chuyên nghiệp.',
-        'body' => 'từ studio boutique đến cơ sở Pilates đang phát triển, gym.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm khách hàng tốt hơn.',
+        'body' => 'từ studio boutique đến cơ sở Pilates đang phát triển, gyms.software giúp bạn quản lý có tổ chức và mang lại trải nghiệm khách hàng tốt hơn.',
     ],
 ];

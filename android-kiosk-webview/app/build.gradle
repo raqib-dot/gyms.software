@@ -187,7 +187,7 @@ def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
 
 tasks.register('publishKioskApp') {
     group = 'publishing'
-    description = 'Publish the built kiosk APKs to the Gym.Software downloads page'
+    description = 'Publish the built kiosk APKs to the Gyms.Software downloads page'
 
     // Wait for every flavor that is being assembled, so `assembleRelease`
     // publishes once all five APKs are new (see the finalizer below).

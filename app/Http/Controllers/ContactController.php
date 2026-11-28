@@ -23,7 +23,7 @@ use Illuminate\View\View;
 use Throwable;
 
 /**
- * The gym.software contact page, plus the homepage "Notify me when
+ * The gyms.software contact page, plus the homepage "Notify me when
  * registration is open" form.
  *
  * Submissions become rows in `enquiries`, which software admins work from

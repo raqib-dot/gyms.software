@@ -2076,7 +2076,7 @@ class KioskController extends Controller
             return 'https://'.$customDomain;
         }
 
-        $baseDomain = $this->normalizeTenantHost((string) config('cluster.cloudflare.base_domain', 'gym.software'));
+        $baseDomain = $this->normalizeTenantHost((string) config('cluster.cloudflare.base_domain', 'gyms.software'));
         $subdomain = $this->normalizeTenantHost((string) ($gym->subdomain ?? ''));
         if ($subdomain !== '' && $baseDomain !== '') {
             return 'https://'.$subdomain.'.'.$baseDomain;
@@ -2087,7 +2087,7 @@ class KioskController extends Controller
             return 'https://'.$slug.'.'.$baseDomain;
         }
 
-        return rtrim((string) config('app.url', 'https://gym.software'), '/');
+        return rtrim((string) config('app.url', 'https://gyms.software'), '/');
     }
 
     protected function normalizeTenantHost(string $value): string

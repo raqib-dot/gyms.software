@@ -32,7 +32,7 @@ class PublicSeoMetaTagsTest extends TestCase
             $response->assertOk();
             $response->assertSee('<link rel="canonical" href="' . $page['canonical'] . '">', false);
             $response->assertSee('<meta name="robots" content="index, follow, max-image-preview:large">', false);
-            $response->assertSee('<meta property="og:site_name" content="gym.software">', false);
+            $response->assertSee('<meta property="og:site_name" content="gyms.software">', false);
             $response->assertSee('<meta property="og:image:width" content="1200">', false);
             $response->assertSee('<meta property="og:image:height" content="630">', false);
             $response->assertSee('<meta name="twitter:card" content="summary_large_image">', false);

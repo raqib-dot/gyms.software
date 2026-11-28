@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Contrôle d’accès cloud pour salles de sport | gym.software',
+    'title' => 'Contrôle d’accès cloud pour salles de sport | gyms.software',
     'description' => 'Sécurisez l’entrée de votre salle avec un code PIN, un QR code, une empreinte digitale ou le RFID. Gérez les règles d’accès, consultez les photos d’entrée et voyez qui est présent depuis un seul tableau de bord cloud.',
     'featuresLabel' => 'Fonctionnalités de contrôle d’accès',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flexible pour toutes les configurations',
             'title' => 'Un contrôle d’accès pour chaque activité.',
-            'body' => 'Que vous gériez une seule salle, plusieurs sites ou un accès 24/7, gym.software répond à vos besoins.',
+            'body' => 'Que vous gériez une seule salle, plusieurs sites ou un accès 24/7, gyms.software répond à vos besoins.',
             'bullets' => [
                 0 => 'Établissements sur un seul site',
                 1 => 'Salles connectées sur plusieurs sites',

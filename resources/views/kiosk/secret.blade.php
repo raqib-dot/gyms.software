@@ -56,10 +56,10 @@
                 </div>
             </form>
 
-            <div class="kiosk-powered-by mt-10" aria-label="Powered by {{ config('app.name', 'Gym.Software') }}">
+            <div class="kiosk-powered-by mt-10" aria-label="Powered by {{ config('app.name', 'Gyms.Software') }}">
                 <span class="kiosk-powered-by__label">Powered by</span>
                 <img src="{{ asset('images/logo-blue.png') }}?v={{ filemtime(public_path('images/logo-blue.png')) }}"
-                     alt="{{ config('app.name', 'Gym.Software') }}"
+                     alt="{{ config('app.name', 'Gyms.Software') }}"
                      class="kiosk-powered-by__logo">
             </div>
         </div>

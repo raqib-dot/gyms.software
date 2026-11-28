@@ -283,7 +283,7 @@ class AdminShopHardwareController extends Controller
             'product_name' => (string) $product->name,
             'product_price' => $product->formattedPrice(),
             'product_sku' => (string) ($product->sku ?? ''),
-            'platform_name' => (string) config('app.name', 'Gym.Software'),
+            'platform_name' => (string) config('app.name', 'Gyms.Software'),
         ];
     }
 

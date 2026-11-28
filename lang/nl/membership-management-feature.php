@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Voorbeelden van lidmaatschappen',
         'title' => 'Plannen voor elk type lid.',
-        'body' => 'Van onbeperkte lidmaatschappen tot contracten met een vaste looptijd en lespakketten: gym.software biedt de flexibiliteit om passende plannen voor je leden te maken.',
+        'body' => 'Van onbeperkte lidmaatschappen tot contracten met een vaste looptijd en lespakketten: gyms.software biedt de flexibiliteit om passende plannen voor je leden te maken.',
         'note' => 'Voorbeelden van lidmaatschapsplannen. Je bepaalt je eigen prijzen.',
     ],
     'benefits' => [
         'eyebrow' => 'Gemaakt voor fitnessbedrijven',
-        'title' => 'Waarom gym.software?',
+        'title' => 'Waarom gyms.software?',
         'body' => 'Krachtige lidmaatschapshulpmiddelen om te groeien, tijd te besparen en leden langer te behouden.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Probeer gym.software',
+        'eyebrow' => 'Probeer gyms.software',
         'title' => 'Ga aan de slag met lidmaatschapsbeheer',
         'highlight' => 'voor 14 dagen.',
         'body' => 'Ontdek het volledige platform gedurende 14 dagen. Toegang tot alle functies, geen instelkosten en altijd opzegbaar.',

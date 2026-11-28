@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="Asking Gym.Software for a key…"
+                android:text="Asking Gyms.Software for a key…"
                 android:textColor="#475569"
                 android:textSize="15sp" />
 

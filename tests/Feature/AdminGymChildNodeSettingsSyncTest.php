@@ -327,7 +327,7 @@ class AdminGymChildNodeSettingsSyncTest extends TestCase
                         'auto_managed' => true,
                         'tunnel_id' => 'sync-tunnel-id',
                         'tunnel_token' => 'sync-tunnel-token',
-                        'hostname' => 'bio-sync-gym.gym.software',
+                        'hostname' => 'bio-sync-gym.gyms.software',
                     ],
                 ],
             ],
@@ -360,7 +360,7 @@ class AdminGymChildNodeSettingsSyncTest extends TestCase
 
             return ($gymPayload['uuid'] ?? null) === $gym->uuid
                 && (($settingsPayload['biometric']['tunnel']['tunnel_id'] ?? null) === 'sync-tunnel-id')
-                && (($settingsPayload['biometric']['tunnel']['hostname'] ?? null) === 'bio-sync-gym.gym.software');
+                && (($settingsPayload['biometric']['tunnel']['hostname'] ?? null) === 'bio-sync-gym.gyms.software');
         });
     }
 
@@ -461,7 +461,7 @@ class AdminGymChildNodeSettingsSyncTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
 

@@ -27,7 +27,7 @@ interface PlatformCatalogueStripeGateway
 
     /**
      * The id of the active Stripe product tagged for this catalogue entry
-     * (metadata platform=gym.software, catalogue=package|addon and
+     * (metadata platform=gyms.software, catalogue=package|addon and
      * platform_code / platform_key = $code), or null when absent.
      *
      * @param  string  $catalogue  'package' or 'addon'

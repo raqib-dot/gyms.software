@@ -24,7 +24,7 @@ class MemberDirectDebitSwitchRefusalTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const HOST = 'https://flexfitness.gym.software';
+    private const HOST = 'https://flexfitness.gyms.software';
 
     protected function setUp(): void
     {
@@ -32,8 +32,8 @@ class MemberDirectDebitSwitchRefusalTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 

@@ -41,9 +41,9 @@ class ClassBookingDeskFollowUpTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
 
@@ -307,7 +307,7 @@ class ClassBookingDeskFollowUpTest extends TestCase
         // TenantScope already moves the clock to the gym's zone for this
         // request; the controller does it again in case a path skips it.
         $this->actingAs($member)
-            ->postJson("https://flexfitness.gym.software/member/classes/{$schedule->id}/book")
+            ->postJson("https://flexfitness.gyms.software/member/classes/{$schedule->id}/book")
             ->assertStatus(422)
             ->assertJsonPath('message', 'This class is not available for booking');
 

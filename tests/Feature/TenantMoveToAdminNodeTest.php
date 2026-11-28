@@ -61,7 +61,7 @@ class TenantMoveToAdminNodeTest extends TestCase
         config()->set('cluster.admin_url', (string) $this->admin->url);
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnFalse();
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
     }
@@ -138,7 +138,7 @@ class TenantMoveToAdminNodeTest extends TestCase
         $result = app(TenantMigrationService::class)->migrate($gym, $this->admin, false);
 
         $this->assertTrue($result['success'], $result['message'] ?? '');
-        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'admin-01.gym.software'));
+        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'admin-01.gyms.software'));
 
         $gym->refresh();
         $this->assertNull($gym->server_node_id, 'A gym the admin node serves has no host node recorded.');
@@ -279,8 +279,8 @@ class TenantMoveToAdminNodeTest extends TestCase
 
         $this->assertTrue($preview['passed'], $preview['reason'] ?? '');
         $this->assertTrue($preview['checks']['target_live_stats_fetch']);
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gym.software/api/internal/stats'));
-        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'admin-01.gym.software'));
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gyms.software/api/internal/stats'));
+        Http::assertNotSent(fn (Request $request): bool => str_contains($request->url(), 'admin-01.gyms.software'));
     }
 
     #[Test]
@@ -323,9 +323,9 @@ class TenantMoveToAdminNodeTest extends TestCase
         // Fallback Origin setting.
         $answers = [
             [
-                ['success' => true, 'origin' => 'app.gym.software', 'status' => 'pending_deployment', 'errors' => ['Origin DNS record is not proxied.']],
-                'app.gym.software',
-                "Cloudflare's fallback origin app.gym.software is pending_deployment, not active",
+                ['success' => true, 'origin' => 'app.gyms.software', 'status' => 'pending_deployment', 'errors' => ['Origin DNS record is not proxied.']],
+                'app.gyms.software',
+                "Cloudflare's fallback origin app.gyms.software is pending_deployment, not active",
             ],
             [
                 ['success' => false, 'origin' => '', 'status' => '', 'errors' => [], 'message' => 'Cloudflare API unavailable'],
@@ -335,7 +335,7 @@ class TenantMoveToAdminNodeTest extends TestCase
         ];
 
         foreach ($answers as [$zone, $expectedOrigin, $expectedReason]) {
-            $this->cloudflareOn('app.gym.software', $zone);
+            $this->cloudflareOn('app.gyms.software', $zone);
 
             $preview = app(TenantMigrationService::class)->previewMove($gym, $this->admin);
 
@@ -354,15 +354,15 @@ class TenantMoveToAdminNodeTest extends TestCase
         Queue::fake();
         $this->withoutMiddleware(ValidateInternalApiRequest::class);
 
-        $cloudflare = $this->cloudflareOn('app.gym.software');
+        $cloudflare = $this->cloudflareOn('app.gyms.software');
         // The platform subdomain, its DNS record and the gym's own domain are
         // all handed a null origin: Cloudflare's Default origin server, so the
-        // zone's fallback origin takes them. Never admin-01.gym.software.
+        // zone's fallback origin takes them. Never admin-01.gyms.software.
         $cloudflare->shouldReceive('updateCustomHostname')->once()
             ->with('cfh-ironworks', 'ironworks', null)
             ->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()
-            ->with('ironworks.gym.software', null)
+            ->with('ironworks.gyms.software', null)
             ->andReturn(['success' => true]);
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()
             ->with('cfh-ironworksgym', 'ironworksgym.uk', null)
@@ -402,7 +402,7 @@ class TenantMoveToAdminNodeTest extends TestCase
 
         $migration = TenantMigration::query()->findOrFail($result['migration_id']);
         $this->assertSame('completed', $migration->status);
-        $this->assertSame('app.gym.software', $migration->metadata['preflight']['checks']['admin_origin']);
+        $this->assertSame('app.gyms.software', $migration->metadata['preflight']['checks']['admin_origin']);
         $steps = array_column($migration->migration_log, 'step');
         $this->assertContains('dns_sync_complete', $steps);
         $this->assertNotContains('dns_update_warning', $steps);
@@ -462,7 +462,7 @@ class TenantMoveToAdminNodeTest extends TestCase
      */
     private function fakeSourceNode(array $export, array $sourceSnapshot, ?string $memberUuid, bool $servedHere = false, array $nodePanelDomains = []): void
     {
-        $source = 'https://client-source.gym.software/api/internal';
+        $source = 'https://client-source.gyms.software/api/internal';
 
         Http::fake(function (Request $request) use ($source, $export, $sourceSnapshot, $memberUuid, $servedHere, $nodePanelDomains) {
             $url = strtok($request->url(), '?');
@@ -556,7 +556,7 @@ class TenantMoveToAdminNodeTest extends TestCase
     private function cloudflareOn(string $fallbackOrigin, ?array $zone = null): MockInterface
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnTrue();
         $cloudflare->shouldReceive('fallbackOrigin')->andReturn($fallbackOrigin);
         $cloudflare->shouldReceive('zoneFallbackOrigin')->andReturn($zone ?? [
@@ -565,7 +565,7 @@ class TenantMoveToAdminNodeTest extends TestCase
             'status' => $fallbackOrigin === '' ? '' : 'active',
             'errors' => [],
         ]);
-        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gym.software');
+        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gyms.software');
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
         return $cloudflare;
@@ -576,7 +576,7 @@ class TenantMoveToAdminNodeTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

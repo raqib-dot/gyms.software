@@ -19,9 +19,9 @@ class InternalMailcowProvisioningSettingsSyncTest extends TestCase
             ->postJson('/api/internal/config/mailcow-provisioning/sync', [
                 'settings' => [
                     'services.mailcow.provisioning.enabled' => '1',
-                    'services.mailcow.provisioning.base_url' => 'https://ms01.gym.software/',
+                    'services.mailcow.provisioning.base_url' => 'https://ms01.gyms.software/',
                     'services.mailcow.provisioning.api_key' => 'mailcow-admin-api-key',
-                    'services.mailcow.provisioning.mx_host' => 'ms01.gym.software',
+                    'services.mailcow.provisioning.mx_host' => 'ms01.gyms.software',
                     'services.mailcow.provisioning.server_ipv4' => '203.0.113.10',
                     'services.mailcow.provisioning.server_ipv6' => '2001:db8::10',
                     'services.mailcow.provisioning.smtp_tlsa_value' => '3 1 1 abc123',
@@ -36,9 +36,9 @@ class InternalMailcowProvisioningSettingsSyncTest extends TestCase
         ]);
 
         $this->assertTrue((bool) Setting::get('services.mailcow.provisioning.enabled'));
-        $this->assertSame('https://ms01.gym.software', Setting::get('services.mailcow.provisioning.base_url'));
+        $this->assertSame('https://ms01.gyms.software', Setting::get('services.mailcow.provisioning.base_url'));
         $this->assertSame('mailcow-admin-api-key', Setting::get('services.mailcow.provisioning.api_key'));
-        $this->assertSame('ms01.gym.software', Setting::get('services.mailcow.provisioning.mx_host'));
+        $this->assertSame('ms01.gyms.software', Setting::get('services.mailcow.provisioning.mx_host'));
         $this->assertSame('203.0.113.10', Setting::get('services.mailcow.provisioning.server_ipv4'));
         $this->assertSame('2001:db8::10', Setting::get('services.mailcow.provisioning.server_ipv6'));
         $this->assertSame('3 1 1 abc123', Setting::get('services.mailcow.provisioning.smtp_tlsa_value'));
@@ -54,9 +54,9 @@ class InternalMailcowProvisioningSettingsSyncTest extends TestCase
         config()->set('cluster.node_role', 'admin');
 
         Setting::set('services.mailcow.provisioning.enabled', true, 'boolean');
-        Setting::set('services.mailcow.provisioning.base_url', 'https://ms01.gym.software');
+        Setting::set('services.mailcow.provisioning.base_url', 'https://ms01.gyms.software');
         Setting::set('services.mailcow.provisioning.api_key', 'mailcow-admin-api-key', 'encrypted');
-        Setting::set('services.mailcow.provisioning.mx_host', 'ms01.gym.software');
+        Setting::set('services.mailcow.provisioning.mx_host', 'ms01.gyms.software');
         Setting::set('services.mailcow.provisioning.server_ipv4', '203.0.113.10');
         Setting::set('services.mailcow.provisioning.server_ipv6', '2001:db8::10');
         Setting::set('services.mailcow.provisioning.smtp_tlsa_value', '3 1 1 abc123');
@@ -71,9 +71,9 @@ class InternalMailcowProvisioningSettingsSyncTest extends TestCase
             'success' => true,
             'settings' => [
                 'services.mailcow.provisioning.enabled' => '1',
-                'services.mailcow.provisioning.base_url' => 'https://ms01.gym.software',
+                'services.mailcow.provisioning.base_url' => 'https://ms01.gyms.software',
                 'services.mailcow.provisioning.api_key' => 'mailcow-admin-api-key',
-                'services.mailcow.provisioning.mx_host' => 'ms01.gym.software',
+                'services.mailcow.provisioning.mx_host' => 'ms01.gyms.software',
                 'services.mailcow.provisioning.server_ipv4' => '203.0.113.10',
                 'services.mailcow.provisioning.server_ipv6' => '2001:db8::10',
                 'services.mailcow.provisioning.smtp_tlsa_value' => '3 1 1 abc123',

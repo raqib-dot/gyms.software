@@ -89,7 +89,7 @@ class AdminConversationApiTest extends TestCase
 
         ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'reply@gym.software',
+            'recipient_email' => 'reply@gyms.software',
             'external_email' => 'open@example.com',
             'subject' => 'Open inbox',
             'folder' => 'inbox',
@@ -101,7 +101,7 @@ class AdminConversationApiTest extends TestCase
         ]);
         ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'reply@gym.software',
+            'recipient_email' => 'reply@gyms.software',
             'external_email' => 'resolved@example.com',
             'subject' => 'Resolved today',
             'folder' => 'archive',
@@ -114,7 +114,7 @@ class AdminConversationApiTest extends TestCase
         ]);
         ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'reply@gym.software',
+            'recipient_email' => 'reply@gyms.software',
             'external_email' => 'sent@example.com',
             'subject' => 'Sent item',
             'folder' => 'sent',
@@ -229,7 +229,7 @@ class AdminConversationApiTest extends TestCase
         $admin = User::factory()->softwareAdmin()->create(['name' => 'Software Admin']);
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'reply@gym.software',
+            'recipient_email' => 'reply@gyms.software',
             'external_email' => 'hello@premiumfitness.one',
             'external_name' => 'Premium Fitness',
             'subject' => 'Need help',
@@ -273,7 +273,7 @@ class AdminConversationApiTest extends TestCase
         $admin = User::factory()->softwareAdmin()->create();
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'reply@gym.software',
+            'recipient_email' => 'reply@gyms.software',
             'external_email' => 'hello@premiumfitness.one',
             'external_name' => 'Premium Fitness',
             'subject' => 'Need help',
@@ -288,7 +288,7 @@ class AdminConversationApiTest extends TestCase
             'kind' => 'message',
             'from_name' => 'Premium Fitness',
             'from_email' => 'hello@premiumfitness.one',
-            'to_addresses' => [['email' => 'reply@gym.software', 'name' => null]],
+            'to_addresses' => [['email' => 'reply@gyms.software', 'name' => null]],
             'subject' => 'Need help',
             'text_body' => "Can you help with our kiosk?\nIt stopped working.",
             'occurred_at' => now()->subMinutes(10),
@@ -320,12 +320,12 @@ class AdminConversationApiTest extends TestCase
     {
         config()->set('cluster.node_role', 'admin');
         Mail::fake();
-        \App\Models\Setting::set('mail.mailcow.inbound.platform_domain', 'gym.software');
+        \App\Models\Setting::set('mail.mailcow.inbound.platform_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'support@gym.software',
+            'recipient_email' => 'support@gyms.software',
             'external_email' => 'member@example.com',
             'subject' => 'Question',
             'folder' => 'inbox',
@@ -342,9 +342,9 @@ class AdminConversationApiTest extends TestCase
 
         $conversation->refresh();
         $this->assertStringStartsWith('c-', (string) $conversation->alias_local_part);
-        $this->assertSame('gym.software', $conversation->inbound_domain);
+        $this->assertSame('gyms.software', $conversation->inbound_domain);
 
-        $alias = $conversation->alias_local_part.'@gym.software';
+        $alias = $conversation->alias_local_part.'@gyms.software';
         Mail::assertSent(\App\Mail\ReachConversationReplyMail::class, function ($mail) use ($alias): bool {
             return $mail->hasReplyTo($alias);
         });
@@ -356,7 +356,7 @@ class AdminConversationApiTest extends TestCase
         $admin = User::factory()->softwareAdmin()->create();
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'hello@gym.software',
+            'recipient_email' => 'hello@gyms.software',
             'external_email' => 'customer@example.com',
             'subject' => 'Billing question',
             'folder' => 'inbox',
@@ -403,7 +403,7 @@ class AdminConversationApiTest extends TestCase
 
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'hello@gym.software',
+            'recipient_email' => 'hello@gyms.software',
             'external_email' => 'customer@example.com',
             'external_name' => 'Deleted Customer',
             'subject' => 'Deleted thread',
@@ -418,7 +418,7 @@ class AdminConversationApiTest extends TestCase
             'kind' => 'message',
             'from_name' => 'Deleted Customer',
             'from_email' => 'customer@example.com',
-            'to_addresses' => [['email' => 'hello@gym.software', 'name' => null]],
+            'to_addresses' => [['email' => 'hello@gyms.software', 'name' => null]],
             'subject' => 'Deleted thread',
             'text_body' => 'This deleted thread should still be readable.',
             'occurred_at' => now(),
@@ -462,7 +462,7 @@ class AdminConversationApiTest extends TestCase
 
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'hello@gym.software',
+            'recipient_email' => 'hello@gyms.software',
             'external_email' => 'customer@example.com',
             'subject' => 'Archived before delete',
             'folder' => 'archive',
@@ -510,7 +510,7 @@ class AdminConversationApiTest extends TestCase
         $admin = User::factory()->softwareAdmin()->create();
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'hello@gym.software',
+            'recipient_email' => 'hello@gyms.software',
             'external_email' => 'sender@example.com',
             'subject' => 'Spam question',
             'folder' => 'junk',
@@ -539,7 +539,7 @@ class AdminConversationApiTest extends TestCase
         $admin = User::factory()->softwareAdmin()->create();
         $conversation = ReachConversation::query()->create([
             'scope' => 'platform',
-            'recipient_email' => 'hello@gym.software',
+            'recipient_email' => 'hello@gyms.software',
             'external_email' => 'sender@example.com',
             'subject' => 'Spam question',
             'folder' => 'junk',

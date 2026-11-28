@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Esempi di abbonamento',
         'title' => 'Piani per ogni tipo di iscritto.',
-        'body' => 'Dagli abbonamenti illimitati ai contratti a durata fissa e pacchetti di corsi, gym.software offre la flessibilità per creare i piani giusti per i tuoi iscritti.',
+        'body' => 'Dagli abbonamenti illimitati ai contratti a durata fissa e pacchetti di corsi, gyms.software offre la flessibilità per creare i piani giusti per i tuoi iscritti.',
         'note' => 'Piani di abbonamento illustrativi. Sei tu a stabilire i prezzi.',
     ],
     'benefits' => [
         'eyebrow' => 'Progettato per le attività fitness',
-        'title' => 'Perché gym.software?',
+        'title' => 'Perché gyms.software?',
         'body' => 'Strumenti avanzati per gli abbonamenti che aiutano a crescere, risparmiare tempo e fidelizzare gli iscritti.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Prova gym.software',
+        'eyebrow' => 'Prova gyms.software',
         'title' => 'Inizia con la gestione degli abbonamenti',
         'highlight' => 'per 14 giorni.',
         'body' => 'Esplora l’intera piattaforma per 14 giorni. Accesso completo a tutte le funzionalità, nessun costo di configurazione, annullamento in qualsiasi momento.',

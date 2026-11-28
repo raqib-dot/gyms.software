@@ -22,7 +22,7 @@ Create a gym with:
 - `subdomain = already`
 - `custom_domain = theirgym.com`
 - `settings.mail.managed_sender.status = provisioned`
-- `settings.mail.managed_sender.address = alreadygym@gym.software`
+- `settings.mail.managed_sender.address = alreadygym@gyms.software`
 - `settings.mail.managed_sender.local_part = alreadygym`
 - `settings.mailcow.provisioning.status = provisioned`
 - `settings.mailcow.provisioning.reply_mailbox = hello@theirgym.com`

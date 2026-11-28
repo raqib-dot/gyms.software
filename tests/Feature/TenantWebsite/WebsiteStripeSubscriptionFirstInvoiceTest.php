@@ -57,8 +57,8 @@ class WebsiteStripeSubscriptionFirstInvoiceTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
             'services.stripe.secret' => 'sk_test_website_subscription',
             'services.stripe.webhook_secret' => self::WEBHOOK_SECRET,
@@ -730,7 +730,7 @@ class WebsiteStripeSubscriptionFirstInvoiceTest extends TestCase
             'url' => 'https://checkout.stripe.test/' . $sessionId,
         ]);
 
-        $this->post('https://flexfitness.gym.software/memberships/checkout', $this->checkoutPayload($plan))
+        $this->post('https://flexfitness.gyms.software/memberships/checkout', $this->checkoutPayload($plan))
             ->assertRedirect('https://checkout.stripe.test/' . $sessionId);
 
         $params = $this->stripe->assertCalled('POST', '/v1/checkout/sessions')['params'];
@@ -762,7 +762,7 @@ class WebsiteStripeSubscriptionFirstInvoiceTest extends TestCase
 
     private function returnFromStripe(BillingIntent $intent, string $sessionId): TestResponse
     {
-        return $this->get('https://flexfitness.gym.software/memberships/checkout/return?' . http_build_query([
+        return $this->get('https://flexfitness.gyms.software/memberships/checkout/return?' . http_build_query([
             'intent' => (string) $intent->uuid,
             'provider' => 'stripe',
             'status' => 'success',

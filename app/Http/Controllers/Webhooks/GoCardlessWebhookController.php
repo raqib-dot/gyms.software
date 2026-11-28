@@ -708,7 +708,7 @@ class GoCardlessWebhookController extends Controller
             return $customDomain;
         }
 
-        $baseDomain = $this->normalizeTenantHost((string) config('cluster.cloudflare.base_domain', 'gym.software'));
+        $baseDomain = $this->normalizeTenantHost((string) config('cluster.cloudflare.base_domain', 'gyms.software'));
         $subdomain = $this->normalizeTenantHost((string) ($gym->subdomain ?? ''));
 
         if ($subdomain !== '' && $baseDomain !== '') {

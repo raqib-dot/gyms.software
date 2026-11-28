@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Controle de acesso na nuvem para academias | gym.software',
+    'title' => 'Controle de acesso na nuvem para academias | gyms.software',
     'description' => 'Proteja a entrada da academia com PIN, QR, impressão digital e RFID. Gerencie regras de acesso, confira fotos de entrada e veja quem está nas suas instalações em um único painel na nuvem.',
     'featuresLabel' => 'Recursos de controle de acesso',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Flexível para qualquer estrutura',
             'title' => 'Controle de acesso para qualquer negócio.',
-            'body' => 'Se você administra uma academia, várias unidades ou precisa de acesso 24/7, o gym.software tem o que você precisa.',
+            'body' => 'Se você administra uma academia, várias unidades ou precisa de acesso 24/7, o gyms.software tem o que você precisa.',
             'bullets' => [
                 0 => 'Instalações com uma única unidade',
                 1 => 'Academias com várias unidades conectadas',

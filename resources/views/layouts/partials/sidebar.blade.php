@@ -61,8 +61,8 @@
         ? __('owner_sidebar.brand.software_admin')
         : __('owner_sidebar.brand.gym_software');
     $sidebarBrandName = $sidebarIsSoftwareAdmin
-        ? config('app.name', 'Gym.Software')
-        : ($sidebarGym?->name ?: config('app.name', 'Gym.Software'));
+        ? config('app.name', 'Gyms.Software')
+        : ($sidebarGym?->name ?: config('app.name', 'Gyms.Software'));
 @endphp
 
 {{-- Sidebar Navigation --}}
@@ -101,7 +101,7 @@
                 <div class="flex h-[5.75rem] w-[11.5rem] items-center justify-center px-3 transition-all duration-300 group-hover:-translate-y-0.5">
                     <img
                         src="{{ $defaultLogoSrc }}"
-                        alt="{{ config('app.name', 'Gym.Software') }}"
+                        alt="{{ config('app.name', 'Gyms.Software') }}"
                         class="sidebar-brand-logo sidebar-platform-logo h-auto w-auto max-h-[3.85rem] max-w-full object-contain transition-all duration-300"
                     />
                 </div>
@@ -109,7 +109,7 @@
                 <div class="app-brand-badge sidebar-brand-badge sidebar-brand-badge-platform flex h-[5.75rem] w-[11.5rem] items-center justify-center rounded-2xl border border-neutral-200 bg-white px-3 transition-all duration-300 group-hover:-translate-y-0.5" style="box-shadow: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;">
                     <img
                         src="{{ $defaultLogoSrc }}"
-                        alt="{{ config('app.name', 'Gym.Software') }}"
+                        alt="{{ config('app.name', 'Gyms.Software') }}"
                         class="sidebar-brand-logo sidebar-platform-logo h-auto w-auto max-h-[3.85rem] max-w-full object-contain transition-all duration-300"
                     />
                 </div>
@@ -1050,7 +1050,7 @@
                             'items' => $settingsItems,
                         ];
 
-                        // The gym's own relationship with gym.software: the
+                        // The gym's own relationship with gyms.software: the
                         // plan it is on, its invoices and the card it pays with.
                         $ownerNav[] = [
                             'key' => 'platform',

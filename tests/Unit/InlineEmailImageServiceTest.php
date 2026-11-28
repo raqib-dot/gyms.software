@@ -22,8 +22,8 @@ class InlineEmailImageServiceTest extends TestCase
     #[DataProvider('quotedImageAttributes')]
     public function test_embedded_images_preserve_quoted_attributes_and_are_related_mime_parts(string $quote, string $tag, string $attribute): void
     {
-        config()->set('app.url', 'https://gym.software');
-        $html = '<'.$tag.' '.$attribute.'='.$quote.'https://gym.software/images/logo-white.png'.$quote.' width="108">';
+        config()->set('app.url', 'https://gyms.software');
+        $html = '<'.$tag.' '.$attribute.'='.$quote.'https://gyms.software/images/logo-white.png'.$quote.' width="108">';
         $email = (new Email)->from('sender@example.test')->to('recipient@example.test')
             ->subject('Inline image')->html($html);
 

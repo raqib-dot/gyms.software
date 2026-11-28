@@ -31,9 +31,9 @@ class GymNodeReadyEmailTest extends TestCase
         parent::setUp();
 
         config()->set('cluster.node_role', 'admin');
-        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
         // Tenant hosts follow the same base domain Cloudflare provisioning uses (DB setting first).
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 
     public function test_signup_keeps_the_chosen_password_encrypted_for_the_node_ready_email(): void
@@ -67,7 +67,7 @@ class GymNodeReadyEmailTest extends TestCase
     {
         Mail::fake();
         Http::fake([
-            'https://iron-paradise.gym.software/gym/login' => Http::response('<form>login</form>', 200),
+            'https://iron-paradise.gyms.software/gym/login' => Http::response('<form>login</form>', 200),
         ]);
 
         [$gym, $owner, $node] = $this->gymOnDedicatedNode(password: 'ChosenAtSignup123!');
@@ -75,21 +75,21 @@ class GymNodeReadyEmailTest extends TestCase
         $result = app(GymNodeReadyNotifier::class)->verifyAndNotify($gym);
 
         $this->assertSame(GymNodeReadyNotifier::STATUS_SENT, $result['status']);
-        $this->assertSame('https://iron-paradise.gym.software/gym/login', $result['login_url']);
+        $this->assertSame('https://iron-paradise.gyms.software/gym/login', $result['login_url']);
 
         Mail::assertSent(GymNodeReadyMail::class, function (GymNodeReadyMail $mail) use ($owner): bool {
             $this->assertTrue($mail->hasTo($owner->email));
-            $this->assertSame('https://iron-paradise.gym.software/gym/login', $mail->loginUrl);
+            $this->assertSame('https://iron-paradise.gyms.software/gym/login', $mail->loginUrl);
             $this->assertSame('ChosenAtSignup123!', $mail->password);
             $this->assertSame('London, United Kingdom', $mail->nodeCity);
 
             $html = $mail->render();
-            $this->assertStringContainsString('https://iron-paradise.gym.software/gym/login', $html);
+            $this->assertStringContainsString('https://iron-paradise.gyms.software/gym/login', $html);
             $this->assertStringContainsString($owner->email, $html);
             $this->assertStringContainsString('ChosenAtSignup123!', $html);
             $this->assertStringContainsString('Login link:', $html);
             $this->assertStringContainsString('Username:', $html);
-            $this->assertStringContainsString('https://iron-paradise.gym.software/member/login', $html);
+            $this->assertStringContainsString('https://iron-paradise.gyms.software/member/login', $html);
             $this->assertStringContainsString('Iron Paradise is live', $html);
 
             return true;
@@ -151,7 +151,7 @@ class GymNodeReadyEmailTest extends TestCase
         Mail::fake();
         Http::fake(['*' => Http::response('ok', 200)]);
 
-        $node = $this->node('Shared EU', 'https://shared-eu.gym.software');
+        $node = $this->node('Shared EU', 'https://shared-eu.gyms.software');
         $gym = Gym::factory()->create(['subdomain' => 'shared-gym', 'server_node_id' => $node->id]);
         User::factory()->gymOwner()->create(['gym_id' => $gym->id]);
 
@@ -189,7 +189,7 @@ class GymNodeReadyEmailTest extends TestCase
         Queue::fake();
         Mail::fake();
 
-        $node = $this->node('Iron Paradise lhr', 'https://lhr-iron-paradise.gym.software', maxTenants: 1);
+        $node = $this->node('Iron Paradise lhr', 'https://lhr-iron-paradise.gyms.software', maxTenants: 1);
 
         $gym = Gym::factory()->create([
             'name' => 'Iron Paradise',
@@ -250,7 +250,7 @@ class GymNodeReadyEmailTest extends TestCase
     {
         Queue::fake();
 
-        $node = $this->node('Shared EU', 'https://shared-eu.gym.software');
+        $node = $this->node('Shared EU', 'https://shared-eu.gyms.software');
         $gym = Gym::factory()->create(['server_node_id' => $node->id]);
 
         $this->assertFalse(GymNodeReadyNotifier::queueIfDedicatedNode($gym, $node));
@@ -262,7 +262,7 @@ class GymNodeReadyEmailTest extends TestCase
      */
     private function gymOnDedicatedNode(?string $password = null): array
     {
-        $node = $this->node('Iron Paradise lhr', 'https://lhr-iron-paradise.gym.software', maxTenants: 1);
+        $node = $this->node('Iron Paradise lhr', 'https://lhr-iron-paradise.gyms.software', maxTenants: 1);
 
         $gym = Gym::factory()->create([
             'name' => 'Iron Paradise',

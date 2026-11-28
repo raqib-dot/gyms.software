@@ -19,7 +19,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <x-seo-meta
-        :title="$title ?? config('app.name', 'Gym.Software')"
+        :title="$title ?? config('app.name', 'Gyms.Software')"
         :description="$description ?? 'Sign in to your gym management dashboard to manage memberships, track attendance, schedule classes and more.'"
         :noindex="true"
     />
@@ -52,7 +52,7 @@
 
                     <img
                         src="{{ $defaultLogoSrc }}"
-                        alt="{{ config('app.name', 'Gym.Software') }}"
+                        alt="{{ config('app.name', 'Gyms.Software') }}"
                         class="h-12 w-auto"
                     />
                 </a>
@@ -66,7 +66,7 @@
             </div>
 
             <div class="mt-8 text-center text-xs text-neutral-500 dark:text-neutral-400">
-                &copy; {{ date('Y') }} {{ config('app.name', 'Gym.Software') }}. All rights reserved.
+                &copy; {{ date('Y') }} {{ config('app.name', 'Gyms.Software') }}. All rights reserved.
             </div>
         </div>
     </main>

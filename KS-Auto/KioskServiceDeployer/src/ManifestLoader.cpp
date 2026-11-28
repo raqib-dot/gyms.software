@@ -501,7 +501,7 @@ void AddHubIssues(const ConfigData& config, std::vector<ValidationIssue>& issues
     AddIssue(issues, IssueSeverity::Warning, prefix + "cloud_url",
              "No gym server address: the PC is set up but not connected. Run Activate-OfflineHub on it afterwards.");
   } else if (!std::regex_match(hub.cloudUrl, kHttpUrl)) {
-    AddIssue(issues, IssueSeverity::Error, prefix + "cloud_url", "cloud_url must be the gym's address, e.g. https://ironparadise.gym.software");
+    AddIssue(issues, IssueSeverity::Error, prefix + "cloud_url", "cloud_url must be the gym's address, e.g. https://ironparadise.gyms.software");
   } else if (hub.cloudUrl.rfind("https://", 0) != 0) {
     AddIssue(issues, IssueSeverity::Warning, prefix + "cloud_url", "cloud_url is not https://; the hub token would travel unencrypted.");
   }

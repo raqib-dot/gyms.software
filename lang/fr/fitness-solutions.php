@@ -60,7 +60,7 @@ return [
             'eyebrow' => 'Une gestion de studio simplifiée',
             'title' => 'Gérez votre studio de fitness depuis un seul tableau de bord.',
             'highlight' => 'un seul tableau de bord.',
-            'body' => 'Retrouvez cours, coachs, réservations et revenus au même endroit. gym.software vous offre une vue connectée de votre studio où que vous soyez.',
+            'body' => 'Retrouvez cours, coachs, réservations et revenus au même endroit. gyms.software vous offre une vue connectée de votre studio où que vous soyez.',
             'bullets' => [
                 0 => 'Consultez le remplissage des cours en temps réel',
                 1 => 'Gérez les coachs et les espaces du studio',
@@ -74,7 +74,7 @@ return [
             'id' => 'bookings',
             'eyebrow' => 'Réservations de cours',
             'title' => 'Simplifiez la réservation des cours.',
-            'body' => 'Aidez les adhérents à réserver sur tout appareil grâce à un parcours fluide. Des séances de dernière minute aux listes d’attente, gym.software simplifie tout.',
+            'body' => 'Aidez les adhérents à réserver sur tout appareil grâce à un parcours fluide. Des séances de dernière minute aux listes d’attente, gyms.software simplifie tout.',
             'bullets' => [
                 0 => 'Réservation en ligne de cours et séances d’entraînement',
                 1 => 'Listes d’attente et gestion des capacités',
@@ -115,7 +115,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Pourquoi les studios de fitness choisissent gym.software',
+        'eyebrow' => 'Pourquoi les studios de fitness choisissent gyms.software',
         'title' => 'Conçu pour les studios de fitness modernes.',
         'body' => 'Simple, flexible et pensé pour les cours, les abonnements et la croissance.',
         'items' => [
@@ -190,7 +190,7 @@ return [
     'closing' => [
         'title' => 'Quel que soit votre style d’entraînement,',
         'highlight' => 'gérez-le en professionnel.',
-        'body' => 'Des petits espaces de fitness aux studios de performance en croissance, gym.software vous aide à rester organisé et à offrir une meilleure expérience adhérent.',
+        'body' => 'Des petits espaces de fitness aux studios de performance en croissance, gyms.software vous aide à rester organisé et à offrir une meilleure expérience adhérent.',
         'signature' => 'Vos cours. Votre communauté. Votre studio.',
     ],
 ];

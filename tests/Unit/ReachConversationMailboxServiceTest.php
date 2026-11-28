@@ -145,7 +145,7 @@ class ReachConversationMailboxServiceTest extends TestCase
 
         $conversation = $mailbox->persistInboundPayload([
             'scope' => ReachConversationMailboxService::SCOPE_PLATFORM,
-            'recipient_email' => 'admin@gym.software',
+            'recipient_email' => 'admin@gyms.software',
             'from_email' => 'training@example.com',
             'from_name' => 'Training Updates',
             'subject' => 'Training resources',
@@ -165,8 +165,8 @@ class ReachConversationMailboxServiceTest extends TestCase
         return ReachConversation::query()->create([
             'scope' => ReachConversationMailboxService::SCOPE_PLATFORM,
             'inbound_mode' => 'platform',
-            'inbound_domain' => 'reply.gym.software',
-            'recipient_email' => 'thread-'.Str::lower(Str::random(8)).'@reply.gym.software',
+            'inbound_domain' => 'reply.gyms.software',
+            'recipient_email' => 'thread-'.Str::lower(Str::random(8)).'@reply.gyms.software',
             'alias_local_part' => 'thread-'.Str::lower(Str::random(8)),
             'external_email' => 'member@example.com',
             'external_name' => 'Member Example',

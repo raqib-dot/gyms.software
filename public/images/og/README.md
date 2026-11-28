@@ -26,7 +26,7 @@ Export generated sources as 1200 × 630 JPEGs at quality 90, keep each file belo
 
 ## Screenshot-based cards
 
-The remaining 21 images combine the existing gym.software logo, page-specific headlines and captures of public previews. Product interfaces contain the illustrative/sample content already shown on those pages. The features overview substitutes an evergreen platform label for its live trial-price tile.
+The remaining 21 images combine the existing gyms.software logo, page-specific headlines and captures of public previews. Product interfaces contain the illustrative/sample content already shown on those pages. The features overview substitutes an evergreen platform label for its live trial-price tile.
 
 To regenerate after changing a page's design, start the local application with production assets built, then run from the repository root:
 

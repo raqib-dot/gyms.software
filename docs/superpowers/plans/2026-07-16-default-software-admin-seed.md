@@ -13,7 +13,7 @@
 - Preserve the legacy user's database ID and UUID when it is migrated in place.
 - Store the supplied plaintext password only as Laravel's secure password hash.
 - Leave the test member seed and all other seeders unchanged.
-- Rerunning `DatabaseSeeder` must leave exactly one active-scope account at `admin@gymsoftware.pro` and none at `admin@gym.software`.
+- Rerunning `DatabaseSeeder` must leave exactly one active-scope account at `admin@gymsoftware.pro` and none at `admin@gyms.software`.
 
 ---
 
@@ -38,7 +38,7 @@ Expected before the fixture fix: FAIL because a relative `/admin/login` request 
 
 - [ ] **Step 2: Establish the master-host fixture**
 
-Configure `app.url`, `cluster.admin_url`, and `cluster.node_role`, create a `ServerNode` whose `is_admin_node` value is true, assign its UUID to `cluster.admin_node_uuid`, and post to the absolute `https://gym.software/admin/login` URL. Keep the existing assertions proving the unapproved software administrator authenticates through the admin guard.
+Configure `app.url`, `cluster.admin_url`, and `cluster.node_role`, create a `ServerNode` whose `is_admin_node` value is true, assign its UUID to `cluster.admin_node_uuid`, and post to the absolute `https://gyms.software/admin/login` URL. Keep the existing assertions proving the unapproved software administrator authenticates through the admin guard.
 
 - [ ] **Step 3: Verify the repaired test**
 
@@ -80,7 +80,7 @@ class DatabaseSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const LEGACY_EMAIL = 'admin@gym.software';
+    private const LEGACY_EMAIL = 'admin@gyms.software';
     private const DEFAULT_EMAIL = 'admin@gymsoftware.pro';
     private const DEFAULT_PASSWORD = 'oNe!R3p0B£UPB!Nuu8!';
 
@@ -143,14 +143,14 @@ Run:
 php -d memory_limit=512M vendor/bin/phpunit --no-coverage tests/Feature/DatabaseSeederTest.php
 ```
 
-Expected: both tests fail because the current seeder still creates or updates `admin@gym.software` and does not create `admin@gymsoftware.pro`.
+Expected: both tests fail because the current seeder still creates or updates `admin@gyms.software` and does not create `admin@gymsoftware.pro`.
 
 - [ ] **Step 3: Implement the minimal migration behavior**
 
 In `database/seeders/DatabaseSeeder.php`, add constants and replace the current default-admin `User::updateOrCreate(...)` block with a call to a focused private method:
 
 ```php
-private const LEGACY_SOFTWARE_ADMIN_EMAIL = 'admin@gym.software';
+private const LEGACY_SOFTWARE_ADMIN_EMAIL = 'admin@gyms.software';
 private const DEFAULT_SOFTWARE_ADMIN_EMAIL = 'admin@gymsoftware.pro';
 private const DEFAULT_SOFTWARE_ADMIN_PASSWORD = 'oNe!R3p0B£UPB!Nuu8!';
 

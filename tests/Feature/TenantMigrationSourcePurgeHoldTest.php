@@ -61,7 +61,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
     {
         $this->fakeNodes(sourceCheckInsNow: 5);
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnTrue();
         $cloudflare->shouldReceive('updateCustomHostname')
             ->andReturn(['success' => false, 'message' => 'Cloudflare API unavailable']);
@@ -186,7 +186,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $cloudflare = $this->cloudflareOn();
         $cloudflare->shouldReceive('updateCustomHostname')
             ->once()
-            ->with('cf-host-1', 'ironworks', 'client-target.gym.software')
+            ->with('cf-host-1', 'ironworks', 'client-target.gyms.software')
             ->andReturn(['success' => true]);
 
         $gym = $this->gym(['server_node_id' => $this->target->id]);
@@ -298,7 +298,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $this->assertFalse($result['success']);
         $this->assertStringContainsString('deleted nothing', $result['message']);
         $this->assertPurgeNotSent();
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gym.software/api/internal/tenants/export-single-db-package')
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gyms.software/api/internal/tenants/export-single-db-package')
             && ($request['counts_only'] ?? false) === true);
 
         $migration->refresh();
@@ -358,7 +358,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $cloudflare = $this->cloudflareOn();
         $cloudflare->shouldReceive('updateCustomHostname')
             ->once()
-            ->with('cf-host-1', 'ironworks', 'client-target.gym.software')
+            ->with('cf-host-1', 'ironworks', 'client-target.gyms.software')
             ->andReturn(['success' => true]);
 
         // A row from before purge holds: Cloudflare failed, the purge started anyway and failed.
@@ -572,7 +572,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $this->assertTrue($result['success'], $result['message'] ?? '');
 
         // The logo went to the target although the gym has no member photos.
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-target.gym.software/api/internal/tenants/import-photos'));
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-target.gyms.software/api/internal/tenants/import-photos'));
 
         // The rows are gone, the files are not, and the move says which files stayed.
         $this->assertFalse(User::query()->whereKey($member->id)->exists());
@@ -617,7 +617,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $result = app(TenantMigrationService::class)->resume($gym, $migration);
 
         $this->assertTrue($result['success']);
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gym.software/api/internal/tenants/purge-single-db'));
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gyms.software/api/internal/tenants/purge-single-db'));
         $this->assertSame('completed', $migration->fresh()->status);
     }
 
@@ -709,7 +709,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         $result = app(TenantMigrationService::class)->migrate($gym, $this->target, true);
 
         $this->assertTrue($result['success']);
-        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gym.software/api/internal/tenants/purge-single-db'));
+        Http::assertSent(fn (Request $request): bool => str_contains($request->url(), 'client-source.gyms.software/api/internal/tenants/purge-single-db'));
 
         $migration = TenantMigration::query()->findOrFail($result['migration_id']);
         $this->assertSame('completed', $migration->status);
@@ -746,8 +746,8 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         ?array $keptPaths = null,
         bool $sourceGymGone = false,
     ): void {
-        $source = 'https://client-source.gym.software/api/internal';
-        $target = 'https://client-target.gym.software/api/internal';
+        $source = 'https://client-source.gyms.software/api/internal';
+        $target = 'https://client-target.gyms.software/api/internal';
         $answers = is_array($sourceCheckInsNow) ? $sourceCheckInsNow : [$sourceCheckInsNow];
 
         Http::fake(function (Request $request) use ($source, $target, &$answers, $onTargetImport, $onPartnerSync, $keptPaths, $sourceGymGone) {
@@ -835,9 +835,9 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
     private function cloudflareOn(): \Mockery\MockInterface
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnTrue();
-        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gym.software');
+        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gyms.software');
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->andReturn(['success' => true]);
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
@@ -873,7 +873,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
     private function cloudflareOff(): void
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnFalse();
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
     }
@@ -957,7 +957,7 @@ class TenantMigrationSourcePurgeHoldTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

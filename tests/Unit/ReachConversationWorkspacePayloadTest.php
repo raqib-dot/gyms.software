@@ -33,7 +33,7 @@ class ReachConversationWorkspacePayloadTest extends TestCase
             'subject' => 'Dashboard issue',
             'preview' => 'The dashboard is not working',
             'unread_count' => 2,
-            'recipient_email' => 'help@gym.software',
+            'recipient_email' => 'help@gyms.software',
             'has_events' => true,
             'last_message_at' => now()->subHour(),
             'last_event_at' => now()->subMinutes(30),
@@ -49,10 +49,10 @@ class ReachConversationWorkspacePayloadTest extends TestCase
             'from_name' => 'Said',
             'from_email' => 'said@example.com',
             'to_addresses' => [
-                ['email' => 'help@gym.software', 'name' => 'Gym Software Support'],
+                ['email' => 'help@gyms.software', 'name' => 'Gym Software Support'],
             ],
             'reply_to_addresses' => [
-                ['email' => 'reply@gym.software', 'name' => 'Gym Software Replies'],
+                ['email' => 'reply@gyms.software', 'name' => 'Gym Software Replies'],
             ],
             'text_body' => 'Can you please help?',
             'html_body' => '<p>Can you please help?</p>',
@@ -108,9 +108,9 @@ class ReachConversationWorkspacePayloadTest extends TestCase
         $this->assertSame(2, $payload['conversations'][0]['unreadCount']);
         $this->assertSame('message-uuid', $payload['selectedConversation']['messages'][0]['id']);
         $this->assertSame('Can you please help?', $payload['selectedConversation']['messages'][0]['body']);
-        $this->assertSame('help@gym.software', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['email']);
+        $this->assertSame('help@gyms.software', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['email']);
         $this->assertSame('Gym Software Support', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['name']);
-        $this->assertSame('reply@gym.software', $payload['selectedConversation']['messages'][0]['replyToAddresses'][0]['email']);
+        $this->assertSame('reply@gyms.software', $payload['selectedConversation']['messages'][0]['replyToAddresses'][0]['email']);
         $this->assertSame('attachment-uuid', $payload['selectedConversation']['messages'][0]['attachments'][0]['id']);
         $this->assertSame('screenshot.png', $payload['selectedConversation']['messages'][0]['attachments'][0]['filename']);
         $this->assertStringContainsString('/admin/reach/conversations', $payload['routes']['index']);

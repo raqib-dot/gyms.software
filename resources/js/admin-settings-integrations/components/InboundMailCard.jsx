@@ -49,7 +49,7 @@ export default function InboundMailCard({ section, errors, csrf }) {
                     <TextField
                         name="mailcow_inbound_platform_domain"
                         label="Platform Inbound Domain"
-                        placeholder="gym.software"
+                        placeholder="gyms.software"
                         value={section.values.mailcow_inbound_platform_domain}
                         error={errors.mailcow_inbound_platform_domain}
                     />

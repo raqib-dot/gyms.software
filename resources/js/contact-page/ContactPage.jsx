@@ -52,7 +52,7 @@ export default function ContactPage({ payload }) {
             key: 'partnerships',
             icon: Handshake,
             title: 'Partnerships',
-            body: 'Interested in integrations or reselling gym.software?',
+            body: 'Interested in integrations or reselling gyms.software?',
             action: 'Partner with us',
             onClick: () => jumpToForm('partnerships'),
         },
@@ -67,7 +67,7 @@ export default function ContactPage({ payload }) {
                             <span className="mk-eyebrow">{t("Contact us")}</span>
                             <h1 className="mk-h1 cp-hero-title"> {t("We’re here")} <span className="mk-gradient">{t("to help.")}</span>
                             </h1>
-                            <p className="mk-lede"> {t("Have a question, need support, or want to discuss how gym.software fits your gym? Our team is ready to help.")} </p>
+                            <p className="mk-lede"> {t("Have a question, need support, or want to discuss how gyms.software fits your gym? Our team is ready to help.")} </p>
                             <ul className="cp-assurances">
                                 {ASSURANCES.map((item) => (
                                     <li key={item}>
@@ -145,7 +145,7 @@ export default function ContactPage({ payload }) {
                         <div className="cp-help-copy">
                             <span className="mk-eyebrow">{t("Prefer to look first?")}</span>
                             <h2>{t("See how the platform works")}</h2>
-                            <p>{t("Walkthroughs, pricing and honest ways to size up gym.software before you talk to us.")}</p>
+                            <p>{t("Walkthroughs, pricing and honest ways to size up gyms.software before you talk to us.")}</p>
                         </div>
                         <a className="mk-btn mk-btn-secondary" href={urls.resources || '#contact-form'}> {t("Explore the platform")} <ArrowRight size={16} aria-hidden="true" />
                         </a>

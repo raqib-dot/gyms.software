@@ -46,7 +46,7 @@
                 <span>&copy; {{ date('Y') }} {{ $footerGym->name }}. {{ __('marketing.footer.rights_reserved') }}</span>
             @else
                 <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" class="h-8 w-auto">
-                <span>&copy; {{ date('Y') }} {{ config('app.name', 'Gym.Software') }}. {{ __('marketing.footer.rights_reserved') }}</span>
+                <span>&copy; {{ date('Y') }} {{ config('app.name', 'Gyms.Software') }}. {{ __('marketing.footer.rights_reserved') }}</span>
             @endif
         </a>
         <nav class="flex flex-wrap justify-center gap-x-6 gap-y-3" aria-label="Footer">

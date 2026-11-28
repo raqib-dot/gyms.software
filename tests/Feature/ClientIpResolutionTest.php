@@ -20,14 +20,14 @@ use Tests\TestCase;
 
 /**
  * Every node is behind Cloudflare, so the address PHP sees is a Cloudflare edge.
- * On 2026-09-14 every row in enquiries.ip_address on gym.software was one, and a
+ * On 2026-09-14 every row in enquiries.ip_address on gyms.software was one, and a
  * spam bot shared one edge's contact-form limit with the real visitors behind it.
  */
 class ClientIpResolutionTest extends TestCase
 {
     use RefreshDatabase;
 
-    // An edge address from enquiries.ip_address on gym.software (29 of 59 rows).
+    // An edge address from enquiries.ip_address on gyms.software (29 of 59 rows).
     private const EDGE = '104.23.162.160';
 
     private const VISITOR = '198.51.100.23';

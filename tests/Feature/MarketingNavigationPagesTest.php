@@ -31,7 +31,7 @@ class MarketingNavigationPagesTest extends TestCase
         foreach ([
             '/en/solutions' => 'Software solutions for every fitness business.',
             '/en/features' => 'Cloud access control, billing, classes, marketing and the member app.',
-            '/en/customers' => 'What changes when a gym moves onto gym.software.',
+            '/en/customers' => 'What changes when a gym moves onto gyms.software.',
             '/en/resources' => 'Help and insights for running your gym.',
         ] as $uri => $headline) {
             $response = $this->get($uri);

@@ -2498,9 +2498,9 @@ const KioskHelpOverlay = ({ open, onClose }: { open: boolean; onClose: () => voi
 /* Every kiosk page carries the platform brand mark, styled once in
    kiosk-surface.css and shared with the lock screen's blade. */
 const KioskPoweredBy = () => (
-    <div className="kiosk-powered-by" aria-label="Powered by gym.software">
+    <div className="kiosk-powered-by" aria-label="Powered by gyms.software">
         <span className="kiosk-powered-by__label">Powered by</span>
-        <img src="/images/logo-blue.png" alt="gym.software" className="kiosk-powered-by__logo" />
+        <img src="/images/logo-blue.png" alt="gyms.software" className="kiosk-powered-by__logo" />
     </div>
 );
 
@@ -7509,7 +7509,7 @@ const useLatestCallback = <Args extends unknown[], Result>(callback: (...args: A
 
 const DEFAULT_KIOSK_LOGO = '/images/logo-blue.png';
 
-/** A gym logo that fails to load falls back to the gym.software mark, once. */
+/** A gym logo that fails to load falls back to the gyms.software mark, once. */
 const fallBackToDefaultLogo = (event: React.SyntheticEvent<HTMLImageElement>): void => {
     const image = event.currentTarget;
     if (!image.src.endsWith(DEFAULT_KIOSK_LOGO)) {
@@ -7523,7 +7523,7 @@ const REGISTRATION_STEP_LABELS = ['Your Details', 'Address', 'Emergency', 'Confi
  * Brand, the four steps, language and Home.
  *
  * The logo is the one the gym uploaded under Settings: the kiosk logo route
- * streams it, and streams the blue gym.software mark when the gym has none.
+ * streams it, and streams the blue gyms.software mark when the gym has none.
  */
 const RegistrationHeader = React.memo(({
     payload,

@@ -180,8 +180,8 @@ class EmailNotificationSettingsService
     public function blockMessage(?string $sourceClass): ?string
     {
         return match ($this->blockReason($sourceClass)) {
-            'outbound_disabled' => 'Gym.Software has paused all outgoing email.',
-            'category_disabled' => 'Gym.Software has paused this type of email.',
+            'outbound_disabled' => 'Gyms.Software has paused all outgoing email.',
+            'category_disabled' => 'Gyms.Software has paused this type of email.',
             default => null,
         };
     }

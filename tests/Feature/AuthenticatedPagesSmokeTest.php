@@ -35,16 +35,16 @@ class AuthenticatedPagesSmokeTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'admin',
         ]);
 
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -65,7 +65,7 @@ class AuthenticatedPagesSmokeTest extends TestCase
         $this->assertNoServerErrors(
             $owner,
             $this->routesWhere(fn (array $middleware): bool => in_array('staff.portal', $middleware, true)),
-            'https://gym.software',
+            'https://gyms.software',
         );
     }
 
@@ -80,7 +80,7 @@ class AuthenticatedPagesSmokeTest extends TestCase
         $this->assertNoServerErrors(
             $admin,
             $this->routesWhere(fn (array $middleware): bool => in_array('can:access-admin-panel', $middleware, true)),
-            'https://gym.software',
+            'https://gyms.software',
         );
     }
 
@@ -113,7 +113,7 @@ class AuthenticatedPagesSmokeTest extends TestCase
         $this->assertNoServerErrors(
             $member,
             $this->routesWhere(fn (array $middleware): bool => in_array('member.portal', $middleware, true)),
-            'https://'.$gym->subdomain.'.gym.software',
+            'https://'.$gym->subdomain.'.gyms.software',
         );
     }
 

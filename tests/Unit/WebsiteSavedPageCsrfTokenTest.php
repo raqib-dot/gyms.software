@@ -20,14 +20,14 @@ class WebsiteSavedPageCsrfTokenTest extends TestCase
             'enabled' => true,
             'html' => '<!DOCTYPE html><html><head><title>Contact</title></head><body>'
                 .'<form method="POST" action="/en/contact/enquiry" id="enquiry"><input type="hidden" name="_token" value="'.self::OWNER_TOKEN.'" autocomplete="off"><input name="full_name"><button type="submit">Send</button></form>'
-                .'<form method="POST" action="http://contactgym.gym.software/en/contact/enquiry" id="absolute"><input type="hidden" value="'.self::OWNER_TOKEN.'" name="_token"></form>'
+                .'<form method="POST" action="http://contactgym.gyms.software/en/contact/enquiry" id="absolute"><input type="hidden" value="'.self::OWNER_TOKEN.'" name="_token"></form>'
                 .'<form method="POST" action="https://collector.example/steal" id="external"><input type="hidden" name="_token" value="'.self::OWNER_TOKEN.'"></form>'
                 .'<form method="POST" action="//collector.example/steal" id="protocol-relative"><input type="hidden" name="_token" value="'.self::OWNER_TOKEN.'"></form>'
                 .'<input type="hidden" name="_token" value="'.self::OWNER_TOKEN.'" id="loose">'
                 .'</body></html>',
         ]]]]]);
 
-        $this->app['request']->headers->set('HOST', 'contactgym.gym.software');
+        $this->app['request']->headers->set('HOST', 'contactgym.gyms.software');
         $html = app(WebsiteFullPageOverrideRenderer::class)->responseFor($gym, 'contact')->getContent();
 
         // The owner's session token must never reach a public page.
@@ -56,14 +56,14 @@ class WebsiteSavedPageCsrfTokenTest extends TestCase
             'language' => '/locale',
             'logout' => '/logout',
             'staff-delete' => '/members/1/delete',
-            'absolute-staff' => 'http://contactgym.gym.software/members/1/delete',
+            'absolute-staff' => 'http://contactgym.gyms.software/members/1/delete',
             'relative' => 'enquiry',
             'tab-host' => '/&#9;/collector.example/contact/enquiry',
             'newline-host' => '/&#10;/collector.example/contact/enquiry',
             'carriage-host' => '/&#13;/collector.example/contact/enquiry',
             'backslash-host' => '/\\collector.example/contact/enquiry',
             'scheme-no-slashes' => 'https:/collector.example/contact/enquiry',
-            'other-port' => 'http://contactgym.gym.software:8443/en/contact/enquiry',
+            'other-port' => 'http://contactgym.gyms.software:8443/en/contact/enquiry',
         ];
 
         $html = '<!DOCTYPE html><html><head><title>Contact</title></head><body>';
@@ -75,7 +75,7 @@ class WebsiteSavedPageCsrfTokenTest extends TestCase
 
         $gym = new Gym(['settings' => ['website' => ['page_overrides' => ['contact' => ['enabled' => true, 'html' => $html]]]]]);
 
-        $this->app['request']->headers->set('HOST', 'contactgym.gym.software');
+        $this->app['request']->headers->set('HOST', 'contactgym.gyms.software');
         $rendered = app(WebsiteFullPageOverrideRenderer::class)->responseFor($gym, 'contact')->getContent();
 
         $this->assertStringNotContainsString(self::OWNER_TOKEN, $rendered);

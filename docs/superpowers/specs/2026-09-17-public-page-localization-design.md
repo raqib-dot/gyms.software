@@ -2,7 +2,7 @@
 
 ## Goal
 
-Every gym.software visitor should receive the public marketing site in a supported language appropriate to their country, then continue browsing in that language. This applies only to the gym.software public site. Logged-in product screens, super-admin screens, kiosks, and customer gym websites remain outside this change.
+Every gyms.software visitor should receive the public marketing site in a supported language appropriate to their country, then continue browsing in that language. This applies only to the gyms.software public site. Logged-in product screens, super-admin screens, kiosks, and customer gym websites remain outside this change.
 
 ## Page scope
 

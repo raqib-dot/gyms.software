@@ -25,7 +25,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $localNodeUuid,
             'name' => 'client-eu-01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('db-client-token'),
             'api_token_encrypted' => encrypt('db-client-token'),
@@ -37,7 +37,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $adminNodeUuid,
             'name' => 'admin-01',
-            'url' => 'https://admin.gym.software',
+            'url' => 'https://admin.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -114,7 +114,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $localNodeUuid,
             'name' => 'client-eu-01',
-            'url' => 'https://europe-01.gym.software',
+            'url' => 'https://europe-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('stale-db-token'),
             'api_token_encrypted' => encrypt('stale-db-token'),
@@ -126,7 +126,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $adminNodeUuid,
             'name' => 'admin-01',
-            'url' => 'https://admin.gym.software',
+            'url' => 'https://admin.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -211,7 +211,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
         ServerNode::query()->create([
             'uuid' => $callerUuid,
             'name' => 'client-eu-01',
-            'url' => 'https://client-eu-01.gym.software',
+            'url' => 'https://client-eu-01.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($token),
             'api_token_encrypted' => encrypt($token),
@@ -259,7 +259,7 @@ class ValidateInternalApiRequestClientTokenResolutionTest extends TestCase
             ServerNode::query()->create([
                 'uuid' => $uuid,
                 'name' => $name,
-                'url' => 'https://'.$name.'.gym.software',
+                'url' => 'https://'.$name.'.gyms.software',
                 'region' => 'eu-west',
                 'api_token_hash' => bcrypt($token),
                 'api_token_encrypted' => encrypt($token),

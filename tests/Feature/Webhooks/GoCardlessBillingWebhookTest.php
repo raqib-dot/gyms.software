@@ -25,8 +25,8 @@ class GoCardlessBillingWebhookTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
             'services.gocardless.webhook_secret' => 'whsec_test_123',
             'services.gocardless.webhook_secret_sandbox' => '',
             'services.gocardless.webhook_secret_live' => '',
@@ -86,7 +86,7 @@ class GoCardlessBillingWebhookTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_RETURN_1',
             'provider_flow_id' => 'BRF_RETURN_1',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'member_portal',
             ],
@@ -94,7 +94,7 @@ class GoCardlessBillingWebhookTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeGoCardlessReturnClientFactory);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid);
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid);
 
         $response->assertRedirect('/member/billing');
         $this->assertSame('completed', $intent->fresh()->status);
@@ -153,7 +153,7 @@ class GoCardlessBillingWebhookTest extends TestCase
             'currency' => 'GBP',
             'provider_billing_request_id' => 'BRQ_RETURN_2',
             'provider_flow_id' => 'BRF_RETURN_2',
-            'return_host' => 'flexfitness.gym.software',
+            'return_host' => 'flexfitness.gyms.software',
             'metadata' => [
                 'surface' => 'staff_portal',
             ],
@@ -161,7 +161,7 @@ class GoCardlessBillingWebhookTest extends TestCase
 
         $this->app->instance(GoCardlessClientFactory::class, new FakeGoCardlessReturnClientFactory);
 
-        $response = $this->actingAs($owner)->get('https://flexfitness.gym.software/billing/gocardless/return?intent=' . $intent->uuid);
+        $response = $this->actingAs($owner)->get('https://flexfitness.gyms.software/billing/gocardless/return?intent=' . $intent->uuid);
 
         $intent->refresh();
         $membership = Membership::query()->findOrFail($intent->membership_id);

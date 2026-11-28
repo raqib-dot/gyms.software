@@ -155,33 +155,33 @@ class DnsRecordInspectorTest extends TestCase
             protected function lookupRecords(string $name, string $type): array
             {
                 return match ([$name, $type]) {
-                    ['gym.software', 'MX'] => [[
+                    ['gyms.software', 'MX'] => [[
                         'type' => 'MX',
-                        'name' => 'gym.software',
-                        'value' => 'ms01.gym.software',
+                        'name' => 'gyms.software',
+                        'value' => 'ms01.gyms.software',
                         'priority' => 10,
                     ]],
-                    ['gym.software', 'TXT'] => [[
+                    ['gyms.software', 'TXT'] => [[
                         'type' => 'TXT',
-                        'name' => 'gym.software',
+                        'name' => 'gyms.software',
                         'value' => 'v=spf1 mx a -all',
                     ]],
-                    ['autodiscover.gym.software', 'CNAME'] => [[
+                    ['autodiscover.gyms.software', 'CNAME'] => [[
                         'type' => 'CNAME',
-                        'name' => 'autodiscover.gym.software',
-                        'value' => 'ms01.gym.software',
+                        'name' => 'autodiscover.gyms.software',
+                        'value' => 'ms01.gyms.software',
                     ]],
-                    ['_submission._tcp.gym.software', 'SRV'] => [[
+                    ['_submission._tcp.gyms.software', 'SRV'] => [[
                         'type' => 'SRV',
-                        'name' => '_submission._tcp.gym.software',
-                        'value' => 'ms01.gym.software',
+                        'name' => '_submission._tcp.gyms.software',
+                        'value' => 'ms01.gyms.software',
                         'priority' => 0,
                         'weight' => 1,
                         'port' => 587,
                     ]],
-                    ['_25._tcp.ms01.gym.software', 'TLSA'] => [[
+                    ['_25._tcp.ms01.gyms.software', 'TLSA'] => [[
                         'type' => 'TLSA',
-                        'name' => '_25._tcp.ms01.gym.software',
+                        'name' => '_25._tcp.ms01.gyms.software',
                         'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
                     ]],
                     default => [],
@@ -189,34 +189,34 @@ class DnsRecordInspectorTest extends TestCase
             }
         };
 
-        $result = $inspector->inspect('gym.software', [
+        $result = $inspector->inspect('gyms.software', [
             [
                 'type' => 'MX',
-                'name' => 'gym.software',
-                'value' => 'ms01.gym.software',
+                'name' => 'gyms.software',
+                'value' => 'ms01.gyms.software',
                 'priority' => 10,
             ],
             [
                 'type' => 'TXT',
-                'name' => 'gym.software',
+                'name' => 'gyms.software',
                 'value' => 'v=spf1 mx a -all',
             ],
             [
                 'type' => 'CNAME',
-                'name' => 'autodiscover.gym.software',
-                'value' => 'ms01.gym.software',
+                'name' => 'autodiscover.gyms.software',
+                'value' => 'ms01.gyms.software',
             ],
             [
                 'type' => 'SRV',
-                'name' => '_submission._tcp.gym.software',
-                'value' => 'ms01.gym.software',
+                'name' => '_submission._tcp.gyms.software',
+                'value' => 'ms01.gyms.software',
                 'priority' => 0,
                 'weight' => 1,
                 'port' => 587,
             ],
             [
                 'type' => 'TLSA',
-                'name' => '_25._tcp.ms01.gym.software',
+                'name' => '_25._tcp.ms01.gyms.software',
                 'value' => '3 1 1 F76D9DBF45AC53A00B97B3BD64BEC7DCB595626F40BAB1C928DBFEA56AB405EC',
             ],
         ]);
@@ -233,13 +233,13 @@ class DnsRecordInspectorTest extends TestCase
                 'Status' => 0,
                 'Question' => [
                     [
-                        'name' => '_25._tcp.ms01.gym.software',
+                        'name' => '_25._tcp.ms01.gyms.software',
                         'type' => 52,
                     ],
                 ],
                 'Answer' => [
                     [
-                        'name' => '_25._tcp.ms01.gym.software',
+                        'name' => '_25._tcp.ms01.gyms.software',
                         'type' => 52,
                         'TTL' => 300,
                         'data' => '\\# 35 03 01 01 f7 6d 9d bf 45 ac 53 a0 0b 97 b3 bd 64 be c7 dc b5 95 62 6f 40 ba b1 c9 28 db fe a5 6a b4 05 ec',
@@ -248,10 +248,10 @@ class DnsRecordInspectorTest extends TestCase
             ], 200),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [
             [
                 'type' => 'TLSA',
-                'name' => '_25._tcp.ms01.gym.software',
+                'name' => '_25._tcp.ms01.gyms.software',
                 'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
             ],
         ]);
@@ -269,10 +269,10 @@ class DnsRecordInspectorTest extends TestCase
             ),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [
             [
                 'type' => 'TLSA',
-                'name' => '_25._tcp.ms01.gym.software',
+                'name' => '_25._tcp.ms01.gyms.software',
                 'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
             ],
         ]);
@@ -290,9 +290,9 @@ class DnsRecordInspectorTest extends TestCase
             ),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [[
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [[
             'type' => 'TLSA',
-            'name' => '_25._tcp.ms01.gym.software',
+            'name' => '_25._tcp.ms01.gyms.software',
             'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
         ]]);
 
@@ -309,16 +309,16 @@ class DnsRecordInspectorTest extends TestCase
             ], 503),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [[
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [[
             'type' => 'TLSA',
-            'name' => '_25._tcp.ms01.gym.software',
+            'name' => '_25._tcp.ms01.gyms.software',
             'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
         ]]);
 
         $this->assertSame([
             'code' => 'doh_http_error',
             'record_type' => 'TLSA',
-            'name' => '_25._tcp.ms01.gym.software',
+            'name' => '_25._tcp.ms01.gyms.software',
             'status' => 503,
         ], $result['diagnostics'][0]);
     }
@@ -332,9 +332,9 @@ class DnsRecordInspectorTest extends TestCase
             ]),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [[
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [[
             'type' => 'TLSA',
-            'name' => '_25._tcp.ms01.gym.software',
+            'name' => '_25._tcp.ms01.gyms.software',
             'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
         ]]);
 
@@ -349,7 +349,7 @@ class DnsRecordInspectorTest extends TestCase
                 'Status' => 0,
                 'Answer' => [
                     [
-                        'name' => '_25._tcp.ms01.gym.software',
+                        'name' => '_25._tcp.ms01.gyms.software',
                         'type' => 52,
                         'TTL' => 300,
                         'data' => '3 1 1 F76D9DBF45AC53A00B97B3BD64BEC7DCB595626F40BAB1C928DBFEA5 6AB405EC',
@@ -358,10 +358,10 @@ class DnsRecordInspectorTest extends TestCase
             ], 200),
         ]);
 
-        $result = (new DnsRecordInspector)->inspect('gym.software', [
+        $result = (new DnsRecordInspector)->inspect('gyms.software', [
             [
                 'type' => 'TLSA',
-                'name' => '_25._tcp.ms01.gym.software',
+                'name' => '_25._tcp.ms01.gyms.software',
                 'value' => '3 1 1 f76d9dbf45ac53a00b97b3bd64bec7dcb595626f40bab1c928dbfea56ab405ec',
             ],
         ]);

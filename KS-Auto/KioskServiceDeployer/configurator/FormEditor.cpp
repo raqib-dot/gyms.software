@@ -398,7 +398,7 @@ void RenderOfflineDatabase(GuiState& state, bool& changed) {
   ImGui::BeginDisabled(!on);
   FormWidgets widgets(state, descriptor.key.c_str(), changed);
   widgets.ModelString("Gym's web address", {"components", "database", "cloud_url"}, "",
-                      {"https://ironparadise.gym.software", "The gym's own server. Blank: activate the PC by hand later with Activate-OfflineHub", false});
+                      {"https://ironparadise.gyms.software", "The gym's own server. Blank: activate the PC by hand later with Activate-OfflineHub", false});
   widgets.ModelString("Activation code", {"components", "database", "activation_code"}, "",
                       {"tiger lamp cloud", "From the gym's Offline mode page. It lasts 30 minutes; if it has run out, the install still finishes", false});
   widgets.ModelString("Name for this PC", {"components", "database", "label"}, "",

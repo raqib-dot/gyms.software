@@ -646,7 +646,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('mail.mailers.cluster_relay.admin_mailer', 'smtp_strict');
         config()->set('mail.mailers.smtp_strict', [
             'transport' => 'smtp_strict',
-            'username' => 'noreply@gym.software',
+            'username' => 'noreply@gyms.software',
         ]);
 
         Mail::extend('smtp_strict', function (array $config = []): ClusterMailRelayStrictSenderTransport {
@@ -658,7 +658,7 @@ class ClusterMailRelayTest extends TestCase
         $this->withoutMiddleware(ValidateInternalApiRequest::class);
 
         $email = (new Email())
-            ->from('no-reply@gym.software')
+            ->from('no-reply@gyms.software')
             ->to('relay-recipient@example.com')
             ->subject('Cluster relay smtp sender normalization')
             ->text('Relay test body');
@@ -666,12 +666,12 @@ class ClusterMailRelayTest extends TestCase
         $response = $this->postJson('/api/internal/mail/relay', [
             'raw_mime_base64' => base64_encode($email->toString()),
             'envelope' => [
-                'sender' => 'no-reply@gym.software',
+                'sender' => 'no-reply@gyms.software',
                 'recipients' => ['relay-recipient@example.com'],
             ],
             'message' => [
                 'subject' => 'Cluster relay smtp sender normalization',
-                'from' => [['email' => 'no-reply@gym.software', 'name' => null]],
+                'from' => [['email' => 'no-reply@gyms.software', 'name' => null]],
                 'to' => [['email' => 'relay-recipient@example.com', 'name' => null]],
                 'text_body' => 'Relay test body',
             ],
@@ -687,9 +687,9 @@ class ClusterMailRelayTest extends TestCase
         $this->assertCount(1, $messages);
 
         $sent = $messages->first();
-        $this->assertSame('noreply@gym.software', $sent->getEnvelope()->getSender()->getAddress());
-        $this->assertSame('noreply@gym.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
-        $this->assertSame('no-reply@gym.software', $sent->getOriginalMessage()->getReplyTo()[0]->getAddress());
+        $this->assertSame('noreply@gyms.software', $sent->getEnvelope()->getSender()->getAddress());
+        $this->assertSame('noreply@gyms.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
+        $this->assertSame('no-reply@gyms.software', $sent->getOriginalMessage()->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
@@ -700,7 +700,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('mail.mailers.cluster_relay.admin_mailer', 'smtp_strict');
         config()->set('mail.mailers.smtp_strict', [
             'transport' => 'smtp_strict',
-            'username' => 'noreply@gym.software',
+            'username' => 'noreply@gyms.software',
         ]);
 
         Mail::extend('smtp_strict', function (array $config = []): ClusterMailRelayStrictSenderTransport {
@@ -741,8 +741,8 @@ class ClusterMailRelayTest extends TestCase
         $this->assertCount(1, $messages);
 
         $sent = $messages->first();
-        $this->assertSame('noreply@gym.software', $sent->getEnvelope()->getSender()->getAddress());
-        $this->assertSame('noreply@gym.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
+        $this->assertSame('noreply@gyms.software', $sent->getEnvelope()->getSender()->getAddress());
+        $this->assertSame('noreply@gyms.software', $sent->getOriginalMessage()->getFrom()[0]->getAddress());
         $this->assertCount(0, $sent->getOriginalMessage()->getReplyTo());
     }
 

@@ -58,7 +58,7 @@ return [
             'username' => env('MAILCOW_USERNAME', env('MAIL_USERNAME')),
             'password' => env('MAILCOW_PASSWORD', env('MAIL_PASSWORD')),
             'timeout' => (int) env('MAILCOW_TIMEOUT', 60),
-            'local_domain' => env('MAILCOW_EHLO_DOMAIN', env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'https://gym.software'), PHP_URL_HOST))),
+            'local_domain' => env('MAILCOW_EHLO_DOMAIN', env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'https://gyms.software'), PHP_URL_HOST))),
         ],
 
         'postmark' => [
@@ -122,7 +122,7 @@ return [
     ],
 
     'feedback' => [
-        'address' => env('MAIL_FEEDBACK_ADDRESS', 'feedback@gym.software'),
+        'address' => env('MAIL_FEEDBACK_ADDRESS', 'feedback@gyms.software'),
     ],
 
 ];

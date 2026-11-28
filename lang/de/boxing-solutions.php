@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Verwaltungssoftware für Boxstudios | gym.software',
+    'title' => 'Verwaltungssoftware für Boxstudios | gyms.software',
     'description' => 'Betreiben Sie Ihr Boxstudio mit verknüpften Mitgliedschaften, Kursplänen, Personal Training, Paketen, Zahlungen, Trainerplänen und Mitgliederkommunikation auf einer Plattform.',
     'featuresLabel' => 'Verwaltungsfunktionen für Boxstudios',
     'hero' => [
@@ -66,7 +66,7 @@ return [
             'eyebrow' => 'Einfacher Studiobetrieb',
             'title' => 'Ihr Boxstudio über eine zentrale Übersicht führen.',
             'highlight' => 'eine zentrale Übersicht.',
-            'body' => 'Mitglieder, Trainer, Kurse und Umsätze an einem Ort sehen. Mit gym.software behalten Sie die volle Kontrolle über Ihr Boxstudio — von überall.',
+            'body' => 'Mitglieder, Trainer, Kurse und Umsätze an einem Ort sehen. Mit gyms.software behalten Sie die volle Kontrolle über Ihr Boxstudio — von überall.',
             'bullets' => [
                 0 => 'Kursauslastung in Echtzeit sehen',
                 1 => 'Trainer und Räume verwalten',
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software hat die Verwaltung unseres Boxstudios grundlegend verändert. Buchungen, Zahlungen und Mitgliederverwaltung laufen jetzt mühelos.',
+            'quote' => 'gyms.software hat die Verwaltung unseres Boxstudios grundlegend verändert. Buchungen, Zahlungen und Mitgliederverwaltung laufen jetzt mühelos.',
             'name' => 'James Carter',
             'role' => 'Inhaber, Knockout Boxing',
             'initials' => 'JC',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => 'Egal, wie Sie trainieren —',
         'highlight' => 'organisieren Sie es professionell.',
-        'body' => 'Vom spezialisierten Boxstudio bis zum Verbund mehrerer Standorte: gym.software hilft Ihnen, organisiert zu bleiben und ein besseres Mitgliedererlebnis zu bieten.',
+        'body' => 'Vom spezialisierten Boxstudio bis zum Verbund mehrerer Standorte: gyms.software hilft Ihnen, organisiert zu bleiben und ein besseres Mitgliedererlebnis zu bieten.',
     ],
 ];

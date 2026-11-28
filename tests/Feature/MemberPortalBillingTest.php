@@ -24,9 +24,9 @@ class MemberPortalBillingTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -51,7 +51,7 @@ class MemberPortalBillingTest extends TestCase
         ]);
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk()
             ->assertSee('id="member-billing-root"', false);
 
@@ -90,7 +90,7 @@ class MemberPortalBillingTest extends TestCase
         ]);
 
         $firstPage = $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/billing/data')
+            ->getJson('https://flexfitness.gyms.software/member/billing/data')
             ->assertOk()
             ->json();
 
@@ -100,7 +100,7 @@ class MemberPortalBillingTest extends TestCase
         $this->assertSame(12, $firstPage['total']);
 
         $secondPage = $this->actingAs($member)
-            ->getJson('https://flexfitness.gym.software/member/billing/data?page=2')
+            ->getJson('https://flexfitness.gyms.software/member/billing/data?page=2')
             ->assertOk()
             ->json();
 
@@ -119,7 +119,7 @@ class MemberPortalBillingTest extends TestCase
         ]);
 
         $this->actingAs($member)
-            ->get("https://flexfitness.gym.software/member/billing/payments/{$payment->id}/receipt")
+            ->get("https://flexfitness.gyms.software/member/billing/payments/{$payment->id}/receipt")
             ->assertOk()
             ->assertSee('Flex Fitness')
             ->assertSee('£49.00');
@@ -128,7 +128,7 @@ class MemberPortalBillingTest extends TestCase
         $this->createActiveMembership($gym, $otherMember);
 
         $this->actingAs($otherMember)
-            ->get("https://flexfitness.gym.software/member/billing/payments/{$payment->id}/receipt")
+            ->get("https://flexfitness.gyms.software/member/billing/payments/{$payment->id}/receipt")
             ->assertNotFound();
     }
 
@@ -150,7 +150,7 @@ class MemberPortalBillingTest extends TestCase
         $paidUpTo = now()->addDays(17)->translatedFormat('j M Y');
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk();
 
         $payload = $this->decodeJsonIslandProps($response->getContent(), 'member-billing-props');
@@ -184,7 +184,7 @@ class MemberPortalBillingTest extends TestCase
         ])->save();
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk();
 
         $payload = $this->decodeJsonIslandProps($response->getContent(), 'member-billing-props');
@@ -212,7 +212,7 @@ class MemberPortalBillingTest extends TestCase
         $lastDay = now()->addDays(12);
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk();
 
         $payload = $this->decodeJsonIslandProps($response->getContent(), 'member-billing-props');
@@ -228,7 +228,7 @@ class MemberPortalBillingTest extends TestCase
         );
 
         $dashboardResponse = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/dashboard')
+            ->get('https://flexfitness.gyms.software/member/dashboard')
             ->assertOk();
 
         $dashboard = $this->decodeJsonIslandProps($dashboardResponse->getContent(), 'member-dashboard-props');
@@ -256,7 +256,7 @@ class MemberPortalBillingTest extends TestCase
         ])->save();
 
         $response = $this->actingAs($member)
-            ->get('https://flexfitness.gym.software/member/billing')
+            ->get('https://flexfitness.gyms.software/member/billing')
             ->assertOk();
 
         $payload = $this->decodeJsonIslandProps($response->getContent(), 'member-billing-props');

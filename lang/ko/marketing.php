@@ -163,7 +163,7 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
     ],
     'plans' => [
         'seo_title' => '체육관 소프트웨어 플랜 및 요금제',
-        'seo_description' => 'Gym.Software 플랜, 기능, 한도를 비교하세요. 멤버십, 클래스, 체크인, 결제, 다중 지점 확장에 적합한 패키지를 선택하세요.',
+        'seo_description' => 'Gyms.Software 플랜, 기능, 한도를 비교하세요. 멤버십, 클래스, 체크인, 결제, 다중 지점 확장에 적합한 패키지를 선택하세요.',
         'hero_badge' => '플랜',
         'hero_heading' => '피트니스 비즈니스에 맞는 플랜을 찾아보세요',
         'hero_description' => '단일 지점 체육관, 성장하는 스튜디오, 다중 지점 운영자를 위해 설계되었습니다. 모든 플랜은 동일한 플랫폼 - 멤버십, 클래스, 체크인, POS, 리포트 - 을 기반으로 하며, 성장 단계에 맞는 한도와 기능을 제공합니다.',

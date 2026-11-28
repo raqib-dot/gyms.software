@@ -9,7 +9,7 @@ Our support team responded to your ticket and is ready to help you move forward.
 @endsection
 
 @section('eyebrow')
-Gym.Software Support
+Gyms.Software Support
 @endsection
 
 @section('heading')

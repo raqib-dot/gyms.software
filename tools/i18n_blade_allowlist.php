@@ -6,7 +6,7 @@ return [
     // Existing UI libraries / framework classnames can contain words.
     '/class=/"',
     // Brand/product literals that are intentionally not translated.
-    '/Gym\.Software/i',
+    '/Gyms?\.Software/i',
     '/GoCardless/i',
     '/Stripe/i',
     '/PayPal/i',

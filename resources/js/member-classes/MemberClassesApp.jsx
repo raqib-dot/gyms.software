@@ -735,8 +735,8 @@ export default function MemberClassesApp({ payload }) {
                         <span className="mpd-footer-brand">
                             {t.powered_by}
                             {footer.platform_logo_url
-                                ? <img src={footer.platform_logo_url} alt="gym.software" />
-                                : 'gym.software'}
+                                ? <img src={footer.platform_logo_url} alt="gyms.software" />
+                                : 'gyms.software'}
                         </span>
                     </footer>
                 </main>

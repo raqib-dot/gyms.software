@@ -1,6 +1,6 @@
 # Gym Software Design System
 
-A design system distilled from the production [gym.software](https://gym.software) codebase — the **all-in-one (AIO) gym platform**, built on Laravel 12 + Tailwind 4 + React 19. This kit captures the brand's two distinct surfaces (a dark/blue marketing world and a clean white owner app) and the tokens, components, and screen patterns that hold them together.
+A design system distilled from the production [gyms.software](https://gyms.software) codebase — the **all-in-one (AIO) gym platform**, built on Laravel 12 + Tailwind 4 + React 19. This kit captures the brand's two distinct surfaces (a dark/blue marketing world and a clean white owner app) and the tokens, components, and screen patterns that hold them together.
 
 **Source repository** — [github.com/gymdotsoftware/gym-software](https://github.com/gymdotsoftware/gym-software) (private). Designers/developers with access can explore the original Blade templates, `resources/css/app.css`, and the `Gym Website Templates/` folder for additional vertical-specific copy direction.
 
@@ -8,7 +8,7 @@ A design system distilled from the production [gym.software](https://gym.softwar
 
 ## What the company makes
 
-Gym Software (gym.software) is the **all-in-one (AIO) gym platform** — every system an independent gym, studio, or multi-location operator needs to run the business, in one product. Member CRM, kiosk check-in, class booking, EPOS, direct-debit billing, owner reporting, and member communications all live in the same shell. The pitch isn't "another tool to bolt on" — it's the single operating system that replaces the stack.
+Gym Software (gyms.software) is the **all-in-one (AIO) gym platform** — every system an independent gym, studio, or multi-location operator needs to run the business, in one product. Member CRM, kiosk check-in, class booking, EPOS, direct-debit billing, owner reporting, and member communications all live in the same shell. The pitch isn't "another tool to bolt on" — it's the single operating system that replaces the stack.
 
 The platform spans four operator-facing products and one self-service customer surface, all in a single Laravel monolith:
 
@@ -16,11 +16,11 @@ The platform spans four operator-facing products and one self-service customer s
 |---|---|---|
 | **Marketing site** | Prospects (gym owners) | Public pages: home, solutions, features, pricing, customers, resources. Dark/blue themed with a light toggle. |
 | **Owner Dashboard** | Gym owners + staff | The signed-in SaaS app. Members, memberships, classes, payments, reports, settings. Clean white Tailwind UI with stroke icons. |
-| **Admin Console** | Software admins (gym.software staff) | Cluster-aware ops surface: gym tenants, packages, billing, infrastructure, error reports, mail history. Same shell as Owner Dashboard. |
+| **Admin Console** | Software admins (gyms.software staff) | Cluster-aware ops surface: gym tenants, packages, billing, infrastructure, error reports, mail history. Same shell as Owner Dashboard. |
 | **Check-In Kiosk** | Members at the gym | Touch-friendly device UI on a wall-mounted tablet — PIN, QR, and fingerprint sign-in; guest registration; post-checkout feedback. Large hit targets, dark or themed backgrounds. |
 | **POS Terminal** | Front-desk staff | Embedded inside the kiosk shell — product grid, cart, payment, receipt printing. |
 
-There are also member-facing pieces (member portal, mobile push) but the design weight in the codebase sits with the four surfaces above. The brand mark is a gradient blue wordmark — "gym.software" with a stylised lowercase "g".
+There are also member-facing pieces (member portal, mobile push) but the design weight in the codebase sits with the four surfaces above. The brand mark is a gradient blue wordmark — "gyms.software" with a stylised lowercase "g".
 
 ---
 
@@ -70,7 +70,7 @@ Confident, technical-but-plain, no hype. The product is described in concrete op
 - **Sentence case** for all UI labels, buttons, and section headlines: *"Member sign-in"*, *"Class schedule"*, *"Add new member"*. Never Title Case for UI.
 - **Title case for product names**: *Gym Software, Member Portal, POS Terminal, Reach (the marketing module)*.
 - **ALL-CAPS** only for tiny eyebrow labels above section heads (`.gs-eyebrow` — 11px, +0.08em tracking) and sidebar section dividers (`MAIN`, `MEMBERS`, `BILLING`).
-- **lowercase domain**: the brand is always written `gym.software` (lowercase) in body copy, never "Gym.Software" or "GymSoftware".
+- **lowercase domain**: the brand is always written `gyms.software` (lowercase) in body copy, never "Gyms.Software" or "GymSoftware".
 
 ### Emoji
 None. The codebase contains zero emoji in marketing copy, UI labels, or in-product surfaces. All visual cues are stroke icons (24×24 Heroicons-style outline) or filled svg badges.

@@ -24,7 +24,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $this->fakeCloudflareApisForTunnelProvisioning();
 
@@ -47,7 +47,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         $response->assertRedirect(route('admin.gyms.index'));
 
         $gym = Gym::query()->where('name', 'Tunnel Provision Gym')->firstOrFail();
-        $expectedHostname = 'bio-' . strtolower((string) $gym->subdomain) . '.gym.software';
+        $expectedHostname = 'bio-' . strtolower((string) $gym->subdomain) . '.gyms.software';
 
         $this->assertSame('existing-or-new-tunnel-id', (string) data_get($gym->settings, 'biometric.tunnel.tunnel_id'));
         $this->assertSame('token-abc123', (string) data_get($gym->settings, 'biometric.tunnel.tunnel_token'));
@@ -80,11 +80,11 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $this->fakeCloudflareApisForTunnelProvisioning(
-            oldTunnelHostname: 'bio-old-subdomain.gym.software',
-            newTunnelHostname: 'bio-new-subdomain.gym.software'
+            oldTunnelHostname: 'bio-old-subdomain.gyms.software',
+            newTunnelHostname: 'bio-new-subdomain.gyms.software'
         );
 
         $admin = User::factory()->softwareAdmin()->create();
@@ -97,7 +97,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
                         'auto_managed' => true,
                         'tunnel_id' => 'existing-or-new-tunnel-id',
                         'tunnel_token' => 'token-abc123',
-                        'hostname' => 'bio-old-subdomain.gym.software',
+                        'hostname' => 'bio-old-subdomain.gyms.software',
                     ],
                 ],
             ],
@@ -112,7 +112,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         $gym->refresh();
 
         $this->assertSame('new-subdomain', (string) $gym->subdomain);
-        $this->assertSame('bio-new-subdomain.gym.software', (string) data_get($gym->settings, 'biometric.tunnel.hostname'));
+        $this->assertSame('bio-new-subdomain.gyms.software', (string) data_get($gym->settings, 'biometric.tunnel.hostname'));
         $this->assertSame('existing-or-new-tunnel-id', (string) data_get($gym->settings, 'biometric.tunnel.tunnel_id'));
         $this->assertSame('http://127.0.0.1:8766', (string) data_get($gym->settings, 'biometric.tunnel.service_url'));
 
@@ -135,7 +135,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
     public function test_tunnel_is_not_created_over_a_name_another_gym_uses_as_its_web_address(): void
     {
         $this->useCloudflareSettings();
-        $this->fakeCloudflareApisForTunnelProvisioning(oldTunnelHostname: 'bio-ironworks.gym.software');
+        $this->fakeCloudflareApisForTunnelProvisioning(oldTunnelHostname: 'bio-ironworks.gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
         $gym = Gym::factory()->create(['subdomain' => 'ironworks', 'settings' => []]);
@@ -144,7 +144,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         $response = $this->actingAs($admin)->post(route('admin.gyms.biometric-tunnel.create', $gym));
 
         $response->assertRedirect(route('admin.gyms.edit', $gym));
-        $this->assertStringContainsString('bio-ironworks.gym.software', (string) session('error'));
+        $this->assertStringContainsString('bio-ironworks.gyms.software', (string) session('error'));
         $this->assertNull(data_get($gym->fresh()->settings, 'biometric.tunnel'));
 
         Http::assertNotSent(fn (HttpClientRequest $request): bool => $request->method() !== 'GET');
@@ -153,7 +153,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
     public function test_deleting_a_tunnel_keeps_the_dns_record_of_a_gym_that_uses_the_same_name(): void
     {
         $this->useCloudflareSettings();
-        $this->fakeCloudflareApisForTunnelProvisioning(oldTunnelHostname: 'bio-ironworks.gym.software');
+        $this->fakeCloudflareApisForTunnelProvisioning(oldTunnelHostname: 'bio-ironworks.gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
         $gym = Gym::factory()->create([
@@ -166,7 +166,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
                         'zone_id' => 'db-zone',
                         'tunnel_id' => 'existing-or-new-tunnel-id',
                         'tunnel_token' => 'token-abc123',
-                        'hostname' => 'bio-ironworks.gym.software',
+                        'hostname' => 'bio-ironworks.gyms.software',
                     ],
                 ],
             ],
@@ -191,8 +191,8 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
     {
         $this->useCloudflareSettings();
         $this->fakeCloudflareApisForTunnelProvisioning(
-            oldTunnelHostname: 'bio-old-subdomain.gym.software',
-            newTunnelHostname: 'bio-new-subdomain.gym.software'
+            oldTunnelHostname: 'bio-old-subdomain.gyms.software',
+            newTunnelHostname: 'bio-new-subdomain.gyms.software'
         );
 
         $admin = User::factory()->softwareAdmin()->create();
@@ -204,7 +204,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
                         'auto_managed' => true,
                         'tunnel_id' => 'existing-or-new-tunnel-id',
                         'tunnel_token' => 'token-abc123',
-                        'hostname' => 'bio-old-subdomain.gym.software',
+                        'hostname' => 'bio-old-subdomain.gyms.software',
                     ],
                 ],
             ],
@@ -215,7 +215,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
             ->put(route('admin.gyms.update', $gym), $this->gymUpdatePayload($gym, ['subdomain' => 'new-subdomain']))
             ->assertRedirect(route('admin.gyms.show', $gym->fresh()));
 
-        $this->assertSame('bio-new-subdomain.gym.software', (string) data_get($gym->fresh()->settings, 'biometric.tunnel.hostname'));
+        $this->assertSame('bio-new-subdomain.gyms.software', (string) data_get($gym->fresh()->settings, 'biometric.tunnel.hostname'));
 
         Http::assertNotSent(function (HttpClientRequest $request): bool {
             return $request->method() === 'DELETE'
@@ -268,7 +268,7 @@ class AdminGymBiometricTunnelProvisioningTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
     }
 
     private function fakeCloudflareApisForTunnelProvisioning(?string $oldTunnelHostname = null, ?string $newTunnelHostname = null): void

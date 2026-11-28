@@ -60,7 +60,7 @@ class ClusterAuditGymHostingCommandTest extends TestCase
         ]);
 
         Http::fake(function (Request $request) use ($correct, $wrongNode, $wrongAdmin, $leftover) {
-            if (str_starts_with($request->url(), 'https://client-a.gym.software/')) {
+            if (str_starts_with($request->url(), 'https://client-a.gyms.software/')) {
                 return Http::response(['success' => true, 'gym_stats' => [
                     $correct->uuid => ['recent_check_in_count' => 40],
                     $leftover->uuid => ['recent_check_in_count' => 0],
@@ -101,7 +101,7 @@ class ClusterAuditGymHostingCommandTest extends TestCase
         $gym = Gym::factory()->create(['server_node_id' => $this->nodeA->id]);
 
         Http::fake(function (Request $request) use ($gym) {
-            return str_starts_with($request->url(), 'https://client-a.gym.software/')
+            return str_starts_with($request->url(), 'https://client-a.gyms.software/')
                 ? Http::response(['success' => true, 'gym_stats' => [$gym->uuid => ['recent_check_in_count' => 5]]])
                 : Http::response(['success' => true, 'gym_stats' => []]);
         });
@@ -130,7 +130,7 @@ class ClusterAuditGymHostingCommandTest extends TestCase
             ]],
         ]);
 
-        Http::fake(fn (Request $request) => str_starts_with($request->url(), 'https://client-a.gym.software/')
+        Http::fake(fn (Request $request) => str_starts_with($request->url(), 'https://client-a.gyms.software/')
             ? Http::response(['success' => true, 'gym_stats' => [$gym->uuid => ['recent_check_in_count' => 0]]])
             : Http::response(['success' => true, 'gym_stats' => [$gym->uuid => ['recent_check_in_count' => 0]]]));
 
@@ -151,7 +151,7 @@ class ClusterAuditGymHostingCommandTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

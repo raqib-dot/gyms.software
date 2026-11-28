@@ -40,7 +40,7 @@
     <div class="mk-container">
       <div class="mk-nav-row">
         <a class="mk-nav-logo" href="index.html" aria-label="Home">
-          <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software"/>
+          <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software"/>
         </a>
         <div class="mk-nav-links">
           ${links.map(l => `<a class="mk-nav-link ${active === l.id ? 'is-active' : ''}" href="${l.href}" data-i18n="${l.id}">${t(l.id)}</a>`).join("")}
@@ -111,7 +111,7 @@
     <div class="mk-container">
       <div class="mk-footer-grid">
         <div>
-          <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" style="height:36px"/>
+          <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" style="height:36px"/>
           <p data-i18n="tagline" style="margin-top:14px;color:var(--gs-muted);font-size:14px;line-height:1.55;max-width:320px">
             ${t("tagline")}
           </p>
@@ -123,7 +123,7 @@
           </div>`).join("")}
       </div>
       <div class="mk-footer-bottom">
-        <span>© ${new Date().getFullYear()} gym.software</span>
+        <span>© ${new Date().getFullYear()} gyms.software</span>
         <span data-i18n="copyright">${t("copyright")}</span>
       </div>
     </div>`;

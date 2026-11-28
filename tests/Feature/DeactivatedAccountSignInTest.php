@@ -35,9 +35,9 @@ class DeactivatedAccountSignInTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'cluster.node_role' => 'client',
             'cluster.auth_strategy' => 'local',
             'app.soft_maintenance_mode' => false,
@@ -46,7 +46,7 @@ class DeactivatedAccountSignInTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gym.software',
+            'url' => 'https://gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -75,8 +75,8 @@ class DeactivatedAccountSignInTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->from('http://flexfitness.gym.software/gym/login')
-            ->post('http://flexfitness.gym.software/gym/login', [
+        $response = $this->from('http://flexfitness.gyms.software/gym/login')
+            ->post('http://flexfitness.gyms.software/gym/login', [
                 'email' => $staff->email,
                 'password' => 'desk-password',
                 'remember' => '1',
@@ -102,8 +102,8 @@ class DeactivatedAccountSignInTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->from('http://flexfitness.gym.software/member/login')
-            ->post('http://flexfitness.gym.software/member/login', [
+        $response = $this->from('http://flexfitness.gyms.software/member/login')
+            ->post('http://flexfitness.gyms.software/member/login', [
                 'email' => $member->email,
                 'password' => 'member-password',
             ]);
@@ -124,8 +124,8 @@ class DeactivatedAccountSignInTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->from('http://flexfitness.gym.software/gym/login')
-            ->post('http://flexfitness.gym.software/gym/login', [
+        $response = $this->from('http://flexfitness.gyms.software/gym/login')
+            ->post('http://flexfitness.gyms.software/gym/login', [
                 'email' => $staff->email,
                 'password' => 'not-the-password',
             ]);
@@ -147,7 +147,7 @@ class DeactivatedAccountSignInTest extends TestCase
         $this->actingAs($staff, 'web');
         $staff->forceFill(['is_active' => false])->save();
 
-        $response = $this->get('http://flexfitness.gym.software/gym/dashboard');
+        $response = $this->get('http://flexfitness.gyms.software/gym/dashboard');
 
         $response->assertRedirect();
         $this->assertStringContainsString('/login', (string) $response->headers->get('Location'));
@@ -172,8 +172,8 @@ class DeactivatedAccountSignInTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->from('http://flexfitness.gym.software/gym/login')
-            ->post('http://flexfitness.gym.software/gym/login', [
+        $response = $this->from('http://flexfitness.gyms.software/gym/login')
+            ->post('http://flexfitness.gyms.software/gym/login', [
                 'email' => $owner->email,
                 'password' => 'owner-password',
             ]);
@@ -198,7 +198,7 @@ class DeactivatedAccountSignInTest extends TestCase
         $this->actingAs($owner, 'web');
         $owner->forceFill(['is_active' => false])->save();
 
-        $response = $this->get('http://flexfitness.gym.software/gym/dashboard');
+        $response = $this->get('http://flexfitness.gyms.software/gym/dashboard');
 
         $response->assertRedirect();
         $this->assertStringContainsString('/login', (string) $response->headers->get('Location'));
@@ -237,7 +237,7 @@ class DeactivatedAccountSignInTest extends TestCase
             '2fa:user_id' => $staff->id,
             '2fa:login_surface' => 'gym',
             '2fa:auth_guard' => 'web',
-        ])->post('http://flexfitness.gym.software/two-factor-challenge', [
+        ])->post('http://flexfitness.gyms.software/two-factor-challenge', [
             'code' => '123456',
         ]);
 
@@ -259,7 +259,7 @@ class DeactivatedAccountSignInTest extends TestCase
 
         ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -281,7 +281,7 @@ class DeactivatedAccountSignInTest extends TestCase
         $this->app->instance(ServerConnector::class, $connector);
 
         for ($i = 0; $i < 3; $i++) {
-            $this->from('https://gym.software/gym/login')->post('https://gym.software/gym/login', [
+            $this->from('https://gyms.software/gym/login')->post('https://gyms.software/gym/login', [
                 'email' => 'owner@remote-gym.test',
                 'password' => 'guess-'.$i,
             ]);
@@ -289,7 +289,7 @@ class DeactivatedAccountSignInTest extends TestCase
 
         $this->assertSame(3, $asked);
 
-        $response = $this->from('https://gym.software/gym/login')->post('https://gym.software/gym/login', [
+        $response = $this->from('https://gyms.software/gym/login')->post('https://gyms.software/gym/login', [
             'email' => 'owner@remote-gym.test',
             'password' => 'another-guess',
         ]);
@@ -316,7 +316,7 @@ class DeactivatedAccountSignInTest extends TestCase
 
         ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -343,15 +343,15 @@ class DeactivatedAccountSignInTest extends TestCase
                         'role' => 'gym_owner',
                         'gym_uuid' => $this->gym->uuid,
                         'gym_name' => 'Flex Fitness',
-                        'host_url' => 'https://flexfitness.gym.software',
+                        'host_url' => 'https://flexfitness.gyms.software',
                         'is_active' => true,
                     ],
                 ])));
             });
         $this->app->instance(ServerConnector::class, $connector);
 
-        $signIn = fn (string $password) => $this->from('https://gym.software/gym/login')
-            ->post('https://gym.software/gym/login', [
+        $signIn = fn (string $password) => $this->from('https://gyms.software/gym/login')
+            ->post('https://gyms.software/gym/login', [
                 'email' => 'owner@remote-gym.test',
                 'password' => $password,
             ]);
@@ -406,7 +406,7 @@ class DeactivatedAccountSignInTest extends TestCase
 
         ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -416,15 +416,15 @@ class DeactivatedAccountSignInTest extends TestCase
         $this->fakeGymServerKnowingOnly('right-password', 'gym_owner');
 
         for ($i = 0; $i < 4; $i++) {
-            $response = $this->from('https://gym.software/auth/cluster/login')
-                ->post('https://gym.software/auth/cluster/login', [
+            $response = $this->from('https://gyms.software/auth/cluster/login')
+                ->post('https://gyms.software/auth/cluster/login', [
                     'email' => 'owner@remote-gym.test',
                     'password' => 'right-password',
                 ]);
 
             $response->assertRedirect();
             $this->assertStringStartsWith(
-                'https://europe-1.gym.software/auth/cluster/callback?token=',
+                'https://europe-1.gyms.software/auth/cluster/callback?token=',
                 (string) $response->headers->get('Location')
             );
         }
@@ -457,7 +457,7 @@ class DeactivatedAccountSignInTest extends TestCase
 
         ServerNode::query()->create([
             'name' => 'Europe-1',
-            'url' => 'https://europe-1.gym.software',
+            'url' => 'https://europe-1.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,
@@ -466,8 +466,8 @@ class DeactivatedAccountSignInTest extends TestCase
 
         $this->fakeGymServerKnowingOnly('desk-password', 'front_desk');
 
-        $this->from('https://gym.software/gym/login')
-            ->post('https://gym.software/gym/login', [
+        $this->from('https://gyms.software/gym/login')
+            ->post('https://gyms.software/gym/login', [
                 'email' => 'owner@remote-gym.test',
                 'password' => 'desk-password',
             ])
@@ -505,7 +505,7 @@ class DeactivatedAccountSignInTest extends TestCase
                         'role' => $role,
                         'gym_uuid' => $this->gym->uuid,
                         'gym_name' => 'Flex Fitness',
-                        'host_url' => 'https://flexfitness.gym.software',
+                        'host_url' => 'https://flexfitness.gyms.software',
                         'is_active' => true,
                     ],
                 ])));

@@ -171,7 +171,7 @@ class TenantMoveAllGymFilesTest extends TestCase
         // On the admin node the gym's tickets are synced copies that name the
         // file by its URL on the old node only.
         $adminTicket = $this->ticket($gym);
-        $syncedId = $this->message($adminTicket, [['url' => 'https://man-flexfitness.gym.software/storage/'.$first, 'original_name' => 'invoice.pdf']]);
+        $syncedId = $this->message($adminTicket, [['url' => 'https://man-flexfitness.gyms.software/storage/'.$first, 'original_name' => 'invoice.pdf']]);
 
         foreach ([1, 2] as $run) {
             $result = $this->postJson('/api/internal/tenants/import-files', [
@@ -324,7 +324,7 @@ class TenantMoveAllGymFilesTest extends TestCase
         $member = User::factory()->member()->create(['gym_id' => $gym->id, 'photo_path' => "member-photos/{$old}/face.jpg"]);
         $ticket = $this->ticket($gym);
         $attachment = 'support-tickets/77/messages/88/'.str_repeat('e', 40).'.pdf';
-        $messageId = $this->message($ticket, [['url' => 'https://man-flexfitness.gym.software/storage/'.$attachment]]);
+        $messageId = $this->message($ticket, [['url' => 'https://man-flexfitness.gyms.software/storage/'.$attachment]]);
 
         $this->fakeNodes(source: $source, sourceEntries: [
             'gym_folders' => [$this->entry("member-photos/{$old}/face.jpg", 'face')],
@@ -503,7 +503,7 @@ class TenantMoveAllGymFilesTest extends TestCase
      */
     private function attachment(string $path): array
     {
-        return ['disk' => 'public', 'path' => $path, 'url' => 'https://man-flexfitness.gym.software/storage/'.$path, 'original_name' => basename($path)];
+        return ['disk' => 'public', 'path' => $path, 'url' => 'https://man-flexfitness.gyms.software/storage/'.$path, 'original_name' => basename($path)];
     }
 
     private function capture(Gym $gym, string $path): int
@@ -548,7 +548,7 @@ class TenantMoveAllGymFilesTest extends TestCase
         config()->set('cluster.admin_node_uuid', (string) $admin->uuid);
 
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnFalse();
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
@@ -622,7 +622,7 @@ class TenantMoveAllGymFilesTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gym.software',
+            'url' => 'https://'.$name.'.gyms.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

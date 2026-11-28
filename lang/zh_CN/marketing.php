@@ -163,7 +163,7 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
     ],
     'plans' => [
         'seo_title' => '健身软件套餐与价格',
-        'seo_description' => '比较Gym.Software的套餐、功能和限制，为会员管理、课程、签到、账单及多店扩展选择最合适的套餐。',
+        'seo_description' => '比较Gyms.Software的套餐、功能和限制，为会员管理、课程、签到、账单及多店扩展选择最合适的套餐。',
         'hero_badge' => '套餐',
         'hero_heading' => '为您的健身企业找到合适的套餐',
         'hero_description' => '专为单店健身房、成长中的工作室和多店经营者打造。所有套餐基于同一平台——会员管理、课程、签到、POS和报表——功能与限制会根据您的发展阶段匹配。',

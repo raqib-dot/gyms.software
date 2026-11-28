@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * The gym side of kiosk pairing. The Terminals page runs on whichever node
- * hosts the gym; the pairing record lives on the admin node (gym.software).
+ * hosts the gym; the pairing record lives on the admin node (gyms.software).
  * On the admin node the claim is applied directly, on a client node it is
  * relayed over the signed internal API.
  */
@@ -60,7 +60,7 @@ class KioskPairingClaimClient
             return [
                 'ok' => false,
                 'result' => 'unreachable',
-                'message' => 'Could not reach Gym.Software to link the kiosk. Please try again in a moment.',
+                'message' => 'Could not reach Gyms.Software to link the kiosk. Please try again in a moment.',
             ];
         }
 
@@ -77,7 +77,7 @@ class KioskPairingClaimClient
             return [
                 'ok' => false,
                 'result' => 'error',
-                'message' => $message !== '' ? $message : 'Gym.Software could not link the kiosk right now. Please try again.',
+                'message' => $message !== '' ? $message : 'Gyms.Software could not link the kiosk right now. Please try again.',
             ];
         }
 

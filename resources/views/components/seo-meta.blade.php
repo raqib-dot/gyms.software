@@ -1,5 +1,5 @@
 @props([
-    'title' => config('app.name', 'Gym.Software'),
+    'title' => config('app.name', 'Gyms.Software'),
     'description' => 'Gym management software for memberships, classes, check-ins, payments, and reporting.',
     'keywords' => [],
     'image' => null,
@@ -8,8 +8,8 @@
     'type' => 'website',
     'twitterCard' => 'summary_large_image',
     'noindex' => false,
-    'siteName' => config('app.name', 'Gym.Software'),
-    'ogSiteName' => 'gym.software',
+    'siteName' => config('app.name', 'Gyms.Software'),
+    'ogSiteName' => 'gyms.software',
     'imageAlt' => null,
     'twitterSite' => null,
     'twitterCreator' => null,
@@ -21,7 +21,7 @@
 ])
 
 @php
-    $appName = config('app.name', 'Gym.Software');
+    $appName = config('app.name', 'Gyms.Software');
     $resolvedSiteName = trim((string) ($siteName ?? '')) !== '' ? trim((string) $siteName) : $appName;
 
     $normalizedTitle = trim((string) $title);
@@ -145,7 +145,7 @@
     $siteDomain = parse_url((string) config('app.url', ''), PHP_URL_HOST);
     $resolvedOgSiteName = trim((string) ($ogSiteName ?? '')) !== ''
         ? trim((string) $ogSiteName)
-        : ($siteDomain ?: 'gym.software');
+        : ($siteDomain ?: 'gyms.software');
 
     $resolvedTwitterSite = trim((string) ($twitterSite ?? ''));
     $resolvedTwitterCreator = trim((string) ($twitterCreator ?? ''));

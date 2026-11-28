@@ -162,8 +162,8 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
         ],
     ],
     'plans' => [
-        'seo_title' => 'Gym.Softwareのプランと料金',
-        'seo_description' => 'Gym.Softwareのプラン、機能、上限を比較できます。メンバーシップ、クラス、チェックイン、請求、複数拠点展開に最適なパッケージを選びましょう。',
+        'seo_title' => 'Gyms.Softwareのプランと料金',
+        'seo_description' => 'Gyms.Softwareのプラン、機能、上限を比較できます。メンバーシップ、クラス、チェックイン、請求、複数拠点展開に最適なパッケージを選びましょう。',
         'hero_badge' => 'プラン',
         'hero_heading' => 'あなたのフィットネスビジネスに合ったプランを見つけましょう',
         'hero_description' => '単一拠点のジムから、成長中のスタジオ、複数拠点の運営者まで対応。すべてのプランは同じプラットフォーム上に構築されています - メンバーシップ、クラス、チェックイン、POS、レポート機能を、事業の段階に合わせた上限と機能で提供します。',

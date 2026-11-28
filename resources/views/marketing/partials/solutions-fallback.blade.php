@@ -14,7 +14,7 @@
             <div class="sol-hero-copy">
                 <span class="mk-eyebrow">{{ $shellText('Solutions for every fitness business') }}</span>
                 <h1 class="sol-hero-title">{{ $shellText('Software solutions for') }} <span class="mk-gradient">{{ $shellText('every fitness business.') }}</span></h1>
-                <p class="mk-lede">{{ $shellText('Whether you run a gym, studio, PT business or multi-location brand, gym.software gives you the tools to grow, manage and delight your members — all in one powerful platform.') }}</p>
+                <p class="mk-lede">{{ $shellText('Whether you run a gym, studio, PT business or multi-location brand, gyms.software gives you the tools to grow, manage and delight your members — all in one powerful platform.') }}</p>
                 <div class="mk-hero-actions">
                     <a href="#personas" class="mk-btn mk-btn-primary">{{ $shellText('Explore solutions') }}</a>
                     <a href="{{ $contactLocalizedUrl }}" class="mk-btn mk-btn-secondary">{{ $shellText('Book a demo') }}</a>
@@ -53,7 +53,7 @@
 <section class="mk-section sol-benefits-section" style="padding-top:0">
     <div class="mk-container">
         <div class="mk-section-head">
-            <span class="mk-eyebrow">{{ $shellText('Why gyms choose gym.software') }}</span>
+            <span class="mk-eyebrow">{{ $shellText('Why gyms choose gyms.software') }}</span>
         </div>
 
         <div class="sol-benefits-grid">
@@ -74,7 +74,7 @@
             <div class="sol-demo-copy">
                 <span class="mk-eyebrow">{{ $shellText('See it in action') }}</span>
                 <h2 class="mk-h2">{{ $shellText('A platform that fits') }} <span class="mk-gradient">{{ $shellText('your world.') }}</span></h2>
-                <p>{{ $shellText('Take a live walkthrough of gym.software and see how it can work for your business.') }}</p>
+                <p>{{ $shellText('Take a live walkthrough of gyms.software and see how it can work for your business.') }}</p>
                 <ul class="sol-demo-list">
                     @foreach($demoChecklist as $item)
                         <li>
@@ -95,7 +95,7 @@
 @if($marketingGymLogos->isNotEmpty())
 <section class="mk-section sol-trust-section" style="padding-top:0">
     <div class="mk-container">
-        <p class="sol-trust-label">{{ $shellText('Gyms running on gym.software') }}</p>
+        <p class="sol-trust-label">{{ $shellText('Gyms running on gyms.software') }}</p>
         <div class="sol-trust-logos">
             @foreach($marketingGymLogos as $gym)
                 @if($gym->public_logo_url)
@@ -111,7 +111,7 @@
     <div class="mk-container">
         <div class="mk-final-card sol-final-card">
             <h2 class="mk-h2">{{ $shellText('Ready to find your') }} <span class="mk-gradient">{{ $shellText('perfect solution?') }}</span></h2>
-            <p>{{ $shellText('Join thousands of fitness businesses already growing with gym.software.') }}</p>
+            <p>{{ $shellText('Join thousands of fitness businesses already growing with gyms.software.') }}</p>
             <div class="sol-cta-actions">
                 <a href="{{ $contactLocalizedUrl }}" class="mk-btn mk-btn-primary mk-btn-lg">{{ $shellText('Book live demo') }}</a>
             </div>

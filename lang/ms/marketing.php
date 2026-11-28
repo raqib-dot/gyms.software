@@ -163,7 +163,7 @@ return array_replace_recursive(require __DIR__ . '/../en/marketing.php', [
     ],
     'plans' => [
         'seo_title' => 'Pelan & Harga Perisian Gim',
-        'seo_description' => 'Bandingkan pelan, ciri, dan had Gym.Software. Pilih pakej terbaik untuk keahlian, kelas, daftar masuk, pengebilan, dan pertumbuhan pelbagai lokasi.',
+        'seo_description' => 'Bandingkan pelan, ciri, dan had Gyms.Software. Pilih pakej terbaik untuk keahlian, kelas, daftar masuk, pengebilan, dan pertumbuhan pelbagai lokasi.',
         'hero_badge' => 'Pelan',
         'hero_heading' => 'Cari pelan yang sesuai untuk perniagaan kecergasan anda',
         'hero_description' => 'Dibina untuk gim satu lokasi, studio yang berkembang, dan operator pelbagai lokasi. Setiap pelan dikuasakan oleh platform yang sama - keahlian, kelas, daftar masuk, POS, dan pelaporan - dengan had dan keupayaan yang disesuaikan dengan peringkat perniagaan anda.',

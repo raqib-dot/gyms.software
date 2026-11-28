@@ -32,13 +32,13 @@ trait ResolvesSupportCaseActionUrl
         }
 
         $subdomain = strtolower(trim((string) ($gym?->subdomain ?: $gym?->slug ?: ''), '.'));
-        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.'));
+        $baseDomain = strtolower(trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.'));
 
         if ($subdomain !== '' && $baseDomain !== '') {
             return 'https://' . $subdomain . '.' . $baseDomain;
         }
 
-        return rtrim((string) config('app.url', 'https://gym.software'), '/');
+        return rtrim((string) config('app.url', 'https://gyms.software'), '/');
     }
 
     private function normalizeHostValue(string $host): string

@@ -755,7 +755,7 @@ class RegistrationWizardController extends Controller
                     'currency' => strtolower($packageCurrency),
                     'unit_amount' => $initialPaymentMinor,
                     'product_data' => [
-                        'name' => 'Gym.Software onboarding commitment payment',
+                        'name' => 'Gyms.Software onboarding commitment payment',
                         'description' => sprintf(
                             '%s%s charged today. 14-day trial still applies to %s.',
                             $packageSymbol,
@@ -773,7 +773,7 @@ class RegistrationWizardController extends Controller
                         $packageCurrency,
                         $initialPaymentDisplay
                     ),
-                    'footer' => 'Paid today to unlock the 14-day gym.software launch trial. Recurring package and add-on billing starts after the trial unless cancelled.',
+                    'footer' => 'Paid today to unlock the 14-day gyms.software launch trial. Recurring package and add-on billing starts after the trial unless cancelled.',
                     'metadata' => [
                         'flow' => 'gym_owner_registration_initial_charge',
                         'gym_id' => (string) $gym->id,

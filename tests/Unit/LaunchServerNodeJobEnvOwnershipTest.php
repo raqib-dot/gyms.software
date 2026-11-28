@@ -65,7 +65,7 @@ class LaunchServerNodeJobEnvOwnershipTest extends TestCase
     {
         $script = $this->build('buildRemoteEnvPatchCommand', [
             ['/home/gymuklondon1/webapps/gym-node-uk-london-1'],
-            ['APP_URL' => 'https://uk-london-1.gym.software'],
+            ['APP_URL' => 'https://uk-london-1.gyms.software'],
             'gymuklondon1',
         ]);
 

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '武术馆管理软件 | gym.software',
+    'title' => '武术馆管理软件 | gyms.software',
     'description' => '连接课程安排、会籍、腰带与段级进度、支付、出勤和学员沟通，经营您的武术馆或武术学院。',
     'featuresLabel' => '武术馆管理功能',
     'hero' => [
@@ -152,7 +152,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 改变了我们学院的运营方式，预约、支付和学员进度都能轻松管理。',
+            'quote' => 'gyms.software 改变了我们学院的运营方式，预约、支付和学员进度都能轻松管理。',
             'name' => 'Daniel Kim',
             'role' => 'Rising Dragon BJJ 经营者',
             'initials' => 'DK',
@@ -216,6 +216,6 @@ return [
     'closing' => [
         'title' => '无论您教授哪种武术，',
         'highlight' => '都能专业运营。',
-        'body' => '从单一项目的道场到多流派武术学院，gym.software 帮助您有序运营，提供更好的学员体验。',
+        'body' => '从单一项目的道场到多流派武术学院，gyms.software 帮助您有序运营，提供更好的学员体验。',
     ],
 ];

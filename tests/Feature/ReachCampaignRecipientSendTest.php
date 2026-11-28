@@ -45,7 +45,7 @@ class ReachCampaignRecipientSendTest extends TestCase
     {
         parent::setUp();
 
-        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.address', 'platform@gyms.software');
         config()->set('mail.from.name', 'Gym Software');
     }
 
@@ -107,7 +107,7 @@ class ReachCampaignRecipientSendTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'ownergym@gym.software',
+                        'address' => 'ownergym@gyms.software',
                     ],
                 ],
             ],
@@ -169,9 +169,9 @@ class ReachCampaignRecipientSendTest extends TestCase
         $this->assertCount(1, $this->transport->sent);
         $email = $this->transport->sent[0];
 
-        $this->assertSame('platform@gym.software', $email->getFrom()[0]->getAddress());
+        $this->assertSame('platform@gyms.software', $email->getFrom()[0]->getAddress());
         $this->assertSame('Gym Software', $email->getFrom()[0]->getName());
-        $this->assertSame('platform@gym.software', $email->getReplyTo()[0]->getAddress());
+        $this->assertSame('platform@gyms.software', $email->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
@@ -188,7 +188,7 @@ class ReachCampaignRecipientSendTest extends TestCase
         $this->assertCount(1, $this->transport->sent);
         $replyTo = array_map(fn ($address): string => $address->getAddress(), $this->transport->sent[0]->getReplyTo());
 
-        $this->assertSame(['platform@gym.software'], $replyTo);
+        $this->assertSame(['platform@gyms.software'], $replyTo);
     }
 
     #[Test]
@@ -460,7 +460,7 @@ class ReachCampaignRecipientSendTest extends TestCase
         $recipient = $this->freshRecipient($recipient);
         $this->assertSame('skipped', $recipient->status);
         $this->assertNull($recipient->sent_at);
-        $this->assertSame('Not sent: Gym.Software has paused this type of email.', $recipient->error_message);
+        $this->assertSame('Not sent: Gyms.Software has paused this type of email.', $recipient->error_message);
 
         // No sent message in the Reach inbox for an email that never left.
         $this->assertSame(0, ReachConversation::query()->withoutGlobalScopes()->count());
@@ -483,7 +483,7 @@ class ReachCampaignRecipientSendTest extends TestCase
         $recipient = $this->freshRecipient($recipient);
         $this->assertSame('skipped', $recipient->status);
         $this->assertNull($recipient->sent_at);
-        $this->assertSame('Not sent: Gym.Software has paused all outgoing email.', $recipient->error_message);
+        $this->assertSame('Not sent: Gyms.Software has paused all outgoing email.', $recipient->error_message);
     }
 
     #[Test]

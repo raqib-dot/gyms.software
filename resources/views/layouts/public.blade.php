@@ -9,7 +9,7 @@
         @yield('seo')
     @else
         <x-seo-meta
-            :title="View::yieldContent('title') ?: config('app.name', 'Gym.Software')"
+            :title="View::yieldContent('title') ?: config('app.name', 'Gyms.Software')"
             :description="__('marketing.public_layout.default_seo_description')"
         />
     @endif

@@ -21,9 +21,9 @@ class TenantHostRoutingTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
         ]);
     }
 
@@ -38,7 +38,7 @@ class TenantHostRoutingTest extends TestCase
             'name' => 'Flex Fitness',
         ]);
 
-        $response = $this->get('http://flexfitness.gym.software/');
+        $response = $this->get('http://flexfitness.gyms.software/');
 
         $response->assertOk();
         $response->assertSeeText('Flex Fitness');
@@ -46,9 +46,9 @@ class TenantHostRoutingTest extends TestCase
         $response->assertSee("Something powerful is moving. We'll be ready for you soon.", false);
         $response->assertSee('data-holding-page="quiet-luxury"', false);
         $response->assertSee('grid-rows-[auto_1fr_auto]', false);
-        $response->assertSee('aria-label="Powered by gym.software"', false);
+        $response->assertSee('aria-label="Powered by gyms.software"', false);
         $response->assertDontSee('<p class="holding-footer-label">Powered by</p>', false);
-        $response->assertDontSee('<span class="holding-powered-text">gym.software</span>', false);
+        $response->assertDontSee('<span class="holding-powered-text">gyms.software</span>', false);
         $response->assertDontSeeText('The future home of Flex Fitness');
         $response->assertDontSeeText('Your branded member-facing website will live here.');
     }
@@ -65,12 +65,12 @@ class TenantHostRoutingTest extends TestCase
             'name' => 'Flex Fitness',
         ]);
 
-        $response = $this->get('http://flex-fitness.gym.software/');
+        $response = $this->get('http://flex-fitness.gyms.software/');
 
         $response->assertOk();
         $response->assertSeeText('Flex Fitness');
-        $response->assertSee('aria-label="Powered by gym.software"', false);
-        $response->assertDontSee('>gym.software<', false);
+        $response->assertSee('aria-label="Powered by gyms.software"', false);
+        $response->assertDontSee('>gyms.software<', false);
     }
 
     public function test_active_tenant_platform_host_still_resolves_when_host_columns_are_not_migrated_yet(): void
@@ -103,12 +103,12 @@ class TenantHostRoutingTest extends TestCase
             'name' => 'Legacy Flex',
         ]);
 
-        $response = $this->get('http://legacy-flex.gym.software/');
+        $response = $this->get('http://legacy-flex.gyms.software/');
 
         $response->assertOk();
         $response->assertSeeText('Legacy Flex');
-        $response->assertSee('aria-label="Powered by gym.software"', false);
-        $response->assertDontSee('>gym.software<', false);
+        $response->assertSee('aria-label="Powered by gyms.software"', false);
+        $response->assertDontSee('>gyms.software<', false);
     }
 
     public function test_platform_subdomain_redirects_to_custom_domain_when_present(): void
@@ -122,7 +122,7 @@ class TenantHostRoutingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('https://flexfitness.gym.software/');
+        $response = $this->get('https://flexfitness.gyms.software/');
 
         $response->assertRedirect('https://members.flexfitness.com/');
     }
@@ -131,7 +131,7 @@ class TenantHostRoutingTest extends TestCase
     {
         config(['cluster.node_role' => 'client']);
 
-        $response = $this->get('http://missing.gym.software/');
+        $response = $this->get('http://missing.gyms.software/');
 
         $response->assertNotFound();
     }
@@ -146,7 +146,7 @@ class TenantHostRoutingTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->get('http://inactivegym.gym.software/');
+        $response = $this->get('http://inactivegym.gyms.software/');
 
         $response->assertNotFound();
     }
@@ -167,13 +167,13 @@ class TenantHostRoutingTest extends TestCase
             ],
         ]);
 
-        $response = $this->get('http://draftfitness.gym.software/');
+        $response = $this->get('http://draftfitness.gyms.software/');
 
         $response->assertOk();
         $response->assertSeeText('Draft Fitness');
         $response->assertSeeText('The new home of Draft Fitness');
-        $response->assertSee('aria-label="Powered by gym.software"', false);
-        $response->assertDontSee('>gym.software<', false);
+        $response->assertSee('aria-label="Powered by gyms.software"', false);
+        $response->assertDontSee('>gyms.software<', false);
     }
 
     public function test_published_tenant_without_website_entitlement_still_uses_holding_page(): void
@@ -192,13 +192,13 @@ class TenantHostRoutingTest extends TestCase
             ],
         ]);
 
-        $response = $this->get('http://publishedholding.gym.software/');
+        $response = $this->get('http://publishedholding.gyms.software/');
 
         $response->assertOk();
         $response->assertSeeText('Published Holding');
         $response->assertSeeText('The new home of Published Holding');
-        $response->assertSee('aria-label="Powered by gym.software"', false);
-        $response->assertDontSee('>gym.software<', false);
+        $response->assertSee('aria-label="Powered by gyms.software"', false);
+        $response->assertDontSee('>gyms.software<', false);
         $response->assertDontSeeText('Tenant website root');
     }
 
@@ -242,7 +242,7 @@ class TenantHostRoutingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://publishedlive.gym.software/')
+        $this->get('http://publishedlive.gyms.software/')
             ->assertOk()
             ->assertSee('data-template-key="strength"', false)
             ->assertSeeText('Published Live')

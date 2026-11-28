@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
  *
  * Manages Cloudflare for SaaS custom hostnames.
  *
- * Each gym tenant gets a custom hostname (e.g. mygym.gym.software) that
+ * Each gym tenant gets a custom hostname (e.g. mygym.gyms.software) that
  * Cloudflare routes to the appropriate origin server (the client node
  * hosting that tenant).
  *
@@ -70,9 +70,9 @@ class CloudflareSaasService
      */
     public static function missingFallbackOriginMessage(): string
     {
-        $baseDomain = trim((string) config('cluster.cloudflare.base_domain', 'gym.software'), '.');
+        $baseDomain = trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'), '.');
         if ($baseDomain === '') {
-            $baseDomain = 'gym.software';
+            $baseDomain = 'gyms.software';
         }
 
         return "Cloudflare has no fallback origin for the {$baseDomain} zone, so it cannot route the gyms the admin node serves. "
@@ -239,7 +239,7 @@ class CloudflareSaasService
     /**
      * The origin a custom hostname create or update would send Cloudflare,
      * worked out without touching DNS, for dry runs. A client node's own host
-     * (uk-london-1.gym.software) is a DNS-only record, so it goes out as its
+     * (uk-london-1.gyms.software) is a DNS-only record, so it goes out as its
      * proxied origin-uk-london-1 twin; an IPv4 goes out as the managed
      * origin-<hostname> record; anything else goes as given. The real call
      * also writes those records and can still fail there. Null when the
@@ -273,7 +273,7 @@ class CloudflareSaasService
      * Create a custom hostname for a gym subdomain.
      *
      * @param  string  $subdomain  e.g. "mygym"
-     * @param  string|null  $originServer  The origin to route to (e.g. "eu1.gym.software"). Null = Cloudflare's Default origin server, the zone's fallback origin, which is what a gym on the admin node gets.
+     * @param  string|null  $originServer  The origin to route to (e.g. "eu1.gyms.software"). Null = Cloudflare's Default origin server, the zone's fallback origin, which is what a gym on the admin node gets.
      * @return array{success: bool, hostname_id?: string, message?: string}
      */
     public function createCustomHostname(string $subdomain, ?string $originServer = null): array
@@ -287,7 +287,7 @@ class CloudflareSaasService
      * Create a custom hostname for an explicit domain/hostname.
      *
      * @param  string  $hostname  e.g. "members.client-domain.com"
-     * @param  string|null  $originServer  The origin to route to (e.g. "eu1.gym.software"). Null = Cloudflare's Default origin server, the zone's fallback origin, which is what a gym on the admin node gets.
+     * @param  string|null  $originServer  The origin to route to (e.g. "eu1.gyms.software"). Null = Cloudflare's Default origin server, the zone's fallback origin, which is what a gym on the admin node gets.
      * @return array{success: bool, hostname_id?: string, message?: string}
      */
     public function createCustomHostnameForDomain(string $hostname, ?string $originServer = null): array
@@ -898,10 +898,10 @@ class CloudflareSaasService
         if ($fromSetting !== null) {
             $candidate = trim((string) $fromSetting);
 
-            return $candidate !== '' ? $candidate : 'gym.software';
+            return $candidate !== '' ? $candidate : 'gyms.software';
         }
 
-        return trim((string) config('cluster.cloudflare.base_domain', 'gym.software'));
+        return trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'));
     }
 
     private function runtimeFallbackOrigin(): string
@@ -1079,7 +1079,7 @@ class CloudflareSaasService
     }
 
     /**
-     * Ensure a node hostname origin (e.g. europe-01.gym.software) has
+     * Ensure a node hostname origin (e.g. europe-01.gyms.software) has
      * an explicit DNS-only A record to its latest launch IPv4.
      *
      * @return array{handled: bool, success: bool, message?: string}

@@ -156,7 +156,7 @@ class PlatformRepriceFromGbp extends Command
 
                     $newId = $this->reprice(
                         $gateway, $dryRun, $threshold,
-                        'package', (string) $package->code, "Gym.Software {$package->name} Plan",
+                        'package', (string) $package->code, "Gyms.Software {$package->name} Plan",
                         $currency, $slot['period'], $rate, $gbpAmount, $current, $currentId
                     );
                     if ($newId === null) {

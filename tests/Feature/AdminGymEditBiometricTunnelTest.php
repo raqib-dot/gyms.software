@@ -51,7 +51,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                     'api_key' => 'engine-key-abc',
                     'tunnel' => [
                         'tunnel_id' => 'cf-tunnel-001',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                         'tunnel_token' => 'token-xyz',
                         'install_command' => 'cloudflared service install token-xyz',
                     ],
@@ -69,7 +69,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         $this->assertTrue((bool) data_get($payload, 'services.cloudflareTunnelActive'));
         $this->assertSame('cf-tunnel-001', data_get($payload, 'services.biometricTunnel.tunnel_id'));
         $this->assertSame(
-            'bio-flex-fitness-gym.gym.software',
+            'bio-flex-fitness-gym.gyms.software',
             data_get($payload, 'services.biometricTunnel.hostname'),
         );
         // The admin page shows the token and install command, so both must reach the client payload.
@@ -100,7 +100,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                 'biometric' => [
                     'tunnel' => [
                         'tunnel_id' => 'cf-tunnel-001',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                         'fingerprint_engine_api_key' => 'legacy-tunnel-key',
                     ],
                 ],
@@ -125,11 +125,11 @@ class AdminGymEditBiometricTunnelTest extends TestCase
             'subdomain' => 'flex-fitness-gym',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-flex-fitness-gym.gym.software',
+                    'url' => 'https://bio-flex-fitness-gym.gyms.software',
                     'api_key' => 'old-engine-key',
                     'tunnel' => [
                         'tunnel_id' => 'cf-tunnel-001',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                         'fingerprint_engine_api_key' => 'old-engine-key',
                     ],
                 ],
@@ -150,7 +150,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         // The tunnel record keeps a copy so the owner's Access page and the admin page agree.
         $this->assertSame($newKey, data_get($gym->settings, 'biometric.tunnel.fingerprint_engine_api_key'));
         // Nothing else under biometric is disturbed.
-        $this->assertSame('https://bio-flex-fitness-gym.gym.software', data_get($gym->settings, 'biometric.url'));
+        $this->assertSame('https://bio-flex-fitness-gym.gyms.software', data_get($gym->settings, 'biometric.url'));
         $this->assertSame('cf-tunnel-001', data_get($gym->settings, 'biometric.tunnel.tunnel_id'));
     }
 
@@ -192,7 +192,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                 'biometric' => [
                     'tunnel' => [
                         'tunnel_id' => 'cf-tunnel-001',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                     ],
                 ],
             ],
@@ -217,7 +217,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             $url = $request->url();
@@ -286,7 +286,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         $gym->refresh();
 
         $this->assertSame('existing-gym-tunnel-id', (string) data_get($gym->settings, 'biometric.tunnel.tunnel_id'));
-        $this->assertSame('bio-flex-fitness-gym.gym.software', (string) data_get($gym->settings, 'biometric.tunnel.hostname'));
+        $this->assertSame('bio-flex-fitness-gym.gyms.software', (string) data_get($gym->settings, 'biometric.tunnel.hostname'));
         $this->assertNotSame('', trim((string) data_get($gym->settings, 'biometric.api_key', '')));
         $this->assertSame(
             (string) data_get($gym->settings, 'biometric.api_key', ''),
@@ -309,7 +309,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             $url = $request->url();
@@ -322,7 +322,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                         [
                             'id' => 'dns-record-123',
                             'type' => 'CNAME',
-                            'name' => 'bio-flex-fitness-gym.gym.software',
+                            'name' => 'bio-flex-fitness-gym.gyms.software',
                             'content' => 'existing-gym-tunnel-id.cfargotunnel.com',
                         ],
                     ],
@@ -352,7 +352,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
             'subdomain' => 'flex-fitness-gym',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-flex-fitness-gym.gym.software',
+                    'url' => 'https://bio-flex-fitness-gym.gyms.software',
                     'api_key' => 'biometric-api-key',
                     'master_node' => [
                         'enabled' => true,
@@ -372,7 +372,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                         'tunnel_id' => 'existing-gym-tunnel-id',
                         'tunnel_name' => 'gym-1-biometric-flex-fitness-gym',
                         'tunnel_token' => 'existing-gym-tunnel-token',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                         'service_url' => 'http://127.0.0.1:8766',
                     ],
                 ],
@@ -409,7 +409,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             $url = $request->url();
@@ -469,7 +469,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             if ($request->url() === 'https://api.cloudflare.com/client/v4/accounts/acc-123/cfd_tunnel/stuck-tunnel-id'
@@ -492,7 +492,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                         'account_id' => 'acc-123',
                         'zone_id' => 'db-zone',
                         'tunnel_id' => 'stuck-tunnel-id',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                     ],
                 ],
             ],
@@ -519,7 +519,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         $admin = User::factory()->softwareAdmin()->create();
         $adminNode = \App\Models\ServerNode::query()->create([
@@ -555,7 +555,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
             'subdomain' => 'flex-fitness-gym',
             'settings' => [
                 'biometric' => [
-                    'url' => 'https://bio-flex-fitness-gym.gym.software',
+                    'url' => 'https://bio-flex-fitness-gym.gyms.software',
                     'api_key' => 'biometric-api-key',
                     'tunnel' => [
                         'auto_managed' => true,
@@ -564,7 +564,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                         'zone_id' => 'db-zone',
                         'tunnel_id' => 'existing-gym-tunnel-id',
                         'tunnel_token' => 'existing-gym-tunnel-token',
-                        'hostname' => 'bio-flex-fitness-gym.gym.software',
+                        'hostname' => 'bio-flex-fitness-gym.gyms.software',
                     ],
                 ],
             ],
@@ -581,7 +581,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
                         [
                             'id' => 'dns-record-123',
                             'type' => 'CNAME',
-                            'name' => 'bio-flex-fitness-gym.gym.software',
+                            'name' => 'bio-flex-fitness-gym.gyms.software',
                             'content' => 'existing-gym-tunnel-id.cfargotunnel.com',
                         ],
                     ],
@@ -640,7 +640,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-123');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             $url = $request->url();
@@ -708,7 +708,7 @@ class AdminGymEditBiometricTunnelTest extends TestCase
         Setting::set('cluster.cloudflare.tunnel_api_token', 'tunnel-api-token', 'encrypted');
         Setting::set('cluster.cloudflare.account_id', 'acc-wrong');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
 
         Http::fake(function (HttpClientRequest $request) {
             $url = $request->url();

@@ -8,7 +8,7 @@ Provision Mailcow automatically for each gym custom domain so inbound replies re
 
 When a gym has a BYOD custom domain, such as `theirgym.com`, the platform should provision Mailcow for that domain on `ms01.gym.software`, create `reply@theirgym.com`, add a catch-all alias for the domain, and route inbound Mailcow webhook deliveries into the correct gym inbox.
 
-Platform mail remains anchored on `gym.software`.
+Platform mail remains anchored on `gyms.software`.
 
 ## Architecture
 

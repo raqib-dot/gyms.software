@@ -37,7 +37,7 @@ function TopNav({ theme, onToggleTheme }) {
       <div className="mk-container">
         <div className="mk-nav-row">
           <a className="mk-nav-logo" href={"index.html" + lang}>
-            <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" />
+            <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" />
           </a>
           <div className="mk-nav-links">
             {links.map(l => (

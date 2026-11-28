@@ -656,7 +656,7 @@ json HubManifest() {
   manifest["components"]["relay"]["enabled"] = false;
   json& database = manifest["components"]["database"];
   database["enabled"] = true;
-  database["cloud_url"] = "https://ironparadise.gym.software";
+  database["cloud_url"] = "https://ironparadise.gyms.software";
   database["mysql"]["password"] = "app-Password_123";
   database["mysql"]["root_password"] = "root-Password_456";
   return manifest;
@@ -706,7 +706,7 @@ TEST(ManifestLoaderTests, Database_EnabledReadsEverySetting) {
   const HubOptions& hub = result.config.hub;
   EXPECT_TRUE(result.config.IsEnabled(ComponentId::Database));
   EXPECT_EQ(hub.appDir, L"D:\\Gym\\app");
-  EXPECT_EQ(hub.cloudUrl, "https://ironparadise.gym.software");
+  EXPECT_EQ(hub.cloudUrl, "https://ironparadise.gyms.software");
   EXPECT_EQ(hub.label, "Front desk PC");
   EXPECT_EQ(hub.httpPort, 8081);
   EXPECT_EQ(hub.phpWorkers, 6);
@@ -749,7 +749,7 @@ TEST(ManifestLoaderTests, Database_PlaceholderPasswordsAndUnsafeValuesAreErrors)
   EXPECT_TRUE(HasError(errorsFor([](json& db) { db["app_dir"] = "C:\\Gym & Co\\app"; }), "components.database.app_dir"));
   EXPECT_TRUE(HasError(errorsFor([](json& db) { db["app_dir"] = "C:\\GymKioskService\\app"; }), "components.database.app_dir"))
       << "inside install_path, which a reinstall replaces";
-  EXPECT_TRUE(HasError(errorsFor([](json& db) { db["cloud_url"] = "ironparadise.gym.software"; }), "components.database.cloud_url"));
+  EXPECT_TRUE(HasError(errorsFor([](json& db) { db["cloud_url"] = "ironparadise.gyms.software"; }), "components.database.cloud_url"));
   EXPECT_TRUE(HasError(errorsFor([](json& db) { db["lan_url"] = "https://192.168.1.50"; }), "components.database.lan_url"));
   EXPECT_TRUE(HasError(errorsFor([](json& db) { db["http_port"] = 8788; }), "components.database.http_port"))
       << "the same port as the sync status page";

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Kiểm soát ra vào trên đám mây cho phòng gym | gym.software',
+    'title' => 'Kiểm soát ra vào trên đám mây cho phòng gym | gyms.software',
     'description' => 'Bảo vệ lối vào phòng gym bằng PIN, QR, vân tay và RFID. Quản lý quy tắc ra vào, xem ảnh lúc vào và biết ai đang có mặt tại cơ sở từ một bảng điều khiển trên đám mây.',
     'featuresLabel' => 'Tính năng kiểm soát ra vào',
     'hero' => [
@@ -188,7 +188,7 @@ return [
             'id' => 'setup',
             'eyebrow' => 'Linh hoạt với mọi cách bố trí',
             'title' => 'Kiểm soát ra vào cho mọi cơ sở kinh doanh.',
-            'body' => 'Dù bạn vận hành một phòng gym, nhiều chi nhánh hay cần ra vào 24/7, gym.software đều đáp ứng.',
+            'body' => 'Dù bạn vận hành một phòng gym, nhiều chi nhánh hay cần ra vào 24/7, gyms.software đều đáp ứng.',
             'bullets' => [
                 0 => 'Cơ sở một địa điểm',
                 1 => 'Phòng gym nhiều chi nhánh kết nối',

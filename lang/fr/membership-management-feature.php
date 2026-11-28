@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Exemples d’abonnements',
         'title' => 'Des formules pour chaque profil d’adhérent.',
-        'body' => 'Des abonnements illimités aux engagements à durée déterminée et packs de cours, gym.software vous donne la souplesse de créer les bonnes formules pour vos adhérents.',
+        'body' => 'Des abonnements illimités aux engagements à durée déterminée et packs de cours, gyms.software vous donne la souplesse de créer les bonnes formules pour vos adhérents.',
         'note' => 'Formules d’abonnement illustratives. Vous fixez vos propres tarifs.',
     ],
     'benefits' => [
         'eyebrow' => 'Conçu pour les entreprises du fitness',
-        'title' => 'Pourquoi gym.software ?',
+        'title' => 'Pourquoi gyms.software ?',
         'body' => 'Des outils d’abonnement puissants pour développer votre activité, gagner du temps et fidéliser vos adhérents.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Essayez gym.software',
+        'eyebrow' => 'Essayez gyms.software',
         'title' => 'Commencez avec la gestion des abonnements',
         'highlight' => 'pendant 14 jours.',
         'body' => 'Explorez toute la plateforme pendant 14 jours. Accès à toutes les fonctionnalités, aucuns frais de configuration et résiliation à tout moment.',

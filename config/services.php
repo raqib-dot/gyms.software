@@ -76,7 +76,7 @@ return [
     // contact page and the one the sender's mail client answers to when they
     // reply to our acknowledgement, so the two can never disagree.
     'enquiries' => [
-        'reply_to' => env('ENQUIRIES_REPLY_TO', 'hello@gym.software'),
+        'reply_to' => env('ENQUIRIES_REPLY_TO', 'hello@gyms.software'),
 
         // Mail arriving at these addresses becomes an enquiry instead of a
         // Reach conversation. No mailbox is needed per address: the platform

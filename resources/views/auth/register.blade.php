@@ -665,7 +665,7 @@
 @section('content')
 <div class="register-shell" data-register-shell>
     <aside class="register-form-pane">
-        <a class="register-brand" href="{{ route('home', absolute: false) }}" aria-label="gym.software home">
+        <a class="register-brand" href="{{ route('home', absolute: false) }}" aria-label="gyms.software home">
             <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software">
         </a>
 

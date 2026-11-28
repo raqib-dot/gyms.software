@@ -25,9 +25,9 @@ class MemberSupportInboxFeatureTest extends TestCase
 
         config([
             'cluster.node_role' => 'client',
-            'cluster.cloudflare.base_domain' => 'gym.software',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -692,7 +692,7 @@ class MemberSupportInboxFeatureTest extends TestCase
 
     private function tenantUrl(Gym $gym, string $path): string
     {
-        return 'https://' . ($gym->subdomain ?: $gym->slug) . '.gym.software' . $path;
+        return 'https://' . ($gym->subdomain ?: $gym->slug) . '.gyms.software' . $path;
     }
 
     /**

@@ -25,9 +25,9 @@ class MemberPortalDashboardTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gym.software',
-            'cluster.admin_url' => 'https://gym.software',
-            'cluster.cloudflare.base_domain' => 'gym.software',
+            'app.url' => 'https://gyms.software',
+            'cluster.admin_url' => 'https://gyms.software',
+            'cluster.cloudflare.base_domain' => 'gyms.software',
             'app.soft_maintenance_mode' => false,
         ]);
     }
@@ -87,7 +87,7 @@ class MemberPortalDashboardTest extends TestCase
             'status' => 'confirmed',
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/dashboard');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/dashboard');
 
         $response->assertOk();
         $response->assertSee('id="member-dashboard-root"', false);
@@ -146,7 +146,7 @@ class MemberPortalDashboardTest extends TestCase
             'end_date' => now()->subDay()->toDateString(),
         ]);
 
-        $response = $this->actingAs($member)->get('https://flexfitness.gym.software/member/dashboard');
+        $response = $this->actingAs($member)->get('https://flexfitness.gyms.software/member/dashboard');
 
         $response->assertOk();
 

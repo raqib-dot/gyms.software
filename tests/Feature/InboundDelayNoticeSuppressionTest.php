@@ -46,7 +46,7 @@ class InboundDelayNoticeSuppressionTest extends TestCase
         $parsed = $this->parsedDsn(
             'Delivery to slow.member@example.com has been delayed. We will keep trying.',
             [
-                'Reporting-MTA: dns; mail.gym.software',
+                'Reporting-MTA: dns; mail.gyms.software',
                 '',
                 'Final-Recipient: rfc822; slow.member@example.com',
                 'Action: delayed',
@@ -91,14 +91,14 @@ class InboundDelayNoticeSuppressionTest extends TestCase
                 'recipient_email' => $recipient,
                 'email_type' => EmailLog::TYPE_TRANSACTIONAL,
                 'subject' => 'Class update',
-                'message_id' => 'class-update-1@gym.software',
+                'message_id' => 'class-update-1@gyms.software',
                 'status' => EmailLog::STATUS_SENT,
                 'sent_at' => now()->subHour(),
             ]);
         }
 
         $parsed = $this->parsedDsn('Some recipients failed.', [
-            'Reporting-MTA: dns; mail.gym.software',
+            'Reporting-MTA: dns; mail.gyms.software',
             '',
             'Final-Recipient: rfc822; gone@example.com',
             'Action: failed',
@@ -110,7 +110,7 @@ class InboundDelayNoticeSuppressionTest extends TestCase
         ]);
         $parsed['attachments'][] = [
             'mime_type' => 'text/rfc822-headers',
-            'content_base64' => base64_encode("Message-ID: <class-update-1@gym.software>\r\nSubject: Class update\r\n"),
+            'content_base64' => base64_encode("Message-ID: <class-update-1@gyms.software>\r\nSubject: Class update\r\n"),
         ];
 
         $suppressed = app(EmailRecipientComplianceService::class)

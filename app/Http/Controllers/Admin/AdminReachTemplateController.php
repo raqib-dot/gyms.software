@@ -386,7 +386,7 @@ class AdminReachTemplateController extends Controller
             'owner_first_name' => 'Test',
             'owner_full_name' => 'Test Owner',
             'gym_name' => 'Demo Gym',
-            'platform_name' => config('app.name', 'Gym.Software'),
+            'platform_name' => config('app.name', 'Gyms.Software'),
             'feature_name' => 'Attendance Insights',
             'trial_end_date' => now()->addDays(14)->format('F j, Y'),
             'trial_end_line' => 'Trial ends: ' . now()->addDays(14)->format('F j, Y'),
@@ -434,7 +434,7 @@ class AdminReachTemplateController extends Controller
             'owner_first_name' => 'Test',
             'owner_full_name' => 'Test Owner',
             'gym_name' => 'Demo Gym',
-            'platform_name' => config('app.name', 'Gym.Software'),
+            'platform_name' => config('app.name', 'Gyms.Software'),
             'feature_name' => 'Attendance Insights',
             'registration_otp_code' => '482913',
             'registration_otp_expires_in_minutes' => '15',
@@ -464,7 +464,7 @@ class AdminReachTemplateController extends Controller
             'invite_url' => rtrim((string) config('app.url'), '/') . '/register/invite/sample',
             'invite_email' => 'owner@example.com',
             'invite_expires_at' => now()->addDays(14)->format('F j, Y'),
-            'invited_by_name' => 'Alex at ' . config('app.name', 'Gym.Software'),
+            'invited_by_name' => 'Alex at ' . config('app.name', 'Gyms.Software'),
         ];
     }
 

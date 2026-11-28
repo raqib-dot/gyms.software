@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Enquiries from the public gym.software contact form.
+ * Enquiries from the public gyms.software contact form.
  *
  * These are deliberately NOT support_tickets rows: a support ticket belongs to
  * a gym (gym_id is not nullable and everything downstream assumes it), while an

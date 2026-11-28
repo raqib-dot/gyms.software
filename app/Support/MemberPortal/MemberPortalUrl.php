@@ -42,7 +42,7 @@ class MemberPortalUrl
             return $customDomain;
         }
 
-        $baseDomain = self::normalizeHost((string) config('cluster.cloudflare.base_domain', 'gym.software'));
+        $baseDomain = self::normalizeHost((string) config('cluster.cloudflare.base_domain', 'gyms.software'));
         if ($baseDomain === '') {
             return null;
         }

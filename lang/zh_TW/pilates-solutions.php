@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => '皮拉提斯工作室管理軟體 | gym.software',
+    'title' => '皮拉提斯工作室管理軟體 | gyms.software',
     'description' => '輕鬆管理課程排期、核心床預約、會籍、套組、付款和客戶，透過一個儀表板營運皮拉提斯工作室。',
     'featuresLabel' => '皮拉提斯工作室管理功能',
     'hero' => [
@@ -130,7 +130,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => '皮拉提斯工作室選擇 gym.software 的理由',
+        'eyebrow' => '皮拉提斯工作室選擇 gyms.software 的理由',
         'title' => '專為現代皮拉提斯工作室打造。',
         'body' => '簡單靈活，專為課程、會籍和業務增長設計。',
         'items' => [
@@ -158,7 +158,7 @@ return [
     ],
     'stories' => [
         0 => [
-            'quote' => 'gym.software 改變了我們工作室的營運方式，如今預約、付款和客戶溝通都輕鬆便捷。',
+            'quote' => 'gyms.software 改變了我們工作室的營運方式，如今預約、付款和客戶溝通都輕鬆便捷。',
             'name' => 'Hannah Lewis',
             'role' => 'The Pilates Studio 經營者',
             'initials' => 'HL',
@@ -222,6 +222,6 @@ return [
     'closing' => [
         'title' => '無論您的皮拉提斯風格如何，',
         'highlight' => '都能專業營運。',
-        'body' => '從精品工作室到不斷發展的皮拉提斯業務，gym.software 幫助您有序營運，提供更好的客戶體驗。',
+        'body' => '從精品工作室到不斷發展的皮拉提斯業務，gyms.software 幫助您有序營運，提供更好的客戶體驗。',
     ],
 ];

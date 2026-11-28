@@ -42,8 +42,8 @@ class ReachMailWorkspacePayloadTest extends TestCase
                     'recipientIds' => [7],
                 ],
                 'settings' => [
-                    'fromEmail' => 'hello@gym.software',
-                    'replyToEmail' => 'reply@gym.software',
+                    'fromEmail' => 'hello@gyms.software',
+                    'replyToEmail' => 'reply@gyms.software',
                 ],
             ],
         ]);
@@ -62,8 +62,8 @@ class ReachMailWorkspacePayloadTest extends TestCase
         $this->assertSame('Draft subject', $payload['compose']['old']['subject']);
         $this->assertSame('Draft body', $payload['compose']['old']['body']);
         $this->assertSame([7], $payload['compose']['old']['recipientIds']);
-        $this->assertSame('hello@gym.software', $payload['compose']['settings']['fromEmail']);
-        $this->assertSame('reply@gym.software', $payload['compose']['settings']['replyToEmail']);
+        $this->assertSame('hello@gyms.software', $payload['compose']['settings']['fromEmail']);
+        $this->assertSame('reply@gyms.software', $payload['compose']['settings']['replyToEmail']);
         $this->assertSame('conversation-uuid', $payload['conversation']['conversations'][0]['id']);
     }
 

@@ -178,7 +178,7 @@ class AdminGymInvitationController extends Controller
         string $token,
         \DateTimeInterface $expiresAt,
     ): array {
-        $platformName = (string) config('app.name', 'Gym.Software');
+        $platformName = (string) config('app.name', 'Gyms.Software');
         $inviteUrl = route('register.invite', ['token' => $token]);
         $firstName = trim((string) Str::before($contactName, ' '));
         $adminName = trim((string) ($request->user()?->name ?? ''));
