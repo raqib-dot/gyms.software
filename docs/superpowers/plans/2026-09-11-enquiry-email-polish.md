@@ -1,6 +1,6 @@
 # Enquiry email polish implementation plan
 
-**Goal:** Give outbound waitlist confirmations, enquiry acknowledgements, and enquiry replies the existing Gym Software branding and a professional footer.
+**Goal:** Give outbound waitlist confirmations, enquiry acknowledgements, and enquiry replies the existing Gyms Software branding and a professional footer.
 
 **Design:** Use a shared 640px email layout with a navy header, the existing white logo, a small message category, a clear heading, and a spacious white content area. Separate the footer with a rule and include the platform name, existing website tagline, website/contact/privacy links, current copyright year, and the reason for the email. Use presentation tables, inline styles, solid background colours, and mobile spacing. Embed the PNG directly in outgoing messages, with an absolute image URL for standalone previews. Keep subjects, references, recipient details, escaped message content, and reply routing intact.
 

@@ -32,7 +32,7 @@ class GymLogoFallbackTest extends TestCase
 
         Storage::disk('local')->put($gym->logo_path, 'cross-gym-logo');
 
-        $fallbackPath = public_path('images/logo-blue.png');
+        $fallbackPath = public_path('images/logo-black.png');
         $this->assertTrue(is_file($fallbackPath));
         $fallbackBinary = file_get_contents($fallbackPath);
         $this->assertIsString($fallbackBinary);

@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
-test('kiosk Windows service uses Gym Software-owned service host metadata', () => {
+test('kiosk Windows service uses Gyms Software-owned service host metadata', () => {
   const serviceHostRc = 'KS-Auto/KioskServiceDeployer/resources/service_host.rc';
 
   assert.equal(existsSync(new URL(`../../${serviceHostRc}`, import.meta.url)), true);
 
   const rc = read(serviceHostRc);
-  assert.match(rc, /VALUE\s+"CompanyName",\s+"Gym Software"/);
+  assert.match(rc, /VALUE\s+"CompanyName",\s+"Gyms Software"/);
   assert.match(rc, /VALUE\s+"ProductName",\s+"Gym Kiosk Service Host"/);
 });
 

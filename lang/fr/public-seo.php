@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Logiciel de gestion pour gérants de salles de sport | Gym Software',
+        'title' => 'Logiciel de gestion pour gérants de salles de sport | Gyms Software',
         'description' => 'Gérez adhésions, paiements automatiques, réservations de cours et contrôle d’accès au même endroit. Réduisez les tâches administratives et accompagnez vos adhérents.',
     ],
     'keywords' => [

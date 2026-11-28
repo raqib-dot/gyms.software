@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Indoor Cycling Studio Software | Gym Software',
+    'title' => 'Indoor Cycling Studio Software | Gyms Software',
     'description' => 'Manage your cycling studio with class scheduling, rider bookings, memberships and payments in one place. Simplify studio admin and keep riders coming back.',
     'featuresLabel' => 'Indoor cycling studio features',
     'hero' => [

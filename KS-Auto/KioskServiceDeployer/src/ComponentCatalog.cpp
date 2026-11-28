@@ -146,7 +146,7 @@ const std::vector<ComponentDescriptor>& BuildCatalog() {
               FirewallRuleSpec{"Relay Gateway", "RELAY_GATEWAY_HOST", "0.0.0.0", "RELAY_GATEWAY_PORT", 8787},
           },
       },
-      // Offline mode: MySQL, PHP, Caddy and the Gym Software app on this PC, kept in step with the gym's
+      // Offline mode: MySQL, PHP, Caddy and the Gyms Software app on this PC, kept in step with the gym's
       // server by kiosk-service/src/sync. Off unless the manifest asks for it: it needs the app bundle and
       // turns this PC into the gym's offline hub. Its settings live in components.database, not env; the
       // env group only tunes the sync loop. The web port's firewall rule comes from components.database.

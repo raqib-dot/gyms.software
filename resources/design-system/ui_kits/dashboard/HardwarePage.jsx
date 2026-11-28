@@ -10,7 +10,7 @@ function HardwarePage() {
 
   const products = [
     { id: "kiosk-pro", cat: "Kiosks",        name: "Kiosk Pro tablet bundle",
-      desc: "10.5\" Android tablet · wall mount · pre-imaged with the Gym Software kiosk OS",
+      desc: "10.5\" Android tablet · wall mount · pre-imaged with the Gyms Software kiosk OS",
       price: 489, ship: "Ships in 3 days", stock: "in" },
     { id: "kiosk-mini", cat: "Kiosks",       name: "Kiosk Mini bundle",
       desc: "8\" Android tablet · counter stand · lockdown mode pre-enabled",
@@ -89,7 +89,7 @@ function HardwarePage() {
     <>
       <div className="app-shop-hero">
         <div>
-          <span className="app-shop-hero-eyebrow">Gym Software hardware shop</span>
+          <span className="app-shop-hero-eyebrow">Gyms Software hardware shop</span>
           <h2 className="app-shop-hero-title">Kit your front desk in one order.</h2>
           <p className="app-shop-hero-sub">
             Pre-imaged kiosks, fingerprint readers, printers, and Stripe terminals — all certified

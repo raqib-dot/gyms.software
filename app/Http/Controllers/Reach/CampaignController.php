@@ -329,7 +329,7 @@ class CampaignController extends Controller
                 'subject' => $subject,
             ],
             'backUrl' => route('reach.campaigns.index'),
-            'logoUrl' => '/images/logo-blue.png',
+            'logoUrl' => '/images/logo-black.png',
             'initialDesign' => $initialDesign,
         ];
     }

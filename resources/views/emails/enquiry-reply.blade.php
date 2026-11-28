@@ -30,5 +30,5 @@
 @endsection
 
 @section('reason')
-    You received this email in response to your enquiry with {{ config('app.name', 'Gym Software') }}.
+    You received this email in response to your enquiry with {{ config('app.name', 'Gyms Software') }}.
 @endsection

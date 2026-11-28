@@ -2,9 +2,9 @@
 
 ## Context
 
-Gyms.Software needs a way to privately grant a gym access to an existing paid package before launch, without creating a special six month trial package. The admin should be able to pick the real package, defer the first billing date by six months, and let Stripe generate monthly invoices after that point.
+Gyms Software needs a way to privately grant a gym access to an existing paid package before launch, without creating a special six month trial package. The admin should be able to pick the real package, defer the first billing date by six months, and let Stripe generate monthly invoices after that point.
 
-This is platform billing for the gym's Gyms.Software package. It is separate from the gym's own member payment methods and separate from the "Setup Payments" integrations work.
+This is platform billing for the gym's Gyms Software package. It is separate from the gym's own member payment methods and separate from the "Setup Payments" integrations work.
 
 ## Decisions
 

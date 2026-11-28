@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Fitnessstudio-Softwarepläne und Preise',
-    'seo_description' => 'Vergleichen Sie die Pläne, Funktionen und Einschränkungen von Gyms.Software. Wählen Sie das beste Paket für Mitgliedschaften, Kurse, Check-ins, Abrechnung und Multi-Site-Wachstum.',
+    'seo_description' => 'Vergleichen Sie die Pläne, Funktionen und Einschränkungen von Gyms Software. Wählen Sie das beste Paket für Mitgliedschaften, Kurse, Check-ins, Abrechnung und Multi-Site-Wachstum.',
     'hero_badge' => 'Pläne',
     'hero_heading' => 'Finden Sie den richtigen Plan für Ihr Fitnessunternehmen',
     'hero_description' => 'Entwickelt für Fitnessstudios mit nur einem Standort, wachsende Studios und Betreiber mit mehreren Standorten. Jeder Plan basiert auf derselben Plattform – Mitgliedschaften, Kurse, Check-ins, POS und Berichterstattung – mit auf Ihre Bühne abgestimmten Grenzen und Funktionen.',

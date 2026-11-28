@@ -1,5 +1,5 @@
 @props([
-    'title' => config('app.name', 'Gyms.Software'),
+    'title' => config('app.name', 'Gyms Software'),
     'description' => 'Gym management software for memberships, classes, check-ins, payments, and reporting.',
     'keywords' => [],
     'image' => null,
@@ -8,8 +8,8 @@
     'type' => 'website',
     'twitterCard' => 'summary_large_image',
     'noindex' => false,
-    'siteName' => config('app.name', 'Gyms.Software'),
-    'ogSiteName' => 'gyms.software',
+    'siteName' => config('app.name', 'Gyms Software'),
+    'ogSiteName' => 'Gyms Software',
     'imageAlt' => null,
     'twitterSite' => null,
     'twitterCreator' => null,
@@ -21,7 +21,7 @@
 ])
 
 @php
-    $appName = config('app.name', 'Gyms.Software');
+    $appName = config('app.name', 'Gyms Software');
     $resolvedSiteName = trim((string) ($siteName ?? '')) !== '' ? trim((string) $siteName) : $appName;
 
     $normalizedTitle = trim((string) $title);
@@ -113,8 +113,8 @@
         return $withAssetVersion($assetValue);
     };
 
-    $ogImage = $resolveMetaAsset($image, 'images/og-banner.jpg');
-    $ogLogo = $resolveMetaAsset($logo, 'images/logo-blue.png');
+    $ogImage = $resolveMetaAsset($image, 'images/og/home.jpg');
+    $ogLogo = $resolveMetaAsset($logo, 'images/logo-black.png');
 
     $secureOgImage = str_starts_with($ogImage, 'http://')
         ? (string) preg_replace('/^http:\/\//i', 'https://', $ogImage)
@@ -145,7 +145,7 @@
     $siteDomain = parse_url((string) config('app.url', ''), PHP_URL_HOST);
     $resolvedOgSiteName = trim((string) ($ogSiteName ?? '')) !== ''
         ? trim((string) $ogSiteName)
-        : ($siteDomain ?: 'gyms.software');
+        : ($siteDomain ?: 'Gyms Software');
 
     $resolvedTwitterSite = trim((string) ($twitterSite ?? ''));
     $resolvedTwitterCreator = trim((string) ($twitterCreator ?? ''));

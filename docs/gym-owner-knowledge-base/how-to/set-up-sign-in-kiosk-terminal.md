@@ -12,7 +12,7 @@ Use this guide to pair a physical kiosk device to your Sign-in terminal, unlock 
 
 ## Step 2: Launch your kiosk app/device
 
-1. Install and open the Gym Software kiosk app on the kiosk device.
+1. Install and open the Gyms Software kiosk app on the kiosk device.
 2. Select the Sign-in setup flow inside the app.
 3. Keep the device ready to scan a QR code.
 

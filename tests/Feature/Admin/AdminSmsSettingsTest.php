@@ -398,7 +398,7 @@ class AdminSmsSettingsTest extends TestCase
         Http::fake([
             'api.twilio.com/*' => Http::response([
                 'sid' => 'AC00000000000000000000000000000000',
-                'friendly_name' => 'Gym Software',
+                'friendly_name' => 'Gyms Software',
                 'status' => 'active',
             ]),
         ]);
@@ -408,7 +408,7 @@ class AdminSmsSettingsTest extends TestCase
 
         $response->assertOk();
         $this->assertTrue((bool) $response->json('ok'));
-        $this->assertStringContainsString('Gym Software', (string) $response->json('message'));
+        $this->assertStringContainsString('Gyms Software', (string) $response->json('message'));
 
         $stored = Setting::get(\App\Http\Controllers\Admin\AdminSmsSettingsController::LAST_TEST_SETTING);
         $stored = is_string($stored) ? json_decode($stored, true) : $stored;

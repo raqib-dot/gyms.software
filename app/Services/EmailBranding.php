@@ -29,7 +29,7 @@ class EmailBranding
 
             return [
                 'platform' => true,
-                'name' => (string) config('app.name', 'Gym Software'),
+                'name' => (string) config('app.name', 'Gyms Software'),
                 'homeUrl' => $home,
                 'logoUrl' => $home.'/images/logo-white.png',
                 'logoPath' => is_file(public_path('images/logo-white.png')) ? public_path('images/logo-white.png') : null,

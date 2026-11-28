@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Personal Trainer & PT Studio Software | Gym Software',
+    'title' => 'Personal Trainer & PT Studio Software | Gyms Software',
     'description' => 'Manage your personal training studio with client records, session bookings, memberships and payments. Reduce admin and give your clients more coaching time.',
     'featuresLabel' => 'Personal training studio features',
     'hero' => [

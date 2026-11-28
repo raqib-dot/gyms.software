@@ -11,7 +11,7 @@
             : null;
     };
     $platformLogoWhiteUrl = $platformLogoUrlFor('images/logo-white.png');
-    $platformLogoBlueUrl = $platformLogoUrlFor('images/logo-blue.png');
+    $platformLogoBlackUrl = $platformLogoUrlFor('images/logo-black.png');
     $isStrengthTemplate = (string) data_get($website, 'template.key', '') === 'strength';
     $isBoutiqueTemplate = (string) data_get($website, 'template.key', '') === 'boutique';
     $visibleFooterPages = collect($website['pages'])
@@ -150,7 +150,7 @@
             <div class="inline-flex w-fit items-center gap-2 opacity-35 transition duration-200 hover:opacity-60 sm:ml-auto" aria-label="Powered by gyms.software">
                 <span>{{ __('website.ui.powered_by') }} Gym</span>
                 @if ($platformLogoWhiteUrl)
-                    <img src="{{ $platformLogoWhiteUrl }}" alt="Gym Software" class="max-h-3.5 w-auto opacity-55">
+                    <img src="{{ $platformLogoWhiteUrl }}" alt="Gyms Software" class="max-h-3.5 w-auto opacity-55">
                 @else
                     <span class="font-semibold text-white/60">gyms.software</span>
                 @endif
@@ -234,8 +234,8 @@
             <p>&copy; {{ now()->year }} {{ $website['gym']['name'] }}. All rights reserved.</p>
             <div class="inline-flex w-fit items-center gap-2 opacity-50" aria-label="Powered by gyms.software">
                 <span>{{ __('website.ui.powered_by') }}</span>
-                @if ($platformLogoBlueUrl)
-                    <img src="{{ $platformLogoBlueUrl }}" alt="Gym Software" class="max-h-3.5 w-auto opacity-70">
+                @if ($platformLogoBlackUrl)
+                    <img src="{{ $platformLogoBlackUrl }}" alt="Gyms Software" class="max-h-3.5 w-auto opacity-70">
                 @else
                     <span class="font-semibold">gyms.software</span>
                 @endif
@@ -258,7 +258,7 @@
         <div class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/12 bg-black/15 px-4 py-2" aria-label="Powered by gyms.software">
             <span class="text-[0.68rem] font-extrabold uppercase tracking-[0.3em] text-white/55">{{ __('website.ui.powered_by') }}</span>
             @if ($platformLogoWhiteUrl)
-                <img src="{{ $platformLogoWhiteUrl }}" alt="Gym Software" class="max-h-4 w-auto">
+                <img src="{{ $platformLogoWhiteUrl }}" alt="Gyms Software" class="max-h-4 w-auto">
             @else
                 <span class="font-semibold text-white/80">gyms.software</span>
             @endif

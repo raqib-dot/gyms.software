@@ -34,7 +34,7 @@ class CustomerPageLocalizationTest extends TestCase
     public function test_customers_localizes_server_metadata_workflows_and_previews_with_stable_ids(): void
     {
         app('translator')->addLines(['customers-page.text' => [
-            'Customer Stories | Gym Software' => 'Témoignages | Gym Software',
+            'Customer Stories | Gyms Software' => 'Témoignages | Gyms Software',
             'What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.' => 'Les changements avec gyms.software.',
             'Independent gym' => 'Salle indépendante',
             'Gym workflows' => 'Activités de la salle',
@@ -46,7 +46,7 @@ class CustomerPageLocalizationTest extends TestCase
         ]], 'fr');
         $html = view('marketing.customers')->render();
         $xpath = $this->xpath($html);
-        $this->assertSame('Témoignages | Gym Software', $xpath->query('//title')->item(0)->textContent);
+        $this->assertSame('Témoignages | Gyms Software', $xpath->query('//title')->item(0)->textContent);
         $this->assertSame('Les changements avec gyms.software.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
         $this->assertCount(1, $xpath->query('//nav[@aria-label="Activités de la salle"]'));
         $this->assertCount(1, $xpath->query('//svg[@aria-label="Évolution du revenu"]'));

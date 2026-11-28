@@ -19,7 +19,7 @@ const output = 'public/images/og';
 const review = 'storage/app/marketing-social-images';
 await mkdir(output, { recursive: true });
 await mkdir(`${review}/sources`, { recursive: true });
-const logo = `data:image/png;base64,${(await readFile('public/images/logo-blue.png')).toString('base64')}`;
+const logo = `data:image/png;base64,${(await readFile('public/images/logo-black.png')).toString('base64')}`;
 const browser = await chromium.launch({ headless: true });
 try {
     const source = await browser.newPage({ viewport: { width: 1440, height: 1050 }, reducedMotion: 'reduce', deviceScaleFactor: 1 });

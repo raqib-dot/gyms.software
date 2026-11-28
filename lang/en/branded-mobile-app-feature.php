@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Branded Gym Member App | Gym Software',
+    'title' => 'Branded Gym Member App | Gyms Software',
     'description' => 'Give members an app with your gym branding to book classes, manage payments and view visits. Offer web access with optional branded iOS and Android apps.',
     'featuresLabel' => 'Explore the member app',
     'hero' => [

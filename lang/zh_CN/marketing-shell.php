@@ -49,7 +49,7 @@ return [
         'FAQs' => '常见问题',
         'Your questions, answered' => '解答您的疑问',
         'About' => '关于我们',
-        'Get to know Gym Software' => '了解 Gym Software',
+        'Get to know Gyms Software' => '了解 Gyms Software',
         'Pricing' => '价格',
         'Find your plan' => '寻找适合的方案',
         'Contact' => '联系我们',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => '运动员管理',
         'Software solutions for every fitness business' => '适合各类健身业务的软件解决方案',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'gyms.software 为健身房、健身工作室、瑜伽、普拉提、私教工作室、骑行、拳击、武术和身心健康业务提供量身定制的解决方案。',
-        'Solutions for Every Fitness Business | Gym Software' => '适合各类健身业务的解决方案 | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => '面向健身房、工作室和多门店经营者的 Gym Software 解决方案',
+        'Solutions for Every Fitness Business | Gyms Software' => '适合各类健身业务的解决方案 | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => '面向健身房、工作室和多门店经营者的 Gyms Software 解决方案',
     ],
 ];

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Builds offline-app.zip: the Gym Software app a gym's PC runs as its offline database.
+  Builds offline-app.zip: the Gyms Software app a gym's PC runs as its offline database.
 
 .DESCRIPTION
   The KioskServiceDeployer bundle carries this archive when components.database is enabled. It holds
@@ -34,7 +34,7 @@ if (-not $RepoRoot) {
   $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 }
 if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot 'artisan'))) {
-  throw "No Gym Software app in $RepoRoot (artisan not found). Pass -RepoRoot."
+  throw "No Gyms Software app in $RepoRoot (artisan not found). Pass -RepoRoot."
 }
 $buildDir = Join-Path $RepoRoot 'KS-Auto\KioskServiceDeployer\build'
 if (-not $Output) {

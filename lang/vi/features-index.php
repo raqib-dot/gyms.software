@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Tính năng Gym Software | Kiểm soát ra vào trên đám mây + Nền tảng phòng gym',
+        'title' => 'Tính năng Gyms Software | Kiểm soát ra vào trên đám mây + Nền tảng phòng gym',
         'description' => 'Kiểm soát ra vào qua cổng xoay bằng mã PIN, QR, vân tay, RFID và xác minh ảnh — cùng CRM hội viên, lớp học, thanh toán qua Stripe & GoCardless, tiếp thị qua email & SMS, POS, báo cáo và ứng dụng hội viên mang thương hiệu riêng.',
-        'imageAlt' => 'Tính năng Gym Software — kiểm soát ra vào, hội viên, lớp học, thanh toán, tiếp thị, POS, ứng dụng và báo cáo',
-        'schemaTitle' => 'Tính năng Gym Software',
+        'imageAlt' => 'Tính năng Gyms Software — kiểm soát ra vào, hội viên, lớp học, thanh toán, tiếp thị, POS, ứng dụng và báo cáo',
+        'schemaTitle' => 'Tính năng Gyms Software',
         'schemaDescription' => 'Hội viên, lớp học, kiosk, POS, thanh toán, tiếp thị và báo cáo — mọi tính năng mà phòng gym hiện đại cần, tích hợp trong một hệ điều hành.',
         'home' => 'Trang chủ',
         'keywords' => [

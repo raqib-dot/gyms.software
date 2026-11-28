@@ -67,7 +67,7 @@ class TenantWebsiteSeoTest extends TestCase
         $other = $this->metadata('https://second-gym.gyms.software/');
         $this->assertSame('Second Gym', $other['title']);
         $this->assertStringContainsString('Second Gym is a serious strength', $other['description']);
-        $this->assertStringContainsString('/images/og-banner.jpg', $other['og:image']);
+        $this->assertStringContainsString('/images/og/home.jpg', $other['og:image']);
     }
 
     public function test_blank_overrides_preserve_template_defaults(): void
@@ -80,7 +80,7 @@ class TenantWebsiteSeoTest extends TestCase
         $this->assertSame('Blank SEO Gym', $meta['title']);
         $this->assertStringContainsString('Blank SEO Gym is a serious strength', $meta['description']);
         $this->assertStringContainsString('strength and conditioning gym', $meta['keywords']);
-        $this->assertStringContainsString('/images/og-banner.jpg', $meta['og:image']);
+        $this->assertStringContainsString('/images/og/home.jpg', $meta['og:image']);
     }
 
     public function test_custom_favicons_and_manifest_follow_the_tenant_across_pages(): void

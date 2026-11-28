@@ -2743,7 +2743,7 @@ class LaunchServerNodeJob implements ShouldQueue
             // Charlist must contain the actual control characters, not
             // backslash + letter — addcslashes escapes every listed character
             // literally, so a charlist containing the letters n/r/t would
-            // corrupt values like "Gym Software" into "Gym Sof\twa\re".
+            // corrupt values like "Gyms Software" into "Gym Sof\twa\re".
             return '"' . addcslashes($value, "\\\"\n\r\t\$") . '"';
         }
 
@@ -3111,7 +3111,7 @@ $encode = static function (string $value): string {
         // Charlist must contain the actual control characters, not backslash
         // + letter — addcslashes escapes every listed character literally, so
         // a charlist containing the letters n/r/t would corrupt values like
-        // "Gym Software" into "Gym Sof\twa\re".
+        // "Gyms Software" into "Gym Sof\twa\re".
         return '"' . addcslashes($value, "\\\"\n\r\t\$") . '"';
     }
 

@@ -10398,7 +10398,7 @@ class KioskController extends Controller
 
     private function streamDefaultKioskLogo(): \Symfony\Component\HttpFoundation\Response
     {
-        $fallbackPath = public_path('images/logo-blue.png');
+        $fallbackPath = public_path('images/logo-black.png');
         if (! is_file($fallbackPath)) {
             abort(404);
         }

@@ -40,7 +40,7 @@ class ReachEmailMergeTagsTest extends TestCase
     {
         parent::setUp();
 
-        config()->set('app.name', 'Gym Software');
+        config()->set('app.name', 'Gyms Software');
         config()->set('app.url', 'https://platform.example.test');
         config()->set('mail.from.address', 'noreply@platform.example.test');
         config()->set('cluster.cloudflare.base_domain', 'gyms.example.test');
@@ -116,10 +116,10 @@ class ReachEmailMergeTagsTest extends TestCase
         (new SendReachEmailCampaignRecipientJob(null, $recipient->id))->handle();
 
         Mail::assertSent(ReachCampaignMail::class, function (ReachCampaignMail $mail): bool {
-            $this->assertSame('A quick update from Gym Software', $mail->subjectLine);
+            $this->assertSame('A quick update from Gyms Software', $mail->subjectLine);
             $this->assertStringContainsString('Hi Olivia,', $mail->htmlContent);
             $this->assertStringContainsString('Olivia Hart', $mail->htmlContent);
-            $this->assertStringContainsString('the owner of Iron Works on Gym Software', $mail->htmlContent);
+            $this->assertStringContainsString('the owner of Iron Works on Gyms Software', $mail->htmlContent);
             $this->assertStringContainsString('href="https://ironworks.gyms.example.test/settings/billing"', $mail->htmlContent);
             $this->assertStringContainsString('href="https://ironworks.gyms.example.test/gym/login"', $mail->htmlContent);
             $this->assertStringContainsString('/email/unsubscribe?', $mail->htmlContent);

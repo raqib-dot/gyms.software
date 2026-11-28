@@ -87,7 +87,7 @@ class SubscriptionController extends Controller
                 'message' => $e->getMessage(),
             ]);
 
-            return back()->with('error', 'Unable to load packages from Gyms.Software right now. Please try again.');
+            return back()->with('error', 'Unable to load packages from Gyms Software right now. Please try again.');
         }
 
         if (! $package) {

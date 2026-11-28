@@ -19,7 +19,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <x-seo-meta
-        :title="$title ?? config('app.name', 'Gyms.Software')"
+        :title="$title ?? config('app.name', 'Gyms Software')"
         :description="$description ?? 'Sign in to your gym management dashboard to manage memberships, track attendance, schedule classes and more.'"
         :noindex="true"
     />
@@ -43,7 +43,7 @@
             <div class="flex justify-center mb-8">
                 <a href="/" class="block transform hover:scale-105 transition-transform duration-200">
                     @php
-                        $defaultLogoRelativePath = 'images/logo-blue.png';
+                        $defaultLogoRelativePath = 'images/logo-black.png';
                         $defaultLogoAbsolutePath = public_path($defaultLogoRelativePath);
 
                         $defaultLogoVersion = is_file($defaultLogoAbsolutePath) ? filemtime($defaultLogoAbsolutePath) : null;
@@ -52,8 +52,14 @@
 
                     <img
                         src="{{ $defaultLogoSrc }}"
-                        alt="{{ config('app.name', 'Gyms.Software') }}"
-                        class="h-12 w-auto"
+                        alt="{{ config('app.name', 'Gyms Software') }}"
+                        class="h-12 w-auto dark:hidden"
+                    />
+                    <img
+                        src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}"
+                        alt=""
+                        aria-hidden="true"
+                        class="hidden h-12 w-auto dark:block"
                     />
                 </a>
             </div>
@@ -66,7 +72,7 @@
             </div>
 
             <div class="mt-8 text-center text-xs text-neutral-500 dark:text-neutral-400">
-                &copy; {{ date('Y') }} {{ config('app.name', 'Gyms.Software') }}. All rights reserved.
+                &copy; {{ date('Y') }} {{ config('app.name', 'Gyms Software') }}. All rights reserved.
             </div>
         </div>
     </main>

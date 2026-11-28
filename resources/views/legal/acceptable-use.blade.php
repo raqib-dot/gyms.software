@@ -24,12 +24,12 @@
                 '@type' => 'WebPage',
                 'name' => 'Acceptable Use Policy',
                 'url' => $acceptableUseLocalizedUrl,
-                'description' => 'Acceptable Use Policy for Gym Software covering lawful use, platform abuse, email sending, transactional communications, and sender responsibilities.',
+                'description' => 'Acceptable Use Policy for Gyms Software covering lawful use, platform abuse, email sending, transactional communications, and sender responsibilities.',
                 'dateModified' => '2026-05-04',
                 'inLanguage' => str_replace('_', '-', app()->getLocale()),
                 'isPartOf' => [
                     '@type' => 'WebSite',
-                    'name' => 'Gym Software',
+                    'name' => 'Gyms Software',
                     'url' => $homeLocalizedUrl,
                 ],
             ],
@@ -45,8 +45,8 @@
     @endphp
 
     <x-seo-meta
-        title="Acceptable Use Policy | Gym Software"
-        description="Review Gym Software acceptable use rules for lawful platform use, security, data protection, email sending, bounce handling, complaints, and opt-in communications."
+        title="Acceptable Use Policy | Gyms Software"
+        description="Review Gyms Software acceptable use rules for lawful platform use, security, data protection, email sending, bounce handling, complaints, and opt-in communications."
         :keywords="['gym software acceptable use policy', 'gym software usage rules', 'email compliance policy', 'gym management platform email policy']"
         :url="$acceptableUseLocalizedUrl"
         type="article"
@@ -69,7 +69,7 @@
 
             <p class="mt-6 max-w-3xl text-lg text-white/75">
                 This Acceptable Use Policy explains how customers, staff users, and integrated systems may use
-                <strong>{{ config('app.name', 'Gyms.Software') }}</strong>. It is part of our
+                <strong>{{ config('app.name', 'Gyms Software') }}</strong>. It is part of our
                 <a class="text-white underline decoration-white/40 underline-offset-4 hover:text-white" href="{{ $termsLocalizedUrl }}">Terms &amp; Conditions</a>.
             </p>
         </div>
@@ -126,7 +126,7 @@
                 <section>
                     <h2 class="text-lg font-semibold text-neutral-900">5) Bounce, complaint, and suppression handling</h2>
                     <p class="mt-2">
-                        You must maintain clean recipient data and respond quickly to delivery problems. Where Gyms.Software receives bounce, complaint, unsubscribe,
+                        You must maintain clean recipient data and respond quickly to delivery problems. Where Gyms Software receives bounce, complaint, unsubscribe,
                         or suppression signals, we may automatically suppress the recipient, pause sending, restrict messaging features, or require corrective action.
                     </p>
                     <ul class="mt-2 list-disc pl-5 space-y-1">

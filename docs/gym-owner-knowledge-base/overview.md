@@ -1,6 +1,6 @@
 # Overview
 
-Gym Software gives you one operational control center for member access, staffing, classes, billing, reporting, and terminal-based check-in.
+Gyms Software gives you one operational control center for member access, staffing, classes, billing, reporting, and terminal-based check-in.
 
 This overview is designed for Gym Owners who are already signed in and want a practical map of where to configure each part of the platform.
 

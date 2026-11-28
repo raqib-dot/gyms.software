@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Staff Management Software | Gym Software',
+    'title' => 'Gym Staff Management Software | Gyms Software',
     'description' => 'Manage gym staff accounts, roles and permissions in one place. Organise coach profiles, review account activity and give your team the access they need.',
     'featuresLabel' => 'Staff management features',
     'hero' => [

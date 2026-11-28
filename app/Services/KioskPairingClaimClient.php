@@ -60,7 +60,7 @@ class KioskPairingClaimClient
             return [
                 'ok' => false,
                 'result' => 'unreachable',
-                'message' => 'Could not reach Gyms.Software to link the kiosk. Please try again in a moment.',
+                'message' => 'Could not reach Gyms Software to link the kiosk. Please try again in a moment.',
             ];
         }
 
@@ -77,7 +77,7 @@ class KioskPairingClaimClient
             return [
                 'ok' => false,
                 'result' => 'error',
-                'message' => $message !== '' ? $message : 'Gyms.Software could not link the kiosk right now. Please try again.',
+                'message' => $message !== '' ? $message : 'Gyms Software could not link the kiosk right now. Please try again.',
             ];
         }
 

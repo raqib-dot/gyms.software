@@ -628,13 +628,13 @@ class AdminEmailPackageController extends Controller
 
         try {
             Mail::raw(
-                "This is a test email from the Gym Software Email Packages page.\n\n"
+                "This is a test email from the Gyms Software Email Packages page.\n\n"
                 ."Triggered by: {$user->email}\n"
                 .'Sent at: '.now()->toDayDateTimeString()."\n\n"
                 .'No gym quota was consumed by this message.',
                 function ($message) use ($user): void {
                     $message->to($user->email, $user->name ?? $user->email)
-                        ->subject('[Test] Gym Software platform email test');
+                        ->subject('[Test] Gyms Software platform email test');
                 }
             );
         } catch (\Throwable $exception) {

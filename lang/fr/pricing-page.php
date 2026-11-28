@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminal d’entrée et d’inscription + terminal de sortie + terminal d’inscription + terminal de cours + terminal de caisse',
     'fallback_summary' => 'Des outils flexibles pour votre salle.',
     'meta' => [
-        'title' => 'Tarifs Gym Software | Formules dès :price/mois',
-        'description' => 'Comparez les formules Gym Software pour les salles, studios et chaînes. Dès :price/mois : contrôle d’accès par tourniquet, gestion des adhérents, facturation, cours, marketing, caisse et application adhérent à votre marque.',
-        'image_alt' => 'Comparatif des tarifs Gym Software — formules Basic, Starter, Growth, Scale, Business et Pro',
+        'title' => 'Tarifs Gyms Software | Formules dès :price/mois',
+        'description' => 'Comparez les formules Gyms Software pour les salles, studios et chaînes. Dès :price/mois : contrôle d’accès par tourniquet, gestion des adhérents, facturation, cours, marketing, caisse et application adhérent à votre marque.',
+        'image_alt' => 'Comparatif des tarifs Gyms Software — formules Basic, Starter, Growth, Scale, Business et Pro',
         'schema_description' => 'Tarifs du système de gestion de salle : adhérents, cours, bornes, caisse, marketing et rapports dans une seule plateforme.',
         'keywords' => [
             0 => 'tarifs logiciel de salle de sport',

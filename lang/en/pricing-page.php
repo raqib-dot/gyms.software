@@ -19,7 +19,7 @@ return [
     'meta' => [
         'title' => 'Gym Management Software Pricing | From :price/month',
         'description' => 'Compare gym management software plans from :price/month. Review membership, billing, booking and access control features to find the right plan for your gym.',
-        'image_alt' => 'Gym Software pricing comparison — Basic, Scale and Pro plans',
+        'image_alt' => 'Gyms Software pricing comparison — Basic, Scale and Pro plans',
         'schema_description' => 'Gym management operating system pricing — members, classes, kiosks, POS, marketing, and reporting in one platform.',
         'keywords' => [
             'gym software pricing',

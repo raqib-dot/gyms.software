@@ -40,7 +40,7 @@
     <!-- Hero -->
     <div class="app-shop-hero">
         <div>
-            <span class="app-shop-hero-eyebrow">Gym Software hardware shop</span>
+            <span class="app-shop-hero-eyebrow">Gyms Software hardware shop</span>
             <h1 class="app-shop-hero-title">Kit your front desk in one order.</h1>
             <p class="app-shop-hero-sub">Pre-imaged kiosks, fingerprint readers, printers, and Stripe terminals — all certified to work with your gym from the second you plug them in.</p>
         </div>

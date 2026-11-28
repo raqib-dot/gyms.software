@@ -100,8 +100,8 @@
             'intro' => $resourceText('Choose compatible devices and understand how members enter your gym.'),
             'faqs' => [
                 [
-                    'q' => $resourceText('Which hardware works with Gym Software?'),
-                    'a' => $resourceText('Gym Software supports compatible turnstiles, fingerprint readers, contactless readers and kiosk devices. Share the make and model of your existing equipment with our team so we can check compatibility and recommend a suitable setup.'),
+                    'q' => $resourceText('Which hardware works with Gyms Software?'),
+                    'a' => $resourceText('Gyms Software supports compatible turnstiles, fingerprint readers, contactless readers and kiosk devices. Share the make and model of your existing equipment with our team so we can check compatibility and recommend a suitable setup.'),
                     'link' => ['label' => $resourceText('Talk to us about hardware'), 'href' => $contactLocalizedUrl],
                 ],
                 [
@@ -200,13 +200,13 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
-            'name' => $resourceText('Help Center — Gym Software'),
+            'name' => $resourceText('Help Center — Gyms Software'),
             'url' => $canonicalUrl,
-            'description' => $resourceText('Answers on getting started, Direct Debit billing, access control hardware, the member app, classes and bookings, and data security for the Gym Software platform.'),
+            'description' => $resourceText('Answers on getting started, Direct Debit billing, access control hardware, the member app, classes and bookings, and data security for the Gyms Software platform.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
         ],
@@ -243,8 +243,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('Help Center | Gym Software')"
-        :description="$resourceText('Answers on getting started, Direct Debit billing, access control hardware, the member app, classes and bookings, and data security for the Gym Software platform.')"
+        :title="$resourceText('Help Center | Gyms Software')"
+        :description="$resourceText('Answers on getting started, Direct Debit billing, access control hardware, the member app, classes and bookings, and data security for the Gyms Software platform.')"
         :keywords="$keywords"
         image="images/og/help-center.jpg"
         :image-alt="$resourceText('An open help handbook with a question bubble and checkmark')"
@@ -476,7 +476,7 @@
                 <div class="mk-subhero-grid" style="grid-template-columns:1fr">
                     <div>
                         <span class="mk-eyebrow">{{ $resourceText('Help Center') }}</span>
-                        <h1 style="max-width:880px">{!! strtr(e($resourceText('Answers to your questions :open_1:about Gym Software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
+                        <h1 style="max-width:880px">{!! strtr(e($resourceText('Answers to your questions :open_1:about Gyms Software.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
                         <p class="mk-lede" style="max-width:660px">{{ $resourceText('Find help with setup, subscriptions, payments, access control and member services. Choose a topic below or contact our team for help with your account.') }}</p>
 
                         <nav class="hc-search-nav" aria-label="{{ $resourceText('Help categories') }}">

@@ -162,8 +162,8 @@ return [
         ],
     ],
     'plans' => [
-        'seo_title' => 'Gym Software Plans & Pricing',
-        'seo_description' => 'Compare Gyms.Software plans, features, and limits. Choose the best package for memberships, classes, check-ins, billing, and multi-site growth.',
+        'seo_title' => 'Gyms Software Plans & Pricing',
+        'seo_description' => 'Compare Gyms Software plans, features, and limits. Choose the best package for memberships, classes, check-ins, billing, and multi-site growth.',
         'hero_badge' => 'Plans',
         'hero_heading' => 'Find the right plan for your fitness business',
         'hero_description' => 'Built for single-site gyms, growing studios, and multi-location operators. Every plan is powered by the same platform - memberships, classes, check-ins, POS, and reporting - with limits and capabilities matched to your stage.',

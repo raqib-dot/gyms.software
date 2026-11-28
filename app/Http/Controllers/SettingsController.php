@@ -1810,7 +1810,7 @@ class SettingsController extends Controller
                 'message' => $e->getMessage(),
             ]);
 
-            session()->flash('error', 'Unable to load packages from Gyms.Software right now. Please try again shortly.');
+            session()->flash('error', 'Unable to load packages from Gyms Software right now. Please try again shortly.');
         }
 
         if ($platformBillingEnabled && ! empty($stripeConfig['secret']) && ! empty($gym->stripe_customer_id)) {
@@ -4763,7 +4763,7 @@ class SettingsController extends Controller
         bool $resend = false
     ): void {
         $automationKey = EmailLog::TYPE_STAFF_INVITE;
-        $defaultSubject = "You're invited to {$gym->name} on Gyms.Software";
+        $defaultSubject = "You're invited to {$gym->name} on Gyms Software";
 
         // Bootstrap default Reach template + automation setting so this email is editable in Reach → Automations.
         $defaultDef = null;
@@ -4840,7 +4840,7 @@ class SettingsController extends Controller
         if ($reachTemplate) {
             $tokens = ReachEmailPersonalization::tokensForAutomation($gym, null, null);
             $tokens = array_merge($tokens, [
-                'platform_name' => (string) config('app.name', 'Gyms.Software'),
+                'platform_name' => (string) config('app.name', 'Gyms Software'),
                 'invited_first_name' => (string) ($invitation->first_name ?? 'there'),
                 'invited_full_name' => $invitedFullName,
                 'invited_email' => (string) ($invitation->email ?? ''),

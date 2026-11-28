@@ -1,8 +1,8 @@
-# Gym Software Pro Logo Rollout Implementation Plan
+# Gyms Software Pro Logo Rollout Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Roll out the supplied Gym Software Pro logo variants across every platform-owned logo surface, publish all approved work to `origin/main`, and deploy that revision to production.
+**Goal:** Roll out the supplied Gyms Software Pro logo variants across every platform-owned logo surface, publish all approved work to `origin/main`, and deploy that revision to production.
 
 **Architecture:** Keep the three immutable PNGs in `public/images` and point each existing platform logo consumer at the context-appropriate asset. Preserve tenant-uploaded logos, use direct public asset paths for web/email/PDF/SEO consumers, and deploy through the repository's RunCloud script after a fast-forward production pull.
 
@@ -148,7 +148,7 @@ Expected: only the approved account seed, login fixture, branding references, do
 Stage the changed paths explicitly rather than using `git add -A`, review `git diff --cached --name-only`, then commit:
 
 ```powershell
-git commit -m "feat: roll out Gym Software Pro branding"
+git commit -m "feat: roll out Gyms Software Pro branding"
 ```
 
 - [ ] **Step 3: Push main**

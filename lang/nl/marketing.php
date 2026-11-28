@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Gymsoftwareplannen en prijzen',
-    'seo_description' => 'Vergelijk Gyms.Software abonnementen, functies en limieten. Kies het beste pakket voor lidmaatschappen, lessen, check-ins, facturering en groei op meerdere locaties.',
+    'seo_description' => 'Vergelijk Gyms Software abonnementen, functies en limieten. Kies het beste pakket voor lidmaatschappen, lessen, check-ins, facturering en groei op meerdere locaties.',
     'hero_badge' => 'Plannen',
     'hero_heading' => 'Vind het juiste abonnement voor uw fitnessbedrijf',
     'hero_description' => 'Gebouwd voor sportscholen met één locatie, groeiende studio\'s en exploitanten met meerdere locaties. Elk abonnement wordt mogelijk gemaakt door hetzelfde platform – lidmaatschappen, lessen, check-ins, POS en rapportage – met limieten en mogelijkheden die zijn afgestemd op jouw fase.',

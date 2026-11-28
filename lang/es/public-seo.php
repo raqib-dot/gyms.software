@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Software de gestión para propietarios de gimnasios | Gym Software',
+        'title' => 'Software de gestión para propietarios de gimnasios | Gyms Software',
         'description' => 'Gestiona socios, cobros automáticos, reservas de clases y control de acceso desde un solo lugar. Dedica menos tiempo a la administración y más a tus socios.',
     ],
     'keywords' => [

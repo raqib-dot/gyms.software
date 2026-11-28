@@ -25,7 +25,7 @@ class NotificationEmailPresentationTest extends TestCase
     {
         parent::setUp();
         config()->set('app.url', 'https://gyms.software');
-        config()->set('app.name', 'Gym Software');
+        config()->set('app.name', 'Gyms Software');
         Storage::fake('local');
     }
 
@@ -65,7 +65,7 @@ class NotificationEmailPresentationTest extends TestCase
         $html = $email->getHtmlBody();
 
         $this->assertStringContainsString('class="email-shell"', $html);
-        $this->assertStringContainsString('alt="Gym Software"', $html);
+        $this->assertStringContainsString('alt="Gyms Software"', $html);
         $this->assertStringContainsString('href="https://gyms.software"', $html);
         $this->assertStringNotContainsString('alt="Flex Fitness Gym"', $html);
         $this->assertSame(file_get_contents(public_path('images/logo-white.png')), $email->getAttachments()[0]->getBody());
@@ -153,7 +153,7 @@ class NotificationEmailPresentationTest extends TestCase
         ]);
         $email = $this->deliver(new \App\Notifications\PlatformBillingFailedNotification($failure), $this->member($gym));
 
-        $this->assertStringContainsString('alt="Gym Software"', $email->getHtmlBody());
+        $this->assertStringContainsString('alt="Gyms Software"', $email->getHtmlBody());
         $this->assertStringContainsString('€25.00', $email->getHtmlBody());
         $this->assertStringContainsString('Your card was declined.', $email->getHtmlBody());
         $this->assertStringNotContainsString('Flex Fitness Gym', $email->getHtmlBody());
@@ -210,7 +210,7 @@ class NotificationEmailPresentationTest extends TestCase
     private function deliver(Notification $notification, User $member): Email
     {
         $mailer = new Mailer('presentation-test', app('view'), new ArrayTransport, new Dispatcher);
-        $mailer->alwaysFrom('noreply@gyms.software', 'Gym Software');
+        $mailer->alwaysFrom('noreply@gyms.software', 'Gyms Software');
         $factory = Mockery::mock(Factory::class);
         $factory->shouldReceive('mailer')->andReturn($mailer);
         $this->app->instance(Factory::class, $factory);

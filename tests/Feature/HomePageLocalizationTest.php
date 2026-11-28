@@ -13,7 +13,7 @@ class HomePageLocalizationTest extends TestCase
         $source = (require lang_path('en/home-page.php'))['text'];
         app('translator')->addLines(['home-page.text' => array_map(fn ($text) => 'LOCALIZED '.$text, $source)], 'fr');
         app('translator')->addLines(['public-seo.home' => [
-            'title' => 'LOCALIZED Gym Management Software | Gym Software',
+            'title' => 'LOCALIZED Gym Management Software | Gyms Software',
             'description' => 'LOCALIZED Memberships, billing, bookings and access control.',
         ]], 'fr');
         app()->setLocale('fr');

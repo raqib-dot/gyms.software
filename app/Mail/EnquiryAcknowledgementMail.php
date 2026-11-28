@@ -47,7 +47,7 @@ class EnquiryAcknowledgementMail extends Mailable implements ForcesPlatformMailS
             ]);
 
         if ($replyTo !== '') {
-            $mail->replyTo($replyTo, (string) config('app.name', 'Gym Software'));
+            $mail->replyTo($replyTo, (string) config('app.name', 'Gyms Software'));
         }
 
         return $mail;

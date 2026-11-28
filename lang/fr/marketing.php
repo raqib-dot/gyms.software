@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Forfaits et tarifs des logiciels de salle de sport',
-    'seo_description' => 'Comparez les forfaits, fonctionnalités et limites Gyms.Software. Choisissez le meilleur forfait pour les adhésions, les cours, les enregistrements, la facturation et la croissance multi-sites.',
+    'seo_description' => 'Comparez les forfaits, fonctionnalités et limites Gyms Software. Choisissez le meilleur forfait pour les adhésions, les cours, les enregistrements, la facturation et la croissance multi-sites.',
     'hero_badge' => 'Forfaits',
     'hero_heading' => 'Trouvez le bon plan pour votre entreprise de fitness',
     'hero_description' => 'Conçu pour les salles de sport sur site unique, les studios en pleine croissance et les opérateurs multi-sites. Chaque plan est alimenté par la même plateforme (adhésions, cours, enregistrements, points de vente et rapports) avec des limites et des capacités adaptées à votre étape.',

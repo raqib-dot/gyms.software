@@ -13,7 +13,7 @@ Use this guide when preparing a new Sign-in kiosk device or re-pairing a replace
 
 ## Step 2: Launch the kiosk app on the device
 
-1. Install the Gym Software kiosk app on the kiosk device (or use browser kiosk mode).
+1. Install the Gyms Software kiosk app on the kiosk device (or use browser kiosk mode).
 2. Open the app and choose the Sign-in terminal flow.
 3. Keep the app on the setup/scan screen.
 

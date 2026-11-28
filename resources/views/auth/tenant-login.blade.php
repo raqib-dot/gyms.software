@@ -12,7 +12,7 @@
     $hasSurfaceConflict = isset($surfaceConflictUser) && $surfaceConflictUser !== null;
     $surfaceConflictDashboardRoute = $surfaceConflictDashboardRoute ?? null;
     $loginRouteName = (string) ($loginActionRoute ?? ($surface === 'member' ? 'member.login.store' : 'gym.login.store'));
-    $platformLogoRelativePath = 'images/logo-blue.png';
+    $platformLogoRelativePath = 'images/logo-black.png';
     $platformLogoAbsolutePath = public_path($platformLogoRelativePath);
     $platformLogoUrl = is_file($platformLogoAbsolutePath)
         ? asset($platformLogoRelativePath) . '?v=' . filemtime($platformLogoAbsolutePath)

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Martial Arts & MMA Gym Software | Gym Software',
+    'title' => 'Martial Arts & MMA Gyms Software | Gyms Software',
     'description' => 'Manage your martial arts academy with class bookings, memberships, belt progression, payments and attendance. Keep student records and daily admin together.',
     'featuresLabel' => 'Martial arts gym management features',
     'hero' => [

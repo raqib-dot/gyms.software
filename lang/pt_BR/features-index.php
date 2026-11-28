@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Recursos do Gym Software | Controle de acesso na nuvem + plataforma para academias',
+        'title' => 'Recursos do Gyms Software | Controle de acesso na nuvem + plataforma para academias',
         'description' => 'Controle de acesso por catraca com PIN, QR, impressão digital, RFID e verificação por foto — além de CRM de alunos, aulas, cobrança com Stripe e GoCardless, marketing por e-mail e SMS, PDV, relatórios e aplicativo do aluno com sua marca.',
-        'imageAlt' => 'Recursos do Gym Software — controle de acesso, alunos, aulas, cobrança, marketing, PDV, aplicativo e relatórios',
-        'schemaTitle' => 'Recursos do Gym Software',
+        'imageAlt' => 'Recursos do Gyms Software — controle de acesso, alunos, aulas, cobrança, marketing, PDV, aplicativo e relatórios',
+        'schemaTitle' => 'Recursos do Gyms Software',
         'schemaDescription' => 'Alunos, aulas, totens, PDV, cobrança, marketing e relatórios — todos os recursos de que uma academia moderna precisa em um único sistema operacional.',
         'home' => 'Início',
         'keywords' => [

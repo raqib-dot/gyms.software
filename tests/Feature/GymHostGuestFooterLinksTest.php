@@ -26,7 +26,7 @@ class GymHostGuestFooterLinksTest extends TestCase
         parent::setUp();
 
         config([
-            'app.name' => 'Gym Software',
+            'app.name' => 'Gyms Software',
             'app.url' => 'https://gyms.software',
             'cluster.admin_url' => 'https://gyms.software',
             'cluster.cloudflare.base_domain' => 'gyms.software',
@@ -109,12 +109,12 @@ class GymHostGuestFooterLinksTest extends TestCase
 
         $this->assertSame(1, preg_match('#<title>(.*?)</title>#s', $html, $title));
         $this->assertStringContainsString('Flex Fitness Club', $title[1]);
-        $this->assertStringNotContainsString('Gym Software', $title[1]);
+        $this->assertStringNotContainsString('Gyms Software', $title[1]);
 
         $this->assertSame(1, preg_match('#<footer\b.*?</footer>#s', $html, $footer));
         $this->assertStringContainsString('Flex Fitness Club', $footer[0]);
-        $this->assertStringNotContainsString('Gym Software', $footer[0]);
-        $this->assertStringNotContainsString('logo-blue.png', $footer[0]);
+        $this->assertStringNotContainsString('Gyms Software', $footer[0]);
+        $this->assertStringNotContainsString('logo-black.png', $footer[0]);
     }
 
     #[Test]
@@ -129,8 +129,8 @@ class GymHostGuestFooterLinksTest extends TestCase
             $this->assertContains('https://gyms.software/en/' . $page, $hrefs);
         }
 
-        $this->assertStringContainsString('logo-blue.png', $footer[0]);
+        $this->assertStringContainsString('logo-black.png', $footer[0]);
         $this->assertSame(1, preg_match('#<title>(.*?)</title>#s', $html, $title));
-        $this->assertStringContainsString('Gym Software', $title[1]);
+        $this->assertStringContainsString('Gyms Software', $title[1]);
     }
 }

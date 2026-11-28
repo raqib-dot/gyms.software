@@ -207,7 +207,7 @@ return [
             'mailbox_quota_mb' => (int) env('MAILCOW_TENANT_MAILBOX_QUOTA_MB', 1024),
             'mailbox_password' => (string) env('MAILCOW_TENANT_MAILBOX_PASSWORD', ''),
             'platform_outbound_local_part' => (string) env('MAILCOW_PLATFORM_OUTBOUND_LOCAL_PART', 'noreply'),
-            'platform_outbound_from_name' => (string) env('MAILCOW_PLATFORM_OUTBOUND_FROM_NAME', 'Gym Software'),
+            'platform_outbound_from_name' => (string) env('MAILCOW_PLATFORM_OUTBOUND_FROM_NAME', 'Gyms Software'),
             'local_parts' => array_values(array_filter(array_map(
                 static fn (string $value): string => trim($value),
                 explode(',', (string) env('MAILCOW_TENANT_LOCAL_PARTS', 'reply')),

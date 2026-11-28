@@ -51,7 +51,7 @@
         <div class="mk-nav-row">
 
             <a class="mk-nav-logo" href="{{ $homeLocalizedUrl }}" aria-label="{{ $shellText('Home') }}">
-                <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" class="marketing-logo marketing-logo-blue">
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" class="marketing-logo marketing-logo-black">
                 <img src="{{ asset('images/logo-white.png') }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-white">
             </a>
 
@@ -177,12 +177,12 @@
                      stylesheet cannot render it full-bleed. --}}
                 <img
                     src="{{ asset('images/logo-white.png') }}"
-                    alt="Gym Software"
+                    alt="Gyms Software"
                     class="mk-nav-drawer-logo"
                     style="height:36px;width:auto;display:block"
                     data-themed-logo
                     data-logo-dark="{{ asset('images/logo-white.png') }}"
-                    data-logo-light="{{ asset('images/logo-blue.png') }}"
+                    data-logo-light="{{ asset('images/logo-black.png') }}"
                 >
             </a>
             <button

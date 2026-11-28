@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminale di ingresso e registrazione + terminale di uscita + terminale di registrazione + terminale dei corsi + terminale POS',
     'fallback_summary' => 'Strumenti flessibili per la tua palestra.',
     'meta' => [
-        'title' => 'Prezzi Gym Software | Piani da :price/mese',
-        'description' => 'Confronta i piani Gym Software per palestre, studi e catene. Da :price/mese: controllo accessi al tornello, gestione iscritti, fatturazione, corsi, marketing, POS e app per iscritti con il tuo marchio.',
-        'image_alt' => 'Confronto prezzi Gym Software: piani Basic, Starter, Growth, Scale, Business e Pro',
+        'title' => 'Prezzi Gyms Software | Piani da :price/mese',
+        'description' => 'Confronta i piani Gyms Software per palestre, studi e catene. Da :price/mese: controllo accessi al tornello, gestione iscritti, fatturazione, corsi, marketing, POS e app per iscritti con il tuo marchio.',
+        'image_alt' => 'Confronto prezzi Gyms Software: piani Basic, Starter, Growth, Scale, Business e Pro',
         'schema_description' => 'Prezzi del sistema operativo di gestione palestra: iscritti, corsi, chioschi, POS, marketing e report in un’unica piattaforma.',
         'keywords' => [
             0 => 'prezzi software palestra',

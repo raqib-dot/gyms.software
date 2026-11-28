@@ -382,7 +382,7 @@ class EnquiryFlowTest extends TestCase
         $result = app(ReachInboundEmailIngestService::class)->ingest($this->rawReply(
             'dana@northgate.test',
             'Re: Sales enquiry (' . $enquiry->reference() . ')',
-            "Thursday works for us.\n\nOn 9 Sep 2026, at 10:26, Gym Software wrote:\n> Happy to help.",
+            "Thursday works for us.\n\nOn 9 Sep 2026, at 10:26, Gyms Software wrote:\n> Happy to help.",
         ));
 
         // Not queued for Reach: it was threaded onto the enquiry instead.

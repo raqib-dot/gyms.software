@@ -38,7 +38,7 @@ class EnquiryReplyMail extends Mailable implements ForcesPlatformMailSender
             ]);
 
         if ($replyTo !== '') {
-            $mail->replyTo($replyTo, (string) config('app.name', 'Gym Software'));
+            $mail->replyTo($replyTo, (string) config('app.name', 'Gyms Software'));
         }
 
         return $mail;

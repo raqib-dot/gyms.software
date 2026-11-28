@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Gym Management Software for Gym Owners | Gym Software',
+        'title' => 'Gym Management Software for Gym Owners | Gyms Software',
         'description' => 'Run your gym with membership management, automated billing, class bookings and access control in one place. Save time on admin and focus on your members.',
     ],
     'keywords' => [

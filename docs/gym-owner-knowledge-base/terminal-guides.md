@@ -1,13 +1,13 @@
 # Terminals & Kiosks
 
-Every kiosk view in Gym Software is controlled by a terminal license. Manage all terminal licensing, pairing, and behavior in **[Terminals](/settings/kiosk/links)**.
+Every kiosk view in Gyms Software is controlled by a terminal license. Manage all terminal licensing, pairing, and behavior in **[Terminals](/settings/kiosk/links)**.
 
 ## Recommended setup flow for any terminal
 
 1. Open **[Terminals](/settings/kiosk/links)**.
 2. Expand the terminal card you want to configure.
 3. Click **Issue License** if no active license exists.
-4. On your kiosk device, install and launch the Gym Software kiosk app (or open the generated terminal URL in browser kiosk mode).
+4. On your kiosk device, install and launch the Gyms Software kiosk app (or open the generated terminal URL in browser kiosk mode).
 5. In **Connection Details**, click **Expand QR code** and scan the terminal link QR in the kiosk app.
 6. Complete unlock using the terminal **Kiosk Secret** (enter manually or scan the secret QR).
 7. Configure terminal options and click **Save Settings**.

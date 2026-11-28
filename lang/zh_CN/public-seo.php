@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => '为健身房经营者打造的健身房管理软件 | Gym Software',
+        'title' => '为健身房经营者打造的健身房管理软件 | Gyms Software',
         'description' => '在一个平台管理会员、自动收费、课程预约和门禁。减少健身房日常行政工作，把更多时间用于服务会员和经营健身房。',
     ],
     'keywords' => [

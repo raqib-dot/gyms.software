@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Membership Management Software | Gym Software',
+    'title' => 'Gym Membership Management Software | Gyms Software',
     'description' => 'Manage gym memberships, flexible plans, renewals and freezes in one place. Set member access and automate reminders to reduce admin for your gym team.',
     'featuresLabel' => 'Membership management features',
     'hero' => [

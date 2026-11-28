@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminal Masuk & Pendaftaran + Terminal Keluar + Terminal Pendaftaran + Terminal Kelas + Terminal POS',
     'fallback_summary' => 'Alat fleksibel untuk gym Anda.',
     'meta' => [
-        'title' => 'Harga Gym Software | Paket mulai :price/bulan',
-        'description' => 'Bandingkan paket Gym Software untuk gym, studio, dan jaringan gym. Mulai :price/bulan: kontrol gerbang putar, pengelolaan anggota, penagihan, kelas, pemasaran, POS, dan aplikasi anggota bermerek Anda.',
-        'image_alt' => 'Perbandingan harga Gym Software — paket Basic, Starter, Growth, Scale, Business, dan Pro',
+        'title' => 'Harga Gyms Software | Paket mulai :price/bulan',
+        'description' => 'Bandingkan paket Gyms Software untuk gym, studio, dan jaringan gym. Mulai :price/bulan: kontrol gerbang putar, pengelolaan anggota, penagihan, kelas, pemasaran, POS, dan aplikasi anggota bermerek Anda.',
+        'image_alt' => 'Perbandingan harga Gyms Software — paket Basic, Starter, Growth, Scale, Business, dan Pro',
         'schema_description' => 'Harga sistem operasi pengelolaan gym — anggota, kelas, kios, POS, pemasaran, dan pelaporan dalam satu platform.',
         'keywords' => [
             0 => 'harga perangkat lunak gym',

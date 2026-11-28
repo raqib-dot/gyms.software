@@ -1069,7 +1069,7 @@ class BillingInvoicePdfService
             return null;
         }
 
-        $path = public_path('images/logo-blue.png');
+        $path = public_path('images/logo-black.png');
         if (! is_file($path) || ! is_readable($path)) {
             return null;
         }

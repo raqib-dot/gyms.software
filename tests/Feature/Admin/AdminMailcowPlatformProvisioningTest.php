@@ -330,7 +330,7 @@ class AdminMailcowPlatformProvisioningTest extends TestCase
         $this->assertNotSame('', $password);
         $this->assertSame('mailcow', Setting::get('mail.platform_mailer'));
         $this->assertSame('noreply@gyms.software', Setting::get('mail_from_address'));
-        $this->assertSame('Gym Software', Setting::get('mail_from_name'));
+        $this->assertSame('Gyms Software', Setting::get('mail_from_name'));
         $this->assertSame('ms01.gyms.software', Setting::get('mail.mailers.mailcow.host'));
         $this->assertSame(587, Setting::get('mail.mailers.mailcow.port'));
         $this->assertSame('noreply@gyms.software', Setting::get('mail.mailers.mailcow.username'));

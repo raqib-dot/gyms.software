@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Phần mềm quản lý phòng gym dành cho chủ phòng tập | Gym Software',
+        'title' => 'Phần mềm quản lý phòng gym dành cho chủ phòng tập | Gyms Software',
         'description' => 'Quản lý hội viên, thu phí tự động, đặt lịch lớp học và kiểm soát ra vào tại một nơi. Tiết kiệm thời gian hành chính để chăm sóc hội viên tốt hơn.',
     ],
     'keywords' => [

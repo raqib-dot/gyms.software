@@ -199,7 +199,7 @@ public class SetupActivity extends AppCompatActivity {
         pairingHandler.removeCallbacksAndMessages(null);
         activePairing = null;
         pairingKeyText.setText("\u2026");
-        pairingStatusText.setText("Asking Gyms.Software for a key\u2026");
+        pairingStatusText.setText("Asking Gyms Software for a key\u2026");
         newKeyButton.setEnabled(false);
 
         final String kioskType = getString(R.string.kiosk_pairing_type);

@@ -43,7 +43,7 @@ class MailcowProvisioningService
 
         return $this->ensureDomainProvisioned(
             domain: $domain,
-            description: 'Gym Software tenant: '.(string) ($gym->name ?: $domain),
+            description: 'Gyms Software tenant: '.(string) ($gym->name ?: $domain),
             displayName: (string) ($gym->name ?: 'Gym'),
             passwordIdentity: (string) ($gym->uuid ?? $gym->id ?? $domain),
             catchAllLocalPart: $catchAllLocalPart,
@@ -79,8 +79,8 @@ class MailcowProvisioningService
 
         return $this->ensureDomainProvisioned(
             domain: $domain,
-            description: 'Gym Software platform inbound',
-            displayName: 'Gym Software',
+            description: 'Gyms Software platform inbound',
+            displayName: 'Gyms Software',
             passwordIdentity: 'platform|'.$domain,
             mxHost: $this->platformMxHost(),
         );
@@ -655,7 +655,7 @@ class MailcowProvisioningService
 
         $this->assertMailcowSuccess($this->client()->post('/api/v1/add/domain', [
             'domain' => $domain,
-            'description' => 'Gym Software platform outbound',
+            'description' => 'Gyms Software platform outbound',
             'aliases' => $domainLimits['aliases'],
             'mailboxes' => $domainLimits['mailboxes'],
             'defquota' => $domainLimits['defquota'],
@@ -749,7 +749,7 @@ class MailcowProvisioningService
 
         $this->assertMailcowSuccess($this->client()->post('/api/v1/add/domain', [
             'domain' => $domain,
-            'description' => 'Gym Software managed gym senders',
+            'description' => 'Gyms Software managed gym senders',
             'aliases' => $domainLimits['aliases'],
             'mailboxes' => $domainLimits['mailboxes'],
             'defquota' => $domainLimits['defquota'],
@@ -1129,10 +1129,10 @@ class MailcowProvisioningService
     {
         $fromName = trim((string) Setting::get(
             'services.mailcow.provisioning.platform_outbound_from_name',
-            config('services.mailcow.provisioning.platform_outbound_from_name', 'Gym Software')
+            config('services.mailcow.provisioning.platform_outbound_from_name', 'Gyms Software')
         ));
 
-        return $fromName !== '' ? $fromName : 'Gym Software';
+        return $fromName !== '' ? $fromName : 'Gyms Software';
     }
 
     private function catchAllEnabled(): bool

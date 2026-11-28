@@ -1172,7 +1172,7 @@ bool SetupOrchestrator::RetireLegacyFingerprintService(std::string& error) {
             Logger::Instance().Info("Retired legacy fingerprint service '" + nameUtf8 + "'.");
           }
         } else {
-          Logger::Instance().Warn("Service " + nameUtf8 + " exists but is not the Gym Software fingerprint host; left alone.");
+          Logger::Instance().Warn("Service " + nameUtf8 + " exists but is not the Gyms Software fingerprint host; left alone.");
         }
       }
     }
@@ -2174,12 +2174,12 @@ bool SetupOrchestrator::EnsureWindowsServiceRegistered(std::string& error) {
       return true;
     }
 
-    // Only a Gym Software fingerprint host (or its nssm wrapper) is ours to replace; service_name is
+    // Only a Gyms Software fingerprint host (or its nssm wrapper) is ours to replace; service_name is
     // operator-typed, so a collision with a vendor service must not delete that service.
     const bool legacyGymHost = currentPathLower.find(product::kLegacyServiceHostMarker) != std::string::npos
         || currentPathLower.find(WideToUtf8(kNssmMarker)) != std::string::npos;
     if (!legacyGymHost) {
-      error = "Service " + serviceNameUtf8 + " exists and is not a Gym Software host (" + WideToUtf8(currentPath)
+      error = "Service " + serviceNameUtf8 + " exists and is not a Gyms Software host (" + WideToUtf8(currentPath)
           + "); choose another service_name.";
       return false;
     }
@@ -3467,7 +3467,7 @@ bool SetupOrchestrator::WriteHubAppEnv(std::string& error) {
     return false;
   }
   const hub::EnvPairs ifMissing = {
-      {"APP_NAME", "Gym Software"},
+      {"APP_NAME", "Gyms Software"},
       {"APP_KEY", hub::FormatAppKey(std::vector<unsigned char>(keyBytes.begin(), keyBytes.end()))},
       // Mail is the gym's server's job; a PC that sent it too would send everything twice.
       {"MAIL_MAILER", "log"},
@@ -3545,7 +3545,7 @@ bool SetupOrchestrator::EnsureHubWebService(std::string& error) {
       return false;
     }
     if (ToLowerAscii(WideToUtf8(currentPath)).find(product::kServiceHostOwnershipMarker) == std::string::npos) {
-      error = "Service " + serviceNameUtf8 + " exists and is not a Gym Software host (" + WideToUtf8(currentPath) + "); choose another service_name.";
+      error = "Service " + serviceNameUtf8 + " exists and is not a Gyms Software host (" + WideToUtf8(currentPath) + "); choose another service_name.";
       return false;
     }
     // Its host executable is locked while it runs.

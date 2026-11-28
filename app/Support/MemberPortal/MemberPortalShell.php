@@ -155,7 +155,7 @@ class MemberPortalShell
 
     private function platformLogoUrl(): ?string
     {
-        $relativePath = 'images/logo-blue.png';
+        $relativePath = 'images/logo-black.png';
         $absolutePath = public_path($relativePath);
 
         return is_file($absolutePath)

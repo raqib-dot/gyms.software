@@ -2500,7 +2500,7 @@ const KioskHelpOverlay = ({ open, onClose }: { open: boolean; onClose: () => voi
 const KioskPoweredBy = () => (
     <div className="kiosk-powered-by" aria-label="Powered by gyms.software">
         <span className="kiosk-powered-by__label">Powered by</span>
-        <img src="/images/logo-blue.png" alt="gyms.software" className="kiosk-powered-by__logo" />
+        <img src="/images/logo-black.png" alt="gyms.software" className="kiosk-powered-by__logo" />
     </div>
 );
 
@@ -2535,9 +2535,9 @@ const KioskShell = ({
                 <header className="kiosk-header">
                     <div className="kiosk-header-brand">
                         <img
-                            src={String(payload.gym?.logoUrl || '/images/logo-blue.png')}
+                            src={String(payload.gym?.logoUrl || '/images/logo-black.png')}
                             alt={gymName}
-                            onError={(event) => { event.currentTarget.src = '/images/logo-blue.png'; }}
+                            onError={(event) => { event.currentTarget.src = '/images/logo-black.png'; }}
                         />
                         <div className="kiosk-header-brand-meta">
                             <div className="kiosk-header-brand-name">{gymName}</div>
@@ -4487,9 +4487,9 @@ const StaticSignInScreen = ({
                 <header className="kiosk-header">
                     <div className="kiosk-header-brand">
                         <img
-                            src={String(payload.gym?.logoUrl || '/images/logo-blue.png')}
+                            src={String(payload.gym?.logoUrl || '/images/logo-black.png')}
                             alt={gymName}
-                            onError={(event) => { event.currentTarget.src = '/images/logo-blue.png'; }}
+                            onError={(event) => { event.currentTarget.src = '/images/logo-black.png'; }}
                         />
                         <div className="kiosk-header-brand-meta">
                             <div className="kiosk-header-brand-name">{gymName}</div>
@@ -5560,9 +5560,9 @@ const CheckOutConfirmation = ({
                 <header className="kiosk-header">
                     <div className="kiosk-header-brand">
                         <img
-                            src={String(payload.gym?.logoUrl || '/images/logo-blue.png')}
+                            src={String(payload.gym?.logoUrl || '/images/logo-black.png')}
                             alt={gymName}
-                            onError={(event) => { event.currentTarget.src = '/images/logo-blue.png'; }}
+                            onError={(event) => { event.currentTarget.src = '/images/logo-black.png'; }}
                         />
                         <div className="kiosk-header-brand-meta">
                             <div className="kiosk-header-brand-name">{gymName}</div>
@@ -5878,9 +5878,9 @@ const StaticSignOutScreen = ({
                 <header className="kiosk-header">
                     <div className="kiosk-header-brand">
                         <img
-                            src={String(payload.gym?.logoUrl || '/images/logo-blue.png')}
+                            src={String(payload.gym?.logoUrl || '/images/logo-black.png')}
                             alt={gymName}
-                            onError={(event) => { event.currentTarget.src = '/images/logo-blue.png'; }}
+                            onError={(event) => { event.currentTarget.src = '/images/logo-black.png'; }}
                         />
                         <div className="kiosk-header-brand-meta">
                             <div className="kiosk-header-brand-name">{gymName}</div>
@@ -7507,7 +7507,7 @@ const useLatestCallback = <Args extends unknown[], Result>(callback: (...args: A
     return useCallback((...args: Args) => latest.current(...args), []);
 };
 
-const DEFAULT_KIOSK_LOGO = '/images/logo-blue.png';
+const DEFAULT_KIOSK_LOGO = '/images/logo-black.png';
 
 /** A gym logo that fails to load falls back to the gyms.software mark, once. */
 const fallBackToDefaultLogo = (event: React.SyntheticEvent<HTMLImageElement>): void => {

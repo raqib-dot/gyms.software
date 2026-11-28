@@ -15,7 +15,7 @@
     <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
         <div style="width:100%;max-width:480px;text-align:center;">
             <a href="{{ route('home') }}">
-                <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
             </a>
 
             <h1 style="margin:0 0 .75rem;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:#0f172a;">{{ $heading ?? 'We are not taking new signups right now' }}</h1>

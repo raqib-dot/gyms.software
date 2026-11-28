@@ -50,7 +50,7 @@ return [
         'FAQs' => 'FAQs',
         'Your questions, answered' => 'Your questions, answered',
         'About' => 'About',
-        'Get to know Gym Software' => 'Get to know Gym Software',
+        'Get to know Gyms Software' => 'Get to know Gyms Software',
         'Pricing' => 'Pricing',
         'Find your plan' => 'Find your plan',
         'Contact' => 'Contact',
@@ -192,7 +192,7 @@ return [
         'Athlete management' => 'Athlete management',
         'Software solutions for every fitness business' => 'Software solutions for every fitness business',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'Find management software for your gym, yoga, Pilates, boxing, cycling or fitness studio. Connect memberships, bookings and payments around your business.',
-        'Solutions for Every Fitness Business | Gym Software' => 'Gym & Fitness Studio Management Software | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'Gym Software solutions for gyms, studios and multi-site operators',
+        'Solutions for Every Fitness Business | Gyms Software' => 'Gym & Fitness Studio Management Software | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'Gyms Software solutions for gyms, studios and multi-site operators',
     ],
 ];

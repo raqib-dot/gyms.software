@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Fitness Studio Management Software | Gym Software',
+    'title' => 'Fitness Studio Management Software | Gyms Software',
     'description' => 'Run your fitness studio with online class bookings, memberships, payments and member messages in one place. Spend less time on admin and more time coaching.',
     'featuresLabel' => 'Fitness studio management features',
     'hero' => [

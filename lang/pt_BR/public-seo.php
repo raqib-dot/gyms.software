@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Software de gestão para donos de academias | Gym Software',
+        'title' => 'Software de gestão para donos de academias | Gyms Software',
         'description' => 'Gerencie alunos, cobranças automáticas, reservas de aulas e controle de acesso em um só lugar. Economize tempo na administração e cuide dos seus alunos.',
     ],
     'keywords' => [

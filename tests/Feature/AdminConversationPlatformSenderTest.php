@@ -26,7 +26,7 @@ class AdminConversationPlatformSenderTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
         app(MailManager::class)->forgetMailers();
     }
 
@@ -80,7 +80,7 @@ class AdminConversationPlatformSenderTest extends TestCase
     private function assertFromThePlatform(Email $email): void
     {
         $this->assertSame('platform@gyms.software', $email->getFrom()[0]->getAddress());
-        $this->assertSame('Gym Software', $email->getFrom()[0]->getName());
+        $this->assertSame('Gyms Software', $email->getFrom()[0]->getName());
 
         $replyTo = array_map(fn ($address): string => $address->getAddress(), $email->getReplyTo());
         $this->assertNotContains('ownergym@gyms.software', $replyTo);

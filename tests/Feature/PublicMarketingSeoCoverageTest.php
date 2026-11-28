@@ -67,7 +67,7 @@ class PublicMarketingSeoCoverageTest extends TestCase
             }
         }
         app()->setLocale('en');
-        $this->assertSame('Gym Management Software for Gym Owners | Gym Software', $this->page('welcome')->evaluate('string(//head/title)'));
+        $this->assertSame('Gym Management Software for Gym Owners | Gyms Software', $this->page('welcome')->evaluate('string(//head/title)'));
     }
 
     public function test_feature_and_solution_keywords_are_localized_and_downloads_stay_noindex(): void

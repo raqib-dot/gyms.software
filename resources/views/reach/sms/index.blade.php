@@ -32,7 +32,7 @@
                 <div class="app-phone-notch"></div>
                 <div class="app-phone-header">
                     <div class="app-phone-header-avatar">GS</div>
-                    <div class="app-phone-header-name">Gym Software</div>
+                    <div class="app-phone-header-name">Gyms Software</div>
                 </div>
                 <div class="app-phone-msgs">
                     <div class="app-phone-msg-time">Coming soon</div>

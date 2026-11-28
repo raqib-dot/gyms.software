@@ -17,9 +17,9 @@ return [
     'available_kiosks' => '签到与注册终端 + 签退终端 + 注册终端 + 课程终端 + POS 终端',
     'fallback_summary' => '适合您健身房的灵活工具。',
     'meta' => [
-        'title' => 'Gym Software 价格 | 每月 :price 起',
-        'description' => '比较适合健身房、工作室和连锁品牌的 Gym Software 方案。每月 :price 起，提供闸机门禁、会员管理、账单、课程、营销、POS 和品牌会员应用。',
-        'image_alt' => 'Gym Software 价格比较——Basic、Starter、Growth、Scale、Business 和 Pro 方案',
+        'title' => 'Gyms Software 价格 | 每月 :price 起',
+        'description' => '比较适合健身房、工作室和连锁品牌的 Gyms Software 方案。每月 :price 起，提供闸机门禁、会员管理、账单、课程、营销、POS 和品牌会员应用。',
+        'image_alt' => 'Gyms Software 价格比较——Basic、Starter、Growth、Scale、Business 和 Pro 方案',
         'schema_description' => '健身房运营系统价格——在一个平台管理会员、课程、自助终端、POS、营销和报表。',
         'keywords' => [
             0 => '健身房软件价格',

@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * Runs a command as root on a tablet that allows it.
  *
- * The kiosk tablets Gym Software supplies are rooted, and a few things need
+ * The kiosk tablets Gyms Software supplies are rooted, and a few things need
  * it: giving the tablet a second address so it can reach a printer still on
  * the network it left the factory on, say. A tablet without root simply
  * cannot do those things, and every caller treats that as the ordinary case.

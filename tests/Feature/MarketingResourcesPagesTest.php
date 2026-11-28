@@ -150,7 +150,7 @@ class MarketingResourcesPagesTest extends TestCase
             'Customer stories',
             'Frequently asked questions',
             'Kiosk app downloads',
-            'About Gym Software',
+            'About Gyms Software',
             'Compare plans and add-ons',
         ] as $label) {
             $this->assertStringContainsString($label, $text, "Expected the resources hub to render the [{$label}] card.");

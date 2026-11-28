@@ -23,7 +23,7 @@ inline constexpr char    kServiceEntryScriptLogical[] = "src/index.mjs";
 inline constexpr wchar_t kTrayScriptRelative[]        = L"scripts\\tray-kiosk-service.ps1";
 inline constexpr wchar_t kTrayLauncherRelative[]      = L"scripts\\start-kiosk-tray.bat";
 inline constexpr wchar_t kHostStdoutLogRelative[]     = L"logs\\service-stdout.log";
-inline constexpr wchar_t kServiceDescription[]        = L"Gym Software kiosk service: fingerprint scanner engine, turnstile relay gateway and offline database sync.";
+inline constexpr wchar_t kServiceDescription[]        = L"Gyms Software kiosk service: fingerprint scanner engine, turnstile relay gateway and offline database sync.";
 inline constexpr wchar_t kPackageKeyEnvVar[]          = L"KS_DEPLOYER_KEY_B64";
 inline constexpr wchar_t kEventSourceName[]           = L"KioskServiceInstaller";
 inline constexpr wchar_t kCloudflaredServiceName[]    = L"cloudflared";
@@ -31,7 +31,7 @@ inline constexpr wchar_t kMosquittoServiceName[]      = L"mosquitto";
 inline constexpr char    kChocoPackageNode[]          = "nodejs-lts";
 inline constexpr char    kChocoPackageCloudflared[]   = "cloudflared";
 inline constexpr char    kChocoPackageMosquitto[]     = "mosquitto";
-// Offline database (components.database): MySQL, PHP and Caddy from Chocolatey, the Gym Software app
+// Offline database (components.database): MySQL, PHP and Caddy from Chocolatey, the Gyms Software app
 // from offline-app.zip beside the installer, and a second service that serves the app to the tablets.
 inline constexpr char    kChocoPackageMysql[]         = "mysql";
 inline constexpr char    kChocoPackagePhp[]           = "php";
@@ -47,7 +47,7 @@ inline constexpr wchar_t kHubWebStdoutLogRelative[]   = L"logs\\hub-web-stdout.l
 inline constexpr wchar_t kHubAppArchiveMarkerName[]   = L".offline-app.sha256";
 inline constexpr wchar_t kHubActivateScriptName[]     = L"Activate-OfflineHub.ps1";
 inline constexpr wchar_t kHubActivateLauncherName[]   = L"Activate-OfflineHub.bat";
-inline constexpr wchar_t kHubWebServiceDescription[]  = L"Gym Software offline hub: serves the gym's app to the kiosk tablets on the LAN (Caddy + PHP).";
+inline constexpr wchar_t kHubWebServiceDescription[]  = L"Gyms Software offline hub: serves the gym's app to the kiosk tablets on the LAN (Caddy + PHP).";
 inline constexpr const wchar_t* kLegacyFingerprintServiceNames[] = { L"FingerprintService", L"GymFingerprintService", L"GymFingerprintSvc" };
 inline constexpr char    kLegacyServiceHostMarker[]   = "gymfingerprintservicehost.exe";
 inline constexpr wchar_t kLegacyTrayScriptName[]      = L"tray-fingerprint-service.ps1";

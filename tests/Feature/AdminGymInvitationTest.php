@@ -83,7 +83,7 @@ class AdminGymInvitationTest extends TestCase
             ->assertOk()->assertJsonPath('defaultTemplateUuid', $template->uuid);
 
         $template->refresh();
-        $this->assertStringContainsString('alt="Gyms.Software"', $template->html);
+        $this->assertStringContainsString('alt="Gyms Software"', $template->html);
         $this->assertSame(ReachEmailTemplateLibrary::gymInvitationTemplate()['html'], $template->html);
         $this->assertSame('A personal invitation for {{gym_name}}', $template->subject);
     }
@@ -132,7 +132,7 @@ class AdminGymInvitationTest extends TestCase
         ])->assertOk();
 
         Mail::assertSent(ReachCampaignMail::class, function (ReachCampaignMail $mail): bool {
-            $this->assertStringContainsString('alt="Gyms.Software"', $mail->htmlContent);
+            $this->assertStringContainsString('alt="Gyms Software"', $mail->htmlContent);
             $this->assertStringContainsString('/images/logo-white.png', $mail->htmlContent);
             $this->assertStringContainsString('/images/logo-black.png', $mail->htmlContent);
             $this->assertStringNotContainsString('{{', $mail->htmlContent);
@@ -167,7 +167,7 @@ class AdminGymInvitationTest extends TestCase
             $this->assertStringContainsString('Iron Oak', $mail->subjectLine);
             $this->assertStringContainsString('Hi Jamie Rivers,', $mail->htmlContent);
             $this->assertStringContainsString('You have been invited to set up an account for Iron Oak on', $mail->htmlContent);
-            $this->assertStringContainsString('alt="Gyms.Software"', $mail->htmlContent);
+            $this->assertStringContainsString('alt="Gyms Software"', $mail->htmlContent);
             $this->assertStringContainsString('owner@ironoak.test', $mail->htmlContent);
             $this->assertStringContainsString($invitation->expires_at->format('F j, Y'), $mail->htmlContent);
             $this->assertStringNotContainsString('Sam Admin', $mail->htmlContent);

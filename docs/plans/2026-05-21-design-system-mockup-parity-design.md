@@ -2,7 +2,7 @@
 
 ## Goal
 
-Adopt the private Gym Software Design System into production screens with visual parity against the imported static mockups and reference UI kits. This design document defines what "matches the mockup" means before implementation starts.
+Adopt the private Gyms Software Design System into production screens with visual parity against the imported static mockups and reference UI kits. This design document defines what "matches the mockup" means before implementation starts.
 
 ## Approved Scope
 

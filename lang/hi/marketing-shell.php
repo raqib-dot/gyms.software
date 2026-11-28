@@ -49,7 +49,7 @@ return [
         'FAQs' => 'अक्सर पूछे जाने वाले सवाल',
         'Your questions, answered' => 'आपके सवालों के जवाब',
         'About' => 'परिचय',
-        'Get to know Gym Software' => 'Gym Software को जानें',
+        'Get to know Gyms Software' => 'Gyms Software को जानें',
         'Pricing' => 'कीमतें',
         'Find your plan' => 'अपना प्लान खोजें',
         'Contact' => 'संपर्क',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'खिलाड़ी प्रबंधन',
         'Software solutions for every fitness business' => 'हर फिटनेस व्यवसाय के लिए सॉफ़्टवेयर समाधान',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'जिम, फिटनेस स्टूडियो, योग, पिलाटे, PT स्टूडियो, साइक्लिंग, बॉक्सिंग, मार्शल आर्ट्स और वेलनेस व्यवसायों के अनुकूल gyms.software समाधान।',
-        'Solutions for Every Fitness Business | Gym Software' => 'हर फिटनेस व्यवसाय के समाधान | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'जिम, स्टूडियो और कई शाखाएँ चलाने वालों के लिए Gym Software समाधान',
+        'Solutions for Every Fitness Business | Gyms Software' => 'हर फिटनेस व्यवसाय के समाधान | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'जिम, स्टूडियो और कई शाखाएँ चलाने वालों के लिए Gyms Software समाधान',
     ],
 ];

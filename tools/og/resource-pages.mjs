@@ -29,7 +29,7 @@ export const resourcePages = [
         "slug": "downloads",
         "path": "/resources/downloads",
         "view": "marketing.downloads",
-        "alt": "Gym Software kiosk tablets with an APK download symbol and padlock"
+        "alt": "Gyms Software kiosk tablets with an APK download symbol and padlock"
     },
     {
         "slug": "about",

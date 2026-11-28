@@ -169,7 +169,7 @@ class AdminReachTemplateController extends Controller
                     'subject' => 'Your subject line',
                 ],
                 'backUrl' => route('admin.reach.templates.index'),
-                'logoUrl' => '/images/logo-blue.png',
+                'logoUrl' => '/images/logo-black.png',
                 'initialDesign' => $initialDesign,
             ],
         ]);
@@ -303,7 +303,7 @@ class AdminReachTemplateController extends Controller
                     'subject' => (string) $template->subject,
                 ],
                 'backUrl' => route('admin.reach.templates.index'),
-                'logoUrl' => '/images/logo-blue.png',
+                'logoUrl' => '/images/logo-black.png',
             ],
         ]);
     }
@@ -386,14 +386,14 @@ class AdminReachTemplateController extends Controller
             'owner_first_name' => 'Test',
             'owner_full_name' => 'Test Owner',
             'gym_name' => 'Demo Gym',
-            'platform_name' => config('app.name', 'Gyms.Software'),
+            'platform_name' => config('app.name', 'Gyms Software'),
             'feature_name' => 'Attendance Insights',
             'trial_end_date' => now()->addDays(14)->format('F j, Y'),
             'trial_end_line' => 'Trial ends: ' . now()->addDays(14)->format('F j, Y'),
             'year' => date('Y'),
             'signup_form_url' => rtrim((string) config('app.url'), '/') . '/settings/gym',
             'billing_url' => rtrim((string) config('app.url'), '/') . '/settings/billing',
-            'gym_logo_url' => rtrim((string) config('app.url'), '/') . '/images/logo-blue.png',
+            'gym_logo_url' => rtrim((string) config('app.url'), '/') . '/images/logo-black.png',
             'gym_email' => 'owner@example.com',
             'action_url' => rtrim((string) config('app.url'), '/') . '/admin',
             'accent_color' => '#2563eb',
@@ -434,7 +434,7 @@ class AdminReachTemplateController extends Controller
             'owner_first_name' => 'Test',
             'owner_full_name' => 'Test Owner',
             'gym_name' => 'Demo Gym',
-            'platform_name' => config('app.name', 'Gyms.Software'),
+            'platform_name' => config('app.name', 'Gyms Software'),
             'feature_name' => 'Attendance Insights',
             'registration_otp_code' => '482913',
             'registration_otp_expires_in_minutes' => '15',
@@ -454,7 +454,7 @@ class AdminReachTemplateController extends Controller
             'year' => date('Y'),
             'signup_form_url' => rtrim((string) config('app.url'), '/') . '/settings/gym',
             'billing_url' => rtrim((string) config('app.url'), '/') . '/settings/billing',
-            'gym_logo_url' => rtrim((string) config('app.url'), '/') . '/images/logo-blue.png',
+            'gym_logo_url' => rtrim((string) config('app.url'), '/') . '/images/logo-black.png',
             'gym_email' => 'owner@example.com',
             'action_url' => rtrim((string) config('app.url'), '/') . '/admin',
             'accent_color' => '#2563eb',
@@ -464,7 +464,7 @@ class AdminReachTemplateController extends Controller
             'invite_url' => rtrim((string) config('app.url'), '/') . '/register/invite/sample',
             'invite_email' => 'owner@example.com',
             'invite_expires_at' => now()->addDays(14)->format('F j, Y'),
-            'invited_by_name' => 'Alex at ' . config('app.name', 'Gyms.Software'),
+            'invited_by_name' => 'Alex at ' . config('app.name', 'Gyms Software'),
         ];
     }
 

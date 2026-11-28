@@ -606,7 +606,7 @@ Route::middleware(['auth', 'auth.ip_block', 'staff.portal', 'password.change.req
         Route::post('/register', [WebAuthnController::class, 'register'])->name('register');
     });
 
-    // Gym Packages (subscription packages gyms buy from Gyms.Software)
+    // Gym Packages (subscription packages gyms buy from Gyms Software)
     Route::prefix('packages')->name('packages.')->group(function () {
         Route::get('/', [AdminGymPackageController::class, 'index'])->name('index');
         Route::get('/create', [AdminGymPackageController::class, 'create'])->name('create');
@@ -1444,7 +1444,7 @@ Route::middleware(['auth', 'auth.ip_block', 'password.change.required', 'verifie
 
 // Software Admin Routes
 Route::middleware(['auth', 'auth.ip_block', 'password.change.required', 'verified', 'can:access-admin-panel', 'cluster.role:admin', '2fa.enroll'])->prefix('admin')->name('admin.')->group(function () {
-    // Packages Management (Gyms.Software subscription packages)
+    // Packages Management (Gyms Software subscription packages)
     Route::prefix('packages')->name('packages.')->group(function () {
         Route::get('/', [AdminGymPackageController::class, 'index'])->name('index');
         Route::get('/create', [AdminGymPackageController::class, 'create'])->name('create');

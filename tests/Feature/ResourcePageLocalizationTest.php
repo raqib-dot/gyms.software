@@ -35,7 +35,7 @@ class ResourcePageLocalizationTest extends TestCase
     public function test_resource_pages_translate_server_rendered_copy_metadata_and_accessibility(): void
     {
         $cases = [
-            'marketing.resources' => ['Help with everyday tasks', 'Resources, help and industry insights | Gym Software'],
+            'marketing.resources' => ['Help with everyday tasks', 'Resources, help and industry insights | Gyms Software'],
             'marketing.about' => ['Understanding the gyms we serve.', 'Keep each member’s contact details, membership, attendance, notes and payment history together so authorised staff can find the information they need.'],
             'marketing.help-center' => ['How does the 14-day trial work?', 'The trial costs $13.99 USD and gives you 14 days to try your chosen plan. Cancel before day 14 and you pay nothing more. If you continue, your selected plan, billing period and optional add-ons determine the subscription price.'],
             'marketing.blog.index' => ['Read clear guides to fitness industry reports, member retention and UK membership prices, with practical context for running your gym.', 'A guide to the growth in UK club membership, visits and income during 2025, as reported by ukactive in 2026.'],

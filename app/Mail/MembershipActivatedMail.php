@@ -26,7 +26,7 @@ class MembershipActivatedMail extends Mailable
 
     public function build(): self
     {
-        $platformName = (string) config('app.name', 'Gyms.Software');
+        $platformName = (string) config('app.name', 'Gyms Software');
         $isAdminRecipient = $this->recipientType === 'admin';
 
         // Off when the gym finished onboarding after its trial had ended.

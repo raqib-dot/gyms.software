@@ -45,7 +45,7 @@
             'highlights' => ['Photo-verified turnstile entry', 'Stripe + GoCardless billing', 'Branded member app', 'Email & SMS in the platform'],
         ],
         'customers' => [
-            'eyebrow' => 'Who runs on Gym Software',
+            'eyebrow' => 'Who runs on Gyms Software',
             'title' => 'From owner-operated gyms to multi-site chains. Worldwide.',
             'description' => 'Independent gyms, boutique studios, PT gyms and multi-location chains all run on the same platform. The same access control, billing, classes, marketing and reporting flexes from one site to many.',
             'intro' => 'One site today. A second next quarter. When you hit five, you get group-level reporting — without switching platforms.',
@@ -97,10 +97,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$page['title'].' | Gym Software'"
+        :title="$page['title'].' | Gyms Software'"
         :description="$page['description']"
         :keywords="$keywords"
-        image="images/og-banner.jpg"
+        image="images/og/home.jpg"
         :url="$canonicalUrl"
         type="website"
         :alternates="$alternateUrls"
@@ -217,8 +217,8 @@
     <footer class="border-t border-slate-200 bg-white py-10">
         <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-5 text-sm text-slate-500 sm:px-8 md:flex-row">
             <a href="{{ route('home.localized', ['locale' => $currentLocaleSegment]) }}" class="inline-flex items-center gap-3" title="Home" aria-label="Home">
-                <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" class="h-8 w-auto">
-                <span>&copy; {{ now()->year }} Gym Software. All rights reserved.</span>
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" class="h-8 w-auto">
+                <span>&copy; {{ now()->year }} Gyms Software. All rights reserved.</span>
             </a>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
                 @foreach($navLinks as $link)

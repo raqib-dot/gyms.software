@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Thiết bị vào và đăng ký + Thiết bị ra + Thiết bị đăng ký + Thiết bị lớp + Thiết bị POS',
     'fallback_summary' => 'Công cụ linh hoạt cho phòng gym.',
     'meta' => [
-        'title' => 'Bảng giá Gym Software | Các gói từ :price/tháng',
-        'description' => 'So sánh gói Gym Software cho phòng gym, studio và chuỗi. Từ :price/tháng, gồm kiểm soát cổng xoay, quản lý hội viên, hóa đơn, lớp, tiếp thị, POS và ứng dụng hội viên thương hiệu riêng.',
-        'image_alt' => 'So sánh giá Gym Software: các gói Basic, Starter, Growth, Scale, Business và Pro',
+        'title' => 'Bảng giá Gyms Software | Các gói từ :price/tháng',
+        'description' => 'So sánh gói Gyms Software cho phòng gym, studio và chuỗi. Từ :price/tháng, gồm kiểm soát cổng xoay, quản lý hội viên, hóa đơn, lớp, tiếp thị, POS và ứng dụng hội viên thương hiệu riêng.',
+        'image_alt' => 'So sánh giá Gyms Software: các gói Basic, Starter, Growth, Scale, Business và Pro',
         'schema_description' => 'Giá hệ thống vận hành phòng gym: hội viên, lớp, kiosk, POS, tiếp thị và báo cáo trên một nền tảng.',
         'keywords' => [
             0 => 'giá phần mềm phòng gym',

@@ -108,7 +108,7 @@ class AdminSettingsIntegrationTestButtonsTest extends TestCase
 
         $response = $this->put(route('admin.settings.integrations.mail-outbound.update'), [
             'mail_from_address' => 'noreply@gyms.software',
-            'mail_from_name' => 'Gym Software',
+            'mail_from_name' => 'Gyms Software',
             'platform_mailer' => 'mailcow',
             'mailcow_host' => 'mail.gyms.software',
             'mailcow_port' => '587',

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **RFQ reference** | GS-KIOSK-2026-01 |
-| **Issued by** | Gym Software — [company legal name, address] |
+| **Issued by** | Gyms Software — [company legal name, address] |
 | **Contact** | [name, email, phone] |
 | **Issue date** | 13 August 2026 |
 | **Quotation deadline** | [date] |

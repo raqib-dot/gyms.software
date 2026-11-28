@@ -8,7 +8,7 @@
     <link href="https://fonts.bunny.net/css?family=manrope:400,500,600,700,800|plus-jakarta-sans:500,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @php
-        $platformLogoRelativePath = 'images/logo-blue.png';
+        $platformLogoRelativePath = 'images/logo-black.png';
         $platformLogoAbsolutePath = public_path($platformLogoRelativePath);
         $platformLogoUrl = is_file($platformLogoAbsolutePath)
             ? asset($platformLogoRelativePath) . '?v=' . filemtime($platformLogoAbsolutePath)

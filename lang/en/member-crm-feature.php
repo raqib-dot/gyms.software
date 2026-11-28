@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym CRM & Member Management Software | Gym Software',
+    'title' => 'Gym CRM & Member Management Software | Gyms Software',
     'description' => 'Keep gym member profiles, memberships, payments, visits and staff notes together. Spot members who need a follow-up and support stronger member relationships.',
     'featuresLabel' => 'Explore member CRM features',
     'hero' => [

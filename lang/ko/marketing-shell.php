@@ -49,7 +49,7 @@ return [
         'FAQs' => '자주 묻는 질문',
         'Your questions, answered' => '궁금한 점에 대한 답변',
         'About' => '소개',
-        'Get to know Gym Software' => 'Gym Software 알아보기',
+        'Get to know Gyms Software' => 'Gyms Software 알아보기',
         'Pricing' => '요금',
         'Find your plan' => '요금제 찾기',
         'Contact' => '문의',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => '선수 관리',
         'Software solutions for every fitness business' => '모든 피트니스 사업을 위한 소프트웨어 솔루션',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => '헬스장, 피트니스 스튜디오, 요가, 필라테스, PT 스튜디오, 사이클링, 복싱, 무술, 웰니스 사업에 맞춘 gyms.software 솔루션.',
-        'Solutions for Every Fitness Business | Gym Software' => '모든 피트니스 사업을 위한 솔루션 | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => '헬스장, 스튜디오, 다중 지점 운영자를 위한 Gym Software 솔루션',
+        'Solutions for Every Fitness Business | Gyms Software' => '모든 피트니스 사업을 위한 솔루션 | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => '헬스장, 스튜디오, 다중 지점 운영자를 위한 Gyms Software 솔루션',
     ],
 ];

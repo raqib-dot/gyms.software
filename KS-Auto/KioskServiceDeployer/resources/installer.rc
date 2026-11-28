@@ -21,7 +21,7 @@ BEGIN
   BEGIN
     BLOCK "040904b0"
     BEGIN
-      VALUE "CompanyName", "Gym Software"
+      VALUE "CompanyName", "Gyms Software"
       VALUE "FileDescription", "Gym Kiosk Service Zero-Touch Installer"
       VALUE "FileVersion", "3.0.0.0"
       VALUE "InternalName", "KioskServiceInstaller.exe"

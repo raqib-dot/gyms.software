@@ -336,7 +336,7 @@ bool MosquittoConfigurator::Apply(const MosquittoOptions& options, FirewallManag
     if (!fileManager_.WriteUTF8File(confPath.wstring(), updated, false, error)) {
       return false;
     }
-    Logger::Instance().Info("Wrote the Gym Software listener block to mosquitto.conf.");
+    Logger::Instance().Info("Wrote the Gyms Software listener block to mosquitto.conf.");
   } else {
     Logger::Instance().Info("mosquitto.conf already contains the current listener block.");
   }

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Boxing Gym Management Software | Gym Software',
+    'title' => 'Boxing Gym Management Software | Gyms Software',
     'description' => 'Run your boxing gym with membership management, class bookings, coach schedules and payments in one place. Reduce admin and spend more time with your boxers.',
     'featuresLabel' => 'Boxing studio management features',
     'hero' => [

@@ -286,7 +286,7 @@ class EmailRecipientComplianceTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'no-reply@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
         app(MailManager::class)->forgetMailers();
     }
 }

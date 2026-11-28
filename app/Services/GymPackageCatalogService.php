@@ -37,7 +37,7 @@ class GymPackageCatalogService
 
         if (!$response->successful() || !(bool) $response->json('success')) {
             $message = (string) ($response->json('message') ?? 'unknown error');
-            throw new RuntimeException("Failed to load package catalog from main Gyms.Software: {$message}");
+            throw new RuntimeException("Failed to load package catalog from main Gyms Software: {$message}");
         }
 
         $payload = $response->json('packages');
@@ -75,7 +75,7 @@ class GymPackageCatalogService
 
         if (!$response->successful() || !(bool) $response->json('success')) {
             $message = (string) ($response->json('message') ?? 'unknown error');
-            throw new RuntimeException("Failed to load package from main Gyms.Software: {$message}");
+            throw new RuntimeException("Failed to load package from main Gyms Software: {$message}");
         }
 
         $payload = $response->json('package');
@@ -158,7 +158,7 @@ class GymPackageCatalogService
 
         if (!$response->successful() || !(bool) $response->json('success')) {
             $message = (string) ($response->json('message') ?? 'unknown error');
-            throw new RuntimeException("Failed to load package from main Gyms.Software: {$message}");
+            throw new RuntimeException("Failed to load package from main Gyms Software: {$message}");
         }
 
         $payload = $response->json('package');

@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gym Software 功能 | 雲端門禁與健身房平台',
+        'title' => 'Gyms Software 功能 | 雲端門禁與健身房平台',
         'description' => '提供 PIN、QR Code、指紋、RFID 和照片驗證的閘門門禁，以及會員 CRM、課程、Stripe 與 GoCardless 帳單、郵件與簡訊行銷、POS、報表和品牌會員 App。',
-        'imageAlt' => 'Gym Software 功能——門禁、會員、課程、帳單、行銷、POS、應用和報表',
-        'schemaTitle' => 'Gym Software 功能',
+        'imageAlt' => 'Gyms Software 功能——門禁、會員、課程、帳單、行銷、POS、應用和報表',
+        'schemaTitle' => 'Gyms Software 功能',
         'schemaDescription' => '會員、課程、自助服務機、POS、帳單、行銷和報表，現代健身房所需的所有功能都整合在一個營運系統中。',
         'home' => '首頁',
         'keywords' => [

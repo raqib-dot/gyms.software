@@ -362,7 +362,7 @@ class ImportSingleDbPackageOffsetsIdsTest extends TestCase
                         'created_at' => now()->toDateTimeString(),
                         'updated_at' => now()->toDateTimeString(),
                         'sender_email' => 'hello@example.test',
-                        'sender_name' => 'Gym Software',
+                        'sender_name' => 'Gyms Software',
                         'recipient_type' => 'to',
                         'source_type' => 'mailable',
                         'source_class' => 'App\\Mail\\MemberCredentialsMail',

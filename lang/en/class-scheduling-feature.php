@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Class Scheduling & Booking Software | Gym Software',
+    'title' => 'Gym Class Scheduling & Booking Software | Gyms Software',
     'description' => 'Manage gym timetables, online class bookings, waiting lists and attendance in one place. Help members book sessions and keep your class schedule organised.',
     'featuresLabel' => 'Class scheduling features',
     'hero' => [

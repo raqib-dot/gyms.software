@@ -62,7 +62,7 @@ class AdminSystemSettingsPageTest extends TestCase
         $this->actingAs($this->softwareAdmin());
 
         $response = $this->putJson(route('admin.settings.system.update'), [
-            'app_name' => 'Gym Software',
+            'app_name' => 'Gyms Software',
             'debug_mode' => false,
             'localization_ip_country_enabled' => true,
             'localization_accept_language_enabled' => true,

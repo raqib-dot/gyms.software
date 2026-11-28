@@ -53,7 +53,7 @@ class ReachCampaignMail extends Mailable
         $safeUrl = htmlspecialchars($this->unsubscribeUrl, ENT_QUOTES, 'UTF-8');
         $footer = <<<HTML
 <div style="margin:24px auto 0;max-width:600px;padding:16px 0 0;border-top:1px solid #e5e7eb;color:#6b7280;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;">
-  You are receiving this because you have an account or relationship with Gym Software or this gym.
+  You are receiving this because you have an account or relationship with Gyms Software or this gym.
   <a href="{$safeUrl}" style="color:#2563eb;text-decoration:underline;">Unsubscribe</a>
 </div>
 HTML;

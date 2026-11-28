@@ -42,7 +42,7 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'mainEntity' => [

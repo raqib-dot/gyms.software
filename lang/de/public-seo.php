@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Fitnessstudio-Software für Studiobetreiber | Gym Software',
+        'title' => 'Fitnessstudio-Software für Studiobetreiber | Gyms Software',
         'description' => 'Verwalten Sie Mitgliedschaften, automatische Zahlungen, Kursbuchungen und Zutritt an einem Ort. Weniger Verwaltung, mehr Zeit für Ihre Mitglieder.',
     ],
     'keywords' => [

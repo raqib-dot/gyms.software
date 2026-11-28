@@ -132,12 +132,12 @@ class KioskReactMemberRegistrationMockupTest extends TestCase
 
         $this->assertIsString($source);
         $this->assertIsString($controller);
-        $this->assertStringContainsString("const DEFAULT_KIOSK_LOGO = '/images/logo-blue.png';", $source);
+        $this->assertStringContainsString("const DEFAULT_KIOSK_LOGO = '/images/logo-black.png';", $source);
         $this->assertStringContainsString('src={String(payload.gym?.logoUrl || DEFAULT_KIOSK_LOGO)}', $source);
         $this->assertStringContainsString('onError={fallBackToDefaultLogo}', $source);
-        // The logo route serves the gym's Settings logo, or the blue mark when
+        // The logo route serves the gym's Settings logo, or the black mark when
         // the gym has not uploaded one.
-        $this->assertStringContainsString("public_path('images/logo-blue.png')", $controller);
+        $this->assertStringContainsString("public_path('images/logo-black.png')", $controller);
     }
 
     #[Test]

@@ -335,12 +335,12 @@ test('the gym logo is visible on the light shell', () => {
   // the brand mark rendered as a blank 44px gap on every screen.
   assert.doesNotMatch(kiosk, /logo-white\.png/);
   // The payload has carried the gym's own logo all along.
-  assert.match(kiosk, /payload\.gym\?\.logoUrl \|\| '\/images\/logo-blue\.png'/);
-  assert.match(kiosk, /event\.currentTarget\.src = '\/images\/logo-blue\.png'/);
+  assert.match(kiosk, /payload\.gym\?\.logoUrl \|\| '\/images\/logo-black\.png'/);
+  assert.match(kiosk, /event\.currentTarget\.src = '\/images\/logo-black\.png'/);
 });
 
 test('every kiosk layout carries the powered-by brand mark', () => {
-  // One shared pill, blue wordmark, rendered by all five page layouts:
+  // One shared pill, black wordmark, rendered by all five page layouts:
   // KioskShell, the sign-in landing, the sign-out landing, the sign-out
   // confirmation, and registration.
   assert.match(kiosk, /const KioskPoweredBy = \(\) => \(/);

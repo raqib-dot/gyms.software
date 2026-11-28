@@ -74,14 +74,14 @@ function Footer({ payload }) {
     const { urls } = payload;
     return <footer className="mk-footer"><div className="mk-container">
         <div className="mk-footer-grid">
-            <div className="mk-footer-brand"><a href={urls.home} aria-label={t("Gym Software home")}><img src={payload.images.logo} alt="Gym Software" loading="lazy" /></a><p className="mk-footer-tagline">{t("All-in-one gym management software.")}</p></div>
+            <div className="mk-footer-brand"><a href={urls.home} aria-label={t("Gyms Software home")}><img src={payload.images.logo} alt="Gyms Software" loading="lazy" /></a><p className="mk-footer-tagline">{t("All-in-one gym management software.")}</p></div>
             {payload.footerGroups.map(({ title, links }) => <div className="mk-footer-col" key={title}>
                 <h4>{t(title)}</h4>
                 <ul>{links.map(({ label, href }) => <li key={label}><a href={href}>{t(label)}</a></li>)}</ul>
             </div>)}
         </div>
         <div className="mk-footer-bottom">
-            <span>© {payload.year} Gym Software</span>
+            <span>© {payload.year} Gyms Software</span>
             <span>{t("All rights reserved.")}</span>
         </div>
     </div></footer>;

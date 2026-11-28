@@ -49,7 +49,7 @@ return [
         'FAQs' => 'คำถามที่พบบ่อย',
         'Your questions, answered' => 'คำตอบสำหรับคำถามของคุณ',
         'About' => 'เกี่ยวกับเรา',
-        'Get to know Gym Software' => 'ทำความรู้จัก Gym Software',
+        'Get to know Gyms Software' => 'ทำความรู้จัก Gyms Software',
         'Pricing' => 'ราคา',
         'Find your plan' => 'ค้นหาแผนของคุณ',
         'Contact' => 'ติดต่อ',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'การจัดการนักกีฬา',
         'Software solutions for every fitness business' => 'โซลูชันซอฟต์แวร์สำหรับทุกธุรกิจฟิตเนส',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'โซลูชัน gyms.software ที่เหมาะกับยิม สตูดิโอฟิตเนส โยคะ พิลาทิส สตูดิโอ PT ปั่นจักรยาน มวย ศิลปะการต่อสู้ และธุรกิจสุขภาวะ',
-        'Solutions for Every Fitness Business | Gym Software' => 'โซลูชันสำหรับทุกธุรกิจฟิตเนส | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'โซลูชัน Gym Software สำหรับยิม สตูดิโอ และผู้ประกอบการหลายสาขา',
+        'Solutions for Every Fitness Business | Gyms Software' => 'โซลูชันสำหรับทุกธุรกิจฟิตเนส | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'โซลูชัน Gyms Software สำหรับยิม สตูดิโอ และผู้ประกอบการหลายสาขา',
     ],
 ];

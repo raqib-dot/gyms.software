@@ -182,7 +182,7 @@ return array (
   'plans' => 
   array (
     'seo_title' => 'Piani e prezzi del software per palestra',
-    'seo_description' => 'Confronta piani, caratteristiche e limiti di Gyms.Software. Scegli il pacchetto migliore per abbonamenti, corsi, check-in, fatturazione e crescita multisito.',
+    'seo_description' => 'Confronta piani, caratteristiche e limiti di Gyms Software. Scegli il pacchetto migliore per abbonamenti, corsi, check-in, fatturazione e crescita multisito.',
     'hero_badge' => 'Piani',
     'hero_heading' => 'Trova il piano giusto per la tua attività di fitness',
     'hero_description' => 'Costruito per palestre con sede singola, studi in crescita e operatori con più sedi. Ogni piano è basato sulla stessa piattaforma: abbonamenti, corsi, check-in, POS e reportistica, con limiti e funzionalità adatti alla tua fase.',

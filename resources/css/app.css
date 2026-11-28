@@ -2975,8 +2975,8 @@ html.fpe-open body {
 }
 
 /* ============================================================
-   GYM SOFTWARE DESIGN SYSTEM — TYPE & UTILITY CLASSES
-   Sourced from: Gym Software Design System/colors_and_type.css
+   GYMS SOFTWARE DESIGN SYSTEM — TYPE & UTILITY CLASSES
+   Sourced from: Gyms Software Design System/colors_and_type.css
    ============================================================ */
 
 /* Display headings */
@@ -3298,7 +3298,7 @@ body.gs-light .gs-gradient-text {
 
 /* ============================================================
    MARKETING SURFACE — mk-* classes
-   Sourced from: Gym Software Design System/ui_kits/marketing/marketing.css
+   Sourced from: Gyms Software Design System/ui_kits/marketing/marketing.css
    ============================================================ */
 
 /* Paint an opaque themed canvas over the legacy .mk-shell background. Keep
@@ -3346,10 +3346,10 @@ body.gs-page.mk-shell[data-marketing="true"]::after {
 @media (max-width: 380px) {
     .mk-nav-logo img, .mk-nav .marketing-logo { max-width: 8.5rem; }
 }
-.mk-nav .marketing-logo-blue { display: none; }
+.mk-nav .marketing-logo-black { display: none; }
 .mk-nav .marketing-logo-white { display: block; }
-.mk-nav.is-scrolled .marketing-logo-blue,
-body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-blue { display: block; }
+.mk-nav.is-scrolled .marketing-logo-black,
+body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-black { display: block; }
 .mk-nav.is-scrolled .marketing-logo-white,
 body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-white { display: none; }
 /* Light mode non-scrolled: dark nav links + login button adapts */
@@ -4032,7 +4032,7 @@ body.gs-light .mk-class-time { color: #1d4ed8; background: rgba(37, 99, 235, 0.1
 
 /* ============================================================
    DASHBOARD / APP SURFACE — app-* classes
-   Sourced from: Gym Software Design System/ui_kits/dashboard/dashboard.css
+   Sourced from: Gyms Software Design System/ui_kits/dashboard/dashboard.css
    ============================================================ */
 
 .app-shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
@@ -4930,7 +4930,7 @@ html.dark .app-hwcart-error { border-color: rgba(244, 63, 94, 0.35); background:
 
 /* ============================================================
    AUTH SURFACE — auth-* / admin-* classes
-   Sourced from: Gym Software Design System/ui_kits/auth/auth.css
+   Sourced from: Gyms Software Design System/ui_kits/auth/auth.css
    ============================================================ */
 
 /* Layout — split pane (gym owner login) */
@@ -5459,7 +5459,7 @@ html.dark .app-hwcart-error { border-color: rgba(244, 63, 94, 0.35); background:
 
 /* ============================================================
    MARKETING PAGES (secondary) — sol-* / feat-* / pr-* / cu-* / re-* classes
-   Sourced from: Gym Software Design System/ui_kits/marketing/pages.css
+   Sourced from: Gyms Software Design System/ui_kits/marketing/pages.css
    ============================================================ */
 
 /* Sub-hero (all secondary marketing pages) */
@@ -6893,7 +6893,7 @@ body[data-marketing="true"] main :is(.gs-resource-body p, .re-cat p, .re-article
 }
 
 /* ============================================================
-   GYM SOFTWARE DESIGN SYSTEM — APP-* & MON-* CLASSES
+   GYMS SOFTWARE DESIGN SYSTEM — APP-* & MON-* CLASSES
    Dashboard and monitoring station components
    ============================================================ */
 

@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminal de entrada e inscripción + terminal de salida + terminal de inscripción + terminal de clases + terminal TPV',
     'fallback_summary' => 'Herramientas flexibles para tu gimnasio.',
     'meta' => [
-        'title' => 'Precios de Gym Software | Planes desde :price/mes',
-        'description' => 'Compara los planes de Gym Software para gimnasios, estudios y cadenas. Desde :price/mes: control de acceso por torno, gestión de socios, facturación, clases, marketing, TPV y aplicación para socios con tu marca.',
-        'image_alt' => 'Comparación de precios de Gym Software: planes Basic, Starter, Growth, Scale, Business y Pro',
+        'title' => 'Precios de Gyms Software | Planes desde :price/mes',
+        'description' => 'Compara los planes de Gyms Software para gimnasios, estudios y cadenas. Desde :price/mes: control de acceso por torno, gestión de socios, facturación, clases, marketing, TPV y aplicación para socios con tu marca.',
+        'image_alt' => 'Comparación de precios de Gyms Software: planes Basic, Starter, Growth, Scale, Business y Pro',
         'schema_description' => 'Precios del sistema operativo para gimnasios: socios, clases, quioscos, TPV, marketing e informes en una sola plataforma.',
         'keywords' => [
             0 => 'precios de software para gimnasios',

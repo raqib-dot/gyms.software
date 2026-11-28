@@ -141,7 +141,7 @@ test('runSyncOnce names what is missing before it tries to start PHP', async () 
 
   const missing = await runSyncOnce('both', { config: CONFIG, execute, exists: () => false });
   assert.equal(missing.ok, false);
-  assert.match(missing.problem, /No Gym Software app found in/);
+  assert.match(missing.problem, /No Gyms Software app found in/);
 
   assert.equal(executed, 0);
 });

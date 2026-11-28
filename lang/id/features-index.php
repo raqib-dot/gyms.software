@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Fitur Gym Software | Kontrol Akses Cloud + Platform Gym',
+        'title' => 'Fitur Gyms Software | Kontrol Akses Cloud + Platform Gym',
         'description' => 'Kontrol gerbang putar dengan PIN, QR, sidik jari, RFID, dan verifikasi foto, ditambah CRM anggota, kelas, penagihan Stripe & GoCardless, pemasaran email & SMS, POS, laporan, dan aplikasi anggota bermerek Anda.',
-        'imageAlt' => 'Fitur Gym Software — kontrol akses, anggota, kelas, penagihan, pemasaran, POS, aplikasi, dan laporan',
-        'schemaTitle' => 'Fitur Gym Software',
+        'imageAlt' => 'Fitur Gyms Software — kontrol akses, anggota, kelas, penagihan, pemasaran, POS, aplikasi, dan laporan',
+        'schemaTitle' => 'Fitur Gyms Software',
         'schemaDescription' => 'Anggota, kelas, kios, POS, penagihan, pemasaran, dan pelaporan: setiap fitur yang dibutuhkan gym modern dalam satu sistem operasi.',
         'home' => 'Beranda',
         'keywords' => [

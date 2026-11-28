@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gym Software 기능 | 클라우드 출입 관리 및 헬스장 플랫폼',
+        'title' => 'Gyms Software 기능 | 클라우드 출입 관리 및 헬스장 플랫폼',
         'description' => 'PIN, QR, 지문, RFID, 사진 인증을 통한 게이트 출입 관리와 회원 CRM, 수업, Stripe 및 GoCardless 청구, 이메일 및 SMS 마케팅, POS, 보고서, 자체 브랜드 회원 앱을 제공합니다.',
-        'imageAlt' => 'Gym Software 기능 — 출입 관리, 회원, 수업, 청구, 마케팅, POS, 앱, 보고서',
-        'schemaTitle' => 'Gym Software 기능',
+        'imageAlt' => 'Gyms Software 기능 — 출입 관리, 회원, 수업, 청구, 마케팅, POS, 앱, 보고서',
+        'schemaTitle' => 'Gyms Software 기능',
         'schemaDescription' => '회원, 수업, 키오스크, POS, 청구, 마케팅, 보고서 등 현대적인 헬스장에 필요한 모든 기능을 하나의 운영 시스템에 담았습니다.',
         'home' => '홈',
         'keywords' => [

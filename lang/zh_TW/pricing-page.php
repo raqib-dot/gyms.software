@@ -17,9 +17,9 @@ return [
     'available_kiosks' => '簽到與註冊終端機 + 簽退終端機 + 註冊終端機 + 課程終端機 + POS 終端機',
     'fallback_summary' => '適合您健身房的靈活工具。',
     'meta' => [
-        'title' => 'Gym Software 價格 | 每月 :price 起',
-        'description' => '比較適合健身房、工作室和連鎖品牌的 Gym Software 方案。每月 :price 起，提供閘門門禁、會員管理、帳單、課程、行銷、POS 和品牌會員 App。',
-        'image_alt' => 'Gym Software 價格比較——Basic、Starter、Growth、Scale、Business 和 Pro 方案',
+        'title' => 'Gyms Software 價格 | 每月 :price 起',
+        'description' => '比較適合健身房、工作室和連鎖品牌的 Gyms Software 方案。每月 :price 起，提供閘門門禁、會員管理、帳單、課程、行銷、POS 和品牌會員 App。',
+        'image_alt' => 'Gyms Software 價格比較——Basic、Starter、Growth、Scale、Business 和 Pro 方案',
         'schema_description' => '健身房營運系統價格——在一個平台管理會員、課程、自助服務機、POS、行銷和報表。',
         'keywords' => [
             0 => '健身房軟體價格',

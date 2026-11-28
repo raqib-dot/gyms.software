@@ -13,7 +13,7 @@ namespace ks::installer {
 // First line of the listener block. Identical to the marker in
 // kiosk-service/scripts/configure-mosquitto-lan.ps1, so a block written by the manual
 // script is replaced rather than duplicated.
-inline constexpr char kMosquittoListenerMarker[] = "# Gym Software local relay MQTT listener";
+inline constexpr char kMosquittoListenerMarker[] = "# Gyms Software local relay MQTT listener";
 
 // Native replacement for configure-mosquitto-lan.ps1: password file, listener block,
 // config test, firewall rule and broker restart, driven by MosquittoOptions.

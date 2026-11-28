@@ -17,9 +17,9 @@ return [
     'available_kiosks' => '입장 및 등록 단말기 + 퇴장 단말기 + 등록 단말기 + 수업 단말기 + POS 단말기',
     'fallback_summary' => '헬스장을 위한 유연한 도구.',
     'meta' => [
-        'title' => 'Gym Software 요금 | 월 :price부터',
-        'description' => '헬스장, 스튜디오, 체인을 위한 Gym Software 요금제를 비교하세요. 월 :price부터 게이트 출입 관리, 회원 관리, 청구, 수업, 마케팅, POS, 자체 브랜드 회원 앱을 이용하세요.',
-        'image_alt' => 'Gym Software 요금 비교 — Basic, Starter, Growth, Scale, Business, Pro 요금제',
+        'title' => 'Gyms Software 요금 | 월 :price부터',
+        'description' => '헬스장, 스튜디오, 체인을 위한 Gyms Software 요금제를 비교하세요. 월 :price부터 게이트 출입 관리, 회원 관리, 청구, 수업, 마케팅, POS, 자체 브랜드 회원 앱을 이용하세요.',
+        'image_alt' => 'Gyms Software 요금 비교 — Basic, Starter, Growth, Scale, Business, Pro 요금제',
         'schema_description' => '헬스장 운영 시스템 요금 — 회원, 수업, 키오스크, POS, 마케팅, 보고서를 하나의 플랫폼에서.',
         'keywords' => [
             0 => '헬스장 소프트웨어 요금',

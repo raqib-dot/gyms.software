@@ -135,12 +135,12 @@ class AdminBillingSettingsTest extends TestCase
 
         $this->putJson(route('admin.settings.billing.update'), [
             'section' => 'invoice',
-            'company_name' => 'Gym Software Ltd',
+            'company_name' => 'Gyms Software Ltd',
             'billing_email' => 'accounts@example.com',
             'website' => 'example.com',
         ])->assertOk();
 
-        $this->assertSame('Gym Software Ltd', Setting::get(BillingInvoicePdfService::COMPANY_NAME_KEY));
+        $this->assertSame('Gyms Software Ltd', Setting::get(BillingInvoicePdfService::COMPANY_NAME_KEY));
         $this->assertSame('accounts@example.com', Setting::get(BillingInvoicePdfService::BILLING_EMAIL_KEY));
         $this->assertSame('example.com', Setting::get(BillingInvoicePdfService::WEBSITE_KEY));
     }
@@ -198,7 +198,7 @@ class AdminBillingSettingsTest extends TestCase
         Setting::set('services.stripe.secret', 'sk_test_def', 'encrypted');
         Http::fake([
             'api.stripe.com/v1/account' => Http::response([
-                'settings' => ['dashboard' => ['display_name' => 'Gym Software']],
+                'settings' => ['dashboard' => ['display_name' => 'Gyms Software']],
                 'charges_enabled' => true,
             ]),
         ]);
@@ -209,7 +209,7 @@ class AdminBillingSettingsTest extends TestCase
 
         $response->assertOk();
         $this->assertTrue($response->json('ok'));
-        $this->assertStringContainsString('Gym Software', $response->json('message'));
+        $this->assertStringContainsString('Gyms Software', $response->json('message'));
     }
 
     #[Test]
@@ -257,7 +257,7 @@ class AdminBillingSettingsTest extends TestCase
     {
         Setting::set('services.stripe.key', 'pk_test_abc');
         Setting::set('services.stripe.secret', 'sk_test_def', 'encrypted');
-        Setting::set(BillingInvoicePdfService::COMPANY_NAME_KEY, 'Gym Software Ltd');
+        Setting::set(BillingInvoicePdfService::COMPANY_NAME_KEY, 'Gyms Software Ltd');
 
         $this->actingAs($this->softwareAdmin());
 

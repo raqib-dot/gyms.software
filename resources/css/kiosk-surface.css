@@ -115,7 +115,7 @@
 
 /* ============================================================
    KIOSK SURFACE — kiosk-* / reg-* classes
-   Sourced from: Gym Software Design System/ui_kits/kiosk/kiosk.css
+   Sourced from: Gyms Software Design System/ui_kits/kiosk/kiosk.css
    ============================================================ */
 
 .kiosk-shell {
@@ -1552,7 +1552,7 @@ button.kiosk-signout-bar-item { cursor: pointer; touch-action: manipulation; -we
 }
 
 /* "Powered by gyms.software" brand mark — every kiosk page carries it. The
-   pill is solid near-white so the blue wordmark reads on the light shell,
+   pill is solid near-white so the black wordmark reads on the light shell,
    the dark registration backdrop, and the lock screen alike. */
 .kiosk-powered-by {
     display: inline-flex;

@@ -49,10 +49,10 @@ class ReachConversationWorkspacePayloadTest extends TestCase
             'from_name' => 'Said',
             'from_email' => 'said@example.com',
             'to_addresses' => [
-                ['email' => 'help@gyms.software', 'name' => 'Gym Software Support'],
+                ['email' => 'help@gyms.software', 'name' => 'Gyms Software Support'],
             ],
             'reply_to_addresses' => [
-                ['email' => 'reply@gyms.software', 'name' => 'Gym Software Replies'],
+                ['email' => 'reply@gyms.software', 'name' => 'Gyms Software Replies'],
             ],
             'text_body' => 'Can you please help?',
             'html_body' => '<p>Can you please help?</p>',
@@ -109,7 +109,7 @@ class ReachConversationWorkspacePayloadTest extends TestCase
         $this->assertSame('message-uuid', $payload['selectedConversation']['messages'][0]['id']);
         $this->assertSame('Can you please help?', $payload['selectedConversation']['messages'][0]['body']);
         $this->assertSame('help@gyms.software', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['email']);
-        $this->assertSame('Gym Software Support', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['name']);
+        $this->assertSame('Gyms Software Support', $payload['selectedConversation']['messages'][0]['toAddresses'][0]['name']);
         $this->assertSame('reply@gyms.software', $payload['selectedConversation']['messages'][0]['replyToAddresses'][0]['email']);
         $this->assertSame('attachment-uuid', $payload['selectedConversation']['messages'][0]['attachments'][0]['id']);
         $this->assertSame('screenshot.png', $payload['selectedConversation']['messages'][0]['attachments'][0]['filename']);

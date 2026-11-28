@@ -81,7 +81,7 @@ class MarketingShellLocalizationTest extends TestCase
         $this->translations([
             'Gym' => 'Salle de sport',
             'Members training with battle ropes in a modern gym' => 'Membres dans une salle moderne',
-            'Solutions for Every Fitness Business | Gym Software' => 'Solutions pour votre salle | Gym Software',
+            'Solutions for Every Fitness Business | Gyms Software' => 'Solutions pour votre salle | Gyms Software',
             'Software solutions for every fitness business' => 'Des logiciels pour votre activité',
             'Independent gyms' => 'Salles indépendantes',
             'Explore solutions' => 'Découvrir les solutions',
@@ -94,7 +94,7 @@ class MarketingShellLocalizationTest extends TestCase
         $this->assertSame('Salle de sport', $payload['solutions'][0]['title']);
         $this->assertSame('Membres dans une salle moderne', $payload['solutions'][0]['imageAlt']);
         $this->assertStringEndsWith('/fr/solutions/gyms', $payload['solutions'][0]['url']);
-        $this->assertStringContainsString('Solutions pour votre salle | Gym Software', $html);
+        $this->assertStringContainsString('Solutions pour votre salle | Gyms Software', $html);
         $this->assertStringContainsString('Des logiciels pour votre activité', $html);
         $this->assertCount(1, $xpath->query('//article[@id="solution-independent-gyms"]//h3[text()="Salles indépendantes"]'));
         $this->assertStringContainsString('Découvrir les solutions', $html);

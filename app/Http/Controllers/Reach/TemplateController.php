@@ -168,7 +168,7 @@ class TemplateController extends Controller
                     'subject' => 'Your subject line',
                 ],
                 'backUrl' => route('reach.templates.index'),
-                'logoUrl' => '/images/logo-blue.png',
+                'logoUrl' => '/images/logo-black.png',
                 'initialDesign' => $initialDesign,
             ],
         ]);
@@ -370,7 +370,7 @@ class TemplateController extends Controller
                     'subject' => (string) $template->subject,
                 ],
                 'backUrl' => route('reach.templates.index'),
-                'logoUrl' => '/images/logo-blue.png',
+                'logoUrl' => '/images/logo-black.png',
             ],
         ]);
     }

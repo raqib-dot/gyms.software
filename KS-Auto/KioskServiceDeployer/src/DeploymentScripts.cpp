@@ -471,7 +471,7 @@ std::string BuildOperatorReadme(const ScriptContext& context) {
     readme += "\n";
     readme += "Offline database (this PC keeps the kiosks working when the internet drops)\n";
     readme += "- Keep offline-app.zip in the same folder as the installer. The installer sets up MySQL, PHP and the\n";
-    readme += "  Gym Software app in " + context.hubAppDirUtf8 + ".\n";
+    readme += "  Gyms Software app in " + context.hubAppDirUtf8 + ".\n";
     readme += "- If the installer could not connect this PC to the gym (no code, or the code had run out), get a new\n";
     readme += "  code from the gym's Offline mode page and run Activate-OfflineHub.bat in " + EffectiveInstallPath(context) + ".\n";
     readme += "- Uninstalling keeps the app folder and its database: they hold anything not yet sent to the gym's server.\n";

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # =============================================================================
-# Deployment script for Gyms.Software Main & Client Nodes — NodePanel Deployment
+# Deployment script for Gyms Software Main & Client Nodes — NodePanel Deployment
 # v1.0 03/03/26 - Initial deployment (RunCloud)
 # v1.0 04/03/26 - Add heartbeat
 # v2.0 23/07/26 - Ported to NodePanel: dynamic site-user ownership, PHP on PATH

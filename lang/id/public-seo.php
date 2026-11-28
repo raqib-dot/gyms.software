@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Software Manajemen Gym untuk Pemilik Gym | Gym Software',
+        'title' => 'Software Manajemen Gym untuk Pemilik Gym | Gyms Software',
         'description' => 'Kelola keanggotaan, penagihan otomatis, pemesanan kelas, dan kontrol akses di satu tempat. Hemat waktu administrasi dan fokus melayani anggota gym Anda.',
     ],
     'keywords' => [

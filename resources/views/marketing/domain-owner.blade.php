@@ -4,8 +4,8 @@
 
 @section('seo')
     <x-seo-meta
-        title="Domain owner | Gym Software"
-        description="Domain owner notice for gym.software."
+        title="Domain owner | Gyms Software"
+        description="Domain owner notice for gyms.software."
         :url="url('/domainowner')"
         :noindex="true"
     />

@@ -91,7 +91,7 @@ gets an entry per page.
 
 ## Conventions
 Family A standalone blades (clone `customers.blade.php` head block verbatim): LocaleResolver
-header, canonical + hreflang alternates, `<x-seo-meta>` (auto-appends ` | Gym Software`),
+header, canonical + hreflang alternates, `<x-seo-meta>` (auto-appends ` | Gyms Software`),
 bunny fonts, `marketing.partials.page-styles`, `@vite`, pinned Alpine 3.14.8 SRI tag,
 `body.gs-page.mk-shell`, navigation/footer includes, `$activeNav = 'resources'`.
 Body copy hardcoded English (nav chrome translated via marketing-shell). Reuse

@@ -117,13 +117,13 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'AboutPage',
-            'name' => $resourceText('About — Gym Software'),
+            'name' => $resourceText('About — Gyms Software'),
             'url' => $canonicalUrl,
-            'description' => $resourceText('Gym Software helps gym owners and staff manage member records, payments, access control, classes and reporting in one platform.'),
+            'description' => $resourceText('Gyms Software helps gym owners and staff manage member records, payments, access control, classes and reporting in one platform.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
         ],
@@ -146,8 +146,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('About | Gym Software')"
-        :description="$resourceText('Gym Software helps gym owners and staff manage member records, payments, access control, classes and reporting in one platform.')"
+        :title="$resourceText('About | Gyms Software')"
+        :description="$resourceText('Gyms Software helps gym owners and staff manage member records, payments, access control, classes and reporting in one platform.')"
         :keywords="$keywords"
         image="images/og/about.jpg"
         :image-alt="$resourceText('A gym building surrounded by connected membership, class, billing and access icons')"
@@ -314,7 +314,7 @@
                     <div>
                         <span class="mk-eyebrow">{{ $resourceText('About') }}</span>
                         <h1 style="max-width:880px">{!! strtr(e($resourceText('Gym software built for :open_1:everyday operations.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
-                        <p class="mk-lede" style="max-width:660px">{{ $resourceText('Gym Software helps owners and staff manage memberships, payments, entry and classes. Our aim is to make everyday tasks easier to organise, with the information your team needs in one place.') }}</p>
+                        <p class="mk-lede" style="max-width:660px">{{ $resourceText('Gyms Software helps owners and staff manage memberships, payments, entry and classes. Our aim is to make everyday tasks easier to organise, with the information your team needs in one place.') }}</p>
                     </div>
                 </div>
             </div>

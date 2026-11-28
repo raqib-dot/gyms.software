@@ -34,7 +34,7 @@ class RootLandingByNodeRoleTest extends TestCase
         $response = $this->get('https://gyms.software/en');
 
         $response->assertOk();
-        $response->assertSee('<title>Gym Management Software for Gym Owners | Gym Software</title>', false);
+        $response->assertSee('<title>Gym Management Software for Gym Owners | Gyms Software</title>', false);
         $response->assertSeeText('Run a more professional gym.');
         $response->assertSeeText('Starting today.');
     }

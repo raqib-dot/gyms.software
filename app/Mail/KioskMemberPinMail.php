@@ -26,7 +26,7 @@ class KioskMemberPinMail extends Mailable
         $fromAddress = (string) config('mail.from.address', 'no-reply@gyms.software');
         $fromName = trim((string) $this->gym->name) !== ''
             ? trim((string) $this->gym->name)
-            : (string) config('mail.from.name', 'Gyms.Software');
+            : (string) config('mail.from.name', 'Gyms Software');
 
         $mail = $this
             ->from($fromAddress, $fromName)

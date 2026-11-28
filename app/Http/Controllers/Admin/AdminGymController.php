@@ -3954,7 +3954,7 @@ class AdminGymController extends Controller
         }
 
         $logoUrl = $this->resolveOnboardingEmailLogoUrl($gym);
-        $subject = ($isTestEmail ? '[Test] ' : '').'Welcome to '.config('app.name', 'Gyms.Software').' - your activation is live';
+        $subject = ($isTestEmail ? '[Test] ' : '').'Welcome to '.config('app.name', 'Gyms Software').' - your activation is live';
 
         // Create email log entry
         $emailLog = EmailLog::logPending(
@@ -4063,7 +4063,7 @@ class AdminGymController extends Controller
             'owner_first_name' => (string) ($owner->first_name ?? 'there'),
             'owner_full_name' => (string) ($owner->full_name ?? $owner->name ?? ''),
             'gym_name' => (string) ($gym->name ?? 'Gym'),
-            'platform_name' => (string) config('app.name', 'Gyms.Software'),
+            'platform_name' => (string) config('app.name', 'Gyms Software'),
             'trial_end_date' => $trialEndDate,
             'trial_end_line' => $trialEndLine,
             'year' => (string) now()->year,
@@ -4258,7 +4258,7 @@ class AdminGymController extends Controller
      */
     protected function resolveOnboardingEmailLogoUrl(Gym $gym): string
     {
-        $defaultLogoUrl = rtrim((string) config('app.url'), '/').'/images/logo-blue.png';
+        $defaultLogoUrl = rtrim((string) config('app.url'), '/').'/images/logo-black.png';
 
         $logoPath = is_string($gym->logo_path ?? null) ? ltrim((string) $gym->logo_path, '/') : '';
         if ($logoPath === '') {

@@ -32,12 +32,12 @@
                 '@type' => 'WebPage',
                 'name' => 'Privacy Policy',
                 'url' => $privacyLocalizedUrl,
-                'description' => 'Privacy policy for Gym Software covering data collection, processing, retention, and biometric access workflows.',
+                'description' => 'Privacy policy for Gyms Software covering data collection, processing, retention, and biometric access workflows.',
                 'dateModified' => '2026-02-07',
                 'inLanguage' => str_replace('_', '-', app()->getLocale()),
                 'isPartOf' => [
                     '@type' => 'WebSite',
-                    'name' => 'Gym Software',
+                    'name' => 'Gyms Software',
                     'url' => $homeLocalizedUrl,
                 ],
                 'about' => [
@@ -57,8 +57,8 @@
     @endphp
 
     <x-seo-meta
-        title="Privacy Policy & Data Protection | Gym Software"
-        description="Read how Gym Software handles personal, account, and biometric data for gym operators and members, including retention and privacy rights information."
+        title="Privacy Policy & Data Protection | Gyms Software"
+        description="Read how Gyms Software handles personal, account, and biometric data for gym operators and members, including retention and privacy rights information."
         :keywords="$privacyKeywords"
         image="images/og/privacy.jpg"
         image-alt="A privacy document, keyhole shield and database symbol"
@@ -82,7 +82,7 @@
             <p class="mt-4 text-sm text-white/60">Last updated: February 7, 2026</p>
 
             <p class="mt-6 max-w-3xl text-lg text-white/75">
-                This Privacy Policy explains how <strong>{{ config('app.name', 'Gyms.Software') }}</strong> processes personal data when you visit our website
+                This Privacy Policy explains how <strong>{{ config('app.name', 'Gyms Software') }}</strong> processes personal data when you visit our website
                 or use our gym management platform.
             </p>
         </div>

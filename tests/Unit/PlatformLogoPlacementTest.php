@@ -8,7 +8,7 @@ use Tests\TestCase;
 class PlatformLogoPlacementTest extends TestCase
 {
     #[Test]
-    public function light_and_neutral_platform_surfaces_use_the_blue_logo(): void
+    public function light_and_neutral_platform_surfaces_use_the_black_logo(): void
     {
         foreach ([
             'resources/views/auth/tenant-login.blade.php',
@@ -20,7 +20,7 @@ class PlatformLogoPlacementTest extends TestCase
             'resources/views/components/tenant/website/footer.blade.php',
             'app/Services/BillingInvoicePdfService.php',
             // The kiosk shell is a white gradient, so its brand mark takes the
-            // blue wordmark — it falls back to it when a gym has uploaded no
+            // black wordmark — it falls back to it when a gym has uploaded no
             // logo of its own. That covers the client-side fallback, the
             // server-side kiosk.gym.logo fallback, and the lock screen's
             // "Powered by" pill.
@@ -31,8 +31,8 @@ class PlatformLogoPlacementTest extends TestCase
             $source = file_get_contents(base_path($relativePath));
 
             $this->assertIsString($source, "Unable to read {$relativePath}");
-            $this->assertStringContainsString('images/logo-blue.png', $source, $relativePath);
-            $this->assertStringNotContainsString('logo-black.png', $source, $relativePath);
+            $this->assertStringContainsString('images/logo-black.png', $source, $relativePath);
+            $this->assertStringNotContainsString('logo-blue.png', $source, $relativePath);
         }
     }
 
@@ -41,7 +41,7 @@ class PlatformLogoPlacementTest extends TestCase
     {
         // The kiosk used to belong here, on the dark check-in blade. That blade
         // is gone and the React kiosk renders on the light shell, so it sits in
-        // the blue-logo list below instead.
+        // the black-logo list below instead.
         foreach ([
             'resources/views/emails/gym-owner-registration-otp.blade.php',
             'resources/views/marketing/partials/navigation.blade.php',
@@ -61,21 +61,21 @@ class PlatformLogoPlacementTest extends TestCase
 
         $this->assertIsString($view);
         $this->assertIsString($css);
-        $this->assertStringContainsString('marketing-logo-blue', $view);
+        $this->assertStringContainsString('marketing-logo-black', $view);
         $this->assertStringContainsString('marketing-logo-white', $view);
-        $this->assertStringContainsString("asset('images/logo-blue.png')", $view);
+        $this->assertStringContainsString("asset('images/logo-black.png')", $view);
         $this->assertStringContainsString("asset('images/logo-white.png')", $view);
         $this->assertDoesNotMatchRegularExpression(
-            '/\.marketing-logo-(?:blue|white)\s*\{[^}]*filter:/s',
+            '/\.marketing-logo-(?:black|white)\s*\{[^}]*filter:/s',
             $css,
         );
     }
 
     #[Test]
-    public function platform_sources_do_not_reference_black_or_gym_software_pro_logo_assets(): void
+    public function platform_sources_use_the_black_logo_without_legacy_logo_assets(): void
     {
         $roots = [app_path(), resource_path('views'), resource_path('js')];
-        $pattern = '/gymsoftwarepro(?:-white|-black)?\.png|logo-black\.png/';
+        $pattern = '/gymsoftwarepro(?:-white|-black)?\.png|logo-blue\.png/';
 
         foreach ($roots as $root) {
             $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root));

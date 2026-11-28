@@ -58,12 +58,12 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'author' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'image' => $coverImage,
@@ -92,7 +92,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('UK gym membership prices: what the 2025 data shows | Gym Software')"
+        :title="$resourceText('UK gym membership prices: what the 2025 data shows | Gyms Software')"
         :description="$resourceText('Understand the £48.45 average UK private-sector membership fee in Leisure DB’s 2025 report and how to compare it with your own gym’s prices.')"
         :keywords="$keywords"
         image="images/og/blog-membership-prices.jpg"
@@ -473,7 +473,7 @@
                     <h2>{{ $resourceText('A useful reference point for membership pricing') }}</h2>
                     <p>{!! strtr(e($resourceText('Leisure DB’s :open_1:State of the UK Fitness Industry Report 2025:close_1: reports an :open_2:average private-sector membership fee of £48.45 per month:close_2:. The data covers the year ending 31 March 2025 and uses the report’s definitions of peak, non-contract or rolling membership prices.')), [':open_1:' => '<strong>', ':close_1:' => '</strong>', ':open_2:' => '<strong>', ':close_2:' => '</strong>']) !!}</p>
                     <p>{!! strtr(e($resourceText('These are :open_1:2025 benchmarks:close_1:, not a survey of prices being charged in 2026. Use them as context alongside current local prices, your costs and what your membership includes.')), [':open_1:' => '<strong>', ':close_1:' => '</strong>']) !!}</p>
-                    <div class="ap-callout">{{ $resourceText('The UK membership fees in this article are quoted in GBP, as published by the source. Gym Software subscription and trial prices are quoted separately in USD.') }}</div>
+                    <div class="ap-callout">{{ $resourceText('The UK membership fees in this article are quoted in GBP, as published by the source. Gyms Software subscription and trial prices are quoted separately in USD.') }}</div>
                     <div class="ap-stats">
                         <div class="ap-stat">
                             <p class="ap-stat-value">£48.45</p>
@@ -510,7 +510,7 @@
                     <p>{{ $resourceText('Make it easy for prospective members to understand the monthly fee, any joining charge, the cancellation terms and what is included. Compare that offer with genuinely similar gyms, then review both retention and collected revenue after any price change.') }}</p>
                     <div class="ap-product">
                         <h3>{{ $resourceText('Keep billing and member records connected') }}</h3>
-                        <p>{{ $resourceText('Gym Software helps your team review membership payments, payment history and revenue reports. Plans start at $68 USD/month, with features and limits shown in the pricing comparison.') }}</p>
+                        <p>{{ $resourceText('Gyms Software helps your team review membership payments, payment history and revenue reports. Plans start at $68 USD/month, with features and limits shown in the pricing comparison.') }}</p>
                         <div class="ap-product-links">
                             <a href="{{ $billingFeatureUrl }}">{{ $resourceText('Billing & payments') }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>

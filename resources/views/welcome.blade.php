@@ -80,10 +80,10 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
-            'name' => 'Gym Software',
+            'name' => 'Gyms Software',
             'alternateName' => 'gyms.software',
             'url' => $homeLocalizedUrl,
-            'logo' => asset('images/logo-blue.png'),
+            'logo' => asset('images/logo-black.png'),
             'description' => __('public-seo.home.description'),
             'contactPoint' => [[
                 '@type' => 'ContactPoint',
@@ -99,14 +99,14 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => 'Gym Software',
+            'name' => 'Gyms Software',
             'url' => $homeLocalizedUrl,
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
         ],
         [
             '@context' => 'https://schema.org',
             '@type' => 'SoftwareApplication',
-            'name' => 'Gym Software',
+            'name' => 'Gyms Software',
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web',
             'url' => $homeLocalizedUrl,
@@ -168,7 +168,7 @@
         :description="__('public-seo.home.description')"
         :keywords="$homeKeywords"
         image="images/og/home.jpg"
-        :imageAlt="$homeText('Gym Software — turnstile access control with photo verification, plus billing, classes, marketing and a branded member app')"
+        :imageAlt="$homeText('Gyms Software — turnstile access control with photo verification, plus billing, classes, marketing and a branded member app')"
         :url="$homeLocalizedUrl"
         type="website"
         :jsonLd="$homeJsonLd"

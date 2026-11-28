@@ -564,7 +564,7 @@ class AdminConversationApiTest extends TestCase
             'to' => ['hello@premiumfitness.one'],
             'cc' => [],
             'bcc' => [],
-            'subject' => 'Welcome to Gym Software',
+            'subject' => 'Welcome to Gyms Software',
             'body' => 'Plain text body',
             'body_html' => '<p>Plain text body</p>',
             'folder_id' => null,
@@ -578,13 +578,13 @@ class AdminConversationApiTest extends TestCase
 
         $response->assertCreated()
             ->assertJsonPath('data.folder', 'sent')
-            ->assertJsonPath('data.subject', 'Welcome to Gym Software')
+            ->assertJsonPath('data.subject', 'Welcome to Gyms Software')
             ->assertJsonPath('data.messages.0.direction', 'outbound');
 
         $this->assertDatabaseHas('reach_conversations', [
             'scope' => 'platform',
             'folder' => 'sent',
-            'subject' => 'Welcome to Gym Software',
+            'subject' => 'Welcome to Gyms Software',
             'external_email' => 'hello@premiumfitness.one',
         ]);
         $this->assertDatabaseHas('reach_conversation_messages', [

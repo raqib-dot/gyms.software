@@ -8,7 +8,7 @@
     <!-- Hero -->
     <div class="app-shop-hero">
         <div>
-            <span class="app-shop-hero-eyebrow">Gym Software hardware shop</span>
+            <span class="app-shop-hero-eyebrow">Gyms Software hardware shop</span>
             <h1 class="app-shop-hero-title">Your cart</h1>
             <p class="app-shop-hero-sub">Check your items and quantities, then pay by card. You enter the delivery address on the payment page.</p>
         </div>

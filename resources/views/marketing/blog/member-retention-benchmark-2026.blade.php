@@ -63,12 +63,12 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'author' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'image' => $coverImage,
@@ -97,7 +97,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('Gym member retention: what the 66.4% benchmark means | Gym Software')"
+        :title="$resourceText('Gym member retention: what the 66.4% benchmark means | Gyms Software')"
         :description="$resourceText('What the HFA’s 66.4% member retention benchmark means, how to compare it with your gym and how attendance records can support member follow-up.')"
         :keywords="$keywords"
         image="images/og/blog-member-retention.jpg"
@@ -514,7 +514,7 @@
                     <p>{{ $resourceText('Set a regular time to review attendance changes, failed payments and cancellation feedback. Give follow-up tasks to a named member of staff and record the outcome. Consistent follow-up is easier to assess than occasional campaigns with no record of what happened.') }}</p>
                     <div class="ap-product">
                         <h3>{{ $resourceText('Bring member information together') }}</h3>
-                        <p>{{ $resourceText('Gym Software keeps member records, check-ins and payment history together so your team can review activity and follow up. Plans start at $68 USD/month. Features and limits vary by plan; the branded member app is an optional add-on.') }}</p>
+                        <p>{{ $resourceText('Gyms Software keeps member records, check-ins and payment history together so your team can review activity and follow up. Plans start at $68 USD/month. Features and limits vary by plan; the branded member app is an optional add-on.') }}</p>
                         <div class="ap-product-links">
                             <a href="{{ $memberCrmFeatureUrl }}">{{ $resourceText('Member CRM') }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>

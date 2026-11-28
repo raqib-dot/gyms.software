@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminal Daftar Masuk & Pendaftaran + Terminal Daftar Keluar + Terminal Pendaftaran + Terminal Kelas + Terminal POS',
     'fallback_summary' => 'Alat yang fleksibel untuk gim anda.',
     'meta' => [
-        'title' => 'Harga Gym Software | Pelan dari :price/bulan',
-        'description' => 'Bandingkan pelan Gym Software untuk gim, studio dan rangkaian. Dari :price/bulan — kawalan akses pintu putar, pengurusan ahli, pengebilan, kelas, pemasaran, POS dan aplikasi ahli berjenama.',
-        'image_alt' => 'Perbandingan harga Gym Software — pelan Basic, Starter, Growth, Scale, Business dan Pro',
+        'title' => 'Harga Gyms Software | Pelan dari :price/bulan',
+        'description' => 'Bandingkan pelan Gyms Software untuk gim, studio dan rangkaian. Dari :price/bulan — kawalan akses pintu putar, pengurusan ahli, pengebilan, kelas, pemasaran, POS dan aplikasi ahli berjenama.',
+        'image_alt' => 'Perbandingan harga Gyms Software — pelan Basic, Starter, Growth, Scale, Business dan Pro',
         'schema_description' => 'Harga sistem operasi pengurusan gim — ahli, kelas, kiosk, POS, pemasaran dan pelaporan dalam satu platform.',
         'keywords' => [
             0 => 'harga perisian gim',

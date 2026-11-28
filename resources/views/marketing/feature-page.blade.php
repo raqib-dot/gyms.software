@@ -9,7 +9,7 @@
     //         'title'       => '...',                      // <title> via x-seo-meta
     //         'description' => '...',
     //         'keywords'    => ['...'],                    // optional
-    //         'image'       => 'images/og-banner.jpg',     // optional
+    //         'image'       => 'images/og/home.jpg',       // optional
     //         'imageAlt'    => '...',                      // optional
     //     ],
     //     'hero' => [                                      // required
@@ -153,7 +153,7 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
         ],
@@ -190,7 +190,7 @@
         :title="$pageTitle"
         :description="$seo['description'] ?? ''"
         :keywords="$seo['keywords'] ?? []"
-        :image="$seo['image'] ?? 'images/og-banner.jpg'"
+        :image="$seo['image'] ?? 'images/og/home.jpg'"
         :imageAlt="$seo['imageAlt'] ?? $pageTitle"
         :url="$canonicalUrl"
         type="website"

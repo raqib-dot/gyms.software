@@ -40,7 +40,7 @@ This spec does not include:
 The following rules are approved:
 
 - Each gym connects its own GoCardless account. Member payments settle directly to that gym.
-- Gyms.Software should use the GoCardless partner integration model rather than requiring raw shared platform credentials.
+- Gyms Software should use the GoCardless partner integration model rather than requiring raw shared platform credentials.
 - Existing members can switch to GoCardless.
 - If a balance is due when the member switches, they should be offered an Open Banking initial payment flow.
 - If no balance is due when the member switches, they should be able to set up a mandate without an immediate payment.
@@ -53,7 +53,7 @@ The following rules are approved:
 
 The current GoCardless docs materially shape the design:
 
-- Partner integrations are designed around Gyms.Software acting as a partner app and connecting merchant accounts through GoCardless account linking.
+- Partner integrations are designed around Gyms Software acting as a partner app and connecting merchant accounts through GoCardless account linking.
 - Hosted Billing Requests / Billing Request Flows are the correct entry point for mandate-only setup and for Instant Bank Pay plus mandate setup.
 - Recurring collections should be created as GoCardless subscriptions against the resulting mandate.
 

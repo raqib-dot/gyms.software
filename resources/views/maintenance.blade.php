@@ -13,7 +13,7 @@
     <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
         <div style="width:100%;max-width:480px;text-align:center;">
             @if($page['show_branding'] ?? true)
-            <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
+            <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
             @endif
 
             <h1 style="margin:0 0 .5rem;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:#0f172a;">{{ $page['title'] ?? "We'll be back shortly" }}</h1>

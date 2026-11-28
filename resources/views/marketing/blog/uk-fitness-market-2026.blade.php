@@ -58,12 +58,12 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'author' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'image' => $coverImage,
@@ -92,7 +92,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('UK fitness market 2026: 12.2 million members, 679 million visits | Gym Software')"
+        :title="$resourceText('UK fitness market 2026: 12.2 million members, 679 million visits | Gyms Software')"
         :description="$resourceText('Understand ukactive’s 2026 report: 12.2 million UK club members, 679 million visits and £5.7bn in membership income during 2025.')"
         :keywords="$keywords"
         image="images/og/blog-uk-fitness-market.jpg"
@@ -507,7 +507,7 @@
                     <p>{{ $resourceText('Compare your membership, attendance and revenue trends over the same period. Review busy times, look for repeated booking or entry problems, and ask new members about their first few weeks. Market growth is useful context for planning; your own records show where your gym needs attention.') }}</p>
                     <div class="ap-product">
                         <h3>{{ $resourceText('Keep track of your gym’s activity') }}</h3>
-                        <p>{{ $resourceText('Gym Software brings member records, payments, access control and reporting together. Plans start at $68 USD/month. Features and limits vary by plan, and the branded member app is an optional add-on.') }}</p>
+                        <p>{{ $resourceText('Gyms Software brings member records, payments, access control and reporting together. Plans start at $68 USD/month. Features and limits vary by plan, and the branded member app is an optional add-on.') }}</p>
                         <div class="ap-product-links">
                             <a href="{{ $reportsFeatureUrl }}">{{ $resourceText('Owner reports') }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>
@@ -545,7 +545,7 @@
             <div class="mk-container">
                 <div class="ap-cta-band">
                     <span class="mk-eyebrow" style="color:var(--resource-good)">{{ $resourceText('14-day trial · $13.99 USD') }}</span>
-                    <h2>{{ $resourceText('See how Gym Software supports your daily work.') }}</h2>
+                    <h2>{{ $resourceText('See how Gyms Software supports your daily work.') }}</h2>
                     <p>{{ $resourceText('Compare plans from $68 USD/month, or try your chosen plan for 14 days for $13.99 USD. Cancel before day 14 and pay nothing more.') }}</p>
                     <div class="ap-cta-actions">
                         <x-signup-cta :href="$signupUrl" class="mk-btn mk-btn-primary mk-btn-lg">{{ $resourceText('Start your 14-day trial') }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

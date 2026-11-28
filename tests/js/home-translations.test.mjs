@@ -79,10 +79,10 @@ test('all rendered home copy and accessibility labels come from catalogs or pres
             ...payload,
             footerGroups: [{ title: 'Company', links: [{ label: 'Privacy Policy', href: '/fr/privacy' }] }],
         } }));
-        const preserved = new Set(['gym', 'JD', 'Hyrox', 'Owner plan', 'Custom owner description', 'Gym Software', 'Stripe']);
+        const preserved = new Set(['gym', 'JD', 'Hyrox', 'Owner plan', 'Custom owner description', 'Gyms Software', 'Stripe']);
         for (const [, raw] of html.matchAll(/>([^<>]+)</g)) {
             const text = raw.trim();
-            if (!text || /^(?:LOCALIZED |Localized )/.test(text) || preserved.has(text) || /^© 2026 Gym Software$/.test(text)) continue;
+            if (!text || /^(?:LOCALIZED |Localized )/.test(text) || preserved.has(text) || /^© 2026 Gyms Software$/.test(text)) continue;
             assert.match(text, /^[\d\s.,£$€%↑·›⌄/]+$/u, `Untranslated visible home copy: ${text}`);
         }
         for (const [, label] of html.matchAll(/(?:aria-label|alt)="([^"]*)"/g)) {

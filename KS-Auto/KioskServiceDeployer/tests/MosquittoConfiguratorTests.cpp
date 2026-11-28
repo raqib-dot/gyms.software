@@ -12,7 +12,7 @@ namespace {
 
 // Must equal $marker in kiosk-service/scripts/configure-mosquitto-lan.ps1 so a block written by the
 // manual script is replaced instead of duplicated.
-constexpr const char* kMarker = "# Gym Software local relay MQTT listener";
+constexpr const char* kMarker = "# Gyms Software local relay MQTT listener";
 
 std::string ExpectedBlock(int port, const std::string& bindAddress, const std::string& dir) {
   return std::string(kMarker) + "\n"

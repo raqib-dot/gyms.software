@@ -847,7 +847,7 @@ class AdminReachCampaignController extends Controller
                 'subject' => (string) ($campaign->subject ?? ''),
             ],
             'backUrl' => route('admin.reach.campaigns.index'),
-            'logoUrl' => '/images/logo-blue.png',
+            'logoUrl' => '/images/logo-black.png',
             'initialDesign' => $initialDesign,
         ];
     }

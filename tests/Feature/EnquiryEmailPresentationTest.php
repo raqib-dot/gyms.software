@@ -21,7 +21,7 @@ class EnquiryEmailPresentationTest extends TestCase
         parent::setUp();
 
         config()->set('app.url', 'https://gyms.software');
-        config()->set('app.name', 'Gym Software');
+        config()->set('app.name', 'Gyms Software');
         config()->set('services.enquiries.reply_to', 'replies@gyms.software');
     }
 
@@ -42,12 +42,12 @@ class EnquiryEmailPresentationTest extends TestCase
         $this->assertSame('image/png', $attachments[0]->getContentType());
         $this->assertSame(file_get_contents(public_path('images/logo-white.png')), $attachments[0]->getBody());
         $this->assertStringContainsString('src="cid:', $html);
-        $this->assertStringContainsString('alt="Gym Software"', $html);
+        $this->assertStringContainsString('alt="Gyms Software"', $html);
         $this->assertStringContainsString('All-in-one gym management software.', $html);
         $this->assertStringContainsString('href="https://gyms.software"', $html);
         $this->assertStringContainsString('href="https://gyms.software/contact"', $html);
         $this->assertStringContainsString('href="https://gyms.software/privacy"', $html);
-        $this->assertStringContainsString('&copy; '.now()->year.' Gym Software', $html);
+        $this->assertStringContainsString('&copy; '.now()->year.' Gyms Software', $html);
         $this->assertStringContainsString('ENQ-00005', $html);
         $this->assertSame('replies@gyms.software', $email->getReplyTo()[0]->getAddress());
     }
@@ -158,7 +158,7 @@ class EnquiryEmailPresentationTest extends TestCase
         // listeners, database writes, or an external mail transport.
         $mailer = new Mailer('presentation-test', app('view'), new ArrayTransport, new Dispatcher);
 
-        return $mail->from('noreply@gyms.software', 'Gym Software')
+        return $mail->from('noreply@gyms.software', 'Gyms Software')
             ->to('wajid@example.test')
             ->send($mailer)
             ->getSymfonySentMessage()

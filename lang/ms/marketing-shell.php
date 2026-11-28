@@ -49,7 +49,7 @@ return [
         'FAQs' => 'Soalan Lazim',
         'Your questions, answered' => 'Soalan anda dijawab',
         'About' => 'Tentang Kami',
-        'Get to know Gym Software' => 'Kenali Gym Software',
+        'Get to know Gyms Software' => 'Kenali Gyms Software',
         'Pricing' => 'Harga',
         'Find your plan' => 'Cari pelan anda',
         'Contact' => 'Hubungi Kami',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'Pengurusan atlet',
         'Software solutions for every fitness business' => 'Penyelesaian perisian untuk setiap perniagaan kecergasan',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'Penyelesaian gyms.software yang disesuaikan untuk gim, studio kecergasan, yoga, Pilates, studio PT, berbasikal, tinju, seni mempertahankan diri dan perniagaan kesejahteraan.',
-        'Solutions for Every Fitness Business | Gym Software' => 'Penyelesaian untuk Setiap Perniagaan Kecergasan | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'Penyelesaian Gym Software untuk gim, studio dan pengendali berbilang lokasi',
+        'Solutions for Every Fitness Business | Gyms Software' => 'Penyelesaian untuk Setiap Perniagaan Kecergasan | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'Penyelesaian Gyms Software untuk gim, studio dan pengendali berbilang lokasi',
     ],
 ];

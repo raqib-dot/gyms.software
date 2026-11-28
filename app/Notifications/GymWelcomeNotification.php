@@ -34,7 +34,7 @@ class GymWelcomeNotification extends Notification implements ForcesPlatformMailS
         $billingUrl = route('settings.billing');
 
         $message = (new MailMessage)
-            ->subject('Welcome to '.config('app.name', 'Gyms.Software').' — activate your 1-month trial')
+            ->subject('Welcome to '.config('app.name', 'Gyms Software').' — activate your 1-month trial')
             ->greeting('Welcome, '.($notifiable->first_name ?? $notifiable->name).'!')
             ->line('Your gym account for **'.$this->gym->name.'** has been created successfully.')
             ->line('Your trial has not started yet. To enable your 1-month trial features, go to Billing and select **Trial Plan**.')

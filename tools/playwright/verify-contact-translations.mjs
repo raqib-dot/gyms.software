@@ -41,7 +41,7 @@ try {
         assert.equal(response.status(), 200, url);
         await page.locator('#contact-page-root h1').waitFor();
         assert.equal(normalize(await page.locator('#contact-page-root h1').textContent()), `${copy['We’re here']} ${copy['to help.']}`);
-        assert.equal(await page.title(), copy['Contact Sales & Support | Gym Software']);
+        assert.equal(await page.title(), copy['Contact Sales & Support | Gyms Software']);
         const meta = await page.evaluate(() => ({
             description: document.querySelector('meta[name="description"]').content,
             ogDescription: document.querySelector('meta[property="og:description"]').content,
@@ -55,7 +55,7 @@ try {
         assert.equal(new URL(meta.canonical).pathname, `/${segment(locale)}/contact`);
         assert.equal(meta.lang, locale.replace('_', '-'));
         for (const [key, value] of Object.entries(copy).filter(([key]) => key !== 'stale_token')) assert.equal(meta.catalog[key], value, `${locale}: ${key}`);
-        assert(JSON.stringify(meta.schemas).includes(copy['Contact Gym Software']), 'Localized ContactPage schema');
+        assert(JSON.stringify(meta.schemas).includes(copy['Contact Gyms Software']), 'Localized ContactPage schema');
         const leaked = await page.locator('#contact-page-root').evaluate((root, english) => {
             const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
             const result = [];

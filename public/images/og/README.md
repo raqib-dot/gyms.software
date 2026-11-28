@@ -4,7 +4,7 @@ Thirty-four page-specific 1200 × 630 JPEGs cover the homepage and every destina
 
 ## Resources illustrations
 
-The 13 cards in `tools/og/resource-pages.mjs` use the built-in imagegen tool and the Downloads artwork as the blue-and-white brand reference. The complete prompt set for the 12 companion images is saved in `tools/og/resource-image-prompts.json`. The illustrations are conceptual: they contain no customer data, prices, invented testimonials or performance claims. Article dates reflect their existing titles. The FAQs menu item links to `/pricing#faq`, so it shares `pricing.jpg` with Pricing.
+The 13 cards in `tools/og/resource-pages.mjs` use the built-in imagegen tool and the Downloads artwork as the blue-and-white illustration reference. Their wordmarks use the current black `gyms.software` logo, with the blue domain footer retained. The complete prompt set for the 12 companion images is saved in `tools/og/resource-image-prompts.json`. The illustrations are conceptual: they contain no customer data, prices, invented testimonials or performance claims. Article dates reflect their existing titles. The FAQs menu item links to `/pricing#faq`, so it shares `pricing.jpg` with Pricing.
 
 | Page | Asset |
 | --- | --- |
@@ -26,7 +26,7 @@ Export generated sources as 1200 × 630 JPEGs at quality 90, keep each file belo
 
 ## Screenshot-based cards
 
-The remaining 21 images combine the existing gyms.software logo, page-specific headlines and captures of public previews. Product interfaces contain the illustrative/sample content already shown on those pages. The features overview substitutes an evergreen platform label for its live trial-price tile.
+The remaining 21 images combine the black gyms.software logo, page-specific headlines and captures of public previews. Product interfaces contain the illustrative/sample content already shown on those pages. The features overview substitutes an evergreen platform label for its live trial-price tile.
 
 To regenerate after changing a page's design, start the local application with production assets built, then run from the repository root:
 

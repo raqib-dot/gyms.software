@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Allow software admins to pick an existing Gyms.Software package for a gym, grant access immediately, defer first billing by six months, and let Stripe generate monthly invoices after that. If a saved card exists, Stripe should charge automatically; otherwise Stripe should issue an invoice due in seven days.
+**Goal:** Allow software admins to pick an existing Gyms Software package for a gym, grant access immediately, defer first billing by six months, and let Stripe generate monthly invoices after that. If a saved card exists, Stripe should charge automatically; otherwise Stripe should issue an invoice due in seven days.
 
 **Architecture:** Add a small Laravel service that owns deferred platform subscription setup. The admin gym billing UI calls the service through a dedicated route/action. The service validates the existing package, resolves or creates the Stripe customer, chooses automatic vs manual collection from stored payment method availability, creates or updates the Stripe subscription with a deferred `trial_end`, then persists the gym package and billing audit state.
 

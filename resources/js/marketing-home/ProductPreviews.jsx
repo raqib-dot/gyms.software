@@ -84,7 +84,7 @@ export function MarketingPreview() {
 }
 
 export function DashboardPreview({ imageUrl }) {
-    return <div className="hp-devices" aria-label={t("Gym Software dashboard and member app previews")}>
+    return <div className="hp-devices" aria-label={t("Gyms Software dashboard and member app previews")}>
         <div className="hp-dashboard-device">
             <a className="hp-dashboard-zoom" href={imageUrl} target="_blank" rel="noopener noreferrer" aria-label={t("View full-size dashboard image in a new tab")}>
             <img

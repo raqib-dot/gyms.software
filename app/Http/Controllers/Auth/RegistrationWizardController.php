@@ -755,7 +755,7 @@ class RegistrationWizardController extends Controller
                     'currency' => strtolower($packageCurrency),
                     'unit_amount' => $initialPaymentMinor,
                     'product_data' => [
-                        'name' => 'Gyms.Software onboarding commitment payment',
+                        'name' => 'Gyms Software onboarding commitment payment',
                         'description' => sprintf(
                             '%s%s charged today. 14-day trial still applies to %s.',
                             $packageSymbol,
@@ -1816,7 +1816,7 @@ class RegistrationWizardController extends Controller
 
     private function brandLogoUrl(Request $request): string
     {
-        $logoPath = 'images/logo-blue.png';
+        $logoPath = 'images/logo-black.png';
         $versionSuffix = '';
         $logoAbsolutePath = public_path($logoPath);
 

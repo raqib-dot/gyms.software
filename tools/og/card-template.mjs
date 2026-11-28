@@ -8,7 +8,7 @@ export function cardHtml(page, artwork, logo) {
         body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0a1934; background: #edf7ff; }
         .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(ellipse at 80% 28%, #cfe9ff 0, transparent 56%), linear-gradient(125deg, #f7fcff, #ebf6ff); }
         .waves { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .brand { position: absolute; top: 42px; left: 58px; width: 143px; height: 70px; object-fit: contain; object-position: left; }
+        .brand { position: absolute; top: 42px; left: 58px; width: 174px; height: 70px; object-fit: contain; object-position: left; }
         .category { position: absolute; top: 69px; right: 58px; color: #477398; font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
         .copy { position: absolute; top: 180px; left: 58px; width: 563px; }
         .label { display: inline-block; margin-bottom: 21px; padding: 7px 13px; border: 1px solid #bcdfff; border-radius: 20px; color: #0064d9; background: #dcefff; font-size: 13px; line-height: 1.3; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }

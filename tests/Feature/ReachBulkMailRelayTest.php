@@ -51,7 +51,7 @@ class ReachBulkMailRelayTest extends TestCase
 
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
         app(MailManager::class)->forgetMailers();
 
         Http::fake([

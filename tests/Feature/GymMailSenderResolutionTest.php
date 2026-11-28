@@ -23,7 +23,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $gym = Gym::factory()->create(['name' => 'Gym A']);
 
@@ -40,7 +40,7 @@ class GymMailSenderResolutionTest extends TestCase
         $original = $sent->getOriginalMessage();
 
         $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
         $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
     }
 
@@ -49,7 +49,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $gym = Gym::factory()->create([
             'name' => 'SH Gym',
@@ -83,7 +83,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $gym = Gym::factory()->create([
             'name' => 'Their Gym',
@@ -123,7 +123,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $gym = Gym::factory()->create();
 
@@ -169,7 +169,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         [$gym, $owner] = $this->ownerWithGymMailbox();
         $ticket = (new \App\Models\SupportTicket)->forceFill([
@@ -189,7 +189,7 @@ class GymMailSenderResolutionTest extends TestCase
         $original = $this->onlySentEmail();
 
         $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
         $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
     }
 
@@ -198,7 +198,7 @@ class GymMailSenderResolutionTest extends TestCase
     {
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         [, $owner] = $this->ownerWithGymMailbox();
 
@@ -212,7 +212,7 @@ class GymMailSenderResolutionTest extends TestCase
         $original = $this->onlySentEmail();
 
         $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
         $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
     }
 
@@ -252,7 +252,7 @@ class GymMailSenderResolutionTest extends TestCase
             'cluster.admin_node_uuid' => (string) $adminNode->uuid,
             'mail.default' => 'cluster_relay',
             'mail.from.address' => 'platform@gyms.software',
-            'mail.from.name' => 'Gym Software',
+            'mail.from.name' => 'Gyms Software',
         ]);
 
         $gym = Gym::factory()->create([

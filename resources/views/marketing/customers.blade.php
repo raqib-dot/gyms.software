@@ -86,13 +86,13 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'CollectionPage',
-            'name' => $customerText('Customer stories — Gym Software'),
+            'name' => $customerText('Customer stories — Gyms Software'),
             'url' => $canonicalUrl,
             'description' => $customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'mainEntity' => [
@@ -125,7 +125,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$customerText('Customer Stories | Gym Software')"
+        :title="$customerText('Customer Stories | Gyms Software')"
         :description="$customerText('What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.')"
         :keywords="$keywords"
         image="images/og/customers.jpg"

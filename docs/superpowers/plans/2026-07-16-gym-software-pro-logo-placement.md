@@ -1,8 +1,8 @@
-# Gym Software Pro Logo Placement Implementation Plan
+# Gyms Software Pro Logo Placement Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Use the blue Gym Software Pro logo on light or neutral platform surfaces and the white logo on dark or blue platform surfaces across public, authentication, and backend pages.
+**Goal:** Use the blue Gyms Software Pro logo on light or neutral platform surfaces and the white logo on dark or blue platform surfaces across public, authentication, and backend pages.
 
 **Architecture:** Keep direct asset references because the platform renders branding through Blade, React, email, and PDF consumers. Add a source-level regression test covering the cross-surface asset contract, replace black and legacy platform fallbacks with the blue asset, and render explicit blue/white images for the theme-aware marketing navigation instead of recoloring one image with CSS.
 
@@ -236,7 +236,7 @@ git commit -m "fix: use blue logo on light platform surfaces"
 Replace the single desktop navigation image with:
 
 ```blade
-<img src="{{ asset('images/gymsoftwarepro.png') }}" alt="Gym Software Pro" class="marketing-logo marketing-logo-blue">
+<img src="{{ asset('images/gymsoftwarepro.png') }}" alt="Gyms Software Pro" class="marketing-logo marketing-logo-blue">
 <img src="{{ asset('images/gymsoftwarepro-white.png') }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-white">
 ```
 

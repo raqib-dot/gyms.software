@@ -12,7 +12,7 @@
         <div class="mk-footer-grid">
             <div class="mk-footer-brand">
                 <a href="{{ $footerHome }}" title="{{ $shellText('Home') }}" aria-label="{{ $shellText('Home') }}">
-                    <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software">
+                    <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software">
                 </a>
                 <p class="mk-footer-tagline">{{ $shellText('All-in-one gym management software.') }}</p>
             </div>

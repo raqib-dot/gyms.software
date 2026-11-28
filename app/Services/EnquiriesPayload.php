@@ -451,7 +451,7 @@ class EnquiriesPayload
             'body' => (string) $message->body,
             'isStaffReply' => $message->isStaffReply(),
             'isInternalNote' => $message->isInternalNote(),
-            'authorName' => $author !== '' ? $author : ($message->isStaffReply() ? 'Gym Software' : 'Sender'),
+            'authorName' => $author !== '' ? $author : ($message->isStaffReply() ? 'Gyms Software' : 'Sender'),
             'authorInitials' => $this->initials($author !== '' ? $author : 'GS'),
             'createdAt' => optional($message->created_at)->toIso8601String(),
             'createdAbsolute' => optional($message->created_at)->format('j M Y, H:i') ?? '',

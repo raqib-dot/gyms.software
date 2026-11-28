@@ -29,11 +29,11 @@ class LaunchServerNodeJobRenderNodeEnvTest extends TestCase
             'tenancy_mode' => 'single_db',
             'php_version' => '8.4',
             'mail_from_address' => 'noreply@gyms.software',
-            'mail_from_name' => 'Gyms.Software',
+            'mail_from_name' => 'Gyms Software',
         ]);
 
         $this->assertStringContainsString('MAIL_FROM_ADDRESS=noreply@gyms.software', $env);
-        $this->assertStringContainsString('MAIL_FROM_NAME=Gyms.Software', $env);
+        $this->assertStringContainsString('MAIL_FROM_NAME=Gyms Software', $env);
     }
 
     /**

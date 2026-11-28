@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Fitnesssoftware voor sportschooleigenaren | Gym Software',
+        'title' => 'Fitnesssoftware voor sportschooleigenaren | Gyms Software',
         'description' => 'Beheer lidmaatschappen, automatische betalingen, lesboekingen en toegangscontrole op één plek. Bespaar tijd op administratie en geef je leden meer aandacht.',
     ],
     'keywords' => [

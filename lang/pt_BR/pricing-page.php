@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Terminal de entrada e cadastro + terminal de saída + terminal de cadastro + terminal de aulas + terminal de PDV',
     'fallback_summary' => 'Ferramentas flexíveis para sua academia.',
     'meta' => [
-        'title' => 'Preços do Gym Software | Planos a partir de :price/mês',
-        'description' => 'Compare os planos do Gym Software para academias, estúdios e redes. A partir de :price/mês — controle de acesso por catraca, gestão de alunos, cobrança, aulas, marketing, PDV e aplicativo do aluno com sua marca.',
-        'image_alt' => 'Comparação de preços do Gym Software — planos Basic, Starter, Growth, Scale, Business e Pro',
+        'title' => 'Preços do Gyms Software | Planos a partir de :price/mês',
+        'description' => 'Compare os planos do Gyms Software para academias, estúdios e redes. A partir de :price/mês — controle de acesso por catraca, gestão de alunos, cobrança, aulas, marketing, PDV e aplicativo do aluno com sua marca.',
+        'image_alt' => 'Comparação de preços do Gyms Software — planos Basic, Starter, Growth, Scale, Business e Pro',
         'schema_description' => 'Preços do sistema operacional de gestão de academias — alunos, aulas, totens, PDV, marketing e relatórios em uma plataforma.',
         'keywords' => [
             0 => 'preços de software para academias',

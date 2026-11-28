@@ -18,9 +18,9 @@ namespace ks::installer::hub {
 using EnvPairs = std::vector<std::pair<std::string, std::string>>;
 
 // First line of the block the installer owns in my.ini and php.ini.
-inline constexpr char kMysqlBlockMarker[] = "# Gym Software offline hub";
-inline constexpr char kPhpBlockBegin[] = "; >>> Gym Software offline hub";
-inline constexpr char kPhpBlockEnd[] = "; <<< Gym Software offline hub";
+inline constexpr char kMysqlBlockMarker[] = "# Gyms Software offline hub";
+inline constexpr char kPhpBlockBegin[] = "; >>> Gyms Software offline hub";
+inline constexpr char kPhpBlockEnd[] = "; <<< Gyms Software offline hub";
 
 // "<serviceName> Offline Hub Web <httpPort>": the inbound rule for the tablets.
 [[nodiscard]] std::string HubWebFirewallRuleName(const ConfigData& config);

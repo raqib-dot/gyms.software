@@ -246,7 +246,7 @@ class InlineEmailImageService
         }
 
         if ($allowLogoFallback) {
-            return $this->fileImageDetails(public_path('images/logo-blue.png'));
+            return $this->fileImageDetails(public_path('images/logo-black.png'));
         }
 
         return null;

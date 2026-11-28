@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Fonctionnalités Gym Software | Contrôle d’accès cloud + plateforme pour salles',
+        'title' => 'Fonctionnalités Gyms Software | Contrôle d’accès cloud + plateforme pour salles',
         'description' => 'Contrôle d’accès par tourniquet avec PIN, QR, empreinte digitale, RFID et vérification photo, plus CRM adhérents, cours, facturation Stripe et GoCardless, marketing par e-mail et SMS, caisse, rapports et application adhérent à votre marque.',
-        'imageAlt' => 'Fonctionnalités Gym Software : contrôle d’accès, adhérents, cours, facturation, marketing, caisse, application et rapports',
-        'schemaTitle' => 'Fonctionnalités Gym Software',
+        'imageAlt' => 'Fonctionnalités Gyms Software : contrôle d’accès, adhérents, cours, facturation, marketing, caisse, application et rapports',
+        'schemaTitle' => 'Fonctionnalités Gyms Software',
         'schemaDescription' => 'Adhérents, cours, bornes, caisse, facturation, marketing et rapports : toutes les fonctionnalités nécessaires à une salle moderne, réunies dans un seul système de gestion.',
         'home' => 'Accueil',
         'keywords' => [

@@ -49,7 +49,7 @@ return [
         'FAQs' => 'Veelgestelde vragen',
         'Your questions, answered' => 'Antwoorden op je vragen',
         'About' => 'Over ons',
-        'Get to know Gym Software' => 'Maak kennis met Gym Software',
+        'Get to know Gyms Software' => 'Maak kennis met Gyms Software',
         'Pricing' => 'Prijzen',
         'Find your plan' => 'Vind je plan',
         'Contact' => 'Contact',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'Sportersbeheer',
         'Software solutions for every fitness business' => 'Softwareoplossingen voor elk fitnessbedrijf',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'Gym-, fitnessstudio-, yoga-, Pilates-, PT-, cycling-, boks-, vechtsport- en wellnessoplossingen op maat van gyms.software.',
-        'Solutions for Every Fitness Business | Gym Software' => 'Oplossingen voor elk fitnessbedrijf | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'Gym Software-oplossingen voor sportscholen, studio’s en bedrijven met meerdere vestigingen',
+        'Solutions for Every Fitness Business | Gyms Software' => 'Oplossingen voor elk fitnessbedrijf | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'Gyms Software-oplossingen voor sportscholen, studio’s en bedrijven met meerdere vestigingen',
     ],
 ];

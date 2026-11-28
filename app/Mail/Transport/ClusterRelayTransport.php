@@ -183,7 +183,7 @@ class ClusterRelayTransport extends AbstractTransport
             // like on the admin node itself; a queued job is not retried.
             if ($status === 422 && is_string($response->json('switched_off'))) {
                 throw new EmailSwitchedOffException(
-                    trim((string) ($response->json('message') ?? '')) ?: 'Gyms.Software has paused this type of email.'
+                    trim((string) ($response->json('message') ?? '')) ?: 'Gyms Software has paused this type of email.'
                 );
             }
 
@@ -362,7 +362,7 @@ class ClusterRelayTransport extends AbstractTransport
             return 'Update from '.$fromName;
         }
 
-        $appName = trim((string) config('app.name', 'Gyms.Software'));
+        $appName = trim((string) config('app.name', 'Gyms Software'));
 
         return $appName !== '' ? $appName.' notification' : 'Notification';
     }

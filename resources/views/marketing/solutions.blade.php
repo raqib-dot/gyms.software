@@ -209,7 +209,7 @@
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'about' => array_values(array_map(static fn (array $solution): array => [
@@ -249,15 +249,15 @@
 
 @extends('layouts.public')
 
-@section('title', $shellText('Solutions for Every Fitness Business | Gym Software'))
+@section('title', $shellText('Solutions for Every Fitness Business | Gyms Software'))
 
 @section('seo')
     <x-seo-meta
-        :title="$shellText('Solutions for Every Fitness Business | Gym Software')"
+        :title="$shellText('Solutions for Every Fitness Business | Gyms Software')"
         :description="$shellText('Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.')"
         :keywords="$keywords"
         image="images/og/solutions.jpg"
-        :imageAlt="$shellText('Gym Software solutions for gyms, studios and multi-site operators')"
+        :imageAlt="$shellText('Gyms Software solutions for gyms, studios and multi-site operators')"
         :url="$canonicalUrl"
         type="website"
         :jsonLd="$solutionsJsonLd"

@@ -44,7 +44,7 @@ function Sidebar({ active = "Dashboard", onNavigate }) {
           <img src="../../assets/logo/gymsoftware-logo.png" alt="gyms.software" />
         </div>
         <div>
-          <div className="app-brand-tagline">Gym Software</div>
+          <div className="app-brand-tagline">Gyms Software</div>
           <div className="app-brand-name">Iron Paradise</div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Request: keep the current application live until a new deployment is ready
 
-Please add an **Atomic deployment / Zero-downtime deployment** option in NodePanel, available through both the site settings and public API. We need it for the main Gyms.Software application and every client node, including existing sites and newly provisioned `home_v1` sites.
+Please add an **Atomic deployment / Zero-downtime deployment** option in NodePanel, available through both the site settings and public API. We need it for the main Gyms Software application and every client node, including existing sites and newly provisioned `home_v1` sites.
 
 ## Problem
 

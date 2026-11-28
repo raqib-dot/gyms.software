@@ -41,7 +41,7 @@ class InlineEmailImageServiceTest extends TestCase
     public function test_it_embeds_bundled_platform_images_inside_email_html(): void
     {
         $service = app(InlineEmailImageService::class);
-        $imageUrl = rtrim((string) config('app.url', 'http://localhost'), '/') . '/images/logo-blue.png';
+        $imageUrl = rtrim((string) config('app.url', 'http://localhost'), '/') . '/images/logo-black.png';
 
         $email = (new Email())->html(
             '<html><body><img src="' . $imageUrl . '" alt="Platform logo"></body></html>'

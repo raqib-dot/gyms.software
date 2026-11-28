@@ -18,7 +18,7 @@ class OtpEmailLogoTest extends TestCase
             'message' => $message,
             'otpCode' => '123456',
             'expiresInMinutes' => 10,
-            'brandLogoUrl' => 'https://gyms.software/images/logo-blue.png',
+            'brandLogoUrl' => 'https://gyms.software/images/logo-black.png',
         ])->render();
 
         $this->assertStringEndsWith('images/logo-white.png', $message->embeddedPath);

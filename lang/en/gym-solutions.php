@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Independent Gym Management Software | Gym Software',
+    'title' => 'Independent Gym Management Software | Gyms Software',
     'featuresLabel' => 'Gym management features',
     'description' => 'Run your independent gym with memberships, check-ins, class bookings and billing in one place. Save time on daily admin and focus on your members.',
     'hero' => [

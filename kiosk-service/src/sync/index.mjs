@@ -63,7 +63,7 @@ export async function runSyncOnce(direction, { config, env = process.env, execut
   }
 
   if (!exists(path.join(config.appDir, 'artisan'))) {
-    return failed(`No Gym Software app found in ${config.appDir}.`);
+    return failed(`No Gyms Software app found in ${config.appDir}.`);
   }
 
   const args = ['offline:sync', '--json'];

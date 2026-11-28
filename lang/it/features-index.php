@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Funzioni Gym Software | Controllo accessi cloud + piattaforma palestra',
+        'title' => 'Funzioni Gyms Software | Controllo accessi cloud + piattaforma palestra',
         'description' => 'Controllo accessi al tornello con PIN, QR, impronta digitale, RFID e verifica fotografica, oltre a CRM iscritti, corsi, fatturazione Stripe e GoCardless, marketing e-mail e SMS, POS, report e app per iscritti con il tuo marchio.',
-        'imageAlt' => 'Funzioni Gym Software: controllo accessi, iscritti, corsi, fatturazione, marketing, POS, app e report',
-        'schemaTitle' => 'Funzioni Gym Software',
+        'imageAlt' => 'Funzioni Gyms Software: controllo accessi, iscritti, corsi, fatturazione, marketing, POS, app e report',
+        'schemaTitle' => 'Funzioni Gyms Software',
         'schemaDescription' => 'Iscritti, corsi, chioschi, POS, fatturazione, marketing e report: tutte le funzioni necessarie a una palestra moderna in un unico sistema operativo.',
         'home' => 'Home',
         'keywords' => [

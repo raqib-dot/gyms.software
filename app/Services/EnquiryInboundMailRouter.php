@@ -271,7 +271,7 @@ class EnquiryInboundMailRouter
         foreach ($lines as $line) {
             $trimmed = trim($line);
 
-            // "On 9 Sep 2026, at 10:24, Gym Software wrote:"
+            // "On 9 Sep 2026, at 10:24, Gyms Software wrote:"
             if (preg_match('/^On .{4,120}\bwrote:$/i', $trimmed)) {
                 break;
             }

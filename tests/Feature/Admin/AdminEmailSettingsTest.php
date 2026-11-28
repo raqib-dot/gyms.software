@@ -67,7 +67,7 @@ class AdminEmailSettingsTest extends TestCase
         $response = $this->putJson(route('admin.settings.email.update'), [
             'section' => 'provider',
             'platform_mailer' => 'log',
-            'from_name' => 'Gym Software',
+            'from_name' => 'Gyms Software',
             'from_email' => 'no-reply@example.test',
             'reply_to_email' => 'support@example.test',
             'return_path_enabled' => true,

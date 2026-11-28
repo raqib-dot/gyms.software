@@ -30,7 +30,7 @@ class EmailUnsubscribeScopeTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'no-reply@gyms.software');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
         app(MailManager::class)->forgetMailers();
     }
 
@@ -133,7 +133,7 @@ class EmailUnsubscribeScopeTest extends TestCase
                 ->assertOk()
                 ->assertSee('marketing emails')
                 // The block is per address, so every gym's Reach email stops.
-                ->assertSee('every gym that uses Gym Software')
+                ->assertSee('every gym that uses Gyms Software')
                 // Reach automation emails are blocked too (see the test above).
                 ->assertSee('welcome, renewal and membership-ending emails')
                 ->assertSee('receipts, password resets and sign-in codes')

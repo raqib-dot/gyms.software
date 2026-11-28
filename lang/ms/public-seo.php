@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Perisian Pengurusan Gim untuk Pemilik Gim | Gym Software',
+        'title' => 'Perisian Pengurusan Gim untuk Pemilik Gim | Gyms Software',
         'description' => 'Urus keahlian, bil automatik, tempahan kelas dan kawalan akses di satu tempat. Jimat masa pentadbiran dan beri lebih perhatian kepada ahli gim anda.',
     ],
     'keywords' => [

@@ -95,10 +95,10 @@ $text = [
     'message',
     'security check',
     'submission token',
-    'Contact Sales & Support | Gym Software',
+    'Contact Sales & Support | Gyms Software',
     'Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.',
-    'Contact Gym Software',
-    'Contact Gym Software about pricing, product support, partnerships and general enquiries.',
+    'Contact Gyms Software',
+    'Contact Gyms Software about pricing, product support, partnerships and general enquiries.',
     'contact gym software support',
     'gym management software help',
     'fitness software sales contact',
@@ -111,6 +111,6 @@ $text = [
 ];
 
 return ['text' => array_replace(array_combine($text, $text), [
-    'Contact Sales & Support | Gym Software' => 'Contact Gym Software | Sales & Support for Gym Owners',
-    'Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.' => 'Talk to Gym Software about memberships, billing, access control and class bookings. Get pricing advice and support for your gym or fitness studio.',
+    'Contact Sales & Support | Gyms Software' => 'Contact Gyms Software | Sales & Support for Gym Owners',
+    'Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.' => 'Talk to Gyms Software about memberships, billing, access control and class bookings. Get pricing advice and support for your gym or fitness studio.',
 ])];

@@ -463,7 +463,7 @@ class AdminServerController extends Controller implements HasMiddleware
         $adminHost = parse_url((string) config('cluster.admin_url'), PHP_URL_HOST);
 
         return [
-            'name' => (string) config('app.name', 'Gym Software'),
+            'name' => (string) config('app.name', 'Gyms Software'),
             'adminHost' => is_string($adminHost) && $adminHost !== '' ? $adminHost : null,
             'adminNodeName' => $adminNode?->name,
             'offlineCount' => $rows->where('state', 'offline')->count(),

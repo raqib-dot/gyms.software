@@ -137,7 +137,7 @@ class PlatformSyncStripeCatalogue extends Command
 
                 $result = $this->ensurePrice(
                     $gateway, $dryRun, $force,
-                    'package', (string) $package->code, "Gyms.Software {$package->name} Plan",
+                    'package', (string) $package->code, "Gyms Software {$package->name} Plan",
                     $currency, $basePeriod, $baseAmount, (string) $entry['stripe_price_id']
                 );
                 if ($result !== null) {
@@ -151,7 +151,7 @@ class PlatformSyncStripeCatalogue extends Command
 
                 $result = $this->ensurePrice(
                     $gateway, $dryRun, $force,
-                    'package', (string) $package->code, "Gyms.Software {$package->name} Plan",
+                    'package', (string) $package->code, "Gyms Software {$package->name} Plan",
                     $currency, 'yearly', $yearlyAmount, (string) $entry['annual_stripe_price_id']
                 );
                 if ($result !== null) {

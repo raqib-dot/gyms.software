@@ -185,7 +185,7 @@ class SubscriptionCancellationFlowTest extends TestCase
         $this->actingAs($owner)
             ->get(route('settings.billing'))
             ->assertOk()
-            ->assertSessionHas('error', 'Unable to load packages from Gyms.Software right now. Please try again shortly.');
+            ->assertSessionHas('error', 'Unable to load packages from Gyms Software right now. Please try again shortly.');
     }
 
     #[Test]

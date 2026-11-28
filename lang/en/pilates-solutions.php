@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Pilates Studio Management Software | Gym Software',
+    'title' => 'Pilates Studio Management Software | Gyms Software',
     'description' => 'Manage Pilates classes, Reformer bookings, memberships, packages and payments in one place. Simplify studio admin and keep your clients and timetable organised.',
     'featuresLabel' => 'Pilates studio management features',
     'hero' => [

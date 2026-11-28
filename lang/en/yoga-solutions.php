@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Yoga Studio Management Software | Gym Software',
+    'title' => 'Yoga Studio Management Software | Gyms Software',
     'description' => 'Manage yoga classes, online bookings, memberships and payments in one place. Simplify studio admin, stay connected with students and make more time to teach.',
     'featuresLabel' => 'Yoga studio management features',
     'hero' => [

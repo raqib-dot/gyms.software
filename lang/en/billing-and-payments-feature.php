@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Billing & Payment Software | Gym Software',
+    'title' => 'Gym Billing & Payment Software | Gyms Software',
     'description' => 'Automate gym membership payments with Stripe and GoCardless. Track failed payments, manage invoices and refunds, and spend less time chasing membership fees.',
     'featuresLabel' => 'Billing & payments features',
     'hero' => [

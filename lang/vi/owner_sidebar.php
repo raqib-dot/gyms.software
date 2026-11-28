@@ -3,7 +3,7 @@
 return array_replace_recursive(require __DIR__ . '/../en/owner_sidebar.php', [
     'brand' => [
         'software_admin' => 'Quản trị phần mềm',
-        'gym_software' => 'Gym Software',
+        'gym_software' => 'Gyms Software',
     ],
     'aria' => [
         'main_navigation' => 'Điều hướng chính',

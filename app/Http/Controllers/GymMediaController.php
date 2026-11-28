@@ -155,7 +155,7 @@ class GymMediaController extends Controller
 
     private function streamBundledLogoFallback(string $cacheControl): Response
     {
-        $fallbackPath = public_path('images/logo-blue.png');
+        $fallbackPath = public_path('images/logo-black.png');
         if (!is_file($fallbackPath)) {
             abort(404);
         }

@@ -1280,7 +1280,7 @@ class OwnerOnboardingController extends Controller
 
     private function brandLogoUrl(Request $request): string
     {
-        $logoPath = 'images/logo-blue.png';
+        $logoPath = 'images/logo-black.png';
         $versionSuffix = '';
         $logoAbsolutePath = public_path($logoPath);
 

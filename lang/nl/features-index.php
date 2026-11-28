@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gym Software-functies | Toegangscontrole in de cloud + sportschoolplatform',
+        'title' => 'Gyms Software-functies | Toegangscontrole in de cloud + sportschoolplatform',
         'description' => 'Toegangscontrole via tourniquets met PIN, QR, vingerafdruk, RFID en fotoverificatie, plus leden-CRM, lessen, Stripe- en GoCardless-facturatie, e-mail- en sms-marketing, kassa, rapporten en een ledenapp met je merk.',
-        'imageAlt' => 'Gym Software-functies: toegangscontrole, leden, lessen, facturatie, marketing, kassa, app en rapporten',
-        'schemaTitle' => 'Gym Software-functies',
+        'imageAlt' => 'Gyms Software-functies: toegangscontrole, leden, lessen, facturatie, marketing, kassa, app en rapporten',
+        'schemaTitle' => 'Gyms Software-functies',
         'schemaDescription' => 'Leden, lessen, kiosken, kassa, facturatie, marketing en rapportage: elke functie die een moderne sportschool nodig heeft in één besturingssysteem.',
         'home' => 'Home',
         'keywords' => [

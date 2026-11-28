@@ -374,7 +374,7 @@ void RenderComponents(GuiState& state, bool& changed) {
   const auto& database = ks::installer::Component(ComponentId::Database);
   widgets.ModelBool("Offline database (keep the kiosks working when the internet drops)", {"components", "database", "enabled"},
                     ComponentOn(state.model, database));
-  ImGui::TextDisabled("Installs MySQL, PHP, Caddy and the Gym Software app; tablets reach this PC on port %d when the gym's server is down.",
+  ImGui::TextDisabled("Installs MySQL, PHP, Caddy and the Gyms Software app; tablets reach this PC on port %d when the gym's server is down.",
                       [&]() {
                         const json* port = FindAt(state.model, {"components", "database", "http_port"});
                         return port != nullptr && port->is_number_integer() ? port->get<int>() : 8080;

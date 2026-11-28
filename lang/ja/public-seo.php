@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'ジムオーナーのためのジム管理ソフト | Gym Software',
+        'title' => 'ジムオーナーのためのジム管理ソフト | Gyms Software',
         'description' => '会員管理、自動請求、レッスン予約、入退館管理をひとつに。ジム運営の事務作業を減らし、会員へのサポートに集中できます。',
     ],
     'keywords' => [

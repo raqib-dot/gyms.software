@@ -2,7 +2,7 @@
 
 `check-in.jpg` and `member-engagement.jpg` were created with the built-in ImageGen tool on 10 September 2026 for this page. They are illustrative gym scenes, not photographs of customers. Originals remain in the Codex generated-images directory; these 1536 × 1024 JPEG copies are encoded at quality 90 for web delivery.
 
-`demo-member-pass.svg` is generated with the existing `qrcode` package and contains the literal text `GYM SOFTWARE - SAMPLE MEMBER PASS`. It does not grant access or identify a real member.
+`demo-member-pass.svg` is generated with the existing `qrcode` package and contains the literal text `GYMS SOFTWARE - SAMPLE MEMBER PASS`. It does not grant access or identify a real member.
 
 ## ImageGen prompts
 

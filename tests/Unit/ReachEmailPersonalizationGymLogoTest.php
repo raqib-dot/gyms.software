@@ -37,6 +37,6 @@ class ReachEmailPersonalizationGymLogoTest extends TestCase
 
         $tokens = ReachEmailPersonalization::tokensForAutomation($gym, null, null);
 
-        $this->assertSame('https://app.example.test/images/logo-blue.png', $tokens['gym_logo_url']);
+        $this->assertSame('https://app.example.test/images/logo-black.png', $tokens['gym_logo_url']);
     }
 }

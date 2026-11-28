@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Check-in- & Registrierungsterminal + Check-out-Terminal + Registrierungsterminal + Kursterminal + Kassenterminal',
     'fallback_summary' => 'Flexible Werkzeuge für Ihr Studio.',
     'meta' => [
-        'title' => 'Gym Software Preise | Tarife ab :price/Monat',
-        'description' => 'Vergleichen Sie Gym Software-Tarife für Fitnessstudios, Kursstudios und Ketten. Ab :price/Monat – Drehkreuzzutritt, Mitgliederverwaltung, Abrechnung, Kurse, Marketing, Kasse und Mitglieder-App mit Ihrem Branding.',
-        'image_alt' => 'Gym Software Preisvergleich – Tarife Basic, Starter, Growth, Scale, Business und Pro',
+        'title' => 'Gyms Software Preise | Tarife ab :price/Monat',
+        'description' => 'Vergleichen Sie Gyms Software-Tarife für Fitnessstudios, Kursstudios und Ketten. Ab :price/Monat – Drehkreuzzutritt, Mitgliederverwaltung, Abrechnung, Kurse, Marketing, Kasse und Mitglieder-App mit Ihrem Branding.',
+        'image_alt' => 'Gyms Software Preisvergleich – Tarife Basic, Starter, Growth, Scale, Business und Pro',
         'schema_description' => 'Preise für das Studioverwaltungssystem – Mitglieder, Kurse, Terminals, Kasse, Marketing und Berichte auf einer Plattform.',
         'keywords' => [
             0 => 'Preise für Fitnessstudiosoftware',

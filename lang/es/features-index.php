@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Funciones de Gym Software | Control de acceso en la nube + plataforma para gimnasios',
+        'title' => 'Funciones de Gyms Software | Control de acceso en la nube + plataforma para gimnasios',
         'description' => 'Control de acceso por torno con PIN, QR, huella dactilar, RFID y verificación fotográfica, además de CRM de socios, clases, facturación con Stripe y GoCardless, marketing por correo y SMS, TPV, informes y una aplicación para socios con tu marca.',
-        'imageAlt' => 'Funciones de Gym Software: control de acceso, socios, clases, facturación, marketing, TPV, aplicación e informes',
-        'schemaTitle' => 'Funciones de Gym Software',
+        'imageAlt' => 'Funciones de Gyms Software: control de acceso, socios, clases, facturación, marketing, TPV, aplicación e informes',
+        'schemaTitle' => 'Funciones de Gyms Software',
         'schemaDescription' => 'Socios, clases, quioscos, TPV, facturación, marketing e informes: todas las funciones que necesita un gimnasio moderno, integradas en un solo sistema operativo.',
         'home' => 'Inicio',
         'keywords' => [

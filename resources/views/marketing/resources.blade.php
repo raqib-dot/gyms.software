@@ -37,7 +37,7 @@
     $featured = [
         'tag' => $resourceText('Live walkthrough'),
         'time' => $resourceText('30 minutes'),
-        'title' => $resourceText('See how Gym Software could work for your gym.'),
+        'title' => $resourceText('See how Gyms Software could work for your gym.'),
         'body' => $resourceText('Book a 30-minute online walkthrough with our team. Tell us how your gym works, and we will show you the relevant features, explain the setup process and answer your questions.'),
         'cta' => $resourceText('Book a walkthrough'),
         'href' => $contactLocalizedUrl,
@@ -93,8 +93,8 @@
             'slug' => 'about',
             'eyebrow' => $resourceText('The company'),
             'icon' => 'building',
-            'title' => $resourceText('About Gym Software'),
-            'body' => $resourceText('Learn what Gym Software does and how we approach pricing, support and day-to-day gym management.'),
+            'title' => $resourceText('About Gyms Software'),
+            'body' => $resourceText('Learn what Gyms Software does and how we approach pricing, support and day-to-day gym management.'),
             'cta' => $resourceText('About us'),
             'href' => $aboutLocalizedUrl,
         ],
@@ -120,13 +120,13 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebPage',
-            'name' => $resourceText('Gym Software resources'),
+            'name' => $resourceText('Gyms Software resources'),
             'url' => $canonicalUrl,
-            'description' => $resourceText('Find help with Gym Software, read fitness industry articles, explore customer stories and compare plans.'),
+            'description' => $resourceText('Find help with Gyms Software, read fitness industry articles, explore customer stories and compare plans.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
         ],
@@ -148,8 +148,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('Resources, help and industry insights | Gym Software')"
-        :description="$resourceText('Find help with Gym Software, read fitness industry articles, explore customer stories and compare plans.')"
+        :title="$resourceText('Resources, help and industry insights | Gyms Software')"
+        :description="$resourceText('Find help with Gyms Software, read fitness industry articles, explore customer stories and compare plans.')"
         :keywords="$keywords"
         image="images/og/resources.jpg"
         :image-alt="$resourceText('An open guidebook with a compass and cards representing gym resources and insights')"
@@ -315,7 +315,7 @@
             <div class="mk-container">
                 <div class="mk-final-card">
                     <span class="mk-eyebrow">{{ $resourceText('14-day trial · $13.99 USD') }}</span>
-                    <h2 class="mk-h2">{!! strtr(e($resourceText('Try Gym Software :open_1:with your own gym.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
+                    <h2 class="mk-h2">{!! strtr(e($resourceText('Try Gyms Software :open_1:with your own gym.:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h2>
                     <p>{{ $resourceText('Use your chosen plan with real member records, billing and check-ins. Review the included features and optional add-ons before you start. Cancel before day 14 and pay nothing more.') }}</p>
                     <x-signup-cta :href="$signupUrl" class="mk-btn mk-btn-primary mk-btn-lg">{{ $resourceText('Start your 14-day trial') }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                     </x-signup-cta>

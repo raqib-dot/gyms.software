@@ -49,7 +49,7 @@ return [
         'FAQs' => 'Pertanyaan Umum',
         'Your questions, answered' => 'Jawaban atas pertanyaan Anda',
         'About' => 'Tentang',
-        'Get to know Gym Software' => 'Kenali Gym Software',
+        'Get to know Gyms Software' => 'Kenali Gyms Software',
         'Pricing' => 'Harga',
         'Find your plan' => 'Temukan paket Anda',
         'Contact' => 'Kontak',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'Pengelolaan atlet',
         'Software solutions for every fitness business' => 'Solusi perangkat lunak untuk setiap bisnis kebugaran',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'Solusi gyms.software yang disesuaikan untuk gym, studio kebugaran, yoga, Pilates, studio PT, bersepeda, tinju, bela diri, dan bisnis kebugaran holistik.',
-        'Solutions for Every Fitness Business | Gym Software' => 'Solusi untuk Setiap Bisnis Kebugaran | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'Solusi Gym Software untuk gym, studio, dan pengelola multicabang',
+        'Solutions for Every Fitness Business | Gyms Software' => 'Solusi untuk Setiap Bisnis Kebugaran | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'Solusi Gyms Software untuk gym, studio, dan pengelola multicabang',
     ],
 ];

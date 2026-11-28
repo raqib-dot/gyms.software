@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Access Control Software | Gym Software',
+    'title' => 'Gym Access Control Software | Gyms Software',
     'description' => 'Control gym entry with PIN, QR, fingerprint and RFID. Set membership access rules, review check-in photos and manage doors and turnstiles from one dashboard.',
     'featuresLabel' => 'Access control features',
     'hero' => [

@@ -19,7 +19,7 @@
     $surfaceEyebrow = match ($surface) {
         'member' => $brandingName !== '' ? $brandingName : 'Member Access',
         'admin' => 'Admin Access',
-        default => $brandingName !== '' ? $brandingName : 'Gym Software Access',
+        default => $brandingName !== '' ? $brandingName : 'Gyms Software Access',
     };
     $surfaceHeading = match ($surface) {
         'member' => 'Member Portal',
@@ -200,7 +200,7 @@
 
             {{-- Brand logo --}}
             <a class="auth-brand" href="{{ route('home', absolute: false) }}" aria-label="gyms.software home">
-                <img src="{{ asset('images/logo-blue.png') }}" alt="Gym Software" />
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" />
             </a>
 
             <div style="flex: 1.4"></div>

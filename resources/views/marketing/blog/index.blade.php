@@ -72,13 +72,13 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'Blog',
-            'name' => $resourceText('The Gym Owner\'s Briefing — Gym Software Blog'),
+            'name' => $resourceText('The Gym Owner\'s Briefing — Gyms Software Blog'),
             'url' => $canonicalUrl,
             'description' => $resourceText('Articles for gym owners on market growth, member retention and membership pricing, with links to the reports behind the figures.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'mainEntity' => [
@@ -112,7 +112,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$resourceText('The Gym Owner\'s Briefing — Blog | Gym Software')"
+        :title="$resourceText('The Gym Owner\'s Briefing — Blog | Gyms Software')"
         :description="$resourceText('Read clear guides to fitness industry reports, member retention and UK membership prices, with practical context for running your gym.')"
         :keywords="$keywords"
         image="images/og/blog.jpg"
@@ -458,7 +458,7 @@
                         <span class="mk-eyebrow">{{ $resourceText('How we write') }}</span>
                         <h2>{{ $resourceText('Understand where the numbers come from.') }}</h2>
                         <p>{{ $resourceText('Industry reports are useful when you understand what they measure. Our articles identify the publisher and reporting period, explain important definitions and separate the findings from our practical suggestions.') }}</p>
-                        <p>{{ $resourceText('Gym Software prices are quoted in USD. UK and European industry figures keep the GBP or EUR currency used by their source.') }}</p>
+                        <p>{{ $resourceText('Gyms Software prices are quoted in USD. UK and European industry figures keep the GBP or EUR currency used by their source.') }}</p>
                     </div>
                     <ul>
                         <li>

@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gym Management Software Features | Gym Software',
+        'title' => 'Gym Management Software Features | Gyms Software',
         'description' => 'Explore gym software for memberships, billing, class bookings, access control, reporting and a branded member app. Find the tools to manage your gym in one place.',
-        'imageAlt' => 'Gym Software features — access control, members, classes, billing, marketing, POS, app and reports',
-        'schemaTitle' => 'Gym Software features',
+        'imageAlt' => 'Gyms Software features — access control, members, classes, billing, marketing, POS, app and reports',
+        'schemaTitle' => 'Gyms Software features',
         'schemaDescription' => 'Members, classes, kiosks, POS, billing, marketing, and reporting — every feature a modern gym needs, built into one operating system.',
         'home' => 'Home',
         'keywords' => ['gym management features', 'member CRM', 'gym kiosk software', 'gym POS', 'class scheduling software', 'gym payment processing', 'multi location gym software', 'gym staff management'],

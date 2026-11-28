@@ -1,6 +1,6 @@
 {
-  "name": "Gyms.Software",
-  "short_name": "Gym",
+  "name": "Gyms Software",
+  "short_name": "Gyms",
   "description": "Gym management software for memberships, classes, payments, check-ins, and analytics.",
   "start_url": "/",
   "display": "standalone",

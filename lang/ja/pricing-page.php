@@ -17,9 +17,9 @@ return [
     'available_kiosks' => '入館・登録端末＋退館端末＋登録端末＋クラス端末＋POS端末',
     'fallback_summary' => 'ジムのための柔軟なツール。',
     'meta' => [
-        'title' => 'Gym Software 料金 | 月額:priceから',
-        'description' => 'ジム、スタジオ、チェーン向けの Gym Software プランを比較。月額:priceから。ゲート入退館管理、会員管理、請求、クラス、マーケティング、POS、独自ブランドの会員アプリ。',
-        'image_alt' => 'Gym Software 料金比較：Basic、Starter、Growth、Scale、Business、Proプラン',
+        'title' => 'Gyms Software 料金 | 月額:priceから',
+        'description' => 'ジム、スタジオ、チェーン向けの Gyms Software プランを比較。月額:priceから。ゲート入退館管理、会員管理、請求、クラス、マーケティング、POS、独自ブランドの会員アプリ。',
+        'image_alt' => 'Gyms Software 料金比較：Basic、Starter、Growth、Scale、Business、Proプラン',
         'schema_description' => 'ジム運営システムの料金。会員、クラス、キオスク、POS、マーケティング、レポートをひとつのプラットフォームに。',
         'keywords' => [
             0 => 'ジムソフトウェア料金',

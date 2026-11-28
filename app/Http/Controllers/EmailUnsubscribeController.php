@@ -27,7 +27,7 @@ class EmailUnsubscribeController extends Controller
 
             return $this->page('Unsubscribe from marketing emails', <<<HTML
       <h1>Stop marketing emails?</h1>
-      <p>Press the button and we'll stop sending marketing emails to {$safeEmail}. This covers every gym that uses Gym Software. It also stops the emails a gym sends by itself, such as welcome, renewal and membership-ending emails.</p>
+      <p>Press the button and we'll stop sending marketing emails to {$safeEmail}. This covers every gym that uses Gyms Software. It also stops the emails a gym sends by itself, such as welcome, renewal and membership-ending emails.</p>
       <p>You'll still get receipts, password resets and sign-in codes.</p>
       <form method="post" action="{$action}">
         <input type="hidden" name="confirm" value="1">
@@ -65,7 +65,7 @@ HTML);
 
         return $this->page('Email unsubscribed', <<<HTML
       <h1>You have been unsubscribed.</h1>
-      <p>We won't send marketing emails to {$safeEmail} any more. This covers every gym that uses Gym Software. It also stops the emails a gym sends by itself, such as welcome, renewal and membership-ending emails.</p>
+      <p>We won't send marketing emails to {$safeEmail} any more. This covers every gym that uses Gyms Software. It also stops the emails a gym sends by itself, such as welcome, renewal and membership-ending emails.</p>
       <p>You'll still get receipts, password resets and sign-in codes.</p>
 HTML);
     }

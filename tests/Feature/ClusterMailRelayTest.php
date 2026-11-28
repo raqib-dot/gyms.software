@@ -37,7 +37,7 @@ class ClusterMailRelayTest extends TestCase
 
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         app(MailManager::class)->forgetMailers();
 
@@ -79,7 +79,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -114,7 +114,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -154,7 +154,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -188,7 +188,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -223,7 +223,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -246,7 +246,7 @@ class ClusterMailRelayTest extends TestCase
                 return false;
             }
 
-            return ($request['message']['subject'] ?? null) === 'Update from Gym Software';
+            return ($request['message']['subject'] ?? null) === 'Update from Gyms Software';
         });
     }
 
@@ -305,7 +305,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_node_uuid', 'admin-node-uuid');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
         $this->seedAdminNode('admin-node-uuid');
@@ -337,7 +337,7 @@ class ClusterMailRelayTest extends TestCase
             return (string) ($payload['raw_mime_base64'] ?? '') !== ''
                 && ($payload['message']['subject'] ?? null) === 'Your verification code'
                 && ($payload['message']['from'][0]['email'] ?? null) === 'no-reply@example.com'
-                && ($payload['message']['from'][0]['name'] ?? null) === 'Gym Software'
+                && ($payload['message']['from'][0]['name'] ?? null) === 'Gyms Software'
                 && ($payload['message']['to'][0]['email'] ?? null) === 'member@example.com'
                 && ($payload['message']['to'][0]['name'] ?? null) === 'Mia Member'
                 && ($payload['message']['html_body'] ?? null) === null
@@ -355,7 +355,7 @@ class ClusterMailRelayTest extends TestCase
         config()->set('cluster.admin_url', 'https://stale-admin.example');
         config()->set('mail.default', 'cluster_relay');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
 
         $this->seedClientNode('client-node-uuid');
 

@@ -1,8 +1,8 @@
-# Gym Software Pro Logo Placement Design
+# Gyms Software Pro Logo Placement Design
 
 ## Goal
 
-Apply the supplied Gym Software Pro logo variants consistently across platform-owned public pages, authentication pages, and backend pages without changing tenant branding.
+Apply the supplied Gyms Software Pro logo variants consistently across platform-owned public pages, authentication pages, and backend pages without changing tenant branding.
 
 ## Logo Rule
 
@@ -15,14 +15,14 @@ Only two platform logo assets are used:
 
 ## Scope
 
-The rule applies to every Gym Software Pro-owned logo shown in:
+The rule applies to every Gyms Software Pro-owned logo shown in:
 
 - Public marketing, maintenance, holding, and other unauthenticated platform pages.
 - Login, registration, guest, and tenant-login pages.
 - Authenticated backend navigation, sidebars, footers, and related platform chrome.
 - Platform-owned kiosk, email, PDF, SEO, and fallback contexts where the same brand logo is rendered.
 
-Tenant-uploaded gym logos and customer media remain unchanged. When a page intentionally displays a tenant gym's logo, that logo continues to take precedence. Only the platform fallback follows the Gym Software Pro rule.
+Tenant-uploaded gym logos and customer media remain unchanged. When a page intentionally displays a tenant gym's logo, that logo continues to take precedence. Only the platform fallback follows the Gyms Software Pro rule.
 
 ## Implementation Approach
 

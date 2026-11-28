@@ -21,7 +21,7 @@
 
 @section('intro')
     @if($isRegistrationWaitlist)
-        We&rsquo;ll email this address when registration opens. Thank you for your interest in {{ config('app.name', 'Gym Software') }}.
+        We&rsquo;ll email this address when registration opens. Thank you for your interest in {{ config('app.name', 'Gyms Software') }}.
     @else
         Someone from our team will reply to this email address, usually within one business day.
     @endif
@@ -52,8 +52,8 @@
 
 @section('reason')
     @if($isRegistrationWaitlist)
-        You received this email because you asked to be notified when registration opens on {{ config('app.name', 'Gym Software') }}.
+        You received this email because you asked to be notified when registration opens on {{ config('app.name', 'Gyms Software') }}.
     @else
-        You received this email because you contacted {{ config('app.name', 'Gym Software') }} through our website.
+        You received this email because you contacted {{ config('app.name', 'Gyms Software') }} through our website.
     @endif
 @endsection

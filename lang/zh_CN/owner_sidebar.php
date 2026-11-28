@@ -3,7 +3,7 @@
 return array_replace_recursive(require __DIR__ . '/../en/owner_sidebar.php', [
     'brand' => [
         'software_admin' => '软件管理员',
-        'gym_software' => 'Gym Software',
+        'gym_software' => 'Gyms Software',
     ],
     'aria' => [
         'main_navigation' => '主导航',

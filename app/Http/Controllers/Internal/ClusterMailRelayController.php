@@ -117,8 +117,8 @@ class ClusterMailRelayController extends Controller
                 // Gym owners and staff can see this as the reason an email
                 // failed, so it is plain words, not node names.
                 'message' => $switchedOff === 'outbound_disabled'
-                    ? 'Gyms.Software has paused all outgoing email.'
-                    : 'Gyms.Software has paused this type of email.',
+                    ? 'Gyms Software has paused all outgoing email.'
+                    : 'Gyms Software has paused this type of email.',
                 // The client node drops the email when it sees this, and a
                 // queued job is deleted rather than retried or kept as failed.
                 'switched_off' => $switchedOff,
@@ -641,7 +641,7 @@ class ClusterMailRelayController extends Controller
             }
         }
 
-        $appName = trim((string) config('app.name', 'Gyms.Software'));
+        $appName = trim((string) config('app.name', 'Gyms Software'));
 
         return $appName !== '' ? $appName.' notification' : 'Notification';
     }

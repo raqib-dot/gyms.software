@@ -49,7 +49,7 @@ return [
         'FAQs' => 'Câu hỏi thường gặp',
         'Your questions, answered' => 'Giải đáp thắc mắc của bạn',
         'About' => 'Giới thiệu',
-        'Get to know Gym Software' => 'Tìm hiểu Gym Software',
+        'Get to know Gyms Software' => 'Tìm hiểu Gyms Software',
         'Pricing' => 'Bảng giá',
         'Find your plan' => 'Tìm gói phù hợp',
         'Contact' => 'Liên hệ',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'Quản lý vận động viên',
         'Software solutions for every fitness business' => 'Giải pháp phần mềm cho mọi cơ sở thể hình',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'Giải pháp gyms.software phù hợp với phòng gym, studio thể hình, yoga, Pilates, studio PT, đạp xe, boxing, võ thuật và cơ sở chăm sóc sức khỏe.',
-        'Solutions for Every Fitness Business | Gym Software' => 'Giải pháp cho mọi cơ sở thể hình | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'Giải pháp Gym Software cho phòng gym, studio và đơn vị nhiều cơ sở',
+        'Solutions for Every Fitness Business | Gyms Software' => 'Giải pháp cho mọi cơ sở thể hình | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'Giải pháp Gyms Software cho phòng gym, studio và đơn vị nhiều cơ sở',
     ],
 ];

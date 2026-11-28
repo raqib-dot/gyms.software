@@ -33,12 +33,12 @@
                 '@type' => 'WebPage',
                 'name' => 'Terms & Conditions',
                 'url' => $termsLocalizedUrl,
-                'description' => 'Terms and conditions for using Gym Software, including account security, acceptable use, billing, email sending, communication rules, and liability terms.',
+                'description' => 'Terms and conditions for using Gyms Software, including account security, acceptable use, billing, email sending, communication rules, and liability terms.',
                 'dateModified' => '2026-05-04',
                 'inLanguage' => str_replace('_', '-', app()->getLocale()),
                 'isPartOf' => [
                     '@type' => 'WebSite',
-                    'name' => 'Gym Software',
+                    'name' => 'Gyms Software',
                     'url' => $homeLocalizedUrl,
                 ],
                 'about' => [
@@ -58,8 +58,8 @@
     @endphp
 
     <x-seo-meta
-        title="Terms & Conditions | Gym Software"
-        description="Review Gym Software terms covering account use, customer responsibilities, billing, email sending, acceptable use, service availability, and legal limitations."
+        title="Terms & Conditions | Gyms Software"
+        description="Review Gyms Software terms covering account use, customer responsibilities, billing, email sending, acceptable use, service availability, and legal limitations."
         :keywords="$termsKeywords"
         image="images/og/terms.jpg"
         image-alt="A service agreement document with a blue pen and checkmark"
@@ -83,7 +83,7 @@
             <p class="mt-4 text-sm text-white/60">Last updated: May 4, 2026</p>
 
             <p class="mt-6 max-w-3xl text-lg text-white/75">
-                These Terms &amp; Conditions govern your use of <strong>{{ config('app.name', 'Gyms.Software') }}</strong> (the "Service").
+                These Terms &amp; Conditions govern your use of <strong>{{ config('app.name', 'Gyms Software') }}</strong> (the "Service").
                 By creating an account or using the Service on behalf of a business, you agree to these terms.
             </p>
         </div>

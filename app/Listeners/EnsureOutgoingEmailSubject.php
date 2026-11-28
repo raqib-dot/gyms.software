@@ -55,7 +55,7 @@ class EnsureOutgoingEmailSubject
             return 'Update from '.$fromName;
         }
 
-        $appName = trim((string) config('app.name', 'Gyms.Software'));
+        $appName = trim((string) config('app.name', 'Gyms Software'));
 
         return $appName !== '' ? $appName.' notification' : 'Notification';
     }

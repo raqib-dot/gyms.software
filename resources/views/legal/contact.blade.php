@@ -27,18 +27,18 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'ContactPage',
-            'name' => $contactText('Contact Gym Software'),
+            'name' => $contactText('Contact Gyms Software'),
             'url' => $contactLocalizedUrl,
-            'description' => $contactText('Contact Gym Software about pricing, product support, partnerships and general enquiries.'),
+            'description' => $contactText('Contact Gyms Software about pricing, product support, partnerships and general enquiries.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'url' => $homeLocalizedUrl,
             ],
             'mainEntity' => [
                 '@type' => 'Organization',
-                'name' => 'Gym Software',
+                'name' => 'Gyms Software',
                 'email' => $contactEmail,
                 'url' => $homeLocalizedUrl,
                 'address' => [
@@ -81,7 +81,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <x-seo-meta
-        :title="$contactText('Contact Sales & Support | Gym Software')"
+        :title="$contactText('Contact Sales & Support | Gyms Software')"
         :description="$contactText('Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.')"
         :keywords="$contactKeywords"
         image="images/og/contact.jpg"

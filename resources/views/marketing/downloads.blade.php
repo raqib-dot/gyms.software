@@ -24,11 +24,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <x-seo-meta
-        :title="$resourceText('Kiosk app downloads | Gym Software')"
-        :description="$resourceText('Download the latest Android APKs for Gym Software check-in, check-out, registration, classes and point-of-sale kiosks.')"
+        :title="$resourceText('Kiosk app downloads | Gyms Software')"
+        :description="$resourceText('Download the latest Android APKs for Gyms Software check-in, check-out, registration, classes and point-of-sale kiosks.')"
         :keywords="__('public-seo.keywords.downloads')"
         image="images/og/downloads.jpg"
-        :image-alt="$resourceText('Gym Software kiosk tablets with an APK download symbol and padlock')"
+        :image-alt="$resourceText('Gyms Software kiosk tablets with an APK download symbol and padlock')"
         :noindex="true"
         :url="$canonicalUrl"
         :alternates="$alternateUrls"
@@ -97,7 +97,7 @@
             <div class="mk-container">
                 <span class="mk-eyebrow">{{ $resourceText('Resources · Android apps') }}</span>
                 <h1>{!! strtr(e($resourceText('Kiosk app :open_1:downloads:close_1:')), [':open_1:' => '<span class="mk-gradient">', ':close_1:' => '</span>']) !!}</h1>
-                <p class="mk-lede">{{ $resourceText('Set up your Android tablets with Gym Software. Download the app that matches each kiosk, then pair it with your gym\'s terminal.') }}</p>
+                <p class="mk-lede">{{ $resourceText('Set up your Android tablets with Gyms Software. Download the app that matches each kiosk, then pair it with your gym\'s terminal.') }}</p>
             </div>
         </section>
         <section class="mk-section downloads-catalog" aria-label="{{ $resourceText('Available kiosk apps') }}">
@@ -172,7 +172,7 @@
                     <div>
                         <span class="mk-eyebrow">{{ $resourceText('Getting started') }}</span>
                         <h2 id="install-heading">{{ $resourceText('Install and connect your kiosk') }}</h2>
-                        <p>{{ $resourceText('To use a kiosk app, you need a Gym Software account with the relevant kiosk feature enabled.') }}</p>
+                        <p>{{ $resourceText('To use a kiosk app, you need a Gyms Software account with the relevant kiosk feature enabled.') }}</p>
                         <p>{!! strtr(e($resourceText('Need a hand? Visit the :open_1:Help Center:close_1: or :open_2:contact our team:close_2:.')), [':open_1:' => '<a href="'.e($helpUrl).'">', ':close_1:' => '</a>', ':open_2:' => '<a href="'.e($contactUrl).'">', ':close_2:' => '</a>']) !!}</p>
                     </div>
                     <ol>

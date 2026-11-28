@@ -7,7 +7,7 @@ export default function DashboardPreview() {
         <aside className="mp-dash-sidebar">
             <div className="mp-dash-brand">↯<small>gyms.software</small></div>
             {[['grid', 'Dashboard'], ['users', 'Members'], ['check', 'Check-ins'], ['calendar', 'Classes'], ['card', 'Payments'], ['chart', 'Reports'], ['users', 'Marketing'], ['building', 'Settings']].map(([icon, label], index) => <div className={index === 0 ? 'active' : ''} key={label}><Icon name={icon} /><span>{label}</span></div>)}
-            <span className="mp-dash-version">GYM SOFTWARE</span>
+            <span className="mp-dash-version">GYMS SOFTWARE</span>
         </aside>
         <div className="mp-dash-main">
             <div className="mp-dash-top"><Icon name="search" /><span className="mp-dash-search" /><span className="mp-dash-account"><b>IP</b><span>Iron Paradise Fitness<small>Manchester</small></span><span>›</span></span></div>

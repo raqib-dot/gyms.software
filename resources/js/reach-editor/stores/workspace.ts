@@ -216,7 +216,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
       }
     }
 
-    return '/images/logo-blue.png';
+    return '/images/logo-black.png';
   });
 
   return {

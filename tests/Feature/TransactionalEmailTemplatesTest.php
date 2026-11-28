@@ -16,7 +16,7 @@ class TransactionalEmailTemplatesTest extends TestCase
     #[DataProvider('transactionalTemplates')]
     public function test_transactional_template_renders_its_content_inside_the_shared_design(string $view, array $expected): void
     {
-        config()->set('app.name', 'Gym Software');
+        config()->set('app.name', 'Gyms Software');
         config()->set('app.url', 'https://gyms.software');
 
         $html = view('emails.'.$view, $this->viewData())->render();
@@ -151,7 +151,7 @@ class TransactionalEmailTemplatesTest extends TestCase
             'statusMessage' => 'Your case is being reviewed.',
             'subjectLine' => 'A message from the gym',
             'messageBody' => "First <b>line</b>\nSecond & last line",
-            'platformName' => 'Gym Software',
+            'platformName' => 'Gyms Software',
             'loginUrl' => 'https://iron.example.test/gym/login',
             'nodeCity' => 'London',
             'password' => 'ChosenAtSignup123!',

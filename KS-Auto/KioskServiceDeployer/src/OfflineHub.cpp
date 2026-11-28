@@ -225,7 +225,7 @@ std::string UpsertMysqldOptions(const std::string& ini, int port) {
       continue;
     }
     if (inMysqld && isManagedKey(IniKey(line))) {
-      out.push_back("# " + line + "    # replaced by the Gym Software offline hub block above");
+      out.push_back("# " + line + "    # replaced by the Gyms Software offline hub block above");
       continue;
     }
     out.push_back(line);
@@ -244,7 +244,7 @@ std::string UpsertMysqldOptions(const std::string& ini, int port) {
 std::string BuildPhpIniBlock(const std::string& extDir, const std::vector<std::string>& extensions, bool opcache) {
   std::ostringstream out;
   out << kPhpBlockBegin << "\n";
-  out << "; Written by KioskServiceInstaller for the Gym Software app. Edits here are replaced on the next install.\n";
+  out << "; Written by KioskServiceInstaller for the Gyms Software app. Edits here are replaced on the next install.\n";
   out << "extension_dir=\"" << extDir << "\"\n";
   for (const auto& name : extensions) {
     out << "extension=" << name << "\n";
@@ -420,7 +420,7 @@ std::string PickLanIpv4(const std::vector<std::string>& addresses) {
 
 std::string BuildCaddyfile(const CaddySite& site) {
   std::ostringstream out;
-  out << "# Written by KioskServiceInstaller: the Gym Software app for the kiosk tablets on this LAN.\n";
+  out << "# Written by KioskServiceInstaller: the Gyms Software app for the kiosk tablets on this LAN.\n";
   out << "# Replaced on the next install; change components.database in the manifest instead.\n";
   out << "{\n";
   out << "\tadmin off\n";

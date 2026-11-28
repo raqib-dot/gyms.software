@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Multi-Location Gym Management Software | Gym Software',
+    'title' => 'Multi-Location Gym Management Software | Gyms Software',
     'description' => 'Manage multiple gyms with shared member records, membership access rules and a branded website for each location. Keep your gym network connected.',
     'featuresLabel' => 'Multi-location features',
     'hero' => [

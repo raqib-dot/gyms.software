@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gym Software の機能 | クラウド入退館管理とジムプラットフォーム',
+        'title' => 'Gyms Software の機能 | クラウド入退館管理とジムプラットフォーム',
         'description' => 'PIN、QR、指紋、RFID、写真認証によるゲート入退館管理に加え、会員CRM、クラス、StripeとGoCardlessの請求、メールとSMSのマーケティング、POS、レポート、独自ブランドの会員アプリを提供。',
-        'imageAlt' => 'Gym Software の機能：入退館管理、会員、クラス、請求、マーケティング、POS、アプリ、レポート',
-        'schemaTitle' => 'Gym Software の機能',
+        'imageAlt' => 'Gyms Software の機能：入退館管理、会員、クラス、請求、マーケティング、POS、アプリ、レポート',
+        'schemaTitle' => 'Gyms Software の機能',
         'schemaDescription' => '会員、クラス、キオスク、POS、請求、マーケティング、レポート。現代のジムに必要なすべての機能を1つの運営システムに搭載。',
         'home' => 'ホーム',
         'keywords' => [

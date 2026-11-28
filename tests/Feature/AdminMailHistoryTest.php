@@ -22,7 +22,7 @@ class AdminMailHistoryTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gym Software');
+        config()->set('mail.from.name', 'Gyms Software');
         app(MailManager::class)->forgetMailers();
 
         $admin = User::factory()->softwareAdmin()->create();

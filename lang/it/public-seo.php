@@ -2,7 +2,7 @@
 
 return [
     'home' => [
-        'title' => 'Software gestionale per proprietari di palestre | Gym Software',
+        'title' => 'Software gestionale per proprietari di palestre | Gyms Software',
         'description' => 'Gestisci abbonamenti, pagamenti automatici, prenotazioni dei corsi e controllo accessi in un solo posto. Meno amministrazione e più tempo per i tuoi iscritti.',
     ],
     'keywords' => [

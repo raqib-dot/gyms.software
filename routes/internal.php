@@ -66,7 +66,7 @@ Route::prefix('api/internal')
         // Client → Admin: request cluster-wide logout propagation.
         Route::post('/auth/logout-sync', [ClusterController::class, 'syncLogout']);
 
-        // Client → Admin: resolve Stripe billing config from main Gyms.Software.
+        // Client → Admin: resolve Stripe billing config from main Gyms Software.
         Route::get('/config/stripe', [ClusterController::class, 'stripeBillingConfig']);
         Route::get('/config/package-addons', [ClusterController::class, 'packageAddonConfig']);
         Route::get('/config/twilio', [ClusterController::class, 'twilioConfig']);
@@ -85,12 +85,12 @@ Route::prefix('api/internal')
         Route::post('/users/directory/upsert', [ClusterController::class, 'syncUserDirectoryUpsert']);
         Route::post('/users/directory/delete', [ClusterController::class, 'syncUserDirectoryDelete']);
 
-        // Client → Admin: resolve package catalog from main Gyms.Software.
+        // Client → Admin: resolve package catalog from main Gyms Software.
         Route::get('/packages/public', [ClusterController::class, 'listPublicGymPackages']);
         Route::get('/packages/public/{packageId}', [ClusterController::class, 'showPublicGymPackage'])->where('packageId', '[0-9]{1,18}');
         Route::get('/packages/{packageId}', [ClusterController::class, 'showGymPackage'])->where('packageId', '[0-9]{1,18}');
 
-        // Client → Admin: resolve hardware shop catalog from main Gyms.Software.
+        // Client → Admin: resolve hardware shop catalog from main Gyms Software.
         Route::get('/shop/hardware', [ClusterController::class, 'hardwareCatalog']);
         Route::get('/shop/hardware/orders', [ClusterController::class, 'hardwareOrderHistory']);
         Route::post('/shop/hardware/orders', [ClusterController::class, 'storeHardwareOrder']);

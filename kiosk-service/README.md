@@ -1,4 +1,4 @@
-# Gym Software kiosk service
+# Gyms Software kiosk service
 
 One Node.js process that runs on the Windows PC next to a gym's kiosk hardware. It replaces the
 separate `relay/` gateway and `fingerprint-service/` apps.
@@ -168,7 +168,7 @@ kiosks sign members in and out, register people, book classes and take POS sales
 copy over the LAN, so they carry on when the internet or the gym's server is down. The full
 design is in [../docs/KIOSK_OFFLINE_MODE.md](../docs/KIOSK_OFFLINE_MODE.md).
 
-The rules for what is copied, and in which direction, live in the Gym Software app installed on
+The rules for what is copied, and in which direction, live in the Gyms Software app installed on
 this PC (`php artisan offline:sync`). This component is what runs it:
 
 - sends what happened here every 30 seconds, and fetches the server's changes every 60;
@@ -345,7 +345,7 @@ src/fingerprint/           scanner (addon), matching, engine HTTP API, WebSocket
 src/relay/gateway.mjs      MQTT publisher, unlock handler, gateway HTTP API
 src/sync/                  database sync: the timing loop, status API, and the php artisan runner
 native/dpudd_addon.cc      DigitalPersona SDK addon (built by binding.gyp)
-images/                    Gym Software icon (favicon.ico + PNG sizes) for the tray controller, shortcuts and the deployer
+images/                    Gyms Software icon (favicon.ico + PNG sizes) for the tray controller, shortcuts and the deployer
 scripts/                   Windows launchers and the Mosquitto setup script
 docs/                      addon build, matching internals, remote deployment
 test/                      node --test suites

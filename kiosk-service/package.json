@@ -2,7 +2,7 @@
   "name": "gym-software-kiosk-service",
   "version": "2.1.0",
   "private": true,
-  "description": "Kiosk-side service for Gym Software: URU 4500 fingerprint capture and matching engine, the MQTT turnstile relay gateway, and the offline-mode database sync, in one process",
+  "description": "Kiosk-side service for Gyms Software: URU 4500 fingerprint capture and matching engine, the MQTT turnstile relay gateway, and the offline-mode database sync, in one process",
   "type": "module",
   "main": "src/index.mjs",
   "engines": {

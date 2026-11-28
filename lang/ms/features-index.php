@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Ciri Gym Software | Kawalan Akses Awan + Platform Gim',
+        'title' => 'Ciri Gyms Software | Kawalan Akses Awan + Platform Gim',
         'description' => 'Kawalan akses pintu putar dengan PIN, QR, cap jari, RFID dan pengesahan foto — serta CRM ahli, kelas, pengebilan Stripe & GoCardless, pemasaran e-mel & SMS, POS, laporan dan aplikasi ahli berjenama.',
-        'imageAlt' => 'Ciri Gym Software — kawalan akses, ahli, kelas, pengebilan, pemasaran, POS, aplikasi dan laporan',
-        'schemaTitle' => 'Ciri Gym Software',
+        'imageAlt' => 'Ciri Gyms Software — kawalan akses, ahli, kelas, pengebilan, pemasaran, POS, aplikasi dan laporan',
+        'schemaTitle' => 'Ciri Gyms Software',
         'schemaDescription' => 'Ahli, kelas, kiosk, POS, pengebilan, pemasaran dan pelaporan — setiap ciri yang diperlukan oleh gim moden, dibina dalam satu sistem operasi.',
         'home' => 'Laman Utama',
         'keywords' => [

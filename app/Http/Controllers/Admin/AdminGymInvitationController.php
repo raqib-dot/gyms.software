@@ -178,7 +178,7 @@ class AdminGymInvitationController extends Controller
         string $token,
         \DateTimeInterface $expiresAt,
     ): array {
-        $platformName = (string) config('app.name', 'Gyms.Software');
+        $platformName = (string) config('app.name', 'Gyms Software');
         $inviteUrl = route('register.invite', ['token' => $token]);
         $firstName = trim((string) Str::before($contactName, ' '));
         $adminName = trim((string) ($request->user()?->name ?? ''));
@@ -193,7 +193,7 @@ class AdminGymInvitationController extends Controller
             'invite_expires_at' => $expiresAt->format('F j, Y'),
             'invited_by_name' => $adminName !== '' ? $adminName : $platformName,
             'action_url' => $inviteUrl,
-            'gym_logo_url' => rtrim((string) config('app.url'), '/').'/images/logo-blue.png',
+            'gym_logo_url' => rtrim((string) config('app.url'), '/').'/images/logo-black.png',
             'platform_logo_light_url' => rtrim((string) config('app.url'), '/').'/images/logo-white.png',
             'platform_logo_dark_url' => rtrim((string) config('app.url'), '/').'/images/logo-black.png',
             'accent_color' => '#2563eb',

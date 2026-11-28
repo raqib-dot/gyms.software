@@ -49,7 +49,7 @@ return [
         'FAQs' => 'よくある質問',
         'Your questions, answered' => 'あなたの疑問にお答えします',
         'About' => '会社情報',
-        'Get to know Gym Software' => 'Gym Software を知る',
+        'Get to know Gyms Software' => 'Gyms Software を知る',
         'Pricing' => '料金',
         'Find your plan' => 'プランを探す',
         'Contact' => 'お問い合わせ',
@@ -191,7 +191,7 @@ return [
         'Athlete management' => 'アスリート管理',
         'Software solutions for every fitness business' => 'あらゆるフィットネス事業向けのソフトウェアソリューション',
         'Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.' => 'ジム、フィットネススタジオ、ヨガ、ピラティス、PTスタジオ、サイクリング、ボクシング、武道・格闘技、ウェルネス事業に合わせた gyms.software ソリューション。',
-        'Solutions for Every Fitness Business | Gym Software' => 'あらゆるフィットネス事業向けソリューション | Gym Software',
-        'Gym Software solutions for gyms, studios and multi-site operators' => 'ジム、スタジオ、複数拠点の運営者向け Gym Software ソリューション',
+        'Solutions for Every Fitness Business | Gyms Software' => 'あらゆるフィットネス事業向けソリューション | Gyms Software',
+        'Gyms Software solutions for gyms, studios and multi-site operators' => 'ジム、スタジオ、複数拠点の運営者向け Gyms Software ソリューション',
     ],
 ];

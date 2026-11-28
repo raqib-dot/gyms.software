@@ -100,7 +100,7 @@ class MarketingSocialImagesTest extends TestCase
     public function the_shared_seo_component_keeps_its_default_and_explicit_image_behavior(): void
     {
         $default = Blade::render('<x-seo-meta title="Other page" />');
-        $this->assertStringContainsString('content="'.asset('images/og-banner.jpg').'?v=', $default);
+        $this->assertStringContainsString('content="'.asset('images/og/home.jpg').'?v=', $default);
         $custom = Blade::render('<x-seo-meta title="Custom page" image="https://example.com/custom.jpg" image-alt="Custom artwork" />');
         $this->assertStringContainsString('<meta property="og:image" content="https://example.com/custom.jpg">', $custom);
         $this->assertStringContainsString('<meta property="og:image:alt" content="Custom artwork">', $custom);

@@ -17,9 +17,9 @@ return [
     'available_kiosks' => 'Incheck- en registratieterminal + uitcheckterminal + registratieterminal + lesterminal + kassaterminal',
     'fallback_summary' => 'Flexibele tools voor je sportschool.',
     'meta' => [
-        'title' => 'Gym Software-prijzen | Plannen vanaf :price/maand',
-        'description' => 'Vergelijk Gym Software-plannen voor sportscholen, studio’s en ketens. Vanaf :price/maand: toegangscontrole via tourniquets, ledenbeheer, facturatie, lessen, marketing, kassa en de ledenapp met je merk.',
-        'image_alt' => 'Gym Software-prijsvergelijking: Basic-, Starter-, Growth-, Scale-, Business- en Pro-plannen',
+        'title' => 'Gyms Software-prijzen | Plannen vanaf :price/maand',
+        'description' => 'Vergelijk Gyms Software-plannen voor sportscholen, studio’s en ketens. Vanaf :price/maand: toegangscontrole via tourniquets, ledenbeheer, facturatie, lessen, marketing, kassa en de ledenapp met je merk.',
+        'image_alt' => 'Gyms Software-prijsvergelijking: Basic-, Starter-, Growth-, Scale-, Business- en Pro-plannen',
         'schema_description' => 'Prijzen van het beheersysteem voor sportscholen: leden, lessen, kiosken, kassa, marketing en rapportage in één platform.',
         'keywords' => [
             0 => 'prijzen sportschoolsoftware',

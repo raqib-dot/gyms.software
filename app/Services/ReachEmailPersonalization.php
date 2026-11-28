@@ -221,7 +221,7 @@ class ReachEmailPersonalization
         // - Fall back to the bundled platform logo when the gym has no uploaded logo.
         $logoUrl = trim((string) ($gym->public_logo_url ?? ''));
         if ($logoUrl === '') {
-            $logoUrl = rtrim((string) config('app.url'), '/') . '/images/logo-blue.png';
+            $logoUrl = rtrim((string) config('app.url'), '/') . '/images/logo-black.png';
         }
 
         return [
@@ -296,7 +296,7 @@ class ReachEmailPersonalization
 
     private static function platformName(): string
     {
-        return (string) config('app.name', 'Gyms.Software');
+        return (string) config('app.name', 'Gyms Software');
     }
 
     /**

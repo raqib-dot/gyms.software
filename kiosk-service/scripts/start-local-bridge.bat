@@ -6,7 +6,7 @@ REM It shows this PC's IP addresses so you can point the server's KIOSK_FINGERPR
 cd /d "%~dp0.."
 
 echo ========================================
-echo Gym Software - Kiosk Service
+echo Gyms Software - Kiosk Service
 echo Local Bridge Mode
 echo ========================================
 echo.

@@ -31,7 +31,7 @@ final class HeaderNavigation
             'Customer Stories' => ['users', 'Meet the gyms using our platform'],
             'FAQs' => ['help', 'Your questions, answered'],
             'Downloads' => ['download', 'Android apps for your kiosks'],
-            'About' => ['building', 'Get to know Gym Software'],
+            'About' => ['building', 'Get to know Gyms Software'],
             'Pricing' => ['card', 'Find your plan'],
             'Contact' => ['mail', 'Talk to our team'],
             'Privacy Policy' => ['shield', 'How we handle your data'],
