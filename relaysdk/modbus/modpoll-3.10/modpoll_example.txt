@@ -1,0 +1,32 @@
+modpoll download link:
+https://www.modbusdriver.com/modpoll.html
+
+
+modpoll register address must add 1(means addr 0->1,1->2,2->3...)
+
+########################## modbus-tcp #############################
+// read input status from register 22(0x0016)+add 1 is 23, count 8
+modpoll -c 8 -r 23 -m tcp 192.168.1.100
+
+// read relay status from register 54(0x0036)+add 1 is 55, count 8
+modpoll -c 8 -r 55 -m tcp 192.168.1.100
+
+
+// relay register 54(0x0036)+add 1 is 55...86
+modpoll -r 55 -c 1 -m tcp 192.168.1.100 1	// relay1 on
+modpoll -r 55 -c 1 -m tcp 192.168.1.100 0	// relay1 off
+modpoll -r 56 -c 1 -m tcp 192.168.1.100 1	// relay2 on
+modpoll -r 56 -c 1 -m tcp 192.168.1.100 0	// relay2 off
+...
+modpoll -r 62 -c 1 -m tcp 192.168.1.100 1	// relay8 on
+modpoll -r 62 -c 1 -m tcp 192.168.1.100 0	// relay8 off
+...
+modpoll -r 86 -c 1 -m tcp 192.168.1.100 1	// relay32 on
+modpoll -r 86 -c 1 -m tcp 192.168.1.100 0	// relay32 off
+
+modpoll -r 55 -m tcp 192.168.1.100 1 1 1 1 1 1 1 1	//relay1,2,3,4,5,6,7,8 on
+modpoll -r 55 -m tcp 192.168.1.100 0 0 0 0 0 0 0 0	//relay1,2,3,4,5,6,7,8 off
+
+
+########################## modbus-rtu #############################
+modpoll -b 115200 -p none -m rtu -r 500 -a 3 -c 10 COM1

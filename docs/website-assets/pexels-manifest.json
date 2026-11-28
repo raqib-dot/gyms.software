@@ -1,0 +1,75 @@
+{
+  "source": "Pexels",
+  "policy": {
+    "runtime": "Serve downloaded local copies only",
+    "hotlinking": false
+  },
+  "assets": [
+    {
+      "template_key": "boutique",
+      "photographer": "William Choquette",
+      "photographer_url": "https://www.pexels.com/@willpicturethis/",
+      "photo_title": "Young man workouts on treadmill in modern gym with large windows and natural light.",
+      "source_url": "https://www.pexels.com/photo/an-on-treadmill-1954524/",
+      "local_files": [
+        "/images/website-templates/boutique-hero.jpg",
+        "/images/website-templates/boutique-preview.jpg"
+      ]
+    },
+    {
+      "template_key": "combat",
+      "photographer": "Los Muertos Crew",
+      "photographer_url": "https://www.pexels.com/@cristian-rojas/",
+      "photo_title": "A man practicing punching techniques in a boxing gym, focusing on training and fitness.",
+      "source_url": "https://www.pexels.com/photo/man-shadow-boxing-on-a-boxing-gym-8810062/",
+      "local_files": [
+        "/images/website-templates/combat-hero.jpg",
+        "/images/website-templates/combat-preview.jpg"
+      ]
+    },
+    {
+      "template_key": "functional",
+      "photographer": "Tima Miroshnichenko",
+      "photographer_url": "https://www.pexels.com/@tima-miroshnichenko/",
+      "photo_title": "A determined woman executing a box jump in an indoor gym setting, showcasing strength and fitness.",
+      "source_url": "https://www.pexels.com/photo/a-woman-in-black-tank-top-exercising-in-the-gym-6388464/",
+      "local_files": [
+        "/images/website-templates/functional-hero.jpg",
+        "/images/website-templates/functional-preview.jpg"
+      ]
+    },
+    {
+      "template_key": "strength",
+      "photographer": "Leon Mart",
+      "photographer_url": "https://www.pexels.com/@leonmart/",
+      "photo_title": "Shirtless man performing a barbell squat, showcasing strength and fitness.",
+      "source_url": "https://www.pexels.com/photo/photo-of-man-lifting-barbell-1552106/",
+      "local_files": [
+        "/images/website-templates/strength-hero.jpg",
+        "/images/website-templates/strength-preview.jpg"
+      ]
+    },
+    {
+      "template_key": "wellness",
+      "photographer": "Flexity Yoga & Pilates",
+      "photographer_url": "https://www.pexels.com/@flexity/",
+      "photo_title": "Woman performing pilates exercises on a reformer at Flexity Pilates Studio.",
+      "source_url": "https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-in-studio-31509828/",
+      "local_files": [
+        "/images/website-templates/wellness-hero.jpg",
+        "/images/website-templates/wellness-preview.jpg"
+      ]
+    },
+    {
+      "template_key": "yoga",
+      "photographer": "Elina Fairytale",
+      "photographer_url": "https://www.pexels.com/@elly-fairytale/",
+      "photo_title": "Women practicing yoga with instructor assistance in a stylish studio.",
+      "source_url": "https://www.pexels.com/photo/women-doing-yoga-3822668/",
+      "local_files": [
+        "/images/website-templates/yoga-hero.jpg",
+        "/images/website-templates/yoga-preview.jpg"
+      ]
+    }
+  ]
+}

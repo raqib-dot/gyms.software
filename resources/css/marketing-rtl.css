@@ -1,0 +1,70 @@
+/* Arabic public pages follow the document's reading direction. Keep numbers,
+   currencies and technical data in their original order. */
+html[dir="rtl"] body[data-marketing="true"] {
+    --marketing-font-body: 'Segoe UI', Tahoma, Arial, sans-serif;
+    --marketing-font-display: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] body[data-marketing="true"] :is(h1, h2, h3, h4, .mk-eyebrow, .hp-eyebrow, .hp-hero-eyebrow, .hp-margin-note, .mk-mega-heading > span, .mk-mega-group > h3) {
+    letter-spacing: normal;
+}
+
+html[dir="rtl"] body[data-marketing="true"] :is(.mk-mega-arrow, .hp-phone-nav > :last-child) {
+    margin-left: 0;
+    margin-inline-start: auto;
+}
+
+html[dir="rtl"] body[data-marketing="true"] .mk-mega-arrow {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] body[data-marketing="true"] .mk-mega-groups-split .mk-mega-group + .mk-mega-group {
+    border-left: 0;
+    padding-left: 0;
+    border-inline-start: 1px solid var(--mk-menu-border);
+    padding-inline-start: 9px;
+}
+
+html[dir="rtl"] body[data-marketing="true"] :is(.mk-section-head, .hp-feature-heading, .hp-preview, .hp-plan, .download-gate, .download-card, .hc-faq, .mk-footer-col) {
+    text-align: start;
+}
+
+html[dir="rtl"] body[data-marketing="true"] .hp-feature-heading h3 a {
+    padding-right: 0;
+    padding-inline-end: 22px;
+}
+
+html[dir="rtl"] body[data-marketing="true"] .hp-feature-heading h3 .hp-icon {
+    right: auto;
+    inset-inline-end: 0;
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] body[data-marketing="true"] .hp-access-summary > :last-child {
+    padding-left: 0;
+    border-left: 0;
+    padding-inline-start: 15px;
+    border-inline-start: 1px solid var(--gs-border);
+}
+
+html[dir="rtl"] body[data-marketing="true"] :is(.hp-price-amount, .hp-class-time, .hp-class-booking strong, .download-facts dd, input[type="email"], input[type="url"]) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] body[data-marketing="true"] .hp-price > small {
+    margin-left: 0;
+    margin-inline-start: 6px;
+}
+
+html[dir="rtl"] body[data-marketing="true"] .hp-ellipsis {
+    right: auto;
+    inset-inline-end: 13px;
+}
+
+@media (min-width: 1101px) {
+    html[dir="rtl"] body[data-marketing="true"] .hp-hero-copy {
+        padding-left: 0;
+        padding-inline-start: 28px;
+    }
+}

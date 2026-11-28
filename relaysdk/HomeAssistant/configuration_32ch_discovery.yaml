@@ -1,0 +1,95 @@
+
+# Configure a default setup of Home Assistant (frontend, api, etc)
+default_config:
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+group: !include groups.yaml
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+mqtt:
+    discovery: true
+    discovery_prefix: homeassistant
+
+# example relay board SN is 100,then replace "relay0" with "relay100"
+switch:
+  - platform: mqtt
+    unique_id: Dingtian-relay0-all
+    name: "Dingtian-relay0 Switch0 All ON/OFF"
+    command_topic: "/dingtian/relay0/in/control"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: '{"type":"ON/OFF","idx":"1","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"2","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"3","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"4","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"5","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"6","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"7","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"8","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"9","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"10","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"11","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"12","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"13","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"14","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"15","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"16","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"17","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"18","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"19","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"20","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"21","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"22","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"23","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"24","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"25","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"26","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"27","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"28","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"29","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"30","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"31","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"32","status":"ON","time":"0","pass":"0"}'
+    payload_off: '{"type":"ON/OFF","idx":"1","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"2","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"3","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"4","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"5","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"6","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"7","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"8","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"9","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"10","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"11","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"12","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"13","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"14","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"15","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"16","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"17","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"18","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"19","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"20","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"21","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"22","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"23","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"24","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"25","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"26","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"27","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"28","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"29","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"30","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"31","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"32","status":"OFF","time":"0","pass":"0"}'
+    optimistic: false
+    qos: 0
+    retain: false
+

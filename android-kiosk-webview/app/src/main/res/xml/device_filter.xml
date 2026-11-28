@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Update this if your device presents a different VID/PID on Android.
+      The DP sample includes multiple readers; this is a conservative start.
+
+      DigitalPersona/HID commonly uses vendorId 0x05BA.
+      U.are.U 4500 is often productId 0x000A.
+    -->
+    <usb-device vendor-id="1466" product-id="10" />
+</resources>

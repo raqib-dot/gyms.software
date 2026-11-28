@@ -1,0 +1,1657 @@
+/* Front desk monitoring station (/dashboard/monitoring) — React page styles.
+   Everything is scoped under .ms-station so the app shell keeps its own rules. */
+
+.ms-station {
+    --ms-surface: #ffffff;
+    --ms-surface-soft: #f8fafc;
+    --ms-border: #e8edf5;
+    --ms-border-strong: #dbe3ee;
+    --ms-text: #0f172a;
+    --ms-muted: #5b6a83;
+    --ms-faint: #8494ab;
+    --ms-blue: #006bff;
+    --ms-blue-strong: #005de0;
+    --ms-blue-soft: #eaf2ff;
+    --ms-green: #15803d;
+    --ms-green-soft: #e8f7ee;
+    --ms-amber: #b45309;
+    --ms-amber-soft: #fdf3e2;
+    --ms-red: #be123c;
+    --ms-red-soft: #fdeaef;
+    --ms-violet: #7c3aed;
+    --ms-violet-soft: #f3eafd;
+    --ms-track: #e8edf5;
+    --ms-release: #15803d;
+    --ms-release-text: #fb923c;
+    --ms-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+
+    /* Both grids share these track widths, so the bottom row lines up with the
+       columns above it instead of splitting at its own arbitrary point. */
+    --ms-col-feed: 305px;
+    --ms-col-side: 340px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    color: var(--ms-text);
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark .ms-station {
+    --ms-surface: #0d1526;
+    --ms-surface-soft: #111b30;
+    --ms-border: rgba(255, 255, 255, 0.09);
+    --ms-border-strong: rgba(255, 255, 255, 0.16);
+    --ms-text: #f1f5f9;
+    --ms-muted: #9aa7bd;
+    --ms-faint: #74829b;
+    --ms-blue: #3b82f6;
+    --ms-blue-strong: #1d4ed8;
+    --ms-blue-soft: rgba(59, 130, 246, 0.16);
+    --ms-green: #34d399;
+    --ms-green-soft: rgba(5, 150, 105, 0.2);
+    --ms-amber: #fbbf24;
+    --ms-amber-soft: rgba(180, 83, 9, 0.24);
+    --ms-red: #fb7185;
+    --ms-red-soft: rgba(244, 63, 94, 0.2);
+    --ms-violet: #a78bfa;
+    --ms-violet-soft: rgba(139, 92, 246, 0.2);
+    --ms-track: rgba(255, 255, 255, 0.12);
+    --ms-release: #15803d;
+    --ms-release-text: #fdba74;
+    --ms-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Station mode drops the page onto a dark backdrop for a wall display. */
+.ms-station.is-station-mode {
+    padding: 14px;
+    background: var(--ms-surface-soft);
+    border-radius: 16px;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+
+.ms-card {
+    background: var(--ms-surface);
+    border: 1px solid var(--ms-border);
+    border-radius: 14px;
+    box-shadow: var(--ms-shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ms-card-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.ms-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.ms-card-head-icon {
+    color: var(--ms-faint);
+    flex: none;
+}
+
+.ms-head-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    flex: none;
+}
+
+.ms-head-icon.is-risk { background: var(--ms-red-soft); color: var(--ms-red); }
+.ms-head-icon.is-blue { background: var(--ms-blue-soft); color: var(--ms-blue); }
+
+/* Always a child of a flex column, so an empty card centres its message
+   instead of leaving the placeholder stranded against the header. */
+.ms-empty {
+    margin: 0;
+    padding: 18px 4px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ms-faint);
+    text-align: center;
+}
+
+.ms-empty-tall {
+    padding: 60px 24px;
+}
+
+.ms-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--ms-amber-soft);
+    color: var(--ms-amber);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ── Station bar ────────────────────────────────────────────────────────── */
+
+.ms-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 13px 18px;
+    background: var(--ms-surface);
+    border: 1px solid var(--ms-border);
+    border-radius: 14px;
+    box-shadow: var(--ms-shadow);
+}
+
+.ms-bar-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.ms-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--ms-red-soft);
+    color: var(--ms-red);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.ms-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: ms-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ms-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+}
+
+.ms-bar-gym {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ms-muted);
+}
+
+.ms-bar-sep {
+    width: 1px;
+    height: 22px;
+    background: var(--ms-border-strong);
+}
+
+.ms-bar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ms-muted);
+}
+
+.ms-clock {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--ms-text);
+}
+
+.ms-bar-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--ms-border);
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ms-faint);
+    cursor: pointer;
+}
+
+.ms-bar-toggle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ms-bar-toggle.is-on {
+    color: var(--ms-green);
+    border-color: transparent;
+    background: var(--ms-green-soft);
+}
+
+.ms-bar-action {
+    margin-left: auto;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+
+.ms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ms-btn:disabled,
+.ms-btn.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.ms-btn-outline {
+    background: var(--ms-surface);
+    border-color: var(--ms-border-strong);
+    color: var(--ms-muted);
+}
+
+.ms-btn-outline:not(:disabled):not(.is-disabled):hover {
+    border-color: var(--ms-blue);
+    color: var(--ms-blue);
+}
+
+.ms-btn-confirm {
+    background: var(--ms-green);
+    color: #fff;
+}
+
+.ms-btn-confirm:not(:disabled):hover { filter: brightness(1.08); }
+
+.ms-btn-hold {
+    background: transparent;
+    border-color: var(--ms-amber);
+    color: var(--ms-amber);
+}
+
+.ms-btn-hold:not(:disabled):hover { background: var(--ms-amber-soft); }
+
+/* Shown in place of "Hold at desk" once the member is already held. */
+.ms-btn-release {
+    background: var(--ms-release);
+    color: var(--ms-release-text);
+    border-color: var(--ms-release);
+}
+
+.ms-btn-release:not(:disabled):hover { filter: brightness(1.08); }
+
+/* Where staff type why the member is being held. */
+.ms-hold-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid var(--ms-border-strong);
+    border-radius: 12px;
+    background: var(--ms-surface-soft);
+}
+
+.ms-hold-form-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ms-text);
+}
+
+.ms-hold-form-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--ms-border-strong);
+    border-radius: 10px;
+    background: var(--ms-surface);
+    color: var(--ms-text);
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.ms-hold-form-input:focus {
+    outline: 2px solid var(--ms-blue);
+    outline-offset: 1px;
+}
+
+.ms-hold-form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Says plainly what the hold is doing to the member right now. */
+.ms-hold-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--ms-amber);
+    border-left-width: 3px;
+    border-radius: 10px;
+    background: var(--ms-amber-soft);
+    color: var(--ms-amber);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ms-hold-banner svg { flex: none; }
+
+.ms-btn-deny,
+.ms-btn-alarm {
+    background: transparent;
+    border-color: var(--ms-red);
+    color: var(--ms-red);
+}
+
+.ms-btn-deny:not(:disabled):hover,
+.ms-btn-alarm:not(:disabled):hover { background: var(--ms-red-soft); }
+
+.ms-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ms-faint);
+    cursor: pointer;
+    flex: none;
+}
+
+.ms-icon-btn:hover { background: var(--ms-surface-soft); color: var(--ms-blue); }
+
+.ms-spin { animation: ms-spin 900ms linear infinite; }
+
+@keyframes ms-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Stat tiles ─────────────────────────────────────────────────────────── */
+
+.ms-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.7fr);
+    gap: 14px;
+}
+
+.ms-tile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--ms-surface);
+    border: 1px solid var(--ms-border);
+    border-radius: 14px;
+    box-shadow: var(--ms-shadow);
+    min-width: 0;
+}
+
+.ms-tile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    flex: none;
+}
+
+.ms-tile-icon.is-blue { background: var(--ms-blue-soft); color: var(--ms-blue); }
+.ms-tile-icon.is-green { background: var(--ms-green-soft); color: var(--ms-green); }
+.ms-tile-icon.is-amber { background: var(--ms-amber-soft); color: var(--ms-amber); }
+.ms-tile-icon.is-violet { background: var(--ms-violet-soft); color: var(--ms-violet); }
+
+.ms-tile-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.ms-tile-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    margin-top: 2px;
+}
+
+.ms-tile-meter {
+    flex: 1;
+    min-width: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ms-meter {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--ms-track);
+    overflow: hidden;
+}
+
+.ms-meter span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ms-blue);
+    transition: width 400ms ease;
+}
+
+.ms-tile-meter-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    text-align: right;
+}
+
+/* ── Main three-column layout ───────────────────────────────────────────── */
+
+/* The three columns share one height so the row has a straight bottom edge.
+   The row is sized to the window rather than to whichever column happens to be
+   tallest, and the long lists inside scroll rather than stretching the page. */
+.ms-main {
+    display: grid;
+    grid-template-columns: var(--ms-col-feed) minmax(0, 1fr) var(--ms-col-side);
+    grid-template-rows: clamp(560px, calc(100vh - 290px), 840px);
+    gap: 14px;
+    align-items: stretch;
+}
+
+/* Lets the cards' inner scroll areas shrink below their content height. */
+.ms-main > * {
+    min-height: 0;
+}
+
+.ms-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Inside now keeps its natural height; attention required takes the rest. */
+.ms-side > :last-child {
+    flex: 1;
+    min-height: 0;
+}
+
+/* ── Avatars ────────────────────────────────────────────────────────────── */
+
+.ms-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ms-blue-soft);
+    color: var(--ms-blue);
+    font-size: 12px;
+    font-weight: 800;
+    flex: none;
+}
+
+.ms-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ms-avatar-lg {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* ── Badges and dots ────────────────────────────────────────────────────── */
+
+.ms-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ms-badge-good { background: var(--ms-green-soft); color: var(--ms-green); }
+.ms-badge-warn { background: var(--ms-amber-soft); color: var(--ms-amber); }
+.ms-badge-risk { background: var(--ms-red-soft); color: var(--ms-red); }
+.ms-badge-muted { background: var(--ms-surface-soft); color: var(--ms-faint); }
+.ms-badge-release { background: var(--ms-release); color: var(--ms-release-text); }
+/* Turned away for being on site already: its own hue, so the wall display
+   never reads it as a membership failure or a desk hold. */
+.ms-badge-passback { background: var(--ms-violet-soft); color: var(--ms-violet); }
+
+.ms-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.ms-dot-good { background: #16a34a; }
+.ms-dot-warn { background: #f59e0b; }
+.ms-dot-risk { background: #e11d48; }
+.ms-dot-muted { background: #94a3b8; }
+.ms-dot-release { background: #15803d; }
+.ms-dot-passback { background: #7c3aed; }
+
+/* The note staff left with a hold, shown small under the member's name. */
+.ms-feed-note {
+    display: block;
+    margin-top: 2px;
+    color: var(--ms-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* ── Entry feed ─────────────────────────────────────────────────────────── */
+
+.ms-feed {
+    min-height: 0;
+}
+
+.ms-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ms-pill {
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--ms-surface-soft);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ms-muted);
+    cursor: pointer;
+}
+
+.ms-pill:hover { border-color: var(--ms-border-strong); }
+
+.ms-pill.is-active { background: var(--ms-blue); color: #fff; }
+.ms-pill-granted.is-active { background: var(--ms-green-soft); color: var(--ms-green); }
+.ms-pill-held.is-active { background: var(--ms-amber-soft); color: var(--ms-amber); }
+.ms-pill-review.is-active { background: var(--ms-amber-soft); color: var(--ms-amber); }
+.ms-pill-failed.is-active { background: var(--ms-red-soft); color: var(--ms-red); }
+.ms-pill-passback.is-active { background: var(--ms-violet-soft); color: var(--ms-violet); }
+
+.ms-feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    margin: 0 -4px;
+    padding: 0 4px;
+}
+
+.ms-feed-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ms-feed-row:hover { background: var(--ms-surface-soft); }
+
+.ms-feed-row.is-selected {
+    background: var(--ms-blue-soft);
+    border-color: var(--ms-blue);
+}
+
+.ms-feed-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ms-feed-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ms-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-feed-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.ms-feed-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-feed-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ms-blue);
+    text-decoration: none;
+    padding-top: 2px;
+}
+
+.ms-feed-link:hover { text-decoration: underline; }
+
+/* ── Focus panel ────────────────────────────────────────────────────────── */
+
+.ms-focus {
+    gap: 14px;
+}
+
+.ms-focus-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ms-focus-kicker {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.ms-focus-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ms-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-focus-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.ms-focus-name {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.ms-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.ms-status-good { background: var(--ms-green-soft); color: var(--ms-green); }
+.ms-status-warn { background: var(--ms-amber-soft); color: var(--ms-amber); }
+.ms-status-risk { background: var(--ms-red-soft); color: var(--ms-red); }
+.ms-status-muted { background: var(--ms-surface-soft); color: var(--ms-faint); }
+.ms-status-release { background: var(--ms-release); color: var(--ms-release-text); }
+.ms-status-passback { background: var(--ms-violet-soft); color: var(--ms-violet); }
+
+/* The photos absorb whatever height the column has spare, so the meta row and
+   the action buttons stay put instead of floating above empty card. */
+.ms-photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+}
+
+.ms-photo {
+    display: flex;
+    flex-direction: column;
+    background: var(--ms-surface-soft);
+    border: 1px solid var(--ms-border);
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.ms-photo-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ms-text);
+}
+
+.ms-photo-sublabel {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-photo-frame {
+    margin-top: 10px;
+    flex: 1;
+    min-height: 150px;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--ms-surface);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ms-photo-missing {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ms-faint);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    padding: 12px;
+}
+
+.ms-photo-missing-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ms-blue-soft);
+    color: var(--ms-blue);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.ms-swap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--ms-border-strong);
+    background: var(--ms-surface);
+    color: var(--ms-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    z-index: 1;
+}
+
+.ms-swap:hover { color: var(--ms-blue); border-color: var(--ms-blue); }
+
+.ms-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ms-border);
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-meta-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ms-meta-icon {
+    color: var(--ms-faint);
+    flex: none;
+    margin-top: 2px;
+}
+
+.ms-meta-icon.is-risk { color: var(--ms-red); }
+
+.ms-meta-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+.ms-meta-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ms-text);
+    margin-top: 2px;
+}
+
+.ms-meta-value.is-risk { color: var(--ms-red); }
+
+.ms-decision {
+    margin: 0;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--ms-surface-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ms-muted);
+}
+
+.ms-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+/* ── Inside now ─────────────────────────────────────────────────────────── */
+
+.ms-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--ms-border-strong);
+    border-radius: 10px;
+    color: var(--ms-faint);
+}
+
+.ms-search:focus-within { border-color: var(--ms-blue); }
+
+.ms-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ms-text);
+}
+
+.ms-face-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ms-face-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ms-surface-soft);
+    color: var(--ms-muted);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ms-inside-count {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ms-muted);
+}
+
+.ms-inside-count strong {
+    color: var(--ms-blue);
+    font-weight: 800;
+}
+
+/* "View all" shrinks to its label so the longer roll-call button keeps
+   its text on one line in the narrow side column. */
+.ms-inside-actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+}
+
+.ms-inside-actions .ms-btn {
+    white-space: nowrap;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* ── Attention required ─────────────────────────────────────────────────── */
+
+.ms-attention {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.ms-attention-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--ms-border);
+    border-left-width: 3px;
+    border-radius: 10px;
+    background: var(--ms-surface-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ms-attention-row:disabled { cursor: default; }
+
+.ms-attention-row.is-review {
+    border-left-color: #f59e0b;
+    background: var(--ms-amber-soft);
+}
+
+.ms-attention-row.is-failed {
+    border-left-color: #e11d48;
+    background: var(--ms-red-soft);
+}
+
+.ms-attention-line {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+/* min-width:0 lets the row shrink past its text so the action button beside it
+   always has room; without it a long title pushes the button off the card. */
+.ms-attention-line .ms-attention-row { flex: 1 1 auto; min-width: 0; }
+
+.ms-attention-release {
+    flex: none;
+    padding: 0 12px;
+    border: 1px solid var(--ms-release);
+    border-radius: 10px;
+    background: var(--ms-release);
+    color: var(--ms-release-text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ms-attention-release:not(:disabled):hover { filter: brightness(1.08); }
+.ms-attention-release:disabled { opacity: 0.6; cursor: default; }
+
+.ms-attention-row.is-hold {
+    border-left-color: #b45309;
+    background: var(--ms-amber-soft);
+}
+
+.ms-attention-row.is-passback {
+    border-left-color: #7c3aed;
+    background: var(--ms-violet-soft);
+}
+
+.ms-attention-row.is-review .ms-attention-icon { color: var(--ms-amber); }
+.ms-attention-row.is-passback .ms-attention-icon { color: var(--ms-violet); }
+.ms-attention-row.is-failed .ms-attention-icon { color: var(--ms-red); }
+.ms-attention-row.is-hold .ms-attention-icon { color: var(--ms-amber); }
+
+.ms-attention-icon { flex: none; }
+
+.ms-attention-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ms-attention-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ms-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-attention-meta {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-attention-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ms-muted);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+}
+
+.ms-attention-chevron { color: var(--ms-faint); flex: none; }
+
+/* ── Station health ─────────────────────────────────────────────────────── */
+
+.ms-devices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ms-device {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-device:last-child { border-bottom: none; padding-bottom: 0; }
+
+.ms-device-icon { color: var(--ms-faint); flex: none; }
+
+.ms-device-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.ms-device-name em {
+    font-style: normal;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+.ms-device-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    flex: none;
+}
+
+.ms-device-state.is-good { color: var(--ms-green); }
+.ms-device-state.is-warn { color: var(--ms-amber); }
+.ms-device-state.is-risk { color: var(--ms-red); }
+
+/* ── Bottom row ─────────────────────────────────────────────────────────── */
+
+/* Arrivals takes the width of the focus panel, station health the width of the
+   feed, and the chart sits directly under the side column. No align-items here —
+   the three cards stretch to a common height so the row has a straight edge. */
+.ms-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--ms-col-feed) var(--ms-col-side);
+    gap: 14px;
+}
+
+.ms-arrival-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.ms-arrival {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    min-width: 196px;
+    border: 1px solid var(--ms-border);
+    border-radius: 12px;
+    background: var(--ms-surface);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ms-arrival:hover { border-color: var(--ms-border-strong); }
+
+.ms-arrival.is-selected {
+    border-color: var(--ms-blue);
+    background: var(--ms-blue-soft);
+}
+
+.ms-arrival-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ms-arrival-name {
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ms-arrival-time {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+/* ── Hourly chart ───────────────────────────────────────────────────────── */
+
+.ms-chart-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex: none;
+}
+
+.ms-chart-total span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+.ms-chart-total strong {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.ms-chart-body {
+    display: flex;
+    gap: 10px;
+    height: 148px;
+}
+
+.ms-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+}
+
+.ms-chart-plot {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ms-chart-col {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+}
+
+.ms-chart-bar-track {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-chart-bar {
+    width: 100%;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: #cfe1ff;
+    transition: height 300ms ease;
+}
+
+html.dark .ms-chart-bar { background: rgba(59, 130, 246, 0.35); }
+
+.ms-chart-bar.is-peak { background: var(--ms-blue); }
+
+.ms-chart-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Roll call ──────────────────────────────────────────────────────────── */
+
+.ms-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.ms-modal {
+    width: min(640px, 100%);
+    max-height: min(80vh, 760px);
+    display: flex;
+    flex-direction: column;
+    background: var(--ms-surface);
+    border-radius: 16px;
+    border: 1px solid var(--ms-border);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    overflow: hidden;
+}
+
+.ms-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-modal-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.ms-modal-head p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+.ms-modal-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.ms-modal-body {
+    padding: 8px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ms-rollcall {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: rollcall;
+}
+
+.ms-rollcall-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ms-border);
+    cursor: pointer;
+}
+
+.ms-rollcall li:last-child .ms-rollcall-row { border-bottom: none; }
+
+.ms-rollcall-row input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--ms-blue);
+    flex: none;
+}
+
+.ms-rollcall-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.ms-rollcall-since {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ms-faint);
+    flex: none;
+}
+
+.ms-modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--ms-border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ms-muted);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1500px) {
+    .ms-station {
+        --ms-col-feed: 280px;
+        --ms-col-side: 310px;
+    }
+}
+
+@media (max-width: 1320px) {
+    /* The side cards wrap onto their own row here, so the shared row height no
+       longer applies — every card goes back to its natural size. */
+    .ms-main {
+        grid-template-columns: var(--ms-col-feed) minmax(0, 1fr);
+        grid-template-rows: none;
+        align-items: start;
+    }
+
+    .ms-feed {
+        max-height: 640px;
+    }
+
+    .ms-side {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .ms-side > *,
+    .ms-side > :last-child {
+        flex: 1 1 300px;
+    }
+
+    .ms-attention {
+        overflow-y: visible;
+    }
+
+    /* Arrivals takes its own row; health and the chart share the next one. */
+    .ms-bottom {
+        grid-template-columns: minmax(0, 1fr) var(--ms-col-side);
+    }
+
+    .ms-arrivals {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .ms-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ms-tile-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .ms-main,
+    .ms-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ms-arrivals {
+        grid-column: auto;
+    }
+
+    .ms-bar-action {
+        margin-left: 0;
+    }
+
+    .ms-photos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ms-swap {
+        position: static;
+        transform: none;
+        justify-self: center;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 620px) {
+    .ms-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ms-inside-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Printing the station prints the roll call, nothing else. */
+@media print {
+    .ms-station > *:not(.ms-modal-backdrop) { display: none !important; }
+
+    .ms-modal-backdrop {
+        position: static;
+        background: none;
+        padding: 0;
+    }
+
+    .ms-modal {
+        max-height: none;
+        border: none;
+        box-shadow: none;
+        width: 100%;
+    }
+
+    .ms-modal-head-actions,
+    .ms-modal-foot { display: none !important; }
+}
+
+/* ── End of day ─────────────────────────────────────────────────────────── */
+
+.ms-eod {
+    margin-top: 14px;
+}
+
+.ms-eod-last {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ms-faint);
+}
+
+.ms-eod-copy {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ms-muted);
+}
+
+.ms-eod-open,
+.ms-eod-run,
+.ms-eod-cancel {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--ms-border-strong);
+    background: var(--ms-surface-soft);
+    color: var(--ms-text);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ms-eod-open {
+    align-self: flex-start;
+    margin-top: 12px;
+}
+
+.ms-eod-run {
+    border-color: var(--ms-blue);
+    background: var(--ms-blue);
+    color: #ffffff;
+}
+
+.ms-eod-run:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ms-eod-open:not(:disabled):hover,
+.ms-eod-run:not(:disabled):hover,
+.ms-eod-cancel:not(:disabled):hover { filter: brightness(1.06); }
+
+.ms-eod-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--ms-border);
+    border-left: 3px solid var(--ms-amber);
+    border-radius: 10px;
+    background: var(--ms-amber-soft);
+}
+
+.ms-eod-warn {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ms-text);
+}
+
+.ms-eod-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 132px;
+    overflow-y: auto;
+}
+
+.ms-eod-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--ms-border);
+    border-radius: 999px;
+    background: var(--ms-surface);
+}
+
+.ms-eod-name { font-size: 12px; font-weight: 700; color: var(--ms-text); }
+.ms-eod-since { font-size: 11px; font-weight: 600; color: var(--ms-faint); }
+
+.ms-eod-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ms-muted);
+}
+
+.ms-eod-input {
+    width: 180px;
+    padding: 8px 12px;
+    border: 1px solid var(--ms-border-strong);
+    border-radius: 10px;
+    background: var(--ms-surface);
+    color: var(--ms-text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.ms-eod-error {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ms-red);
+}
+
+.ms-eod-actions {
+    display: flex;
+    gap: 8px;
+}

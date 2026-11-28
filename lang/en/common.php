@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'language' => 'Language',
+    'choose_language' => 'Choose language',
+    'language_updated' => 'Language updated successfully.',
+    'apply' => 'Apply',
+    'save' => 'Save',
+    'save_changes' => 'Save Changes',
+    'cancel' => 'Cancel',
+    'close' => 'Close',
+    'continue' => 'Continue',
+    'back' => 'Back',
+    'back_to_settings' => 'Back to Settings',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'enabled' => 'Enabled',
+    'disabled' => 'Disabled',
+    'configured' => 'Configured',
+    'not_configured' => 'Not configured',
+    'connected' => 'Connected',
+    'not_connected' => 'Not connected',
+    'setup_required' => 'Setup required',
+    'setup_pending' => 'Setup pending',
+    'verification_in_review' => 'Verification in review',
+    'coming_soon' => 'Coming soon',
+    'unknown' => 'Unknown',
+];

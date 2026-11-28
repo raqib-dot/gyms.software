@@ -1,0 +1,32 @@
+/* The kiosk's own stylesheet.
+ *
+ * The terminals were parsing the whole platform's 640 KB app.css — admin,
+ * marketing, member portal, reports, monitoring — to render a check-in screen.
+ * Measured on the RK3566: every CSS file was already a cache hit, so that was
+ * pure parse cost on each load, and it is roughly half the 1.17s to first paint.
+ *
+ * This entry carries the same tokens, the same base styles and the same kiosk
+ * rules, out of the same files app.css uses, plus only the Tailwind utilities
+ * the kiosk source actually mentions.
+ */
+
+/* No web fonts. These used to @import three bunny.net stylesheets, which sat
+   at the top of a render-blocking file: the browser had to finish DNS + TLS +
+   three cross-origin CSS fetches before it painted ANYTHING, serialized
+   behind kiosk.css itself — the single slowest step of first paint on a slow
+   gym uplink. The React surface already uses the boards' Roboto/'Noto Sans'
+   system stack; the lock screen and rotate overlay fall back to the system
+   fonts their font-family stacks always listed. */
+
+/* source(none) turns off Tailwind's automatic content detection; the @source
+   lines below are then the whole scan set. Without it Tailwind would sweep all
+   of resources/ again and we would be back where we started. */
+@import 'tailwindcss' source(none);
+
+@source '../js/kiosk/**/*.{ts,tsx,js}';
+@source '../js/kiosk-sounds.js';
+@source '../views/layouts/kiosk.blade.php';
+@source '../views/kiosk/**/*.blade.php';
+
+@import './foundation.css';
+@import './kiosk-surface.css';

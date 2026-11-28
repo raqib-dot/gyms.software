@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => 'Bahasa',
+    'choose_language' => 'Pilih bahasa',
+    'language_updated' => 'Bahasa berhasil diperbarui.',
+    'apply' => 'Terapkan',
+    'save' => 'Simpan',
+    'save_changes' => 'Simpan Perubahan',
+    'cancel' => 'Batal',
+    'close' => 'Tutup',
+    'continue' => 'Lanjutkan',
+    'back' => 'Kembali',
+    'back_to_settings' => 'Kembali ke Pengaturan',
+    'previous' => 'Sebelumnya',
+    'next' => 'Berikutnya',
+    'enabled' => 'Aktif',
+    'disabled' => 'Nonaktif',
+    'configured' => 'Terkonfigurasi',
+    'not_configured' => 'Belum dikonfigurasi',
+    'connected' => 'Terhubung',
+    'not_connected' => 'Belum terhubung',
+    'setup_required' => 'Pengaturan diperlukan',
+    'setup_pending' => 'Pengaturan tertunda',
+    'verification_in_review' => 'Verifikasi sedang ditinjau',
+    'coming_soon' => 'Segera hadir',
+    'unknown' => 'Tidak diketahui',
+]);

@@ -1,0 +1,27 @@
+@props(['title', 'id', 'height' => 'h-64', 'periodSelect' => false])
+
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-lg transition-shadow duration-300">
+    <div class="flex items-center justify-between mb-6">
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            {{ $title }}
+        </h3>
+        
+        @if($periodSelect)
+        <div class="relative">
+            <select id="{{ $id }}-period" class="appearance-none pl-3 pr-8 py-1.5 text-xs font-medium border border-gray-200 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-colors cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 dark:text-gray-400">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+        </div>
+        @endif
+    </div>
+    <div class="{{ $height }} w-full relative">
+        <canvas id="{{ $id }}"></canvas>
+    </div>
+</div>

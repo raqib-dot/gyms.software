@@ -1,0 +1,90 @@
+<?php
+
+return [
+    'title' => 'Gym Membership Management Software | Gym Software',
+    'description' => 'Manage gym memberships, flexible plans, renewals and freezes in one place. Set member access and automate reminders to reduce admin for your gym team.',
+    'featuresLabel' => 'Membership management features',
+    'hero' => [
+        'eyebrow' => 'Features',
+        'title' => 'Memberships & plans',
+        'highlight' => '',
+        'subtitle' => 'Membership management software built for',
+        'accent' => 'flexible plans.',
+        'body' => 'Create and manage rolling, contract and one-off plans with 7 billing periods. Set entitlements, handle freezes, and automate expiry and unpaid reminders — all in one powerful platform.',
+        'cta' => 'Start 14-day trial',
+        'notes' => ['No setup fees', 'Full feature access', 'Cancel anytime'],
+    ],
+    'features' => [
+        ['icon' => 'refresh', 'title' => 'Rolling plans', 'body' => 'Flexible ongoing memberships', 'target' => 'plans'],
+        ['icon' => 'calendar', 'title' => 'Contract plans', 'body' => 'Fixed-term memberships', 'target' => 'plans'],
+        ['icon' => 'ticket', 'title' => 'One-off plans', 'body' => 'Class packs and credit bundles', 'target' => 'examples'],
+        ['icon' => 'clock', 'title' => '7 billing periods', 'body' => 'Daily, weekly, monthly and more', 'target' => 'freezes'],
+        ['icon' => 'snowflake', 'title' => 'Membership freezes', 'body' => 'Pause and auto-extend end dates', 'target' => 'freezes'],
+        ['icon' => 'layers', 'title' => 'Entitlements', 'body' => 'Class credits, visit limits, access hours', 'target' => 'entitlements'],
+        ['icon' => 'bell', 'title' => 'Automated reminders', 'body' => 'Expiry and unpaid payment alerts', 'target' => 'reminders'],
+        ['icon' => 'shield', 'title' => 'Access rules', 'body' => 'Control when members can visit', 'target' => 'entitlements'],
+    ],
+    'sections' => [
+        [
+            'id' => 'plans', 'eyebrow' => 'Easy setup, total flexibility',
+            'title' => 'Create and manage membership plans', 'highlight' => 'with ease.',
+            'body' => 'Set up membership plans to suit your business. Choose from rolling, contract or one-off plans, with 7 different billing periods. Manage everything in one place, from pricing and duration to entitlements, freezes and renewal settings.',
+            'bullets' => ['Rolling, contract and one-off plans', '7 flexible billing periods', 'Flexible pricing and renewal settings', 'View active members and revenue in real time'],
+            'link' => 'See it in action', 'anchor' => 'feat-memberships',
+        ],
+        [
+            'id' => 'entitlements', 'eyebrow' => 'Member entitlements',
+            'title' => 'Give members the right access.',
+            'body' => 'Attach entitlements to any plan, including class credits, visit limits and access hours. Your system automatically enforces entitlements across your booking system, turnstile and member app.',
+            'bullets' => ['Class credits and visit limits', 'Access hours (e.g. off-peak only)', 'Works with online booking and turnstile entry', 'Clear access rules for staff and members'],
+            'link' => 'Explore entitlements', 'anchor' => 'feat-memberships',
+        ],
+        [
+            'id' => 'freezes', 'eyebrow' => 'Freezes & billing',
+            'title' => 'Handle freezes and billing automatically.',
+            'body' => 'Let members freeze their membership when they can’t attend. Resuming automatically extends their dates, so they keep the time they paid for. Choose from 7 flexible billing periods to match your business.',
+            'bullets' => ['Membership freezes with auto-extend', 'Daily, weekly, monthly, quarterly, 6-monthly, yearly or per-session billing', 'Full control over renewal settings', 'View freeze history and end dates'],
+            'link' => 'Explore freezes', 'anchor' => 'feat-billing',
+        ],
+        [
+            'id' => 'reminders', 'eyebrow' => 'Automated communications',
+            'title' => 'Never miss a renewal or payment.',
+            'body' => 'Save time with automated email reminders for expiring memberships and unpaid balances. Keep members informed with timely messages, so your team can focus on the people in front of them.',
+            'bullets' => ['Expiry reminders before memberships end', 'Unpaid membership notifications', 'Configurable reminder timing', 'Less follow-up for your team'],
+            'link' => 'Explore communications', 'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Membership examples',
+        'title' => 'Plans for every type of member.',
+        'body' => 'From unlimited memberships to fixed-term contracts and class packs, gym.software gives you the flexibility to create the right plans for your members.',
+        'note' => 'Illustrative membership plans. You set your own prices.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Built for fitness businesses',
+        'title' => 'Why gym.software?',
+        'body' => 'Powerful membership tools to help you grow, save time and keep members for longer.',
+        'items' => [
+            ['icon' => 'tag', 'title' => 'Flexible plan setup', 'body' => 'Create the perfect plans for your members.'],
+            ['icon' => 'settings', 'title' => 'Less admin', 'body' => 'Automate renewals, reminders and freezes.'],
+            ['icon' => 'users', 'title' => 'Better retention', 'body' => 'Keep members engaged and stay in touch.'],
+            ['icon' => 'scan', 'title' => 'Turnstile-ready', 'body' => 'Entitlements work with access control and entry.'],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'One connected platform',
+        'title' => 'More time for your members.',
+        'items' => [
+            ['time' => '01', 'title' => 'Build your plans', 'body' => 'Choose a price, commitment and billing period.'],
+            ['time' => '02', 'title' => 'Set your access rules', 'body' => 'Connect classes, visits and access hours to each plan.'],
+            ['time' => '03', 'title' => 'Keep everything moving', 'body' => 'Manage renewals, freezes and reminders in one place.'],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Try gym.software',
+        'title' => 'Get started with membership management',
+        'highlight' => 'for 14 days.',
+        'body' => 'Explore the full platform for 14 days. Full access to all features, no setup fees, cancel anytime.',
+        'signature' => 'Your plans. Your members. All in one place.',
+    ],
+];

@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Software de gestão de planos para academias | Matrículas e planos',
+    'description' => 'Crie planos contínuos, com contrato e avulsos, com cobrança flexível, direitos de uso, trancamentos e lembretes automáticos de renovação. Tudo em uma plataforma.',
+    'featuresLabel' => 'Recursos de gestão de planos',
+    'hero' => [
+        'eyebrow' => 'Recursos',
+        'title' => 'Matrículas e planos',
+        'highlight' => '',
+        'subtitle' => 'Software de gestão de planos feito para',
+        'accent' => 'planos flexíveis.',
+        'body' => 'Crie e gerencie planos contínuos, com contrato e avulsos com 7 períodos de cobrança. Defina direitos de uso, gerencie trancamentos e automatize lembretes de vencimento e pagamentos pendentes em uma plataforma completa.',
+        'cta' => 'Iniciar teste de 14 dias',
+        'notes' => [
+            0 => 'Sem taxas de configuração',
+            1 => 'Acesso a todos os recursos',
+            2 => 'Cancele quando quiser',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Planos contínuos',
+            'body' => 'Planos contínuos e flexíveis',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Planos com contrato',
+            'body' => 'Planos com prazo determinado',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Planos avulsos',
+            'body' => 'Pacotes de aulas e créditos',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 períodos de cobrança',
+            'body' => 'Diário, semanal, mensal e mais',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Trancamento de planos',
+            'body' => 'Pause e prorrogue automaticamente as datas de término',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Direitos de uso',
+            'body' => 'Créditos de aulas, limites de visitas e horários de acesso',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Lembretes automáticos',
+            'body' => 'Alertas de vencimento e pagamentos pendentes',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Regras de acesso',
+            'body' => 'Controle quando os alunos podem visitar',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Configuração simples, flexibilidade total',
+            'title' => 'Crie e gerencie planos',
+            'highlight' => 'com facilidade.',
+            'body' => 'Configure planos para o seu negócio. Escolha planos contínuos, com contrato ou avulsos, com 7 períodos de cobrança diferentes. Gerencie tudo em um só lugar, de preços e duração a direitos de uso, trancamentos e renovação.',
+            'bullets' => [
+                0 => 'Planos contínuos, com contrato e avulsos',
+                1 => '7 períodos de cobrança flexíveis',
+                2 => 'Preços e configurações de renovação flexíveis',
+                3 => 'Veja alunos ativos e receita em tempo real',
+            ],
+            'link' => 'Veja na prática',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Direitos de uso dos alunos',
+            'title' => 'Dê aos alunos o acesso certo.',
+            'body' => 'Associe direitos de uso a qualquer plano, incluindo créditos de aulas, limites de visitas e horários de acesso. O sistema aplica esses direitos automaticamente nas reservas, na catraca e no aplicativo do aluno.',
+            'bullets' => [
+                0 => 'Créditos de aulas e limites de visitas',
+                1 => 'Horários de acesso, por exemplo somente fora do pico',
+                2 => 'Funciona com reservas online e entrada pela catraca',
+                3 => 'Regras de acesso claras para equipe e alunos',
+            ],
+            'link' => 'Conheça os direitos de uso',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Trancamentos e cobranças',
+            'title' => 'Gerencie trancamentos e cobranças automaticamente.',
+            'body' => 'Deixe os alunos trancarem o plano quando não puderem frequentar. Ao retomá-lo, as datas são prorrogadas automaticamente para preservar o período pago. Escolha entre 7 períodos de cobrança flexíveis para seu negócio.',
+            'bullets' => [
+                0 => 'Trancamento de planos com prorrogação automática',
+                1 => 'Cobrança diária, semanal, mensal, trimestral, a cada 6 meses, anual ou por sessão',
+                2 => 'Controle total das configurações de renovação',
+                3 => 'Veja o histórico de trancamentos e as datas de término',
+            ],
+            'link' => 'Conheça os trancamentos',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Comunicações automáticas',
+            'title' => 'Não perca nenhuma renovação ou pagamento.',
+            'body' => 'Economize tempo com lembretes automáticos por e-mail para planos próximos do vencimento e saldos pendentes. Mantenha os alunos informados com mensagens no momento certo para a equipe focar em quem está à sua frente.',
+            'bullets' => [
+                0 => 'Lembretes antes do vencimento dos planos',
+                1 => 'Notificações de planos não pagos',
+                2 => 'Horários de lembretes configuráveis',
+                3 => 'Menos acompanhamentos para a equipe',
+            ],
+            'link' => 'Conheça as comunicações',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Exemplos de planos',
+        'title' => 'Planos para cada tipo de aluno.',
+        'body' => 'De planos ilimitados a contratos com prazo determinado e pacotes de aulas, o gym.software oferece flexibilidade para criar os planos certos para seus alunos.',
+        'note' => 'Planos ilustrativos. Você define seus próprios preços.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Feito para negócios de fitness',
+        'title' => 'Por que gym.software?',
+        'body' => 'Ferramentas completas de planos para crescer, economizar tempo e manter os alunos por mais tempo.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Configuração flexível de planos',
+                'body' => 'Crie os planos ideais para seus alunos.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Menos tarefas administrativas',
+                'body' => 'Automatize renovações, lembretes e trancamentos.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Melhor retenção',
+                'body' => 'Mantenha os alunos engajados e preserve o contato.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Compatível com catracas',
+                'body' => 'Os direitos de uso funcionam com o controle de acesso e a entrada.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Uma plataforma conectada',
+        'title' => 'Mais tempo para seus alunos.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Crie seus planos',
+                'body' => 'Escolha preço, compromisso e período de cobrança.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Defina suas regras de acesso',
+                'body' => 'Associe aulas, visitas e horários de acesso a cada plano.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Mantenha tudo funcionando',
+                'body' => 'Gerencie renovações, trancamentos e lembretes em um só lugar.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Experimente gym.software',
+        'title' => 'Comece com a gestão de planos',
+        'highlight' => 'por 14 dias.',
+        'body' => 'Explore toda a plataforma por 14 dias. Acesso completo a todos os recursos, sem taxas de configuração, com cancelamento a qualquer momento.',
+        'signature' => 'Seus planos. Seus alunos. Tudo em um só lugar.',
+    ],
+];

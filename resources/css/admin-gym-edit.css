@@ -1,0 +1,1209 @@
+body:has(#admin-gym-edit-root) .app-page-content {
+    background: #f8fafd;
+    padding: 26px 30px 12px !important;
+}
+
+html.dark body:has(#admin-gym-edit-root) .app-page-content {
+    background: #06101c;
+}
+
+.admin-gym-edit-react {
+    --age-bg: #f8fafd;
+    --age-panel: #ffffff;
+    --age-panel-soft: #f8fbff;
+    --age-border: #dfe7f1;
+    --age-border-strong: #ced8e6;
+    --age-text: #111827;
+    --age-muted: #60708a;
+    --age-faint: #8a9ab0;
+    --age-blue: #1267f1;
+    --age-blue-soft: #eaf2ff;
+    --age-green: #16b86f;
+    --age-green-soft: #dafbe8;
+    --age-red: #ef4444;
+    --age-red-soft: #fff0f0;
+    --age-amber: #d97706;
+    --age-amber-soft: #fff7dd;
+    /* Amber text on the soft amber fill: #d97706 there is about 2.9:1, under
+       the 4.5:1 small text needs. The border and toast edge keep --age-amber. */
+    --age-amber-text: #92400e;
+    --age-shadow: 0 14px 38px rgba(15, 23, 42, 0.05);
+    color: var(--age-text);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+html.dark .admin-gym-edit-react {
+    --age-bg: #06101c;
+    --age-panel: #0d1726;
+    --age-panel-soft: #101d30;
+    --age-border: #223249;
+    --age-border-strong: #2e4059;
+    --age-text: #f7fbff;
+    --age-muted: #a8b6cb;
+    --age-faint: #7f8da3;
+    --age-blue: #1677ff;
+    --age-blue-soft: rgba(22, 119, 255, 0.16);
+    --age-green-soft: rgba(22, 184, 111, 0.16);
+    --age-red-soft: rgba(239, 68, 68, 0.13);
+    --age-amber-soft: rgba(217, 119, 6, 0.16);
+    --age-amber-text: #fbbf24;
+    --age-shadow: none;
+}
+
+.admin-gym-edit-react *,
+.admin-gym-edit-react *::before,
+.admin-gym-edit-react *::after {
+    box-sizing: border-box;
+    letter-spacing: 0;
+}
+
+.age-page-head {
+    align-items: flex-start;
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.age-page-head h1 {
+    color: var(--age-text);
+    font-size: 28px;
+    font-weight: 850;
+    line-height: 1.08;
+    margin: 0;
+}
+
+.age-page-head p {
+    color: var(--age-muted);
+    font-size: 15px;
+    font-weight: 650;
+    margin: 9px 0 0;
+}
+
+.age-page-actions,
+.age-tabs,
+.age-panel-head,
+.age-panel-head > div,
+.age-button,
+.age-delete-button,
+.age-panel-link,
+.age-panel-link-row,
+.age-segmented,
+.age-login-preview,
+.age-service-row,
+.age-skip-billing-action,
+.age-access-footer,
+.age-danger-zone,
+.age-danger-actions {
+    align-items: center;
+    display: flex;
+}
+
+.age-page-actions {
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.age-button,
+.age-delete-button {
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 40px;
+    text-decoration: none;
+    transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.age-button {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border-strong);
+    color: var(--age-text);
+    gap: 8px;
+    justify-content: center;
+    padding: 0 15px;
+    white-space: nowrap;
+}
+
+.age-button:hover,
+.age-button:focus-visible,
+.age-field input:focus-visible,
+.age-field select:focus-visible,
+.age-field textarea:focus-visible,
+.age-input-with-icon:focus-within,
+.age-login-preview button:hover,
+.age-login-preview button:focus-visible,
+.age-linked-row:hover,
+.age-linked-row:focus-within,
+.age-service-row button:focus-visible {
+    border-color: rgba(18, 103, 241, 0.54);
+    box-shadow: 0 0 0 3px rgba(18, 103, 241, 0.15);
+    outline: none;
+}
+
+.age-button-primary {
+    background: var(--age-blue);
+    border-color: var(--age-blue);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 26px rgba(18, 103, 241, 0.24);
+    color: #ffffff;
+}
+
+.age-button:disabled,
+.age-button.is-disabled,
+.age-delete-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.age-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.age-tabs {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    box-shadow: var(--age-shadow);
+    gap: 6px;
+    min-height: 62px;
+    overflow-x: auto;
+    padding: 0 12px;
+    scrollbar-width: none;
+}
+
+.age-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.age-tabs a {
+    align-items: center;
+    border-bottom: 3px solid transparent;
+    color: var(--age-muted);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 850;
+    gap: 9px;
+    height: 61px;
+    padding: 0 18px;
+    text-decoration: none;
+}
+
+.age-tabs a:first-child {
+    border-bottom-color: var(--age-blue);
+    color: var(--age-blue);
+}
+
+.age-content-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.age-col-4 {
+    grid-column: span 4;
+}
+
+.age-col-12 {
+    grid-column: 1 / -1;
+}
+
+.age-panel,
+.age-danger-zone {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    box-shadow: var(--age-shadow);
+    min-width: 0;
+    padding: 20px;
+}
+
+.age-panel-head {
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.age-panel-head > div {
+    gap: 10px;
+    min-width: 0;
+}
+
+.age-panel-head h2 {
+    color: var(--age-text);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.age-icon-tile {
+    align-items: center;
+    background: var(--age-blue-soft);
+    border-radius: 7px;
+    color: var(--age-blue);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+.age-form-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.age-form-grid.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.age-span-2 {
+    grid-column: span 2;
+}
+
+.age-field {
+    color: var(--age-muted);
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    font-weight: 850;
+    gap: 7px;
+    min-width: 0;
+}
+
+.age-field b {
+    color: var(--age-red);
+}
+
+.age-field input,
+.age-field select,
+.age-field textarea {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border-strong);
+    border-radius: 7px;
+    color: var(--age-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    min-height: 40px;
+    min-width: 0;
+    padding: 0 12px;
+    width: 100%;
+}
+
+.age-field textarea {
+    line-height: 1.38;
+    min-height: 72px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    resize: vertical;
+}
+
+.age-field input:disabled,
+.age-field select:disabled,
+.age-field textarea:disabled {
+    background: var(--age-panel-soft);
+    color: var(--age-faint);
+    cursor: not-allowed;
+}
+
+.age-input-with-icon {
+    align-items: center;
+    background: var(--age-panel);
+    border: 1px solid var(--age-border-strong);
+    border-radius: 7px;
+    color: var(--age-muted);
+    display: flex;
+    gap: 9px;
+    min-height: 40px;
+    padding: 0 12px;
+}
+
+.age-input-with-icon input {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 38px;
+    padding: 0;
+}
+
+.age-error {
+    color: var(--age-red);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.age-status-message,
+.age-empty-copy {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    color: var(--age-muted);
+    font-size: 13px;
+    font-weight: 750;
+    padding: 12px 14px;
+}
+
+.age-status-message.is-warning {
+    background: var(--age-amber-soft);
+    border-color: rgba(217, 119, 6, 0.36);
+    color: var(--age-amber-text);
+}
+
+.age-input-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.age-input-group input {
+    border-radius: 7px 0 0 7px;
+}
+
+.age-input-group span {
+    align-items: center;
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border-strong);
+    border-left: 0;
+    border-radius: 0 7px 7px 0;
+    color: var(--age-muted);
+    display: inline-flex;
+    font-size: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.age-segmented {
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    gap: 4px;
+    margin-bottom: 14px;
+    padding: 4px;
+}
+
+.age-segmented label {
+    flex: 1 1 0;
+}
+
+.age-segmented input {
+    position: absolute;
+    opacity: 0;
+}
+
+.age-segmented span {
+    border-radius: 6px;
+    color: var(--age-muted);
+    cursor: pointer;
+    display: block;
+    font-size: 12px;
+    font-weight: 850;
+    padding: 9px 10px;
+    text-align: center;
+}
+
+.age-segmented input:checked + span {
+    background: var(--age-blue);
+    color: #ffffff;
+    box-shadow: 0 8px 16px rgba(18, 103, 241, 0.22);
+}
+
+.age-alert {
+    background: var(--age-amber-soft);
+    border: 1px solid rgba(217, 119, 6, 0.36);
+    border-radius: 8px;
+    color: var(--age-amber);
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+}
+
+.age-domain-status {
+    border-top: 1px solid var(--age-border);
+    display: grid;
+    gap: 3px 9px;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 14px;
+    padding-top: 13px;
+}
+
+.age-domain-status > span {
+    color: var(--age-text);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.age-domain-status small {
+    color: var(--age-muted);
+    font-size: 12px;
+    grid-column: 1 / -1;
+}
+
+.age-badge {
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 850;
+    line-height: 1;
+    padding: 6px 9px;
+    width: fit-content;
+}
+
+.age-badge.is-green {
+    background: var(--age-green-soft);
+    color: #118553;
+}
+
+.age-badge.is-blue {
+    background: var(--age-blue-soft);
+    color: var(--age-blue);
+}
+
+.age-badge.is-amber {
+    background: var(--age-amber-soft);
+    color: #9a5a09;
+}
+
+.age-badge.is-red {
+    background: var(--age-red-soft);
+    color: var(--age-red);
+}
+
+html.dark .age-badge.is-green {
+    color: #61de96;
+}
+
+html.dark .age-badge.is-amber {
+    color: #fbbf24;
+}
+
+.age-dns-block {
+    border-top: 1px solid var(--age-border);
+    margin-top: 16px;
+    min-width: 0;
+    padding-top: 14px;
+}
+
+.age-dns-block h3 {
+    color: var(--age-text);
+    font-size: 13px;
+    font-weight: 850;
+    margin: 0;
+}
+
+.age-dns-block h4 {
+    color: var(--age-muted);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    margin: 14px 0 8px;
+    text-transform: uppercase;
+}
+
+.age-dns-block > p {
+    color: var(--age-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 5px 0 0;
+}
+
+.age-dns-block small {
+    color: var(--age-faint);
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.age-dns-empty {
+    color: var(--age-amber);
+}
+
+.age-dns-list {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.age-dns-record {
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    min-width: 0;
+    padding: 11px 12px;
+}
+
+.age-dns-value {
+    align-items: center;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    min-width: 0;
+    width: 100%;
+}
+
+.age-dns-value > span {
+    color: var(--age-faint);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.age-dns-value code {
+    color: var(--age-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.age-dns-value button {
+    align-items: center;
+    background: var(--age-panel);
+    border: 1px solid var(--age-border-strong);
+    border-radius: 6px;
+    color: var(--age-muted);
+    cursor: pointer;
+    display: inline-flex;
+    height: 26px;
+    justify-content: center;
+    width: 26px;
+}
+
+.age-dns-value button:hover {
+    color: var(--age-blue);
+}
+
+.age-dns-provision {
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    margin-top: 12px;
+    min-width: 0;
+    padding: 12px;
+}
+
+.age-dns-provision-status {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.age-dns-provision-status > span {
+    color: var(--age-muted);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.age-dns-provision .age-field {
+    width: 100%;
+}
+
+.age-dns-provision small {
+    margin-top: 0;
+}
+
+.age-login-preview {
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    gap: 10px;
+    margin-top: 16px;
+    min-width: 0;
+    padding: 12px;
+}
+
+.age-login-preview span {
+    color: var(--age-muted);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.age-login-preview strong {
+    color: var(--age-blue);
+    flex: 1;
+    font-size: 13px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.age-login-preview button {
+    align-items: center;
+    background: var(--age-panel);
+    border: 1px solid var(--age-border-strong);
+    border-radius: 7px;
+    color: var(--age-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.age-service-list,
+.age-settings-toggles,
+.age-linked-list {
+    display: grid;
+    gap: 12px;
+}
+
+.age-service-row {
+    display: grid;
+    gap: 11px;
+    grid-template-columns: 18px minmax(0, 1fr) 44px;
+    min-width: 0;
+}
+
+.age-service-row > svg {
+    color: var(--age-blue);
+    flex: 0 0 auto;
+}
+
+.age-service-row > div {
+    min-width: 0;
+}
+
+.age-service-row strong,
+.age-toggle-row strong,
+.age-linked-row strong,
+.age-current-trial strong {
+    color: var(--age-text);
+    display: block;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.age-service-row small,
+.age-toggle-row small,
+.age-linked-row small,
+.age-current-trial small,
+.age-panel-copy {
+    color: var(--age-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 3px;
+}
+
+.age-service-row.is-disabled {
+    opacity: 0.64;
+}
+
+.age-switch-button {
+    align-items: center;
+    background: #e5ebf2;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    height: 24px;
+    padding: 2px;
+    width: 44px;
+}
+
+.age-switch-button span {
+    background: #ffffff;
+    border-radius: inherit;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
+    display: block;
+    height: 20px;
+    transform: translateX(0);
+    transition: transform 160ms ease;
+    width: 20px;
+}
+
+.age-switch-button.is-on {
+    background: var(--age-blue);
+}
+
+.age-switch-button.is-on span {
+    transform: translateX(20px);
+}
+
+.age-switch-button:disabled {
+    cursor: not-allowed;
+}
+
+.age-access-footer {
+    border-top: 1px solid var(--age-border);
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.age-access-footer > span {
+    color: var(--age-text);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.age-panel-link,
+.age-panel-link-row {
+    color: var(--age-blue);
+    font-size: 13px;
+    font-weight: 850;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.age-panel-link {
+    margin-top: 18px;
+    width: fit-content;
+}
+
+.age-panel-link-row {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 18px;
+}
+
+.age-panel-link-row .age-panel-link {
+    margin-top: 0;
+}
+
+.age-toggle-row {
+    cursor: pointer;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    min-width: 0;
+}
+
+.age-toggle-row input {
+    position: absolute;
+    opacity: 0;
+}
+
+.age-switch {
+    background: #e5ebf2;
+    border-radius: 999px;
+    display: block;
+    grid-column: 2;
+    height: 24px;
+    position: relative;
+    width: 44px;
+}
+
+.age-switch::after {
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.18);
+    content: "";
+    height: 20px;
+    left: 2px;
+    position: absolute;
+    top: 2px;
+    transition: transform 160ms ease;
+    width: 20px;
+}
+
+.age-toggle-row input:checked + .age-switch {
+    background: var(--age-blue);
+}
+
+.age-toggle-row input:checked + .age-switch::after {
+    transform: translateX(20px);
+}
+
+.age-toggle-row.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+}
+
+.age-linked-list {
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    gap: 0;
+    overflow: hidden;
+}
+
+.age-linked-row {
+    align-items: center;
+    border-bottom: 1px solid var(--age-border);
+    cursor: pointer;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    min-width: 0;
+    padding: 12px 13px;
+}
+
+.age-linked-row:last-child {
+    border-bottom: 0;
+}
+
+.age-linked-row input {
+    accent-color: var(--age-blue);
+    height: 16px;
+    width: 16px;
+}
+
+.age-linked-row svg {
+    color: var(--age-muted);
+}
+
+.age-linked-row span {
+    min-width: 0;
+}
+
+.age-linked-row strong,
+.age-linked-row small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.age-settings-activation {
+    margin-top: 14px;
+}
+
+.age-settings-section {
+    border-top: 1px solid var(--age-border);
+    margin-top: 16px;
+    padding-top: 15px;
+}
+
+.age-settings-section h3 {
+    color: var(--age-text);
+    font-size: 12px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.age-billing-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.age-billing-grid > .age-field {
+    min-width: 0;
+}
+
+.age-skip-billing-action {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.age-skip-billing-hint {
+    color: var(--age-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.age-danger-zone {
+    background: var(--age-red-soft);
+    border-color: rgba(239, 68, 68, 0.42);
+    gap: 18px;
+    justify-content: space-between;
+}
+
+.age-danger-copy {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.age-danger-copy strong {
+    color: var(--age-red);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.age-danger-copy span {
+    color: var(--age-muted);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.age-delete-button {
+    background: var(--age-panel);
+    border: 1px solid rgba(239, 68, 68, 0.42);
+    color: var(--age-red);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 0 14px;
+}
+
+.age-danger-actions {
+    gap: 12px;
+}
+
+.age-dialog-backdrop {
+    align-items: center;
+    background: rgba(15, 23, 42, 0.42);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 20px;
+    position: fixed;
+    z-index: 80;
+}
+
+.age-dialog {
+    background: var(--age-panel);
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+    color: var(--age-text);
+    display: grid;
+    gap: 16px;
+    max-width: 480px;
+    padding: 18px;
+    width: min(100%, 480px);
+}
+
+.age-dialog header,
+.age-dialog footer {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.age-dialog h2 {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.age-dialog p {
+    color: var(--age-muted);
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.age-dialog header button {
+    align-items: center;
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 7px;
+    color: var(--age-muted);
+    cursor: pointer;
+    display: inline-flex;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.age-toast {
+    background: #ffffff;
+    border: 1px solid var(--age-border);
+    border-left: 4px solid var(--age-green);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16);
+    color: var(--age-text);
+    font-size: 13px;
+    font-weight: 800;
+    max-width: 360px;
+    padding: 12px 14px;
+}
+
+.age-toast.is-error {
+    border-left-color: var(--age-red);
+}
+
+/* The toast container can sit outside the page root, where the --age-*
+   tokens are not defined, so the amber has a literal fallback. */
+.age-toast.is-warning {
+    border-left-color: var(--age-amber, #d97706);
+}
+
+html.dark .age-toast {
+    background: #0d1726;
+}
+
+@media (max-width: 1540px) {
+    .age-col-4 {
+        grid-column: span 6;
+    }
+
+    .age-col-12 {
+        grid-column: 1 / -1;
+    }
+
+    .age-billing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1040px) {
+    body:has(#admin-gym-edit-root) .app-page-content {
+        padding: 20px !important;
+    }
+
+    .age-col-4,
+    .age-col-12 {
+        grid-column: 1 / -1;
+    }
+
+    .age-form-grid.is-two,
+    .age-billing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .age-span-2 {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 720px) {
+    .age-page-head,
+    .age-danger-zone {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .age-page-actions,
+    .age-danger-actions,
+    .age-skip-billing-action,
+    .age-access-footer {
+        align-items: stretch;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .age-button,
+    .age-page-actions a,
+    .age-danger-actions a,
+    .age-danger-actions button,
+    .age-delete-button {
+        flex: 1 1 auto;
+        max-width: none;
+    }
+
+    .age-login-preview {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    body:has(#admin-gym-edit-root) .app-topbar-quick-add,
+    body:has(#admin-gym-edit-root) .app-topbar-user {
+        display: none !important;
+    }
+}
+
+/* Cloudflared tunnel details under the Access Services switches */
+.age-tunnel-panel {
+    background: var(--age-panel-soft);
+    border: 1px solid var(--age-border);
+    border-radius: 12px;
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 12px;
+}
+
+.age-tunnel-panel-head strong {
+    color: var(--age-text);
+    display: block;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.age-tunnel-panel-head small,
+.age-tunnel-panel-note {
+    color: var(--age-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 3px;
+}
+
+.age-tunnel-tiles {
+    display: grid;
+    gap: 8px;
+}
+
+.age-tunnel-tile {
+    align-items: center;
+    background: var(--age-panel);
+    border: 1px solid var(--age-border);
+    border-radius: 10px;
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+}
+
+.age-tunnel-tile-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.age-tunnel-tile-label {
+    color: var(--age-faint);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.age-tunnel-tile-value {
+    color: var(--age-text);
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+.age-tunnel-tile-button {
+    align-items: center;
+    background: transparent;
+    border: 1px solid var(--age-border);
+    border-radius: 8px;
+    color: var(--age-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 28px;
+    justify-content: center;
+    width: 28px;
+}
+
+.age-tunnel-tile-button:hover {
+    border-color: var(--age-border-strong);
+    color: var(--age-text);
+}
+
+.age-tunnel-tile-button:focus-visible {
+    outline: 2px solid var(--age-blue);
+    outline-offset: 2px;
+}
+
+.age-tunnel-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}

@@ -1,0 +1,641 @@
+/* Member portal visits page (React). Builds on the mpd- shell styles from
+   member-dashboard.css; page-specific classes are prefixed mpv-. */
+
+body[data-member-portal-shell='visits'] .mpd-content {
+    max-width: none;
+}
+
+.mpv-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mpv-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mpd-blue);
+    margin: 0 0 0.35rem;
+}
+
+.mpv-title {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 800;
+    color: var(--mpd-ink);
+}
+
+.mpv-subtitle {
+    margin: 0.4rem 0 0;
+    color: var(--mpd-muted);
+    max-width: 46ch;
+}
+
+.mpv-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1rem;
+    border-radius: 0.7rem;
+    background: var(--mpd-blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(0, 107, 255, 0.28);
+    transition: background 0.15s ease;
+    flex: none;
+}
+
+.mpv-card-btn:hover {
+    background: var(--mpd-blue-dark, #0056d6);
+}
+
+/* ---------- layout ---------- */
+
+.mpv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 292px);
+    gap: 1.15rem;
+    align-items: start;
+}
+
+.mpv-main-col,
+.mpv-rail {
+    display: grid;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+@media (max-width: 1100px) {
+    .mpv-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- stat tiles ---------- */
+
+.mpv-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+@media (max-width: 760px) {
+    .mpv-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mpv-stat {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: var(--mpd-radius);
+    background: var(--mpd-surface);
+    box-shadow: var(--mpd-shadow);
+}
+
+.mpv-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: none;
+    border-radius: 0.7rem;
+}
+
+.mpv-stat.is-total { background: linear-gradient(160deg, #ffffff, #f2f7ff); }
+.mpv-stat.is-streak { background: linear-gradient(160deg, #ffffff, #f0faf4); }
+.mpv-stat.is-month { background: linear-gradient(160deg, #ffffff, #f6f3fe); }
+.mpv-stat.is-avg { background: linear-gradient(160deg, #ffffff, #fff8ef); }
+
+.mpv-stat.is-total .mpv-stat-icon { background: var(--mpd-blue-soft); color: var(--mpd-blue); }
+.mpv-stat.is-streak .mpv-stat-icon { background: var(--mpd-green-soft); color: var(--mpd-green); }
+.mpv-stat.is-month .mpv-stat-icon { background: #efe7fd; color: #7c4dff; }
+.mpv-stat.is-avg .mpv-stat-icon { background: var(--mpd-amber-soft); color: var(--mpd-amber); }
+
+.mpv-stat-copy {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+}
+
+.mpv-stat-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpv-stat-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--mpd-ink);
+    line-height: 1.15;
+}
+
+.mpv-stat-sub {
+    font-size: 0.74rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- shared card bits ---------- */
+
+.mpv-card-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- activity chart ---------- */
+
+.mpv-range {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.22rem;
+    border-radius: 999px;
+    background: var(--mpd-soft);
+    flex: none;
+}
+
+.mpv-range-btn {
+    border: 0;
+    background: transparent;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mpd-muted);
+    cursor: pointer;
+}
+
+.mpv-range-btn.is-active {
+    background: var(--mpd-blue);
+    color: #ffffff;
+}
+
+.mpv-chart {
+    display: flex;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+}
+
+.mpv-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 12.5rem;
+    padding-bottom: 1.5rem;
+    font-size: 0.7rem;
+    color: var(--mpd-muted);
+    text-align: right;
+    flex: none;
+}
+
+.mpv-chart-plot {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.mpv-chart-grid {
+    position: absolute;
+    inset: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.mpv-chart-grid span {
+    border-top: 1px dashed var(--mpd-line);
+    height: 0;
+}
+
+.mpv-chart-bars {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+    height: 12.5rem;
+}
+
+.mpv-chart-col {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 0.35rem;
+}
+
+.mpv-chart-bar-track {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+}
+
+.mpv-chart-bar {
+    width: 100%;
+    max-width: 2.1rem;
+    margin: 0 auto;
+    border-radius: 0.45rem 0.45rem 0 0;
+    background: linear-gradient(180deg, #74b6ff, #a8d2ff);
+    min-height: 2px;
+    transition: height 0.25s ease;
+}
+
+.mpv-chart-label {
+    height: 1.15rem;
+    font-size: 0.68rem;
+    color: var(--mpd-muted);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- recent visits table ---------- */
+
+.mpv-viewall {
+    border: 1px solid var(--mpd-line);
+    background: var(--mpd-surface);
+    color: var(--mpd-blue);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.42rem 0.85rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    flex: none;
+}
+
+.mpv-viewall:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.mpv-table {
+    margin-top: 0.9rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+.mpv-table-head,
+.mpv-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr 0.7fr 3.4rem 1.6rem;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+}
+
+.mpv-table-head {
+    background: var(--mpd-soft);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mpd-muted);
+}
+
+.mpv-row-group + .mpv-row-group {
+    border-top: 1px solid var(--mpd-line);
+}
+
+.mpv-row {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mpv-row:hover {
+    background: var(--mpd-soft);
+}
+
+.mpv-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.mpv-cell-icon {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    border-radius: 0.55rem;
+    background: var(--mpd-soft);
+    color: var(--mpd-blue);
+}
+
+.mpv-cell-copy {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+}
+
+.mpv-cell-copy strong {
+    font-size: 0.84rem;
+    color: var(--mpd-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mpv-cell-copy > span {
+    font-size: 0.74rem;
+    color: var(--mpd-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mpv-badge {
+    justify-self: start;
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.mpv-badge.is-failed {
+    background: var(--mpd-red-soft);
+    color: var(--mpd-red);
+}
+
+.mpv-photo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    object-fit: cover;
+    border: 1px solid var(--mpd-line);
+}
+
+.mpv-photo-empty {
+    display: grid;
+    place-items: center;
+    background: var(--mpd-soft);
+    color: var(--mpd-muted);
+}
+
+.mpv-cell-chevron {
+    color: var(--mpd-muted);
+    justify-content: flex-end;
+}
+
+.mpv-row-group.is-expanded .mpv-cell-chevron svg {
+    transform: rotate(90deg);
+}
+
+.mpv-row-detail {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    padding: 0.55rem 0.9rem 0.75rem;
+    background: var(--mpd-soft);
+    font-size: 0.78rem;
+    color: var(--mpd-muted);
+}
+
+.mpv-row-detail strong {
+    color: var(--mpd-ink);
+}
+
+.mpv-row-note {
+    color: var(--mpd-red);
+}
+
+.mpv-load-error {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    color: var(--mpd-red);
+}
+
+@media (max-width: 860px) {
+    .mpv-table-head {
+        display: none;
+    }
+
+    .mpv-row {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 0.55rem;
+    }
+
+    .mpv-cell-photo,
+    .mpv-cell-chevron {
+        display: none;
+    }
+}
+
+/* ---------- calendar ---------- */
+
+.mpv-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mpv-cal-head strong {
+    font-size: 0.95rem;
+    color: var(--mpd-ink);
+}
+
+.mpv-cal-nav {
+    display: inline-flex;
+    gap: 0.3rem;
+}
+
+.mpv-cal-nav .mpd-iconbtn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.mpv-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.28rem;
+    margin-top: 0.85rem;
+}
+
+.mpv-cal-weekday {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--mpd-muted);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.mpv-cal-day {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--mpd-ink);
+}
+
+.mpv-cal-day.is-visit {
+    background: var(--mpd-green);
+    color: #ffffff;
+}
+
+.mpv-cal-day.is-today {
+    background: var(--mpd-blue);
+    color: #ffffff;
+    box-shadow: 0 0 0 3px var(--mpd-blue-soft);
+}
+
+/* ---------- streak card ---------- */
+
+.mpv-streak-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mpv-streak-flame {
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: none;
+    border-radius: 999px;
+    background: var(--mpd-soft);
+    color: var(--mpd-muted);
+}
+
+.mpv-streak-flame.is-active {
+    background: var(--mpd-amber-soft);
+    color: #f4762c;
+}
+
+.mpv-streak-copy {
+    display: grid;
+    gap: 0.05rem;
+}
+
+.mpv-streak-copy span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpv-streak-copy strong {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--mpd-ink);
+}
+
+.mpv-streak-note {
+    margin: 0.65rem 0 0;
+    font-size: 0.78rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- visit stats ---------- */
+
+.mpv-stat-rows {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+}
+
+.mpv-stat-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mpv-stat-row-icon {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex: none;
+    border-radius: 999px;
+}
+
+.mpv-stat-row-icon.is-longest { background: var(--mpd-teal-soft); color: var(--mpd-teal); }
+.mpv-stat-row-icon.is-best_week { background: var(--mpd-blue-soft); color: var(--mpd-blue); }
+.mpv-stat-row-icon.is-first { background: var(--mpd-amber-soft); color: var(--mpd-amber); }
+
+.mpv-stat-row-label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--mpd-ink);
+}
+
+.mpv-stat-row-value {
+    display: grid;
+    gap: 0.08rem;
+    text-align: right;
+}
+
+.mpv-stat-row-value strong {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--mpd-ink);
+}
+
+.mpv-stat-row-value span {
+    font-size: 0.72rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- quote ---------- */
+
+.mpv-quote {
+    position: relative;
+    padding: 1.2rem 1.3rem;
+    border-radius: var(--mpd-radius);
+    background: linear-gradient(150deg, #16233b, #27436e);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.mpv-quote-mark {
+    position: absolute;
+    top: -0.4rem;
+    left: 0.7rem;
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(116, 182, 255, 0.35);
+    line-height: 1;
+}
+
+.mpv-quote p {
+    position: relative;
+    margin: 0.6rem 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mpv-quote-attribution {
+    position: relative;
+    display: block;
+    margin-top: 0.55rem;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.72);
+}

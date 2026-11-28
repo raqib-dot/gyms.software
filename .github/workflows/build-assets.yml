@@ -1,0 +1,50 @@
+name: Build deployment assets
+
+# NodePanel deploys directly from the push webhook. Publish assets independently
+# so test failures cannot force production nodes to compile the frontend.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs queue rather than cancel each other. deploy.sh waits for the assets of
+# the commit it is deploying, so cancelling that run for a newer push left the
+# deploy waiting for assets that never came, then building on the node. Queued
+# runs still publish in push order, and GitHub keeps only the newest pending one.
+concurrency:
+  group: build-deployment-assets-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-assets:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund --prefer-offline --progress=false
+      - run: npm run build
+      - name: Publish built assets for this commit
+        run: |
+          set -euo pipefail
+          SHA="$(git rev-parse HEAD)"
+          WORK="$(mktemp -d)"
+          cp -r public/build "${WORK}/build"
+          cd "${WORK}"
+          git init -q
+          git checkout -q -b build-assets
+          git config user.email "ci@gym.software"
+          git config user.name "gym.software CI"
+          git add -A
+          # deploy.sh matches this subject to the exact source commit.
+          git commit -q -m "assets for ${SHA}"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" build-assets
+          echo "published assets for ${SHA}"

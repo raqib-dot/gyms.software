@@ -1,0 +1,2 @@
+# Preserve published asset bytes so verification hashes survive a checkout.
+*/site.webmanifest -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

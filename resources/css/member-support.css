@@ -1,0 +1,216 @@
+/*
+ * Member support inbox (/gym/support/members). Builds on the ro- primitives
+ * from reports-overview.css and the st- primitives from support-tickets.css —
+ * the page root carries all three scope classes:
+ * <div class="reports-overview support-center member-support">.
+ */
+
+/* ---------------------------------------------------------------- filters */
+
+.member-support .ms-filter-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.member-support .st-filters {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.member-support .ms-quick-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.member-support .ms-quick-label {
+    color: var(--ro-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.member-support .ms-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 999px;
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.member-support .ms-chip:hover {
+    border-color: var(--ro-blue);
+}
+
+.member-support .ms-chip.is-active {
+    border-color: var(--ro-blue);
+    background: var(--ro-blue-soft);
+    color: var(--ro-blue);
+}
+
+.member-support .ms-chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+}
+
+.member-support .ms-chip-dot.is-blue {
+    background: var(--ro-blue);
+}
+
+.member-support .ms-chip-dot.is-amber {
+    background: var(--ro-amber);
+}
+
+.member-support .ms-chip-dot.is-red {
+    background: var(--ro-red);
+}
+
+.member-support .ms-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--ro-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.member-support .ms-clear:hover {
+    color: var(--ro-text);
+}
+
+/* ------------------------------------------------------------------ table */
+
+.member-support .ms-table-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--ro-border);
+}
+
+.member-support .ms-table-count {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.member-support .ms-bulk {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ro-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.member-support .ms-table {
+    min-width: 1080px;
+}
+
+.member-support .ms-check-cell {
+    width: 34px;
+    padding-right: 4px;
+}
+
+.member-support .ms-check-cell input[type='checkbox'] {
+    display: block;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--ro-blue);
+    cursor: pointer;
+}
+
+.member-support .st-table tbody tr.is-selected {
+    background: var(--ro-blue-soft);
+}
+
+.member-support .ms-unread-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 999px;
+    background: var(--ro-blue);
+    vertical-align: middle;
+}
+
+.member-support .st-subject a.is-unread {
+    font-weight: 800;
+}
+
+.member-support .st-actions {
+    width: 48px;
+}
+
+.member-support .ms-per-page .ro-select select {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 12px;
+}
+
+/* --------------------------------------------------------------- row menu */
+
+.ms-menu-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+}
+
+.ms-row-menu {
+    position: fixed;
+    min-width: 190px;
+    padding: 5px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 11px;
+    background: var(--ro-surface);
+    box-shadow: 0 12px 32px rgb(2 6 23 / 0.16);
+    pointer-events: auto;
+}
+
+.ms-row-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ms-row-menu-item:hover {
+    background: var(--ro-surface-soft);
+}
+
+.ms-row-menu-item:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ms-row-menu-item svg {
+    color: var(--ro-muted);
+}

@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => 'Ngôn ngữ',
+    'choose_language' => 'Chọn ngôn ngữ',
+    'language_updated' => 'Đã cập nhật ngôn ngữ thành công.',
+    'apply' => 'Áp dụng',
+    'save' => 'Lưu',
+    'save_changes' => 'Lưu thay đổi',
+    'cancel' => 'Hủy',
+    'close' => 'Đóng',
+    'continue' => 'Tiếp tục',
+    'back' => 'Quay lại',
+    'back_to_settings' => 'Quay lại Cài đặt',
+    'previous' => 'Trước',
+    'next' => 'Tiếp',
+    'enabled' => 'Đã bật',
+    'disabled' => 'Đã tắt',
+    'configured' => 'Đã cấu hình',
+    'not_configured' => 'Chưa cấu hình',
+    'connected' => 'Đã kết nối',
+    'not_connected' => 'Chưa kết nối',
+    'setup_required' => 'Cần thiết lập',
+    'setup_pending' => 'Đang chờ thiết lập',
+    'verification_in_review' => 'Đang xem xét xác minh',
+    'coming_soon' => 'Sắp ra mắt',
+    'unknown' => 'Không xác định',
+]);

@@ -1,0 +1,57 @@
+/* The homepage hero button, shared by React and Blade on every signup surface. */
+:is(.hp-home .hp-button, .registration-waitlist-button[data-registration-waitlist]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 20px;
+    min-height: 52px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .01em;
+    transition: transform 160ms, box-shadow 160ms;
+}
+:is(.hp-home .hp-button-primary, .registration-waitlist-button[data-registration-waitlist]) {
+    color: #fff;
+    border: 1px solid #39a0ff;
+    background: linear-gradient(120deg, #006ce5, #0860ee);
+    box-shadow: 0 5px 13px #008cff42, inset 0 1px 2px #ffffff70;
+}
+.registration-waitlist-button[data-registration-waitlist] {
+    box-sizing: border-box;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.registration-waitlist-button > span { min-width: 0; }
+.registration-waitlist-icon { width: 19px; height: 24px; flex: 0 0 auto; }
+:is(.hp-home .hp-button, .registration-waitlist-button[data-registration-waitlist]):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #087aff30;
+}
+:is(.hp-home button.hp-button, .registration-waitlist-button[data-registration-waitlist]):focus-visible {
+    outline: 3px solid #086cff;
+    outline-offset: 4px;
+}
+body[data-marketing="true"]:not(.gs-light) :is(.hp-home .hp-button-primary, .registration-waitlist-button[data-registration-waitlist]) {
+    background: linear-gradient(120deg, #076ee5, #075bcd);
+    border-color: #278cff;
+    box-shadow: 0 5px 22px #007bff33, inset 0 1px 0 #ffffff1a;
+}
+@media (max-width: 639px) {
+    :is(.hp-home .hp-button, .registration-waitlist-button[data-registration-waitlist]) {
+        padding: 12px 14px;
+        min-height: 47px;
+        gap: 13px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.hp-home .hp-button, .registration-waitlist-button[data-registration-waitlist]) { transition: none; }
+}

@@ -1,0 +1,384 @@
+/* Design tokens and base styles shared by every surface, kiosk included.
+   Extracted from app.css so the kiosk stylesheet can reuse them rather than
+   carry a second copy that drifts. */
+
+/* ============================================
+   GYM MANAGEMENT PLATFORM - MODERN DESIGN SYSTEM
+   Clean, Professional, SaaS-focused
+   ============================================ */
+
+@theme {
+    /* Typography — Plus Jakarta Sans is the primary display + UI font */
+    --font-sans: 'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    /*
+     * PRIMARY: Blue (#006bff) — the single brand accent
+     * All CTAs, links, active states and glowing accents
+     */
+    --color-primary-50: #eff6ff;
+    --color-primary-100: #dbeafe;
+    --color-primary-200: #bfdbfe;
+    --color-primary-300: #93c5fd;
+    --color-primary-400: #60a5fa;
+    --color-primary-500: #3b82f6;
+    --color-primary-600: #1684ff;
+    --color-primary-700: #006bff;
+    --color-primary-800: #005de0;
+    --color-primary-900: #1d4ed8;
+    --color-primary-950: #1e3a8a;
+
+    /* 
+     * SECONDARY: Teal
+     * Fresh, energetic, good for success states and accents 
+     */
+    --color-secondary-50: #f0fdfa;
+    --color-secondary-100: #ccfbf1;
+    --color-secondary-200: #99f6e4;
+    --color-secondary-300: #5eead4;
+    --color-secondary-400: #2dd4bf;
+    --color-secondary-500: #14b8a6;
+    --color-secondary-600: #0d9488;
+    --color-secondary-700: #0f766e;
+    --color-secondary-800: #115e59;
+    --color-secondary-900: #134e4a;
+    --color-secondary-950: #042f2e;
+
+    /* 
+     * NEUTRAL: Zinc
+     * Clean, slightly cool gray, modern UI standard 
+     */
+    --color-neutral-50: #fafafa;
+    --color-neutral-100: #f4f4f5;
+    --color-neutral-200: #e4e4e7;
+    --color-neutral-300: #d4d4d8;
+    --color-neutral-400: #a1a1aa;
+    --color-neutral-500: #71717a;
+    --color-neutral-600: #52525b;
+    --color-neutral-700: #3f3f46;
+    --color-neutral-800: #27272a;
+    --color-neutral-900: #18181b;
+    --color-neutral-950: #09090b;
+
+    /* 
+     * ERROR: Red
+     */
+    --color-error-50: #fef2f2;
+    --color-error-100: #fee2e2;
+    --color-error-200: #fecaca;
+    --color-error-300: #fca5a5;
+    --color-error-400: #f87171;
+    --color-error-500: #ef4444;
+    --color-error-600: #dc2626;
+    --color-error-700: #b91c1c;
+    --color-error-800: #991b1b;
+    --color-error-900: #7f1d1d;
+    --color-error-950: #450a0a;
+
+    /* 
+     * WARNING: Amber
+     */
+    --color-warning-50: #fffbeb;
+    --color-warning-100: #fef3c7;
+    --color-warning-200: #fde68a;
+    --color-warning-300: #fcd34d;
+    --color-warning-400: #fbbf24;
+    --color-warning-500: #f59e0b;
+    --color-warning-600: #d97706;
+    --color-warning-700: #b45309;
+    --color-warning-800: #92400e;
+    --color-warning-900: #78350f;
+    --color-warning-950: #451a03;
+
+    /* 
+     * ACCENT: Purple (Optional)
+     */
+    --color-accent-50: #faf5ff;
+    --color-accent-100: #f3e8ff;
+    --color-accent-200: #e9d5ff;
+    --color-accent-300: #d8b4fe;
+    --color-accent-400: #c084fc;
+    --color-accent-500: #a855f7;
+    --color-accent-600: #9333ea;
+    --color-accent-700: #7e22ce;
+    --color-accent-800: #6b21a8;
+    --color-accent-900: #581c87;
+    --color-accent-950: #3b0764;
+
+    /* Semantic Aliases */
+    --color-success-50: var(--color-secondary-50);
+    --color-success-100: var(--color-secondary-100);
+    --color-success-500: var(--color-secondary-500);
+    --color-success-600: var(--color-secondary-600);
+    --color-success-700: var(--color-secondary-700);
+    
+    /* Layout & Spacing */
+    --spacing-xs: 20rem;
+    --spacing-sm: 24rem;
+    --spacing-md: 28rem;
+    --spacing-lg: 32rem;
+    --spacing-xl: 36rem;
+    --spacing-2xl: 42rem;
+    --spacing-3xl: 48rem;
+    --spacing-4xl: 56rem;
+    --spacing-5xl: 64rem;
+    --spacing-6xl: 72rem;
+    --spacing-7xl: 80rem;
+
+    /* Modern Radii */
+    --radius-none: 0;
+    --radius-sm: 0.375rem;   /* 6px */
+    --radius-md: 0.5rem;     /* 8px */
+    --radius-lg: 0.75rem;    /* 12px */
+    --radius-xl: 1rem;       /* 16px */
+    --radius-2xl: 1.5rem;    /* 24px */
+    --radius-full: 9999px;
+
+    /* Multi-layered shadow system (Gym.software DESIGN.md spec) */
+    --shadow-sm: rgba(34, 42, 53, 0.05) 0px 4px 8px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px;
+    --shadow-md: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+    --shadow-lg: rgba(19, 19, 22, 0.7) 0px 1px 5px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 8px 16px 0px;
+    --shadow-xl: rgba(19, 19, 22, 0.7) 0px 2px 8px -4px, rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 16px 32px 0px;
+    
+    /* Z-Index */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-toast: 1080;
+}
+
+/* ============================================================
+   GYM SOFTWARE DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+   Dark (default marketing surface) + Light (toggle) + App (white)
+   ============================================================ */
+
+:root {
+    color-scheme: dark;
+
+    /* Backgrounds & surfaces */
+    --gs-bg:             #030712;
+    --gs-bg-soft:        #07111f;
+    --gs-surface:        rgba(10, 18, 32, 0.76);
+    --gs-surface-strong: #0b1220;
+
+    /* Text */
+    --gs-text:   #f8fafc;
+    --gs-muted:  #a7b0c0;
+    --gs-faint:  #64748b;
+
+    /* Borders */
+    --gs-border: rgba(255, 255, 255, 0.10);
+
+    /* Accent — the single brand blue */
+    --gs-accent:   #006bff;
+    --gs-accent-2: #65a9ff;
+    --gs-accent-3: #1684ff;
+    --gs-accent-4: #60a5fa;
+
+    /* Semantic */
+    --gs-good:   #22c55e;
+    --gs-good-2: #4ade80;
+    --gs-good-3: #6ee7a7;
+    --gs-warn:   #f59e0b;
+    --gs-risk:   #fb7185;
+    --gs-risk-2: #ef4444;
+
+    /* Shadows */
+    --gs-shadow:           0 30px 90px rgba(0, 21, 56, 0.5);
+    --gs-shadow-card:      0 26px 80px rgba(0, 0, 0, 0.26);
+    --gs-shadow-blue:      0 18px 42px rgba(0, 107, 255, 0.32);
+    --gs-shadow-blue-soft: 0 20px 52px rgba(0, 107, 255, 0.15);
+
+    /* Atmospheric aura (painted into ::before pseudo-layer on marketing pages) */
+    --gs-bg-aura:
+        radial-gradient(circle at 78% 9%,  rgba(0, 107, 255, 0.28), transparent 31rem),
+        radial-gradient(circle at 16% 17%, rgba(101, 169, 255, 0.13), transparent 29rem),
+        linear-gradient(180deg, var(--gs-bg), var(--gs-bg-soft) 47%, var(--gs-bg));
+
+    /* Typography */
+    --gs-font-display: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    --gs-font-body:    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    --gs-font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    /* Spacing (4px base) */
+    --gs-space-1:  4px;
+    --gs-space-2:  8px;
+    --gs-space-3:  12px;
+    --gs-space-4:  16px;
+    --gs-space-5:  22px;
+    --gs-space-6:  28px;
+    --gs-space-7:  40px;
+    --gs-space-8:  56px;
+    --gs-space-9:  72px;
+    --gs-space-10: 96px;
+    --gs-space-11: 160px;
+
+    /* Radii */
+    --gs-radius-sm:   8px;
+    --gs-radius-md:   10px;
+    --gs-radius-lg:   14px;
+    --gs-radius-xl:   18px;
+    --gs-radius-2xl:  22px;
+    --gs-radius-3xl:  28px;
+    --gs-radius-pill: 999px;
+
+    /* Container */
+    --gs-container: min(1400px, calc(100% - 40px));
+}
+
+/* Light mode override for marketing surface */
+body.gs-light,
+.gs-light {
+    color-scheme: light;
+    --gs-bg:             #f8fafc;
+    --gs-bg-soft:        #eef5ff;
+    --gs-surface:        rgba(255, 255, 255, 0.82);
+    --gs-surface-strong: #ffffff;
+    --gs-text:   #050816;
+    --gs-muted:  #475569;
+    --gs-faint:  #64748b;
+    --gs-border: rgba(15, 23, 42, 0.11);
+    --gs-shadow:      0 28px 70px rgba(15, 23, 42, 0.13);
+    --gs-shadow-card: 0 26px 70px rgba(15, 23, 42, 0.10);
+    --gs-bg-aura:
+        linear-gradient(115deg, rgba(255,255,255,0.88) 0%, rgba(232,243,255,0.60) 36%, rgba(255,255,255,0.88) 76%),
+        radial-gradient(ellipse 92rem 46rem at 92% 8%,  rgba(0,107,255,0.32),  transparent 68%),
+        radial-gradient(ellipse 70rem 36rem at -6% 24%, rgba(101,169,255,0.24), transparent 66%),
+        linear-gradient(180deg, #f8fbff 0%, #eaf4ff 42%, #f8fbff 100%);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+        font-family: var(--font-sans);
+        line-height: 1.5;
+    }
+
+    /* Marketing pages — dark atmospheric surface */
+    body.gs-marketing {
+        background: var(--gs-bg);
+        color: var(--gs-text);
+        transition: background-color 240ms ease, color 240ms ease;
+    }
+    body.gs-marketing::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+        background: var(--gs-bg-aura);
+    }
+
+    html.pricing-page,
+    html.pricing-page body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+        @apply font-semibold;
+        letter-spacing: 0px;
+        line-height: 1.10;
+    }
+
+    /* Focus Ring */
+    *:focus-visible {
+        @apply outline-none ring-2 ring-primary-700/50 ring-offset-1;
+    }
+
+    /*
+     * Admin form controls baseline.
+     * Kept low-specificity via :where() so explicit utility classes can still override as needed.
+     */
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']),
+        body[data-user-role]:not([data-user-role='guest']) select,
+        body[data-user-role]:not([data-user-role='guest']) textarea
+    ) {
+        @apply border border-neutral-300 bg-white rounded-lg px-3 py-2 text-sm text-neutral-900 shadow-sm transition-all duration-200;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image'])::placeholder,
+        body[data-user-role]:not([data-user-role='guest']) textarea::placeholder
+    ) {
+        @apply text-neutral-400;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']),
+        body[data-user-role]:not([data-user-role='guest']) select,
+        body[data-user-role]:not([data-user-role='guest']) textarea
+    ):hover {
+        @apply border-neutral-400;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']),
+        body[data-user-role]:not([data-user-role='guest']) select,
+        body[data-user-role]:not([data-user-role='guest']) textarea
+    ):focus,
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']),
+        body[data-user-role]:not([data-user-role='guest']) select,
+        body[data-user-role]:not([data-user-role='guest']) textarea
+    ):focus-visible {
+        @apply outline-none border-primary-500 ring-4 ring-primary-500/20;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']):disabled,
+        body[data-user-role]:not([data-user-role='guest']) select:disabled,
+        body[data-user-role]:not([data-user-role='guest']) textarea:disabled
+    ) {
+        @apply cursor-not-allowed border-neutral-200 bg-neutral-100 text-neutral-500;
+    }
+
+    :where(body[data-user-role]:not([data-user-role='guest']) textarea) {
+        @apply min-h-24;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) form label + input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='reset']):not([type='button']):not([type='image']),
+        body[data-user-role]:not([data-user-role='guest']) form label + select,
+        body[data-user-role]:not([data-user-role='guest']) form label + textarea
+    ) {
+        margin-top: 0.375rem;
+    }
+
+    :where(body[data-user-role]:not([data-user-role='guest']) form input[type='checkbox']) {
+        @apply h-4 w-4 align-middle rounded border border-neutral-300 text-primary-600 cursor-pointer;
+    }
+
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) form input[type='checkbox']
+    ):focus,
+    :where(
+        body[data-user-role]:not([data-user-role='guest']) form input[type='checkbox']
+    ):focus-visible {
+        @apply outline-none border-primary-500 ring-2 ring-primary-500/30;
+    }
+
+    :where(body[data-user-role]:not([data-user-role='guest']) form label > input[type='checkbox']) {
+        margin-right: 0.5rem;
+    }
+
+    :where(body[data-user-role]:not([data-user-role='guest']) form input[type='checkbox'] + label) {
+        margin-left: 0.5rem;
+    }
+}

@@ -1,0 +1,301 @@
+/* ============================================================
+   Gym Software — Colors & Type tokens
+   ------------------------------------------------------------
+   Lifted from the production marketing site (welcome.blade.php
+   and resources/views/marketing/partials/page-styles.blade.php).
+   Two themes:
+     :root          → dark (default for marketing)
+     .gs-light      → light (toggled from the nav)
+   ============================================================ */
+
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+@import url("https://fonts.bunny.net/css?family=inter:400,500,600,700");
+@import url("https://fonts.bunny.net/css?family=jetbrains-mono:400,500,600");
+
+/* ───── DARK (default) ──────────────────────────────────────── */
+:root {
+    color-scheme: dark;
+
+    /* Backgrounds & surfaces */
+    --gs-bg:              #030712;   /* page canvas — near-black w/ blue cast */
+    --gs-bg-soft:         #07111f;   /* secondary section bg */
+    --gs-surface:         rgba(10, 18, 32, 0.76); /* glassy panels */
+    --gs-surface-strong:  #0b1220;   /* cards, modals, navs */
+
+    /* Text */
+    --gs-text:    #f8fafc;           /* primary text on dark */
+    --gs-muted:   #a7b0c0;           /* secondary text */
+    --gs-faint:   #64748b;           /* tertiary / labels */
+
+    /* Lines & borders */
+    --gs-border:  rgba(255, 255, 255, 0.10);
+
+    /* Accent (the only brand color) */
+    --gs-accent:    #006bff;         /* primary blue — CTAs, links, glow */
+    --gs-accent-2:  #65a9ff;         /* hover / accent-on-dark text */
+    --gs-accent-3:  #1684ff;         /* gradient stop for primary buttons */
+    --gs-accent-4:  #60a5fa;         /* iconography accent */
+
+    /* Semantic */
+    --gs-good:    #22c55e;           /* success */
+    --gs-good-2:  #4ade80;           /* success text on dark */
+    --gs-good-3:  #6ee7a7;           /* success badge text */
+    --gs-warn:    #f59e0b;           /* warning */
+    --gs-risk:    #fb7185;           /* danger (rose) */
+    --gs-risk-2:  #ef4444;           /* danger (red — negative numbers) */
+
+    /* Shadow / elevation */
+    --gs-shadow:           0 30px 90px rgba(0, 21, 56, 0.5);
+    --gs-shadow-card:      0 26px 80px rgba(0, 0, 0, 0.26);
+    --gs-shadow-blue:      0 18px 42px rgba(0, 107, 255, 0.32);
+    --gs-shadow-blue-soft: 0 20px 52px rgba(0, 107, 255, 0.15);
+
+    /* Atmospheric gradients (paint into ::before pseudo-layers) */
+    --gs-bg-aura:
+        radial-gradient(circle at 78% 9%,  rgba(0, 107, 255, 0.28), transparent 31rem),
+        radial-gradient(circle at 16% 17%, rgba(101, 169, 255, 0.13), transparent 29rem),
+        linear-gradient(180deg, var(--gs-bg), var(--gs-bg-soft) 47%, var(--gs-bg));
+}
+
+/* ───── LIGHT (toggle) ──────────────────────────────────────── */
+body.gs-light,
+.gs-light {
+    color-scheme: light;
+
+    --gs-bg:              #f8fafc;
+    --gs-bg-soft:         #eef5ff;
+    --gs-surface:         rgba(255, 255, 255, 0.82);
+    --gs-surface-strong:  #ffffff;
+
+    --gs-text:    #050816;
+    --gs-muted:   #475569;
+    --gs-faint:   #64748b;
+
+    --gs-border:  rgba(15, 23, 42, 0.11);
+
+    --gs-shadow:           0 28px 70px rgba(15, 23, 42, 0.13);
+    --gs-shadow-card:      0 26px 70px rgba(15, 23, 42, 0.10);
+
+    --gs-bg-aura:
+        linear-gradient(115deg, rgba(255,255,255,0.88) 0%, rgba(232,243,255,0.60) 36%, rgba(255,255,255,0.88) 76%),
+        radial-gradient(ellipse 92rem 46rem at 92% 8%,  rgba(0,107,255,0.32),  transparent 68%),
+        radial-gradient(ellipse 70rem 36rem at -6% 24%, rgba(101,169,255,0.24), transparent 66%),
+        radial-gradient(ellipse 72rem 34rem at 64% 112%, rgba(116,71,255,0.13), transparent 70%),
+        linear-gradient(180deg, #f8fbff 0%, #eaf4ff 42%, #f8fbff 100%);
+}
+
+/* ───── In-app / dashboard tokens ───────────────────────────────
+   The authenticated app uses a clean white surface (not the marketing
+   dark theme). Keep these on the :root so app + marketing share one
+   stylesheet. App tokens are prefixed --app-*.
+   ----------------------------------------------------------------- */
+:root {
+    --app-bg:        #ffffff;
+    --app-bg-soft:   #f8fafc;     /* sidebar inactive, page bg */
+    --app-bg-muted:  #f1f5f9;     /* hover, zebra rows */
+    --app-border:    #e5e7eb;     /* neutral-200 */
+    --app-border-2:  #f3f4f6;     /* neutral-100 */
+    --app-text:      #111827;     /* neutral-900 */
+    --app-text-2:    #374151;     /* neutral-700 */
+    --app-text-3:    #6b7280;     /* neutral-500 */
+    --app-text-4:    #9ca3af;     /* neutral-400 */
+    --app-accent:    #006bff;
+    --app-accent-soft: #eff6ff;   /* blue-50, used for active nav highlight */
+}
+
+/* ───── Type system ─────────────────────────────────────────────
+   Display + UI: "Plus Jakarta Sans"
+   Body fallback / numeric: Inter
+   Code: JetBrains Mono (substitute for Roboto Mono — flagged in README)
+   ----------------------------------------------------------------- */
+:root {
+    --gs-font-display: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    --gs-font-body:    "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+    --gs-font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+body {
+    font-family: var(--gs-font-body);
+    color: var(--gs-text);
+    background: var(--gs-bg);
+}
+
+/* Display / heading scale — used everywhere on the marketing site.
+   Sizes use clamp() so they breathe between mobile and desktop. */
+.gs-h1 {
+    margin: 24px 0 0;
+    color: var(--gs-text);
+    font-family: var(--gs-font-display);
+    font-size: clamp(46px, 6vw, 88px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: 0;
+}
+.gs-h2 {
+    margin: 0;
+    color: var(--gs-text);
+    font-family: var(--gs-font-display);
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 0.98;
+}
+.gs-h3 {
+    margin: 0;
+    color: var(--gs-text);
+    font-family: var(--gs-font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+/* Eyebrow — pill-shaped, all-caps, blue, with a glowing dot */
+.gs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 7px 11px;
+    border: 1px solid rgba(0, 107, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(0, 107, 255, 0.09);
+    color: var(--gs-accent-2);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.gs-eyebrow::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 999px;
+    background: var(--gs-accent);
+    box-shadow: 0 0 22px var(--gs-accent);
+}
+
+/* Lede — large supporting paragraph below the H1 */
+.gs-lede {
+    max-width: 660px;
+    margin: 24px 0 0;
+    color: var(--gs-muted);
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.65;
+}
+
+/* Body text scale — for product copy and feature blocks */
+p, .gs-p {
+    color: var(--gs-muted);
+    font-size: 17px;
+    line-height: 1.65;
+}
+.gs-p-sm {
+    color: var(--gs-muted);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Labels & small caps */
+.gs-label {
+    color: var(--gs-faint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+.gs-eyebrow-strong {
+    color: #b6c2d6;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Numbers / metrics — the platform leans on big confident numerals */
+.gs-value {
+    color: var(--gs-text);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+.gs-value-xl {
+    color: var(--gs-text);
+    font-size: clamp(28px, 2.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* The gradient text effect used on hero h1 and key headlines */
+.gs-gradient-text {
+    color: transparent;
+    background: linear-gradient(110deg, #ffffff, #60a5fa 42%, #006bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+body.gs-light .gs-gradient-text {
+    background: linear-gradient(110deg, #050816, #006bff 46%, #7447ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Mono — used in admin/infra screens for node ids, code snippets */
+.gs-mono, code, kbd, samp {
+    font-family: var(--gs-font-mono);
+    font-size: 0.92em;
+}
+
+/* ───── Buttons (token-style — see components for full variants) ── */
+.gs-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: var(--gs-font-display);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+}
+.gs-btn:hover    { transform: translateY(-1px); }
+.gs-btn-primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--gs-accent), var(--gs-accent-3));
+    box-shadow: var(--gs-shadow-blue);
+}
+.gs-btn-secondary {
+    color: var(--gs-text);
+    background: var(--gs-surface);
+    border-color: var(--gs-border);
+}
+
+/* ───── Spacing scale (rems, 4px base) ──────────────────────────── */
+:root {
+    --gs-space-1:  4px;
+    --gs-space-2:  8px;
+    --gs-space-3:  12px;
+    --gs-space-4:  16px;
+    --gs-space-5:  22px;
+    --gs-space-6:  28px;
+    --gs-space-7:  40px;
+    --gs-space-8:  56px;
+    --gs-space-9:  72px;
+    --gs-space-10: 96px;       /* section padding */
+    --gs-space-11: 160px;      /* hero top padding */
+
+    /* Radii */
+    --gs-radius-sm:   8px;
+    --gs-radius-md:   10px;    /* default for buttons */
+    --gs-radius-lg:   14px;    /* metric cards */
+    --gs-radius-xl:   18px;    /* feature cards */
+    --gs-radius-2xl:  22px;    /* platform cards */
+    --gs-radius-3xl:  28px;    /* photo cards */
+    --gs-radius-pill: 999px;
+
+    /* Container */
+    --gs-container: min(1400px, calc(100% - 40px));
+}
+
+/* ───── Utility wrappers used across the design system ──────────── */
+.gs-container { width: var(--gs-container); margin: 0 auto; }
+.gs-section   { padding: 96px 0; }
+.gs-hero      { padding: 160px 0 58px; overflow: hidden; }

@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => '语言',
+    'choose_language' => '选择语言',
+    'language_updated' => '语言已成功更新。',
+    'apply' => '应用',
+    'save' => '保存',
+    'save_changes' => '保存更改',
+    'cancel' => '取消',
+    'close' => '关闭',
+    'continue' => '继续',
+    'back' => '返回',
+    'back_to_settings' => '返回设置',
+    'previous' => '上一步',
+    'next' => '下一步',
+    'enabled' => '已启用',
+    'disabled' => '已禁用',
+    'configured' => '已配置',
+    'not_configured' => '未配置',
+    'connected' => '已连接',
+    'not_connected' => '未连接',
+    'setup_required' => '需要设置',
+    'setup_pending' => '设置待完成',
+    'verification_in_review' => '验证审核中',
+    'coming_soon' => '即将推出',
+    'unknown' => '未知',
+]);

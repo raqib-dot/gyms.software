@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Extra permissions for the three flavors that take card payments.
+
+  These are deliberately NOT in src/main — a check-out screen and a classes
+  kiosk take no money, and asking a gym to grant Bluetooth on a tablet that
+  only says goodbye to people would be asking for nothing.
+
+  Two generations of the same permission. BLUETOOTH and BLUETOOTH_ADMIN cover
+  Android 11 and below and are granted at install; from Android 12 they are
+  replaced by SCAN and CONNECT, which are asked for at runtime.
+
+  ACCESS_FINE_LOCATION follows the same line, and Stripe's own library
+  manifest caps it at API 30, so the merged manifest does too. That is right:
+  up to Android 11 a Bluetooth scan counted as locating the device, and from
+  Android 12 BLUETOOTH_SCAN carries neverForLocation and needs no location
+  permission at all. It is declared here for the older tablets.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <!--
+      The Terminal SDK is lifecycle aware and has to be told when the process
+      starts, so these flavors run their own Application subclass.
+    -->
+    <application android:name=".KioskApplication" />
+
+</manifest>

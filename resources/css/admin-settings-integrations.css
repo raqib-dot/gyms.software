@@ -1,0 +1,949 @@
+/* Admin Platform Integrations (/admin/settings/integrations) — React page styles. Scoped under .admin-settings-integrations. */
+
+.admin-settings-integrations {
+    --pi-surface: #ffffff;
+    --pi-surface-soft: #f8fafc;
+    --pi-border: #e3e8f1;
+    --pi-border-strong: #d7dfeb;
+    --pi-text: #0f172a;
+    --pi-muted: #60708a;
+    --pi-faint: #8190a7;
+    --pi-blue: #006bff;
+    --pi-blue-soft: #eaf2ff;
+    --pi-green: #15803d;
+    --pi-green-soft: #e8f7ee;
+    --pi-amber: #d97706;
+    --pi-amber-soft: #fdf3e2;
+    --pi-violet: #7c3aed;
+    --pi-violet-soft: #f1eafd;
+    --pi-rose: #dc2626;
+    --pi-rose-soft: #fdeaef;
+    --pi-slate: #64748b;
+    --pi-slate-soft: #eef2f7;
+    color: var(--pi-text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark .admin-settings-integrations {
+    --pi-surface: #0d1526;
+    --pi-surface-soft: #111b30;
+    --pi-border: rgba(255, 255, 255, 0.09);
+    --pi-border-strong: rgba(255, 255, 255, 0.16);
+    --pi-text: #f1f5f9;
+    --pi-muted: #9aa7bd;
+    --pi-faint: #74829b;
+    --pi-blue: #3b82f6;
+    --pi-blue-soft: rgba(59, 130, 246, 0.16);
+    --pi-green: #34d399;
+    --pi-green-soft: rgba(5, 150, 105, 0.16);
+    --pi-amber: #fbbf24;
+    --pi-amber-soft: rgba(180, 83, 9, 0.2);
+    --pi-violet: #a78bfa;
+    --pi-violet-soft: rgba(139, 92, 246, 0.18);
+    --pi-rose: #f87171;
+    --pi-rose-soft: rgba(244, 63, 94, 0.16);
+    --pi-slate: #94a3b8;
+    --pi-slate-soft: rgba(148, 163, 184, 0.14);
+}
+
+.admin-settings-integrations *,
+.admin-settings-integrations *::before,
+.admin-settings-integrations *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.pi-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.pi-head-kicker {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pi-faint);
+}
+
+.pi-head h1 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.pi-head-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--pi-muted);
+    max-width: 60ch;
+}
+
+.pi-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Stat cards ---------- */
+
+.pi-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 1100px) {
+    .pi-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .pi-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.pi-stat {
+    background: var(--pi-surface);
+    border: 1px solid var(--pi-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pi-stat-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pi-stat-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pi-muted);
+}
+
+.pi-stat-value {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.pi-stat-hint {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--pi-faint);
+    overflow-wrap: anywhere;
+}
+
+.pi-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.pi-tone-blue { background: var(--pi-blue-soft); color: var(--pi-blue); }
+.pi-tone-green { background: var(--pi-green-soft); color: var(--pi-green); }
+.pi-tone-amber { background: var(--pi-amber-soft); color: var(--pi-amber); }
+.pi-tone-violet { background: var(--pi-violet-soft); color: var(--pi-violet); }
+.pi-tone-rose { background: var(--pi-rose-soft); color: var(--pi-rose); }
+.pi-tone-neutral { background: var(--pi-slate-soft); color: var(--pi-slate); }
+
+/* ---------- Section headings ---------- */
+
+.pi-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    scroll-margin-top: 24px;
+}
+
+.pi-section-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.pi-section-head p {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--pi-muted);
+}
+
+/* ---------- Integration cards ---------- */
+
+.pi-card {
+    background: var(--pi-surface);
+    border: 1px solid var(--pi-border);
+    border-radius: 16px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pi-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--pi-border);
+}
+
+.pi-card-id {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pi-card-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--pi-border);
+    background: var(--pi-surface-soft);
+    flex-shrink: 0;
+}
+
+.pi-card-title-wrap {
+    min-width: 0;
+}
+
+.pi-card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pi-card-title-row h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pi-card-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    color: var(--pi-muted);
+    max-width: 64ch;
+}
+
+.pi-card-side {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pi-card-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pi-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    border-top: 1px solid var(--pi-border);
+    background: var(--pi-surface-soft);
+    font-size: 12px;
+    color: var(--pi-muted);
+}
+
+.pi-card-foot-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Pills, chips, badges ---------- */
+
+.pi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pi-pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.pi-chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--pi-border);
+    background: var(--pi-surface-soft);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--pi-muted);
+    overflow-wrap: anywhere;
+}
+
+.pi-chip.is-supported {
+    border-color: rgba(21, 128, 61, 0.25);
+    background: var(--pi-green-soft);
+    color: var(--pi-green);
+}
+
+.pi-chip-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Panels & banners ---------- */
+
+.pi-panel {
+    border: 1px solid var(--pi-border);
+    background: var(--pi-surface-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    min-width: 0;
+}
+
+.pi-panel-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.pi-panel-sub {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    color: var(--pi-muted);
+}
+
+.pi-banner {
+    border-radius: 12px;
+    border: 1px solid;
+    padding: 12px 14px;
+    font-size: 12.5px;
+}
+
+.pi-banner h4 {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pi-banner p {
+    margin: 0;
+}
+
+.pi-banner.is-amber {
+    border-color: rgba(217, 119, 6, 0.3);
+    background: var(--pi-amber-soft);
+    color: var(--pi-amber);
+}
+
+html.dark .pi-banner.is-amber { color: #fcd34d; }
+
+.pi-banner.is-neutral {
+    border-color: var(--pi-border);
+    background: var(--pi-surface-soft);
+    color: var(--pi-muted);
+}
+
+.pi-banner.is-green {
+    border-color: rgba(21, 128, 61, 0.28);
+    background: var(--pi-green-soft);
+    color: var(--pi-green);
+}
+
+.pi-banner .pi-banner-action {
+    margin-top: 10px;
+}
+
+.pi-issues ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ---------- Forms ---------- */
+
+.pi-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pi-grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 900px) {
+    .pi-grid2,
+    .pi-grid3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.pi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pi-field-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pi-muted);
+}
+
+/* Info icon beside a field label + the panel it expands under the input. */
+
+.pi-info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--pi-faint);
+    padding: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pi-info-btn:hover,
+.pi-info-btn.is-open {
+    color: var(--pi-blue);
+    background: var(--pi-blue-soft);
+}
+
+.pi-info-btn:focus-visible {
+    outline: 2px solid var(--pi-blue);
+    outline-offset: 1px;
+}
+
+.pi-info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border: 1px solid var(--pi-border);
+    border-left: 3px solid var(--pi-blue);
+    background: var(--pi-surface-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--pi-muted);
+}
+
+.pi-info-panel p {
+    margin: 0;
+}
+
+.pi-info-panel ul,
+.pi-info-panel ol {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding-left: 18px;
+}
+
+.pi-info-panel strong {
+    color: var(--pi-text);
+    font-weight: 700;
+}
+
+.pi-info-panel code,
+.pi-steps code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    background: var(--pi-slate-soft);
+    color: var(--pi-text);
+    border-radius: 5px;
+    padding: 1px 5px;
+    overflow-wrap: anywhere;
+}
+
+.pi-info-panel a,
+.pi-steps a {
+    color: var(--pi-blue);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Ordered setup steps inside a .pi-panel */
+
+.pi-steps ol {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--pi-muted);
+}
+
+.pi-steps ol strong {
+    color: var(--pi-text);
+    font-weight: 700;
+}
+
+.pi-steps .pi-panel-sub {
+    margin-top: 8px;
+}
+
+.pi-field-help {
+    margin: 0;
+    font-size: 11px;
+    color: var(--pi-faint);
+}
+
+.pi-field-error {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--pi-rose);
+}
+
+.pi-field .form-input[disabled] {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.pi-span-full {
+    grid-column: 1 / -1;
+}
+
+/* Toggle switch (submits within its form) */
+
+.pi-switch {
+    position: relative;
+    display: inline-flex;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.pi-switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.pi-switch-track {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pi-border-strong);
+    transition: background 0.15s ease;
+}
+
+.pi-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.pi-switch input:checked ~ .pi-switch-track {
+    background: var(--pi-blue);
+}
+
+.pi-switch input:checked ~ .pi-switch-thumb {
+    transform: translateX(18px);
+}
+
+.pi-switch input:focus-visible ~ .pi-switch-track {
+    outline: 2px solid var(--pi-blue);
+    outline-offset: 2px;
+}
+
+.pi-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pi-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Key/value tiles ---------- */
+
+.pi-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.pi-kv {
+    border: 1px solid var(--pi-border);
+    background: var(--pi-surface);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-width: 0;
+}
+
+.pi-kv-label {
+    margin: 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pi-faint);
+}
+
+.pi-kv-value {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.pi-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- DNS table ---------- */
+
+.pi-table-wrap {
+    border: 1px solid var(--pi-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pi-table-scroll {
+    overflow-x: auto;
+}
+
+.pi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 560px;
+}
+
+.pi-table th {
+    text-align: left;
+    padding: 9px 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pi-faint);
+    background: var(--pi-surface-soft);
+    border-bottom: 1px solid var(--pi-border);
+    white-space: nowrap;
+}
+
+.pi-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--pi-border);
+    vertical-align: top;
+}
+
+.pi-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pi-copy-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pi-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--pi-faint);
+    padding: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pi-copy-btn:hover {
+    color: var(--pi-text);
+    background: var(--pi-slate-soft);
+}
+
+.pi-copy-btn.is-copied {
+    color: var(--pi-green);
+}
+
+.pi-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- API access dark card ---------- */
+
+.pi-api-card {
+    border-radius: 16px;
+    border: 1px solid var(--pi-border);
+    background: linear-gradient(135deg, #0b1220, #101b33 55%, #0b1526);
+    color: #f1f5f9;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pi-api-card .pi-head-kicker {
+    color: #9aa7bd;
+}
+
+.pi-api-card h3 {
+    margin: 2px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pi-api-card p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #9aa7bd;
+}
+
+.pi-api-key-box {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.pi-api-key-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pi-api-key-row input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(2, 8, 20, 0.7);
+    color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    padding: 8px 10px;
+}
+
+.pi-api-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    cursor: pointer;
+}
+
+.pi-api-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Layout helpers ---------- */
+
+.pi-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 14px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .pi-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.pi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.pi-divider {
+    height: 1px;
+    background: var(--pi-border);
+    border: none;
+    margin: 0;
+}
+
+.pi-foot-note {
+    font-size: 11.5px;
+    color: var(--pi-faint);
+}
+
+.pi-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+    align-items: start;
+}
+
+@media (min-width: 1400px) {
+    .pi-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Admin-page additions ---------- */
+
+.pi-card-title-row h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pi-clear-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--pi-muted);
+    cursor: pointer;
+}
+
+.pi-clear-check input {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--pi-rose);
+}
+
+.pi-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pi-check-label input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--pi-blue);
+}
+
+.pi-code {
+    display: block;
+    border-radius: 10px;
+    background: var(--pi-slate-soft);
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    overflow-wrap: anywhere;
+}
+
+.pi-builder-table input {
+    width: 100%;
+    min-width: 90px;
+    border-radius: 8px;
+    border: 1px solid var(--pi-border-strong);
+    background: var(--pi-surface);
+    color: var(--pi-text);
+    font-size: 12px;
+    padding: 5px 8px;
+}
+
+.pi-json-preview {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--pi-border);
+    background: var(--pi-surface-soft);
+    color: var(--pi-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    padding: 10px;
+}

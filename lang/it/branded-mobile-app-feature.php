@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'App per palestre con il tuo marchio | Web, iOS e Android',
+    'description' => 'La tua palestra sul telefono degli iscritti. Riunisci account, prenotazioni dei corsi, pagamenti e visite in una web app con il tuo marchio, con app iOS e Android opzionali.',
+    'featuresLabel' => 'Scopri l’app per gli iscritti',
+    'hero' => [
+        'eyebrow' => 'App mobile',
+        'title' => 'La tua palestra sul loro telefono.',
+        'highlight' => 'Web, iOS e Android.',
+        'body' => 'Gli iscritti possono gestire account, prenotazioni, pagamenti e visite dal telefono. Inizia con la web app del tuo marchio, poi aggiungi app scaricabili per iOS e Android con un canone mensile.',
+        'cta' => 'Inizia la prova di 14 giorni',
+        'notes' => [
+            0 => 'Web app mobile subito disponibile',
+            1 => 'App iOS e Android opzionali',
+            2 => 'Gli iscritti gestiscono il proprio account',
+        ],
+        'imageAlt' => 'Illustrazione della dashboard degli iscritti e delle schermate mobili per prenotare i corsi',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Account dell’iscritto',
+            'body' => 'Gestisci i dati personali',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Prenotazione dei corsi',
+            'body' => 'Consulta e prenota i corsi',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Pagamenti',
+            'body' => 'Visualizza le fatture ed effettua pagamenti',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Cronologia delle visite',
+            'body' => 'Tieni traccia delle visite in palestra',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Il sito della tua palestra',
+            'body' => 'Consenti ai nuovi iscritti di registrarsi online',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Check-in in palestra',
+            'body' => 'Mostra una tessera digitale',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Account dell’iscritto',
+            'title' => 'Tutto ciò che serve agli iscritti in un solo account.',
+            'body' => 'Offri agli iscritti uno spazio semplice per gestire abbonamento, dati personali, prenotazioni e pagamenti, tutto dal telefono.',
+            'bullets' => [
+                0 => 'Visualizza e aggiorna i dati personali',
+                1 => 'Controlla lo stato dell’abbonamento e le date di rinnovo',
+                2 => 'Accedi a prenotazioni, pagamenti e cronologia delle visite',
+                3 => 'Contatta la palestra e trova assistenza',
+            ],
+            'link' => 'Scopri gli account degli iscritti',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Prenotazione dei corsi',
+            'title' => 'Lascia che gli iscritti prenotino i propri corsi.',
+            'body' => 'Gli iscritti possono consultare il calendario, prenotare un posto e gestire le prenotazioni ovunque si trovino.',
+            'bullets' => [
+                0 => 'Visualizza il calendario e i posti disponibili',
+                1 => 'Prenota o annulla nel rispetto delle regole della palestra',
+                2 => 'Entra in lista d’attesa quando un corso è al completo',
+                3 => 'Controlla quanti ingressi ai corsi restano',
+            ],
+            'link' => 'Scopri la prenotazione dei corsi',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Pagamenti',
+            'title' => 'Semplifica la gestione dei pagamenti.',
+            'body' => 'Gli iscritti possono visualizzare fatture, pagare importi scaduti e aggiornare i dati di pagamento dal telefono. Il team dedica meno tempo alle domande abituali sui pagamenti.',
+            'bullets' => [
+                0 => 'Visualizza fatture e cronologia dei pagamenti',
+                1 => 'Paga un saldo in sospeso online',
+                2 => 'Salva e aggiorna le carte di pagamento',
+                3 => 'Attiva l’addebito diretto e gestisci i rinnovi',
+            ],
+            'link' => 'Scopri i pagamenti',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Strumenti della palestra',
+            'title' => 'Aiuta gli iscritti a seguire la propria routine in palestra.',
+            'body' => 'Offri agli iscritti una visione chiara delle visite recenti e dei prossimi corsi, così possono tenere a mente la prossima sessione.',
+            'bullets' => [
+                0 => 'Visualizza le visite recenti in un calendario delle attività',
+                1 => 'Segui i giorni consecutivi di presenza',
+                2 => 'Visualizza i dettagli del check-in e la durata della visita',
+                3 => 'Tieni a portata di mano le prossime prenotazioni dei corsi',
+            ],
+            'link' => 'Scopri la cronologia delle visite',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Iscriviti online',
+            'title' => 'Offri ai nuovi iscritti uno spazio per registrarsi.',
+            'body' => 'Semplifica la scelta di un abbonamento e l’iscrizione dal telefono. Il sito della palestra riunisce piani, informazioni di iscrizione e opzioni di pagamento.',
+            'bullets' => [
+                0 => 'Consulta le opzioni di abbonamento',
+                1 => 'Compila il modulo di iscrizione online',
+                2 => 'Accetta la liberatoria della palestra',
+                3 => 'Scegli tra i metodi di pagamento abilitati',
+            ],
+            'link' => 'Scopri i piani di abbonamento',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Reception',
+            'title' => 'Usa il tuo marchio in reception.',
+            'body' => 'Offri agli iscritti un’esperienza di check-in familiare con nome e logo della palestra. La tessera digitale è pronta da scansionare al loro arrivo.',
+            'bullets' => [
+                0 => 'Codici QR degli iscritti per un check-in semplice',
+                1 => 'Una schermata del chiosco con il marchio della palestra',
+                2 => 'Collegato ai dati degli iscritti esistenti',
+                3 => 'La stessa identità della palestra online e all’ingresso',
+            ],
+            'link' => 'Scopri il controllo accessi cloud',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Componente aggiuntivo per app native',
+        'title' => 'Vuoi la tua app su App Store e Google Play?',
+        'body' => 'Aggiungi app iOS e Android completamente personalizzate con un canone mensile. Offri agli iscritti un’app scaricabile con nome, logo e colori della palestra.',
+        'link' => 'Chiedi informazioni sulle app native',
+        'badge' => 'Disponibile come componente aggiuntivo mensile',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Web app mobile',
+                'bullets' => [
+                    0 => 'Aprila dall’indirizzo web della palestra',
+                    1 => 'Non serve scaricare un’app',
+                    2 => 'Usala su telefono, tablet o computer',
+                    3 => 'Un modo semplice per iniziare',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'App native per iOS e Android',
+                'bullets' => [
+                    0 => 'La tua app su App Store',
+                    1 => 'La tua app su Google Play',
+                    2 => 'Nome, logo e colori della palestra',
+                    3 => 'Un’esperienza per gli iscritti da scaricare',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Un’app adatta alla tua palestra',
+        'title' => 'Scegli l’esperienza dell’app adatta alla tua attività.',
+        'body' => 'Inizia con la web app mobile o aggiungi app iOS e Android per offrire più modi di connettersi.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Facile da iniziare',
+                'body' => 'Gli iscritti aprono la web app e accedono.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Più modi di connettersi',
+                'body' => 'Scegli tra opzioni web, iOS e Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Il tuo marchio',
+                'body' => 'Mantieni l’identità della palestra su ogni schermata.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Resta in contatto',
+                'body' => 'Tieni prenotazioni e informazioni della palestra a portata di mano.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Primi passi',
+        'title' => 'Unifica l’esperienza dei tuoi iscritti.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Offri agli iscritti un modo più semplice',
+        'highlight' => 'per restare in contatto.',
+        'body' => 'La tua web app personalizzata, con app iOS e Android opzionali. Gli strumenti della palestra necessari agli iscritti, in tasca.',
+        'signature' => 'La tua palestra. Il tuo marchio. Il loro telefono.',
+    ],
+];

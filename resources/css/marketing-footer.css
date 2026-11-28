@@ -1,0 +1,66 @@
+/* Shared footer: identical sizing for React and Blade on all public routes. */
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer {
+    margin-top: 36px;
+    padding: 56px 0 80px;
+    border-top: 1px solid var(--gs-border);
+    color: var(--gs-muted);
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-meta-size);
+    line-height: 1.65;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 36px;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-grid > * { min-width: 0; }
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-brand img { height: 36px; width: auto; }
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-col h4 {
+    margin: 0 0 14px;
+    color: var(--gs-text);
+    font-family: var(--marketing-font-body);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.65;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-col ul {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer :is(p, li, a) { line-height: 1.75; letter-spacing: normal; }
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-col a {
+    display: inline-block;
+    padding-block: 6px;
+    font-size: var(--marketing-meta-size);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-col a:hover { color: var(--gs-accent-2); opacity: 1; }
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-tagline {
+    margin-top: 14px;
+    color: var(--gs-muted);
+    font-size: var(--marketing-meta-size);
+    max-width: 320px;
+}
+body.gs-page.mk-shell[data-marketing="true"] .mk-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gs-border);
+    font-size: 12px;
+    font-weight: 600;
+}
+@media (max-width: 980px) {
+    body.gs-page.mk-shell[data-marketing="true"] .mk-footer-grid { grid-template-columns: 1fr 1fr; }
+    body.gs-page.mk-shell[data-marketing="true"] .mk-footer-brand { grid-column: 1 / -1; }
+}

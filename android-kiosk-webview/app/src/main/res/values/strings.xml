@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kiosk</string>
+
+    <!-- Per-flavor kiosk entry path (app type). Overridden in each flavor. -->
+    <string name="kiosk_path_suffix"></string>
+
+    <!-- A page on the gym's own address this flavor opens instead of a kiosk
+         page on a token, e.g. /pos for the till the cashier signs in to. Empty
+         for every kiosk flavor, which keeps the /kiosk/<code> path above. -->
+    <string name="kiosk_entry_path"></string>
+    <!-- Only the till prints receipts, so only the POS build sets this. The
+         other four never start the print queue or its hidden WebView. -->
+    <bool name="kiosk_prints_receipts">false</bool>
+
+    <!-- Terminal licence type this flavor pairs as (check_in, check_out, registration, classes, pos). Overridden per flavor. -->
+    <string name="kiosk_pairing_type">check_in</string>
+
+    <!-- Platform address an unconfigured kiosk asks for its three-word pairing key. -->
+    <string name="kiosk_pairing_server_url">https://gym.software</string>
+
+    <!-- Kiosk URL is configured at runtime via pairing key / QR scan / setup code; nothing is hardcoded here. -->
+
+    <!-- The bar shown above the page when a newer build has been downloaded.
+         Read by whoever is at the tablet, usually staff. %1$s is the version, e.g. 1.0.3. -->
+    <string name="update_ready">A newer version of this app (%1$s) is ready. The tablet stays linked to your gym.</string>
+    <string name="update_ready_no_version">A newer version of this app is ready. The tablet stays linked to your gym.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="update_installing">Installing the update…</string>
+    <string name="update_failed">The update did not install. The app will try again later.</string>
+
+    <!-- The hidden admin menu: eight taps in the bottom-right corner, then the
+         gym's kiosk admin PIN from Settings, Terminals. Read by the gym owner. -->
+    <string name="admin_title">Kiosk admin</string>
+    <string name="admin_pin_message">Enter the gym\'s kiosk admin PIN.</string>
+    <string name="admin_pin_hint">Kiosk admin PIN</string>
+    <string name="admin_pin_unlock">Unlock</string>
+    <string name="admin_pin_checking">Checking…</string>
+    <string name="admin_sign_out">Sign out this kiosk</string>
+    <string name="admin_reload">Reload the page</string>
+    <string name="admin_close">Close</string>
+    <string name="admin_sign_out_title">Sign out this kiosk?</string>
+    <string name="admin_sign_out_message">The tablet goes back to the three-word pairing screen. To use it again, type the new words into Settings, Terminals.</string>
+</resources>

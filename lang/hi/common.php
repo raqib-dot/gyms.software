@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => 'भाषा',
+    'choose_language' => 'भाषा चुनें',
+    'language_updated' => 'भाषा सफलतापूर्वक अपडेट कर दी गई है।',
+    'apply' => 'लागू करें',
+    'save' => 'सहेजें',
+    'save_changes' => 'बदलाव सहेजें',
+    'cancel' => 'रद्द करें',
+    'close' => 'बंद करें',
+    'continue' => 'जारी रखें',
+    'back' => 'वापस',
+    'back_to_settings' => 'सेटिंग्स पर वापस जाएं',
+    'previous' => 'पिछला',
+    'next' => 'अगला',
+    'enabled' => 'सक्षम',
+    'disabled' => 'अक्षम',
+    'configured' => 'कॉन्फ़िगर किया गया',
+    'not_configured' => 'कॉन्फ़िगर नहीं किया गया',
+    'connected' => 'कनेक्टेड',
+    'not_connected' => 'कनेक्टेड नहीं',
+    'setup_required' => 'सेटअप आवश्यक',
+    'setup_pending' => 'सेटअप लंबित',
+    'verification_in_review' => 'सत्यापन समीक्षाधीन',
+    'coming_soon' => 'जल्द आ रहा है',
+    'unknown' => 'अज्ञात',
+]);

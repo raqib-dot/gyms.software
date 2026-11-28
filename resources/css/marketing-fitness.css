@@ -1,0 +1,224 @@
+/* Fitness page composition. Reading typography and container widths inherit the shared marketing layout. */
+body.gs-light.mk-shell:has(.fs-page)::before { background: radial-gradient(ellipse at 80% 8%, #d9eeff 0, transparent 36%), linear-gradient(110deg, #f8fcff, #edf8ff 45%, #f8fcff); }
+body.gs-light.mk-shell:has(.fs-page)::after { background: none; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page { font-family: 'Inter', 'Segoe UI', sans-serif; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(h1, h2, h3, h4) { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero { grid-template-columns: 1fr 1.05fr; align-items: start; gap: 30px; min-height: 510px; padding: 26px 0 28px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-copy { padding: 16px 0 0 28px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero h1 { margin-top: 17px; max-width: none; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero h1 > span { display: inline; background: none; color: var(--ig-blue); -webkit-text-fill-color: currentColor; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-copy > p { margin-top: 15px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-eyebrow { padding: 6px 12px; }
+.fs-blue { color: var(--ig-blue); }
+.fs-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 19px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-button { border-radius: 7px; }
+.fs-secondary { min-height: 43px; padding: 11px 18px; border-radius: 7px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-button { gap: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-button svg, .fs-secondary svg { width: 15px; height: 15px; }
+.fs-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; color: var(--gs-text); background: var(--ig-card); border: 1px solid var(--ig-line); box-shadow: 0 3px 8px #315e8c05; transition: border-color .2s, background .2s; font-size: var(--marketing-body-size); line-height: 1.5; font-weight: 600; }
+.fs-secondary:hover { border-color: var(--ig-accent); background: var(--ig-soft); }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-signup-closed { margin-top: 15px; padding: 12px 14px; max-width: 450px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-trust { gap: 10px 15px; margin-top: 27px !important; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-visual { padding-right: 31px; padding-bottom: 30px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview { transform: none; border: 8px solid #fff; border-radius: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.ig-preview, .ig-phone, .studio-plans, .ig-checkin-card, .ig-notification) { line-height: 1.5; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview .ig-window-bar { height: 12px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview .ig-preview-header { margin-bottom: 12px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview .ig-preview-content { padding: 10px 10px 17px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-chart > svg { height: 104px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming { padding-right: 88px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming-row { grid-template-columns: 23px 1fr 36px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name strong { font-size: 8px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name small { font-size: 6px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-phone { right: -2px; bottom: 3px; width: 166px; transform: rotate(2deg); border-radius: 27px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone-details { gap: 11px; padding: 10px 4px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone-details > span { font-size: 7px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone > strong { font-size: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone > small { font-size: 8px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-visual > figcaption { text-align: left; padding-left: 10px; padding-right: 155px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-feature { border-radius: 12px; min-height: 152px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-feature h2 { margin-top: 11px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-feature p { margin-top: 6px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-icon-tile { width: 38px; height: 38px; border-radius: 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section { grid-template-columns: 1fr 1.08fr; gap: 32px; border-radius: 18px; align-items: stretch; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-copy { align-self: center; padding: 10px 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section h2 { margin-top: 12px; text-wrap: initial; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-copy > p { margin-top: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-checklist { gap: 10px; margin-top: 18px !important; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-checklist li { gap: 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-checklist .ig-check { width: 17px; height: 17px; flex-basis: 17px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section .fs-actions { margin-top: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section .fs-secondary { min-height: 36px; padding: 8px 17px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-visual { display: flex; align-items: stretch; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-visual > figure { width: 100%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-reverse { grid-template-columns: 1.08fr 1fr; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-section-bookings, body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-section-engagement { padding: 0; gap: 17px; overflow: hidden; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.fs-section-bookings, .fs-section-engagement) .ig-section-copy { padding: 20px 22px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-photo { border-radius: 11px; min-height: 355px; height: 100%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-photo > img { object-position: 39% center; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card { width: 184px; right: 23px; bottom: 24px; padding: 16px 12px; border-radius: 7px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card > strong { font-size: 13px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card > span:not(.ig-check) { font-size: 10px; max-width: 140px; text-align: center; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-experience-photo > img { object-position: 65% center; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-experience-photo .ig-notifications { width: 43%; margin: 40px 0 30px 22px; gap: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification { padding: 13px 10px; border-radius: 7px; gap: 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification strong { font-size: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification span:not(.ig-icon-tile) { font-size: 9px; line-height: 1.4; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification:last-of-type .ig-icon-tile { color: #eaa600; background: #fff9e5; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable .ig-preview-content { padding: 18px 18px 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable .ig-preview-header { margin-bottom: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable .ig-preview-header strong { font-size: 16px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable-toolbar { padding-bottom: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table { font-size: 10px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table th, body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table td { padding: 11px 4px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table thead th:nth-child(2) { width: 33%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table thead th:nth-child(3) { width: 31%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table thead th:nth-child(4) { width: 19%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-capacity { background: transparent; font-size: 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-members-visual > figcaption { margin-top: 7px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-section-payments { grid-template-columns: 1.16fr .84fr; gap: 25px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-plans { padding: 18px 12px 12px; box-shadow: 0 9px 28px #294d790a; align-self: center; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plans-heading > strong { font-size: 15px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-grid { margin-top: 14px; gap: 9px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan { padding: 17px 9px 9px; border-radius: 7px; text-align: center; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-title { font-size: 10px; min-height: 28px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-price { margin-top: 2px; font-size: 27px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan ul { margin-top: 16px; gap: 8px; text-align: left; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan li { font-size: 8px; gap: 6px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan .ig-check { background: transparent; }
+.fs-plan-link { display: block; padding: 10px 4px; margin-top: 15px; border-radius: 5px; background: #087bfa; color: #fff; font-size: 14px; font-weight: 700; }
+.fs-plan-link:hover { background: #0863d5; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plans figcaption { margin-top: 11px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-benefit { border-radius: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-benefit h3 { margin-top: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-benefit p { margin-top: 8px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-workflow-grid { margin-top: 14px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-workflow { border-radius: 12px; }
+.fs-workflow-label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ig-accent); font-weight: 700; }
+.fs-workflow-label svg { width: 18px; height: 18px; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-workflow h3 { margin-top: 12px; }
+.fs-capabilities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+.fs-capability { display: flex; align-items: center; gap: 19px; padding: 17px 21px; background: var(--ig-card); border: 1px solid var(--ig-line); border-radius: 11px; }
+.fs-capability > svg { width: 29px; height: 29px; flex-shrink: 0; color: var(--ig-blue); }
+.fs-capability strong { display: block; font-size: var(--marketing-card-size); font-weight: 700; letter-spacing: -.015em; line-height: 1.4; }
+.fs-capability span { display: block; margin-top: 3px; font-size: 14px; color: var(--gs-muted); line-height: 1.65; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: 320px; text-align: left; border-radius: 18px; background: var(--ig-card); }
+.fs-closing-photo { position: absolute; inset: 0 0 0 auto; width: 64%; height: 100%; object-fit: cover; object-position: center 43%; z-index: -2; }
+.fs-closing::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f9fcff 34%, #f9fcffed 42%, #f9fcff00 64%); z-index: -1; }
+body:not(.gs-light) .fs-closing::after { background: linear-gradient(90deg, #101e33 34%, #101e33ef 43%, #101e3300 70%); }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing .ig-closing-copy { width: 52%; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing h2 { margin-top: 0; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing h2 > span { background: none; color: var(--ig-blue); -webkit-text-fill-color: currentColor; }
+body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing p { margin-top: 16px; max-width: 460px; }
+@media (max-width: 1199px) {
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-copy { padding-left: 0; }
+}
+@media (max-width: 1100px) {
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero { min-height: 460px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-phone { width: 143px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming { padding-right: 77px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name strong { font-size: 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name small { font-size: 5px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section { gap: 16px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table { font-size: 8px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-photo { min-height: 325px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-experience-photo .ig-notifications { margin-left: 14px; width: 45%; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification { padding: 11px 8px; gap: 6px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification strong { font-size: 9px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification span:not(.ig-icon-tile) { font-size: 8px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-title { font-size: 9px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan li { font-size: 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan { padding-inline: 6px; }
+    .fs-capability { padding: 15px 13px; gap: 12px; }
+}
+@media (max-width: 959px) {
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page { padding-top: 95px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero { grid-template-columns: 1fr; padding-top: 10px; gap: 32px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-copy { padding: 0; text-align: center; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero h1 { max-width: 620px; margin-inline: auto; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-copy > p { max-width: 560px; margin-inline: auto; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero .fs-actions, body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-trust { justify-content: center; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-signup-closed { margin-inline: auto; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-visual { width: 100%; max-width: 590px; margin-inline: auto; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-phone { width: 166px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming { padding-right: 100px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name strong { font-size: 9px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name small { font-size: 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section { grid-template-columns: 1fr; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-section-payments { grid-template-columns: 1fr; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-copy, body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.fs-section-bookings, .fs-section-engagement) .ig-section-copy { order: 0; padding: 20px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-visual { order: 1; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table { font-size: 11px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable .ig-preview-content { padding: 22px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-photo { min-height: 370px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-experience-photo .ig-notifications { width: 42%; margin: 45px 0 35px 25px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification { padding: 14px 11px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification strong { font-size: 11px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification span:not(.ig-icon-tile) { font-size: 10px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-title { font-size: 11px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan li { font-size: 9px; }
+    .fs-capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-workflow-grid { grid-template-columns: 1fr; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing .ig-closing-copy { width: 67%; text-align: left; }
+    .fs-closing::after { background: linear-gradient(90deg, #f9fcff 28%, #f9fcffeb 50%, #f9fcff00 100%); }
+}
+@media (max-width: 540px) {
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero { gap: 26px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-trust { gap: 9px; }
+    .fs-secondary { padding: 11px 14px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-visual { padding-right: 18px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview { border-width: 5px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-dashboard-preview .ig-preview-content { padding: 9px 6px 15px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-preview-stats strong { font-size: 14px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-preview-stats span { min-height: 15px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-chart > svg { height: 82px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-dashboard .ig-phone { width: 113px; padding: 10px 7px 8px; border-radius: 22px; bottom: 4px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone > strong { font-size: 10px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone > small { font-size: 6px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone-details { gap: 7px; padding: 6px 3px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-phone-details > span { font-size: 5px; gap: 4px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming { padding-right: 64px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-upcoming-row { grid-template-columns: 17px 1fr 24px; gap: 4px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name strong { font-size: 6px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-name small { font-size: 5px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-hero-visual > figcaption { padding-right: 108px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-feature { min-height: 146px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section { gap: 13px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-section-copy { padding: 13px 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.fs-section-bookings, .fs-section-engagement) { padding: 0; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.fs-section-bookings, .fs-section-engagement) .ig-section-copy { padding: 23px 18px 15px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-timetable .ig-preview-content { padding: 13px 7px 8px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table { font-size: 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table th, body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-session-table td { padding: 12px 2px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-capacity { font-size: 7px; padding: 2px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-photo { min-height: 300px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card { width: 151px; right: 12px; bottom: 18px; padding: 14px 9px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card > strong { font-size: 11px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-booking-card > span:not(.ig-check) { font-size: 9px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-experience-photo .ig-notifications { width: 45%; margin: 28px 0 22px 12px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification { padding: 11px 8px; gap: 6px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification strong { font-size: 8px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification span:not(.ig-icon-tile) { font-size: 7px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .ig-notification .ig-icon-tile { width: 24px; height: 26px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan { padding: 18px 14px 13px; text-align: left; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan-title { font-size: 12px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .studio-plan li { font-size: 10px; }
+    .fs-plan-link { grid-column: 1 / -1; text-align: center; padding-block: 12px; }
+    .fs-capabilities { gap: 10px; }
+    .fs-capability { gap: 9px; padding: 14px 10px; }
+    .fs-capability > svg { width: 22px; height: 22px; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing { display: flex; flex-direction: column-reverse; }
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page .fs-closing .ig-closing-copy { width: 100%; }
+    .fs-closing::after { display: none; }
+    .fs-closing-photo { position: static; width: 100%; height: 230px; z-index: auto; object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.gs-page.mk-shell[data-marketing="true"] .fs-page *, body.gs-page.mk-shell[data-marketing="true"] .fs-page *::before, body.gs-page.mk-shell[data-marketing="true"] .fs-page *::after { transition: none !important; }
+}
+
+@media (max-width: 639px) {
+    .fs-capabilities { grid-template-columns: 1fr; }
+}
+
+/* The server fallback contains copy only and must not reserve a preview column. */
+body.gs-page.mk-shell[data-marketing="true"] .fs-page :is(.ig-fallback-hero, .ig-fallback-section) { grid-template-columns: 1fr; min-height: 0; }

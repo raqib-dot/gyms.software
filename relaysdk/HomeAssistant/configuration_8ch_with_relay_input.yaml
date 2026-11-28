@@ -1,0 +1,280 @@
+
+# Configure a default setup of Home Assistant (frontend, api, etc)
+default_config:
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+group: !include groups.yaml
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# example relay board SN is 100,then replace "relay0" with "relay100"
+switch:
+  - platform: mqtt
+    unique_id: Dingtian-relay0-all
+    name: "Dingtian-relay0 Switch0 All ON/OFF"
+    command_topic: "/dingtian/relay0/in/control"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: '{"type":"ON/OFF","idx":"1","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"2","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"3","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"4","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"5","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"6","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"7","status":"ON","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"8","status":"ON","time":"0","pass":"0"}'
+    payload_off: '{"type":"ON/OFF","idx":"1","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"2","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"3","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"4","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"5","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"6","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"7","status":"OFF","time":"0","pass":"0"}
+    {"type":"ON/OFF","idx":"8","status":"OFF","time":"0","pass":"0"}'
+    optimistic: false
+    qos: 0
+    retain: false
+
+# relay1~8
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r1
+    name: "Dingtian-relay0 Switch1"
+    state_topic: "/dingtian/relay0/out/r1"
+    command_topic: "/dingtian/relay0/in/r1"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r2
+    name: "Dingtian-relay0 Switch2"
+    state_topic: "/dingtian/relay0/out/r2"
+    command_topic: "/dingtian/relay0/in/r2"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r3
+    name: "Dingtian-relay0 Switch3"
+    state_topic: "/dingtian/relay0/out/r3"
+    command_topic: "/dingtian/relay0/in/r3"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r4
+    name: "Dingtian-relay0 Switch4"
+    state_topic: "/dingtian/relay0/out/r4"
+    command_topic: "/dingtian/relay0/in/r4"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r5
+    name: "Dingtian-relay0 Switch5"
+    state_topic: "/dingtian/relay0/out/r5"
+    command_topic: "/dingtian/relay0/in/r5"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r6
+    name: "Dingtian-relay0 Switch6"
+    state_topic: "/dingtian/relay0/out/r6"
+    command_topic: "/dingtian/relay0/in/r6"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r7
+    name: "Dingtian-relay0 Switch7"
+    state_topic: "/dingtian/relay0/out/r7"
+    command_topic: "/dingtian/relay0/in/r7"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-r8
+    name: "Dingtian-relay0 Switch8"
+    state_topic: "/dingtian/relay0/out/r8"
+    command_topic: "/dingtian/relay0/in/r8"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    state_on: "ON"
+    state_off: "OFF"
+    optimistic: false
+    qos: 0
+    retain: false
+
+
+# input1~8
+binary_sensor:
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i1
+    name: "Dingtian-relay0 Input1"
+    state_topic: "/dingtian/relay0/out/i1"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i2
+    name: "Dingtian-relay0 Input2"
+    state_topic: "/dingtian/relay0/out/i2"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i3
+    name: "Dingtian-relay0 Input3"
+    state_topic: "/dingtian/relay0/out/i3"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i4
+    name: "Dingtian-relay0 Input4"
+    state_topic: "/dingtian/relay0/out/i4"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i5
+    name: "Dingtian-relay0 Input5"
+    state_topic: "/dingtian/relay0/out/i5"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i6
+    name: "Dingtian-relay0 Input6"
+    state_topic: "/dingtian/relay0/out/i6"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i7
+    name: "Dingtian-relay0 Input7"
+    state_topic: "/dingtian/relay0/out/i7"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+  - platform: mqtt
+    unique_id: Dingtian-relay0-i8
+    name: "Dingtian-relay0 Input8"
+    state_topic: "/dingtian/relay0/out/i8"
+    availability:
+      - topic: "/dingtian/relay0/out/lwt_availability"
+        payload_available: "online"
+        payload_not_available: "offline"
+    payload_on: "ON"
+    payload_off: "OFF"
+    qos: 0
+
+

@@ -1,0 +1,130 @@
+{
+  "method": "Built-in imagegen",
+  "refinements": {
+    "blog-membership-prices": "Edit this image with one precise change: remove the words BASIC, STANDARD, and PREMIUM from the three illustrated white membership cards on the right, replacing ONLY those words with clean white card surfaces matching the existing gradients and lighting. Preserve absolutely everything else: the exact gym.software logo, page category MEMBERSHIP PRICING, headline UK Gym / Membership Prices, subtitle What the 2025 data shows., footer, layout, colors, typography, card icons, chart, dumbbell, tag, all shadows and image aspect ratio. Add no new text. The membership cards must have only icons and abstract rules with no tier names, no numbers and no currency amounts."
+  },
+  "reference": "public/images/og/downloads.jpg",
+  "commonPrompt": "Use case: ads-marketing. Create ONE finished website Open Graph share card, wide landscape 1200 by 630 pixels, aspect ratio 1.90476:1. Input image is a STYLE AND BRAND REFERENCE ONLY: retain its exact gym.software logo and blue-white brand identity, but make a new page-specific illustration and all new copy listed below. Match the reference's pale icy blue and white flowing background, dark navy and vivid blue bold geometric sans serif type, subtle polished 3D product illustration, soft shadows, lots of breathing room. Layout: gym.software logo top left, small uppercase category top right, large two-line headline on left (first line dark navy, second vivid blue), short readable subtitle under headline, sculptural relevant illustration on right. Thin divider near bottom, small gym.software wordmark bottom left. Keep all type in the safe area with 58px margins, exact correct spelling, excellent contrast, clean professional design. No extra text beyond the supplied category, headline, subtitle, logo and domain footer. No dates, stats, currency amounts, star ratings, testimonials, guarantees, invented customer names, watermarks or external brands unless explicitly supplied in this spec. Do not repeat the downloads tablet / APK motif; each new illustration must communicate its page topic. Illustrations are conceptual, not a claimed screenshot of the live app.",
+  "pages": [
+    {
+      "slug": "resources",
+      "category": "RESOURCES",
+      "headline": [
+        "Resources &",
+        "Insights"
+      ],
+      "subtitle": "Help and ideas for running your gym.",
+      "subject": "A floating open guidebook, a blue compass pointer and three elegant white resource cards with simple line icons of a lightbulb, bar chart and download. An inviting knowledge hub; dimensional, refined and cohesive."
+    },
+    {
+      "slug": "help-center",
+      "category": "HELP CENTER",
+      "headline": [
+        "Help when",
+        "you need it."
+      ],
+      "subtitle": "Answers and support for everyday tasks.",
+      "subject": "A beautifully rendered open handbook with blue page tabs, a large blue question-mark speech bubble and a small white circular checkmark badge. A clean supportive knowledge-base illustration."
+    },
+    {
+      "slug": "blog",
+      "category": "BLOG",
+      "headline": [
+        "The Gym Owner’s",
+        "Briefing"
+      ],
+      "subtitle": "Industry insights. Practical context.",
+      "subject": "Three elegantly layered editorial article cards, one featuring a simple blue bar chart, one abstract gym dumbbell symbol and one a minimal document icon; include a sculptural blue pen. Not a fake live dashboard, only conceptual editorial cards, no tiny gibberish text."
+    },
+    {
+      "slug": "customers",
+      "category": "CUSTOMER STORIES",
+      "headline": [
+        "Gyms. Studios.",
+        "Connected."
+      ],
+      "subtitle": "Explore everyday workflows with gym.software.",
+      "subject": "A refined miniature contemporary gym reception counter with a small desktop monitor showing only a blue member icon and checkmark, a kettlebell beside the counter, and two floating abstract member-profile cards connected by thin blue curves. No people, names, testimonials or statistics; a conceptual gym workflow illustration."
+    },
+    {
+      "slug": "about",
+      "category": "ABOUT US",
+      "headline": [
+        "Built for",
+        "everyday gyms."
+      ],
+      "subtitle": "Get to know gym.software.",
+      "subject": "An elegant small architectural gym facade with large windows, a subtle dumbbell visible inside and four floating white-and-blue connected tiles bearing simple icons for members, classes, billing and access. Friendly sculptural representation of connected gym operations, no extra signage."
+    },
+    {
+      "slug": "pricing",
+      "category": "PRICING & FAQS",
+      "headline": [
+        "Find your plan.",
+        "Get answers."
+      ],
+      "subtitle": "Compare plans, add-ons and trial details.",
+      "subject": "Three pristine vertical white plan cards of different heights with neat blue checkmark rows, the central card lightly accented in blue; a blue question-mark speech bubble sits in front. No numerical prices, no plan names, no unsupported feature labels, no currency symbols. A clear comparison and FAQ concept."
+    },
+    {
+      "slug": "contact",
+      "category": "CONTACT",
+      "headline": [
+        "Let’s talk",
+        "about your gym."
+      ],
+      "subtitle": "Questions, demos and getting started.",
+      "subject": "A polished white open envelope with a blue message sheet, two sculptural overlapping blue-and-white conversation bubbles and a small calendar tile with a simple blue calendar icon but no dates. Warm helpful business conversation concept."
+    },
+    {
+      "slug": "privacy",
+      "category": "PRIVACY POLICY",
+      "headline": [
+        "Your data.",
+        "Our policy."
+      ],
+      "subtitle": "Understand how we handle your information.",
+      "subject": "A pristine white document with subtle unreadable horizontal rules beside a blue privacy shield containing a simple keyhole and a small translucent database cylinder. Clear privacy-policy illustration, no certification seal, no security guarantee, no badges."
+    },
+    {
+      "slug": "terms",
+      "category": "TERMS OF SERVICE",
+      "headline": [
+        "Clear terms.",
+        "Shared expectations."
+      ],
+      "subtitle": "Read the terms for using gym.software.",
+      "subject": "An elegant white service agreement document with minimal blue rule lines and a signature flourish, a blue fountain pen and a small circular checkmark seal with no text. Modern documentation concept; no courts, legal outcomes, certification badges or guarantees."
+    },
+    {
+      "slug": "blog-uk-fitness-market",
+      "category": "MARKET REPORT",
+      "headline": [
+        "UK Fitness",
+        "Market 2026"
+      ],
+      "subtitle": "A guide to the industry report.",
+      "subject": "An elegant blue three-dimensional silhouette of the United Kingdom, with a simple white report card, three blue chart columns and a small dumbbell in the foreground. Charts symbolic only without numbers, axes or percentages. Editorial fitness market illustration."
+    },
+    {
+      "slug": "blog-member-retention",
+      "category": "MEMBER RETENTION",
+      "headline": [
+        "Understand",
+        "Member Retention"
+      ],
+      "subtitle": "Put the benchmark in context.",
+      "subject": "Three dimensional blue and white abstract member silhouettes arranged on a circular blue return arrow, with a small elegant attendance calendar tile and a heart icon. Human member connection and repeat visits; no numerical rates, scores or promises."
+    },
+    {
+      "slug": "blog-membership-prices",
+      "category": "MEMBERSHIP PRICING",
+      "headline": [
+        "UK Gym",
+        "Membership Prices"
+      ],
+      "subtitle": "What the 2025 data shows.",
+      "subject": "Three floating white membership cards, a polished blue price tag without any currency symbol or amount, a small blue dumbbell and a clean report with three symbolic comparison bars. A membership-price research concept, no numbers, no fake plan rates."
+    }
+  ]
+}

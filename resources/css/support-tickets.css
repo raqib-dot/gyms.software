@@ -1,0 +1,459 @@
+/*
+ * Support tickets page (/support-tickets). Builds on the ro- primitives from
+ * reports-overview.css — the page root carries both scope classes:
+ * <div class="reports-overview support-center">.
+ */
+
+.support-center {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.support-center .st-head {
+    margin-bottom: 0;
+}
+
+.support-center .st-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.support-center .ro-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ------------------------------------------------------------------ tiles */
+
+.support-center .st-kpis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .support-center .st-kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .support-center .st-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.support-center .st-kpi .ro-kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.support-center .st-delta.is-up {
+    color: var(--ro-green);
+}
+
+.support-center .st-delta.is-down {
+    color: var(--ro-red);
+}
+
+.support-center .ro-kpi-icon.is-teal {
+    background: var(--ro-teal-soft);
+    color: var(--ro-teal);
+}
+
+/* ---------------------------------------------------------------- filters */
+
+.support-center .st-filters {
+    row-gap: 10px;
+}
+
+.support-center .st-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1 1 220px;
+    min-width: 180px;
+    max-width: 330px;
+    padding: 0 11px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 9px;
+    background: var(--ro-surface);
+    color: var(--ro-faint);
+}
+
+.support-center .st-search:focus-within {
+    border-color: var(--ro-blue);
+}
+
+.support-center .st-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 12.5px;
+}
+
+.support-center .st-search input:focus {
+    outline: none;
+}
+
+.support-center .st-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.support-center .st-dates label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ro-muted);
+}
+
+.support-center .st-dates input[type='date'] {
+    padding: 7px 8px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 9px;
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    color-scheme: light;
+}
+
+html.dark .support-center .st-dates input[type='date'] {
+    color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ table */
+
+.support-center .st-table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.support-center .st-table-scroll {
+    overflow-x: auto;
+}
+
+.support-center .st-table {
+    width: 100%;
+    min-width: 920px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.support-center .st-table th {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--ro-border);
+    background: var(--ro-surface-soft);
+    color: var(--ro-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.support-center .st-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--ro-border);
+    vertical-align: middle;
+}
+
+.support-center .st-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.support-center .st-table tbody tr:hover {
+    background: var(--ro-surface-soft);
+}
+
+.support-center .st-ref a {
+    color: var(--ro-blue);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.support-center .st-ref a:hover {
+    text-decoration: underline;
+}
+
+.support-center .st-subject {
+    max-width: 340px;
+}
+
+.support-center .st-subject a {
+    display: block;
+    color: var(--ro-text);
+    font-weight: 700;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.support-center .st-subject a:hover {
+    color: var(--ro-blue);
+}
+
+.support-center .st-preview {
+    display: block;
+    margin-top: 2px;
+    color: var(--ro-muted);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.support-center .st-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ro-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.support-center .st-category svg {
+    color: var(--ro-muted);
+}
+
+.support-center .st-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.support-center .st-pill.is-blue {
+    background: var(--ro-blue-soft);
+    color: var(--ro-blue);
+}
+
+.support-center .st-pill.is-purple {
+    background: var(--ro-purple-soft);
+    color: var(--ro-purple);
+}
+
+.support-center .st-pill.is-amber {
+    background: var(--ro-amber-soft);
+    color: var(--ro-amber);
+}
+
+.support-center .st-pill.is-green {
+    background: var(--ro-green-soft);
+    color: var(--ro-green);
+}
+
+.support-center .st-pill.is-red {
+    background: var(--ro-red-soft);
+    color: var(--ro-red);
+}
+
+.support-center .st-pill.is-slate {
+    background: var(--ro-surface-sunk);
+    color: var(--ro-muted);
+}
+
+.support-center .st-reply-by {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.support-center .st-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--ro-blue-soft);
+    color: var(--ro-blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.support-center .st-avatar.is-staff {
+    background: var(--ro-purple-soft);
+    color: var(--ro-purple);
+}
+
+.support-center .st-reply-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.support-center .st-reply-meta strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.support-center .st-reply-meta span {
+    color: var(--ro-muted);
+    font-size: 11.5px;
+    white-space: nowrap;
+}
+
+.support-center .st-updated span {
+    display: block;
+    white-space: nowrap;
+}
+
+.support-center .st-muted {
+    color: var(--ro-muted);
+    font-size: 12px;
+}
+
+.support-center .st-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.support-center .st-actions .ro-button + .ro-button {
+    margin-left: 6px;
+}
+
+.support-center .st-button-sm {
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ pager */
+
+.support-center .st-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--ro-border);
+}
+
+.support-center .st-pager-summary {
+    color: var(--ro-muted);
+    font-size: 12.5px;
+}
+
+.support-center .st-pager-pages {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.support-center .st-page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 8px;
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.support-center .st-page-button:hover:not(:disabled):not(.is-current) {
+    border-color: var(--ro-blue);
+    color: var(--ro-blue);
+}
+
+.support-center .st-page-button.is-current {
+    border-color: var(--ro-blue);
+    background: var(--ro-blue);
+    color: #fff;
+    cursor: default;
+}
+
+.support-center .st-page-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.support-center .st-page-gap {
+    color: var(--ro-faint);
+    font-size: 12px;
+    padding: 0 2px;
+}
+
+/* ------------------------------------------------------------------ empty */
+
+.support-center .st-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 44px 20px;
+    text-align: center;
+}
+
+.support-center .st-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    background: var(--ro-blue-soft);
+    color: var(--ro-blue);
+}
+
+.support-center .st-empty h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.support-center .st-empty p {
+    margin: 0 0 10px;
+    color: var(--ro-muted);
+    font-size: 13px;
+}
+
+/* ------------------------------------------------------------- reply modal */
+
+.support-center .st-reply-modal {
+    max-width: 520px;
+}
+
+.support-center .st-reply-modal textarea {
+    resize: vertical;
+    min-height: 120px;
+    padding: 9px 11px;
+    border: 1px solid var(--ro-border-strong);
+    border-radius: 9px;
+    background: var(--ro-surface);
+    color: var(--ro-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.support-center .st-reply-modal textarea:focus {
+    outline: none;
+    border-color: var(--ro-blue);
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+:root {
+  --gs-bg:#030712; --gs-bg-soft:#07111f; --gs-surface:rgba(10,18,32,0.76); --gs-surface-strong:#0b1220;
+  --gs-text:#f8fafc; --gs-muted:#a7b0c0; --gs-faint:#64748b; --gs-border:rgba(255,255,255,0.10);
+  --gs-accent:#006bff; --gs-accent-2:#65a9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:20px;color:var(--gs-text);background:var(--gs-bg);min-height:100vh;position:relative}
+body.light{background:#fff;color:#111827}
+body.aura::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 78% 9%,rgba(0,107,255,.22),transparent 31rem),radial-gradient(circle at 16% 17%,rgba(101,169,255,.10),transparent 29rem),linear-gradient(180deg,#030712,#07111f 47%,#030712)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gs-faint)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gs-muted)}
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script></head>
+<body class="light">
+<div class="col" style="gap:6px;max-width:280px">
+  <div class="lbl" style="color:#9ca3af;padding:0 12px;margin-bottom:4px">MAIN</div>
+  
+    <a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#1d4ed8;background:#eff6ff;font:700 14px 'Plus Jakarta Sans';position:relative;box-shadow:inset 2px 0 0 #2563eb">
+      <i data-lucide="layout-dashboard" style="width:18px;height:18px"></i>
+      <span>Dashboard</span>
+      
+    </a>
+  
+    <a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#374151;background:transparent;font:500 14px 'Plus Jakarta Sans';position:relative;">
+      <i data-lucide="activity" style="width:18px;height:18px"></i>
+      <span>Monitoring station</span>
+      
+    </a>
+  
+    <a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#374151;background:transparent;font:500 14px 'Plus Jakarta Sans';position:relative;">
+      <i data-lucide="users" style="width:18px;height:18px"></i>
+      <span>All members</span>
+      
+    </a>
+  
+    <a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#374151;background:transparent;font:500 14px 'Plus Jakarta Sans';position:relative;">
+      <i data-lucide="calendar" style="width:18px;height:18px"></i>
+      <span>Schedule</span>
+      
+    </a>
+  
+    <a href="#" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;color:#374151;background:transparent;font:500 14px 'Plus Jakarta Sans';position:relative;">
+      <i data-lucide="credit-card" style="width:18px;height:18px"></i>
+      <span>Payments</span>
+      <span style="margin-left:auto;display:inline-flex;min-width:20px;height:18px;padding:0 6px;align-items:center;justify-content:center;border-radius:999px;background:#fee2e2;color:#b91c1c;font:700 10px 'Plus Jakarta Sans'">7</span>
+    </a>
+  
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script></body></html>

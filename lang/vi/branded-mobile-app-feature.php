@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Ứng dụng phòng gym mang thương hiệu riêng | Web, iOS và Android',
+    'description' => 'Phòng gym của bạn trên điện thoại hội viên. Tập hợp tài khoản, đặt lớp, thanh toán và lượt đến trong ứng dụng web mang thương hiệu riêng, với tùy chọn ứng dụng iOS và Android.',
+    'featuresLabel' => 'Khám phá ứng dụng hội viên',
+    'hero' => [
+        'eyebrow' => 'Ứng dụng di động',
+        'title' => 'Phòng gym của bạn trên điện thoại của họ.',
+        'highlight' => 'Web, iOS và Android.',
+        'body' => 'Hội viên quản lý tài khoản, lịch đặt, thanh toán và lượt đến từ điện thoại. Bắt đầu với ứng dụng web mang thương hiệu riêng, rồi thêm ứng dụng iOS và Android có thể tải về với phí hằng tháng.',
+        'cta' => 'Bắt đầu dùng thử 14 ngày',
+        'notes' => [
+            0 => 'Ứng dụng web di động dùng ngay',
+            1 => 'Tùy chọn ứng dụng iOS và Android',
+            2 => 'Hội viên tự quản lý tài khoản',
+        ],
+        'imageAlt' => 'Màn hình minh họa bảng điều khiển hội viên và đặt lớp trên di động',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Tài khoản hội viên',
+            'body' => 'Quản lý thông tin cá nhân',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Đặt lớp',
+            'body' => 'Duyệt và đặt lớp',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Thanh toán',
+            'body' => 'Xem hóa đơn và thanh toán',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Lịch sử lượt đến',
+            'body' => 'Theo dõi lượt đến phòng gym',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Website phòng gym của bạn',
+            'body' => 'Cho hội viên mới đăng ký trực tuyến',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Điểm danh tại phòng gym',
+            'body' => 'Hiển thị thẻ hội viên điện tử',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Tài khoản hội viên',
+            'title' => 'Mọi thứ hội viên cần trong một tài khoản.',
+            'body' => 'Cho hội viên một nơi đơn giản để quản lý gói hội viên, thông tin cá nhân, lịch đặt và thanh toán, ngay trên điện thoại.',
+            'bullets' => [
+                0 => 'Xem và cập nhật thông tin cá nhân',
+                1 => 'Kiểm tra trạng thái gói hội viên và ngày gia hạn',
+                2 => 'Truy cập lịch đặt, thanh toán và lịch sử lượt đến',
+                3 => 'Liên hệ phòng gym và tìm hỗ trợ',
+            ],
+            'link' => 'Khám phá tài khoản hội viên',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Đặt lớp',
+            'title' => 'Để hội viên tự đặt lớp.',
+            'body' => 'Hội viên có thể xem thời khóa biểu, giữ chỗ và quản lý lịch đặt ở bất cứ đâu.',
+            'bullets' => [
+                0 => 'Xem thời khóa biểu và chỗ trống',
+                1 => 'Đặt hoặc hủy theo quy tắc phòng gym',
+                2 => 'Vào danh sách chờ khi lớp đã đầy',
+                3 => 'Kiểm tra số lượt học còn lại',
+            ],
+            'link' => 'Khám phá tính năng đặt lớp',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Thanh toán',
+            'title' => 'Giúp thanh toán dễ quản lý hơn.',
+            'body' => 'Hội viên có thể xem hóa đơn, trả khoản quá hạn và cập nhật thông tin thanh toán từ điện thoại. Đội ngũ giảm thời gian giải đáp các câu hỏi thanh toán thường ngày.',
+            'bullets' => [
+                0 => 'Xem hóa đơn và lịch sử thanh toán',
+                1 => 'Thanh toán số dư còn nợ trực tuyến',
+                2 => 'Lưu và cập nhật thẻ thanh toán',
+                3 => 'Thiết lập trích nợ tự động và quản lý gia hạn',
+            ],
+            'link' => 'Khám phá thanh toán',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Công cụ phòng gym',
+            'title' => 'Giúp hội viên duy trì thói quen tập luyện.',
+            'body' => 'Cho hội viên cái nhìn rõ ràng về các lượt đến gần đây và lớp sắp học, để họ luôn nhớ buổi tập tiếp theo.',
+            'bullets' => [
+                0 => 'Xem lượt đến gần đây trong lịch hoạt động',
+                1 => 'Theo dõi chuỗi ngày đến tập liên tiếp',
+                2 => 'Xem chi tiết điểm danh và thời lượng lượt đến',
+                3 => 'Dễ dàng xem lịch đặt lớp sắp tới',
+            ],
+            'link' => 'Khám phá lịch sử lượt đến',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Đăng ký trực tuyến',
+            'title' => 'Cho hội viên mới một nơi để đăng ký.',
+            'body' => 'Giúp việc chọn gói hội viên và đăng ký từ điện thoại trở nên dễ dàng. Website phòng gym tập hợp các gói, thông tin đăng ký và phương thức thanh toán.',
+            'bullets' => [
+                0 => 'Duyệt các gói hội viên',
+                1 => 'Hoàn thành biểu mẫu đăng ký trực tuyến',
+                2 => 'Chấp nhận bản miễn trừ trách nhiệm của phòng gym',
+                3 => 'Chọn trong các phương thức thanh toán đã bật',
+            ],
+            'link' => 'Khám phá các gói hội viên',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Quầy lễ tân',
+            'title' => 'Thể hiện thương hiệu của bạn tại quầy lễ tân.',
+            'body' => 'Mang đến trải nghiệm điểm danh quen thuộc với tên và logo phòng gym. Thẻ hội viên điện tử luôn sẵn sàng để quét khi họ đến.',
+            'bullets' => [
+                0 => 'Mã QR hội viên giúp điểm danh dễ dàng',
+                1 => 'Màn hình kiosk mang thương hiệu phòng gym',
+                2 => 'Kết nối với hồ sơ hội viên hiện có',
+                3 => 'Nhận diện phòng gym thống nhất trên mạng và tại cửa',
+            ],
+            'link' => 'Khám phá kiểm soát ra vào trên đám mây',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Tiện ích ứng dụng cài đặt',
+        'title' => 'Bạn muốn có ứng dụng riêng trên App Store và Google Play?',
+        'body' => 'Thêm ứng dụng iOS và Android mang đầy đủ thương hiệu riêng với phí hằng tháng. Cho hội viên tải ứng dụng có tên, logo và màu sắc phòng gym.',
+        'link' => 'Tìm hiểu về ứng dụng cài đặt',
+        'badge' => 'Có thể bổ sung với phí hằng tháng',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Ứng dụng web di động',
+                'bullets' => [
+                    0 => 'Mở từ địa chỉ web phòng gym',
+                    1 => 'Không cần tải ứng dụng',
+                    2 => 'Dùng trên điện thoại, máy tính bảng hoặc máy tính',
+                    3 => 'Cách bắt đầu đơn giản',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Ứng dụng cài đặt iOS và Android',
+                'bullets' => [
+                    0 => 'Ứng dụng riêng trên App Store',
+                    1 => 'Ứng dụng riêng trên Google Play',
+                    2 => 'Tên, logo và màu sắc phòng gym',
+                    3 => 'Trải nghiệm hội viên qua ứng dụng tải về',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Ứng dụng phù hợp với phòng gym',
+        'title' => 'Chọn trải nghiệm ứng dụng phù hợp với cơ sở kinh doanh.',
+        'body' => 'Bắt đầu với ứng dụng web di động hoặc thêm ứng dụng iOS và Android để có nhiều cách kết nối hơn.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Dễ dàng bắt đầu',
+                'body' => 'Hội viên mở ứng dụng web của bạn và đăng nhập.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Nhiều cách kết nối hơn',
+                'body' => 'Chọn các tùy chọn web, iOS và Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Thương hiệu riêng của bạn',
+                'body' => 'Giữ nhận diện phòng gym trên mọi màn hình.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Giữ kết nối',
+                'body' => 'Dễ dàng xem lịch đặt và thông tin phòng gym.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Bắt đầu',
+        'title' => 'Kết nối trải nghiệm hội viên.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Cho hội viên cách đơn giản hơn',
+        'highlight' => 'để giữ kết nối.',
+        'body' => 'Ứng dụng web mang thương hiệu riêng, cùng tùy chọn ứng dụng iOS và Android. Những công cụ phòng gym hội viên cần, ngay trong túi.',
+        'signature' => 'Phòng gym của bạn. Thương hiệu của bạn. Điện thoại của họ.',
+    ],
+];

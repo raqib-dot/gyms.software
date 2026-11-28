@@ -1,0 +1,4015 @@
+{
+  "source_policy": {
+    "runtime": "Serve downloaded local copies only",
+    "hotlinking": false,
+    "license": "Pexels License - free for commercial use; attribution not required"
+  },
+  "assets": [
+    {
+      "id": "pexels-luxury-gym-interior-01",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "416717",
+      "local_path": "/assets/images/hero/luxury-gym-interior-01.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-01.webp",
+      "width": 5472,
+      "height": 3648,
+      "orientation": "landscape",
+      "alt": "Dark kettlebell wall in a premium training space",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "home.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-02",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "260352",
+      "local_path": "/assets/images/hero/luxury-gym-interior-02.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-02.webp",
+      "width": 1473,
+      "height": 2208,
+      "orientation": "portrait",
+      "alt": "Black dumbbell rack in a polished strength studio",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "facilities.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-03",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6739958",
+      "local_path": "/assets/images/hero/luxury-gym-interior-03.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-03.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Spacious gym floor with premium training equipment",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-04",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "5497493",
+      "local_path": "/assets/images/hero/luxury-gym-interior-04.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-04.webp",
+      "width": 3008,
+      "height": 2000,
+      "orientation": "landscape",
+      "alt": "Wooden gym rings in dim cinematic light",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "facilities.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-05",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "17227606",
+      "local_path": "/assets/images/hero/luxury-gym-interior-05.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-05.webp",
+      "width": 5168,
+      "height": 3448,
+      "orientation": "landscape",
+      "alt": "Modern fitness club with refined cardio equipment",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "facilities.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-06",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "35215421",
+      "local_path": "/assets/images/hero/luxury-gym-interior-06.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-06.webp",
+      "width": 8192,
+      "height": 4559,
+      "orientation": "landscape",
+      "alt": "Sleek gym interior with contemporary machines",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-07",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29149073",
+      "local_path": "/assets/images/hero/luxury-gym-interior-07.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-07.webp",
+      "width": 7008,
+      "height": 4672,
+      "orientation": "landscape",
+      "alt": "Luxury fitness room with strength and cardio zones",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": []
+    },
+    {
+      "id": "pexels-luxury-gym-interior-08",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29392546",
+      "local_path": "/assets/images/hero/luxury-gym-interior-08.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-08.webp",
+      "width": 5461,
+      "height": 8192,
+      "orientation": "portrait",
+      "alt": "Moody mirrored gym with teal neon lighting",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "facilities.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-09",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "30021732",
+      "local_path": "/assets/images/hero/luxury-gym-interior-09.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-09.webp",
+      "width": 3024,
+      "height": 4032,
+      "orientation": "portrait",
+      "alt": "Boutique gym with rowing machines and clean lines",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-10",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29639963",
+      "local_path": "/assets/images/hero/luxury-gym-interior-10.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-10.webp",
+      "width": 3024,
+      "height": 4032,
+      "orientation": "portrait",
+      "alt": "Modern gym interior with red neon atmosphere",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "home.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-11",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29224211",
+      "local_path": "/assets/images/hero/luxury-gym-interior-11.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-11.webp",
+      "width": 3024,
+      "height": 4032,
+      "orientation": "portrait",
+      "alt": "Geometric lighting over a premium gym floor",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "facilities.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-12",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "28320723",
+      "local_path": "/assets/images/hero/luxury-gym-interior-12.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-12.webp",
+      "width": 8192,
+      "height": 5461,
+      "orientation": "landscape",
+      "alt": "Strength training floor with premium equipment",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-luxury-gym-interior-13",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29526371",
+      "local_path": "/assets/images/hero/luxury-gym-interior-13.jpg",
+      "webp_path": "/assets/images/hero/luxury-gym-interior-13.webp",
+      "width": 3024,
+      "height": 4032,
+      "orientation": "portrait",
+      "alt": "Well-equipped modern gym with a cinematic finish",
+      "tags": [
+        "premium",
+        "interior",
+        "dark",
+        "cinematic",
+        "boutique gym"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "facilities",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "facilities.hero.primary",
+        "contact.hero.primary"
+      ],
+      "recommended_for": [
+        "home.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-01",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "917660",
+      "local_path": "/assets/images/classes/hiit-class-intense-01.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-01.webp",
+      "width": 7763,
+      "height": 5175,
+      "orientation": "landscape",
+      "alt": "Two women training with dumbbells in a focused class",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-02",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "5936039",
+      "local_path": "/assets/images/classes/hiit-class-intense-02.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-02.webp",
+      "width": 5702,
+      "height": 3801,
+      "orientation": "landscape",
+      "alt": "Energetic group fitness session in studio lighting",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.schedule.support"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-03",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "35986388",
+      "local_path": "/assets/images/classes/hiit-class-intense-03.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-03.webp",
+      "width": 5568,
+      "height": 3712,
+      "orientation": "landscape",
+      "alt": "Coach-led strength session with focused athletes",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-04",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4944977",
+      "local_path": "/assets/images/classes/hiit-class-intense-04.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-04.webp",
+      "width": 6720,
+      "height": 4480,
+      "orientation": "landscape",
+      "alt": "Athletes lifting barbells in a serious training session",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-05",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6551174",
+      "local_path": "/assets/images/classes/hiit-class-intense-05.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-05.webp",
+      "width": 3317,
+      "height": 5196,
+      "orientation": "portrait",
+      "alt": "Woman driving battle ropes in a dark gym",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-06",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6455775",
+      "local_path": "/assets/images/classes/hiit-class-intense-06.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-06.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Determined athlete working battle ropes",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.schedule.support"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-07",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "3822688",
+      "local_path": "/assets/images/classes/hiit-class-intense-07.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-07.webp",
+      "width": 5617,
+      "height": 3745,
+      "orientation": "landscape",
+      "alt": "Instructor guiding a focused movement session",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-08",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4056723",
+      "local_path": "/assets/images/classes/hiit-class-intense-08.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-08.webp",
+      "width": 6000,
+      "height": 4004,
+      "orientation": "landscape",
+      "alt": "Women stretching together in a calm studio class",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.schedule.support"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-09",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "8436595",
+      "local_path": "/assets/images/classes/hiit-class-intense-09.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-09.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Premium studio class moving through controlled training",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.schedule.support"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-10",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "8436691",
+      "local_path": "/assets/images/classes/hiit-class-intense-10.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-10.webp",
+      "width": 4000,
+      "height": 6000,
+      "orientation": "portrait",
+      "alt": "Group class in a quiet immersive studio",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-11",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4057865",
+      "local_path": "/assets/images/classes/hiit-class-intense-11.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-11.webp",
+      "width": 6000,
+      "height": 4004,
+      "orientation": "landscape",
+      "alt": "Athlete holding a strong yoga pose in studio light",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-hiit-class-intense-12",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4327033",
+      "local_path": "/assets/images/classes/hiit-class-intense-12.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-12.webp",
+      "width": 5709,
+      "height": 3806,
+      "orientation": "landscape",
+      "alt": "Trainer supporting a member through a floor session",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": []
+    },
+    {
+      "id": "pexels-hiit-class-intense-13",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "5878672",
+      "local_path": "/assets/images/classes/hiit-class-intense-13.jpg",
+      "webp_path": "/assets/images/classes/hiit-class-intense-13.webp",
+      "width": 4000,
+      "height": 2667,
+      "orientation": "landscape",
+      "alt": "Inclusive coached training session in an urban gym",
+      "tags": [
+        "class",
+        "group fitness",
+        "high energy",
+        "coaching",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "classes"
+      ],
+      "slots": [
+        "classes.hero.primary",
+        "classes.schedule.support"
+      ],
+      "recommended_for": [
+        "classes.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-01",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "13106809",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-01.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-01.webp",
+      "width": 2048,
+      "height": 3072,
+      "orientation": "portrait",
+      "alt": "Fitness trainer posed with calm confidence in a dark gym",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-02",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "32085332",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-02.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-02.webp",
+      "width": 5988,
+      "height": 7485,
+      "orientation": "portrait",
+      "alt": "Strong coach profile in low-key gym lighting",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-03",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "19722863",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-03.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-03.webp",
+      "width": 4730,
+      "height": 3209,
+      "orientation": "landscape",
+      "alt": "Athlete lifting a barbell in a dark performance gym",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-04",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "13621292",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-04.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-04.webp",
+      "width": 4240,
+      "height": 2832,
+      "orientation": "landscape",
+      "alt": "Personal trainer coaching resistance work",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-05",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "13621290",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-05.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-05.webp",
+      "width": 4131,
+      "height": 2759,
+      "orientation": "landscape",
+      "alt": "Trainer guiding machine-based strength training",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-06",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "31028213",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-06.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-06.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Focused athlete training legs in a dim gym",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-07",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29773582",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-07.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-07.webp",
+      "width": 6336,
+      "height": 7920,
+      "orientation": "portrait",
+      "alt": "Muscular athlete training in a modern gym",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-08",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "11896016",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-08.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-08.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Woman training under neon light in a dark gym",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-09",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29850906",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-09.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-09.webp",
+      "width": 5461,
+      "height": 8192,
+      "orientation": "portrait",
+      "alt": "Training partners lifting with intense focus",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-10",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "2204287",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-10.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-10.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Trainer standing ready beside a gym wall",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": []
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-11",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "5750963",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-11.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-11.webp",
+      "width": 5790,
+      "height": 3860,
+      "orientation": "landscape",
+      "alt": "Boxer shadow training in dramatic ring light",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-12",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "1954524",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-12.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-12.webp",
+      "width": 4898,
+      "height": 3265,
+      "orientation": "landscape",
+      "alt": "Runner pushing through a treadmill session",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-personal-trainer-coaching-13",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "136404",
+      "local_path": "/assets/images/trainers/personal-trainer-coaching-13.jpg",
+      "webp_path": "/assets/images/trainers/personal-trainer-coaching-13.webp",
+      "width": 4288,
+      "height": 2848,
+      "orientation": "landscape",
+      "alt": "Athlete pressing weight with powerful control",
+      "tags": [
+        "trainer",
+        "coaching",
+        "personal brand",
+        "action",
+        "premium"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-01",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "31509832",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-01.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-01.webp",
+      "width": 5712,
+      "height": 4284,
+      "orientation": "landscape",
+      "alt": "Premium reformer pilates session in a calm studio",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-02",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "31509824",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-02.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-02.webp",
+      "width": 5712,
+      "height": 4284,
+      "orientation": "landscape",
+      "alt": "Focused pilates training in a refined studio",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-03",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "31509830",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-03.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-03.webp",
+      "width": 5712,
+      "height": 4284,
+      "orientation": "landscape",
+      "alt": "Controlled reformer movement in a boutique studio",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary",
+        "home.story.secondary",
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-04",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "25596679",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-04.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-04.webp",
+      "width": 7008,
+      "height": 4672,
+      "orientation": "landscape",
+      "alt": "Athlete training on a reformer with precise form",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-05",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "25599835",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-05.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-05.webp",
+      "width": 4672,
+      "height": 7008,
+      "orientation": "portrait",
+      "alt": "Woman training on a pilates tower",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-06",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "31509829",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-06.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-06.webp",
+      "width": 5712,
+      "height": 4284,
+      "orientation": "landscape",
+      "alt": "Quiet premium pilates session with studio focus",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": []
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-07",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "2204196",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-07.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-07.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Athlete bench pressing in a serious training room",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-08",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "2261485",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-08.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-08.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Person lifting a barbell in an indoor gym",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-09",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "791763",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-09.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-09.webp",
+      "width": 2000,
+      "height": 1333,
+      "orientation": "landscape",
+      "alt": "Lifter carrying a loaded barbell with intent",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-10",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "931321",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-10.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-10.webp",
+      "width": 4617,
+      "height": 3078,
+      "orientation": "landscape",
+      "alt": "Athlete carrying a black barbell in training",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "memberships.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-11",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6456153",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-11.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-11.webp",
+      "width": 4000,
+      "height": 6000,
+      "orientation": "portrait",
+      "alt": "Boxing gloves resting on a gym mat",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-12",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6739946",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-12.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-12.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Boxing gloves set down after a hard session",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "pexels-fitness-lifestyle-community-13",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4753922",
+      "local_path": "/assets/images/lifestyle/fitness-lifestyle-community-13.jpg",
+      "webp_path": "/assets/images/lifestyle/fitness-lifestyle-community-13.webp",
+      "width": 2771,
+      "height": 4148,
+      "orientation": "portrait",
+      "alt": "Black and white boxing gloves with gritty texture",
+      "tags": [
+        "lifestyle",
+        "community",
+        "candid",
+        "premium",
+        "fitness"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.story.secondary",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-01",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6050746",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-01.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-01.webp",
+      "width": 4608,
+      "height": 3456,
+      "orientation": "landscape",
+      "alt": "Close-up of a premium strength machine",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-02",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "8032736",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-02.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-02.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Training essentials arranged on a dark mat",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "memberships.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-03",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "36085106",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-03.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-03.webp",
+      "width": 3986,
+      "height": 4982,
+      "orientation": "portrait",
+      "alt": "Hand gripping gym equipment with intense focus",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-04",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "8032738",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-04.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-04.webp",
+      "width": 6000,
+      "height": 4000,
+      "orientation": "landscape",
+      "alt": "Dumbbells and jump rope laid out for training",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-05",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6339729",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-05.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-05.webp",
+      "width": 4579,
+      "height": 3057,
+      "orientation": "landscape",
+      "alt": "Exercise tools arranged on a studio floor",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-06",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "29495724",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-06.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-06.webp",
+      "width": 3024,
+      "height": 4032,
+      "orientation": "portrait",
+      "alt": "Cable machine handle in a modern gym",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-07",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "16513596",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-07.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-07.webp",
+      "width": 4024,
+      "height": 6048,
+      "orientation": "portrait",
+      "alt": "Chains and barbell detail on a lifting station",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-08",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "19801353",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-08.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-08.webp",
+      "width": 4160,
+      "height": 6240,
+      "orientation": "portrait",
+      "alt": "Rows of dumbbells in a dim training room",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": []
+    },
+    {
+      "id": "pexels-premium-gym-equipment-09",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "7187871",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-09.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-09.webp",
+      "width": 4444,
+      "height": 2963,
+      "orientation": "landscape",
+      "alt": "Organized dumbbells and kettlebells on racks",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-10",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "949130",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-10.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-10.webp",
+      "width": 4995,
+      "height": 3330,
+      "orientation": "landscape",
+      "alt": "Focused barbell detail with industrial texture",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-11",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "4162449",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-11.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-11.webp",
+      "width": 4160,
+      "height": 6240,
+      "orientation": "portrait",
+      "alt": "Black punching bag in a gritty training space",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-12",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "6456160",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-12.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-12.webp",
+      "width": 4000,
+      "height": 6000,
+      "orientation": "portrait",
+      "alt": "Boxing equipment lined up in a dark gym",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary"
+      ]
+    },
+    {
+      "id": "pexels-premium-gym-equipment-13",
+      "source": "pexels",
+      "license": "Pexels License - free for commercial use; attribution not required",
+      "pexels_photo_id": "7031705",
+      "local_path": "/assets/images/equipment/premium-gym-equipment-13.jpg",
+      "webp_path": "/assets/images/equipment/premium-gym-equipment-13.webp",
+      "width": 7342,
+      "height": 4900,
+      "orientation": "landscape",
+      "alt": "Modern fitness club equipment in a bright training room",
+      "tags": [
+        "equipment",
+        "close-up",
+        "strength",
+        "premium",
+        "detail"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "facilities",
+        "memberships",
+        "home"
+      ],
+      "slots": [
+        "facilities.feature.secondary",
+        "memberships.hero.primary",
+        "home.story.secondary"
+      ],
+      "recommended_for": [
+        "facilities.feature.secondary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-01",
+      "source": "pexels",
+      "photographer": "Pixabay",
+      "photographer_url": "https://www.pexels.com/@pixabay/",
+      "source_url": "https://www.pexels.com/photo/black-kettle-bell-lot-416717/",
+      "local_path": "/images/website-gallery/boutique/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-02",
+      "source": "pexels",
+      "photographer": "Pixabay",
+      "photographer_url": "https://www.pexels.com/@pixabay/",
+      "source_url": "https://www.pexels.com/photo/black-dumbbell-lot-260352/",
+      "local_path": "/images/website-gallery/boutique/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-03",
+      "source": "pexels",
+      "photographer": "William Choquette",
+      "photographer_url": "https://www.pexels.com/@willpicturethis/",
+      "source_url": "https://www.pexels.com/photo/an-on-treadmill-1954524/",
+      "local_path": "/images/website-gallery/boutique/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-04",
+      "source": "pexels",
+      "photographer": "Scott Webb",
+      "photographer_url": "https://www.pexels.com/@scottwebb/",
+      "source_url": "https://www.pexels.com/photo/woman-pushing-barbel-using-her-feet-136404/",
+      "local_path": "/images/website-gallery/boutique/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-05",
+      "source": "pexels",
+      "photographer": "Bruno Bueno",
+      "photographer_url": "https://www.pexels.com/@brunogobofoto/",
+      "source_url": "https://www.pexels.com/photo/man-lying-while-doing-barbell-2204196/",
+      "local_path": "/images/website-gallery/boutique/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-06",
+      "source": "pexels",
+      "photographer": "Andrea Piacquadio",
+      "photographer_url": "https://www.pexels.com/@olly/",
+      "source_url": "https://www.pexels.com/photo/two-woman-lifting-dumbbells-917660/",
+      "local_path": "/images/website-gallery/boutique/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "boutique-gallery-07",
+      "source": "unsplash",
+      "photographer": "Aalo Lens",
+      "photographer_url": "https://unsplash.com/@aalolens",
+      "source_url": "https://unsplash.com/photos/modern-gym-with-treadmills-and-large-windows-asVNiNtSSXE",
+      "local_path": "/images/website-gallery/boutique/gallery-07.jpg",
+      "width": 1400,
+      "height": 787,
+      "orientation": "landscape",
+      "tags": [
+        "boutique",
+        "hotel",
+        "premium",
+        "interior"
+      ],
+      "template_keys": [
+        "boutique"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "combat-gallery-01",
+      "source": "pexels",
+      "photographer": "Ivan S",
+      "photographer_url": "https://www.pexels.com/@ivan-s/",
+      "source_url": "https://www.pexels.com/photo/black-punching-bag-4162449/",
+      "local_path": "/images/website-gallery/combat/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "combat-gallery-02",
+      "source": "pexels",
+      "photographer": "Tima Miroshnichenko",
+      "photographer_url": "https://www.pexels.com/@tima-miroshnichenko/",
+      "source_url": "https://www.pexels.com/photo/a-man-doing-shadow-boxing-on-the-ring-5750963/",
+      "local_path": "/images/website-gallery/combat/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "combat-gallery-03",
+      "source": "pexels",
+      "photographer": "Julia Larson",
+      "photographer_url": "https://www.pexels.com/@julia-larson/",
+      "source_url": "https://www.pexels.com/photo/boxing-gloves-on-sports-mat-in-gym-6456153/",
+      "local_path": "/images/website-gallery/combat/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "combat-gallery-04",
+      "source": "pexels",
+      "photographer": "Mikhail Nilov",
+      "photographer_url": "https://www.pexels.com/@mikhail-nilov/",
+      "source_url": "https://www.pexels.com/photo/pair-of-boxing-gloves-on-gray-surface-6739946/",
+      "local_path": "/images/website-gallery/combat/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "combat-gallery-05",
+      "source": "pexels",
+      "photographer": "Julia Larson",
+      "photographer_url": "https://www.pexels.com/@julia-larson/",
+      "source_url": "https://www.pexels.com/photo/row-of-boxing-equipment-hanging-in-gym-6456160/",
+      "local_path": "/images/website-gallery/combat/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "combat-gallery-06",
+      "source": "pexels",
+      "photographer": "cottonbro studio",
+      "photographer_url": "https://www.pexels.com/@cottonbro/",
+      "source_url": "https://www.pexels.com/photo/black-and-white-leather-boxing-gloves-4753922/",
+      "local_path": "/images/website-gallery/combat/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "combat-gallery-07",
+      "source": "unsplash",
+      "photographer": "Temple Noble Art",
+      "photographer_url": "https://unsplash.com/@templenobleart",
+      "source_url": "https://unsplash.com/photos/a-row-of-punching-bags-in-a-gym-x7H8f-gjmDU",
+      "local_path": "/images/website-gallery/combat/gallery-07.jpg",
+      "width": 1400,
+      "height": 935,
+      "orientation": "landscape",
+      "tags": [
+        "combat",
+        "boxing",
+        "fight",
+        "conditioning"
+      ],
+      "template_keys": [
+        "combat"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "functional-gallery-01",
+      "source": "pexels",
+      "photographer": "Pixabay",
+      "photographer_url": "https://www.pexels.com/@pixabay/",
+      "source_url": "https://www.pexels.com/photo/black-kettle-bell-lot-416717/",
+      "local_path": "/images/website-gallery/functional/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "functional-gallery-02",
+      "source": "pexels",
+      "photographer": "Anastasia  Shuraeva",
+      "photographer_url": "https://www.pexels.com/@anastasia-shuraeva/",
+      "source_url": "https://www.pexels.com/photo/couple-lifting-barbells-4944977/",
+      "local_path": "/images/website-gallery/functional/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "functional-gallery-03",
+      "source": "pexels",
+      "photographer": "Mikhail Nilov",
+      "photographer_url": "https://www.pexels.com/@mikhail-nilov/",
+      "source_url": "https://www.pexels.com/photo/a-spacious-gym-with-tools-and-equipments-6739958/",
+      "local_path": "/images/website-gallery/functional/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "functional-gallery-04",
+      "source": "pexels",
+      "photographer": "Bruno Bueno",
+      "photographer_url": "https://www.pexels.com/@brunogobofoto/",
+      "source_url": "https://www.pexels.com/photo/man-wearing-gray-shirt-standing-near-wall-2204287/",
+      "local_path": "/images/website-gallery/functional/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "functional-gallery-05",
+      "source": "pexels",
+      "photographer": "Andres  Ayrton",
+      "photographer_url": "https://www.pexels.com/@andres-ayrton/",
+      "source_url": "https://www.pexels.com/photo/a-woman-exercising-with-battle-ropes-in-gym-6551174/",
+      "local_path": "/images/website-gallery/functional/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "functional-gallery-06",
+      "source": "pexels",
+      "photographer": "Julia Larson",
+      "photographer_url": "https://www.pexels.com/@julia-larson/",
+      "source_url": "https://www.pexels.com/photo/determined-black-plump-woman-exercising-with-battle-ropes-in-gym-6455775/",
+      "local_path": "/images/website-gallery/functional/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "functional-gallery-07",
+      "source": "unsplash",
+      "photographer": "Meghan Holmes",
+      "photographer_url": "https://unsplash.com/@yellowteapot",
+      "source_url": "https://unsplash.com/photos/two-person-inside-gym-exercising-buWcS7G1_28",
+      "local_path": "/images/website-gallery/functional/gallery-07.jpg",
+      "width": 1400,
+      "height": 788,
+      "orientation": "landscape",
+      "tags": [
+        "functional",
+        "conditioning",
+        "coaching",
+        "community"
+      ],
+      "template_keys": [
+        "functional"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "strength-gallery-01",
+      "source": "pexels",
+      "photographer": "Pixabay",
+      "photographer_url": "https://www.pexels.com/@pixabay/",
+      "source_url": "https://www.pexels.com/photo/black-kettle-bell-lot-416717/",
+      "local_path": "/images/website-gallery/strength/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "strength-gallery-02",
+      "source": "pexels",
+      "photographer": "Pixabay",
+      "photographer_url": "https://www.pexels.com/@pixabay/",
+      "source_url": "https://www.pexels.com/photo/black-dumbbell-lot-260352/",
+      "local_path": "/images/website-gallery/strength/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "strength-gallery-03",
+      "source": "pexels",
+      "photographer": "Victor Freitas",
+      "photographer_url": "https://www.pexels.com/@victorfreitas/",
+      "source_url": "https://www.pexels.com/photo/person-carrying-black-barbell-931321/",
+      "local_path": "/images/website-gallery/strength/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "strength-gallery-04",
+      "source": "pexels",
+      "photographer": "Victor Freitas",
+      "photographer_url": "https://www.pexels.com/@victorfreitas/",
+      "source_url": "https://www.pexels.com/photo/man-carrying-barbel-791763/",
+      "local_path": "/images/website-gallery/strength/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "strength-gallery-05",
+      "source": "pexels",
+      "photographer": "Victor Freitas",
+      "photographer_url": "https://www.pexels.com/@victorfreitas/",
+      "source_url": "https://www.pexels.com/photo/focus-photography-of-barbell-949130/",
+      "local_path": "/images/website-gallery/strength/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "strength-gallery-06",
+      "source": "pexels",
+      "photographer": "Victor Freitas",
+      "photographer_url": "https://www.pexels.com/@victorfreitas/",
+      "source_url": "https://www.pexels.com/photo/person-lifting-barbell-indoors-2261485/",
+      "local_path": "/images/website-gallery/strength/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "strength-gallery-07",
+      "source": "unsplash",
+      "photographer": "Victor Freitas",
+      "photographer_url": "https://unsplash.com/@victorfreitas",
+      "source_url": "https://unsplash.com/photos/person-weightlifting-painting-vqDAUejnwKw",
+      "local_path": "/images/website-gallery/strength/gallery-07.jpg",
+      "width": 1400,
+      "height": 933,
+      "orientation": "landscape",
+      "tags": [
+        "strength",
+        "barbell",
+        "weights",
+        "power"
+      ],
+      "template_keys": [
+        "strength"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-01",
+      "source": "pexels",
+      "photographer": "Flexity Yoga & Pilates",
+      "photographer_url": "https://www.pexels.com/@flexity/",
+      "source_url": "https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-in-studio-31509832/",
+      "local_path": "/images/website-gallery/wellness/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-02",
+      "source": "pexels",
+      "photographer": "Flexity Yoga & Pilates",
+      "photographer_url": "https://www.pexels.com/@flexity/",
+      "source_url": "https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-in-studio-31509824/",
+      "local_path": "/images/website-gallery/wellness/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-03",
+      "source": "pexels",
+      "photographer": "Flexity Yoga & Pilates",
+      "photographer_url": "https://www.pexels.com/@flexity/",
+      "source_url": "https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-in-studio-31509830/",
+      "local_path": "/images/website-gallery/wellness/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-04",
+      "source": "pexels",
+      "photographer": "Ahmet Kurt",
+      "photographer_url": "https://www.pexels.com/@ahmetkurt/",
+      "source_url": "https://www.pexels.com/photo/fit-woman-exercising-on-pilates-reformer-25596679/",
+      "local_path": "/images/website-gallery/wellness/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-05",
+      "source": "pexels",
+      "photographer": "Ahmet Kurt",
+      "photographer_url": "https://www.pexels.com/@ahmetkurt/",
+      "source_url": "https://www.pexels.com/photo/woman-in-a-gray-tracksuit-on-a-pilates-tower-25599835/",
+      "local_path": "/images/website-gallery/wellness/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-06",
+      "source": "pexels",
+      "photographer": "Flexity Yoga & Pilates",
+      "photographer_url": "https://www.pexels.com/@flexity/",
+      "source_url": "https://www.pexels.com/photo/woman-exercising-on-pilates-reformer-in-studio-31509829/",
+      "local_path": "/images/website-gallery/wellness/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "wellness-gallery-07",
+      "source": "unsplash",
+      "photographer": "Ahmet Kurt",
+      "photographer_url": "https://unsplash.com/@ahmetkurt",
+      "source_url": "https://unsplash.com/photos/woman-is-doing-pilates-on-a-reformer-machine--XuG2BfYIVE",
+      "local_path": "/images/website-gallery/wellness/gallery-07.jpg",
+      "width": 1400,
+      "height": 933,
+      "orientation": "landscape",
+      "tags": [
+        "wellness",
+        "pilates",
+        "recovery",
+        "studio"
+      ],
+      "template_keys": [
+        "wellness"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-01",
+      "source": "pexels",
+      "photographer": "Elina Fairytale",
+      "photographer_url": "https://www.pexels.com/@elly-fairytale/",
+      "source_url": "https://www.pexels.com/photo/yoga-instructor-helping-a-student-3822688/",
+      "local_path": "/images/website-gallery/yoga/gallery-01.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-02",
+      "source": "pexels",
+      "photographer": "Cliff  Booth",
+      "photographer_url": "https://www.pexels.com/@cliff-booth/",
+      "source_url": "https://www.pexels.com/photo/photo-of-women-stretching-together-4056723/",
+      "local_path": "/images/website-gallery/yoga/gallery-02.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-03",
+      "source": "pexels",
+      "photographer": "Yan Krukau",
+      "photographer_url": "https://www.pexels.com/@yankrukov/",
+      "source_url": "https://www.pexels.com/photo/women-in-sports-bra-and-leggings-doing-yoga-8436595/",
+      "local_path": "/images/website-gallery/yoga/gallery-03.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "classes.hero.primary",
+        "memberships.hero.primary",
+        "contact.hero.primary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-04",
+      "source": "pexels",
+      "photographer": "Yan Krukau",
+      "photographer_url": "https://www.pexels.com/@yankrukov/",
+      "source_url": "https://www.pexels.com/photo/people-meditating-in-a-yoga-class-8436691/",
+      "local_path": "/images/website-gallery/yoga/gallery-04.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-05",
+      "source": "pexels",
+      "photographer": "Cliff  Booth",
+      "photographer_url": "https://www.pexels.com/@cliff-booth/",
+      "source_url": "https://www.pexels.com/photo/woman-doing-yoga-4057865/",
+      "local_path": "/images/website-gallery/yoga/gallery-05.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-06",
+      "source": "pexels",
+      "photographer": "cottonbro studio",
+      "photographer_url": "https://www.pexels.com/@cottonbro/",
+      "source_url": "https://www.pexels.com/photo/woman-in-black-tank-top-sitting-beside-man-in-black-shirt-4327033/",
+      "local_path": "/images/website-gallery/yoga/gallery-06.jpg",
+      "width": 1200,
+      "height": 627,
+      "orientation": "landscape",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.story.secondary",
+        "classes.schedule.support",
+        "memberships.feature.secondary",
+        "contact.visit.secondary"
+      ]
+    },
+    {
+      "id": "yoga-gallery-07",
+      "source": "unsplash",
+      "photographer": "Olga Pukhalskaya",
+      "photographer_url": "https://unsplash.com/@pukhalskaya_olga",
+      "source_url": "https://unsplash.com/photos/a-room-filled-with-lots-of-yoga-mats-on-top-of-a-wooden-floor-lnlhc2qj8BE",
+      "local_path": "/images/website-gallery/yoga/gallery-07.jpg",
+      "width": 1400,
+      "height": 2100,
+      "orientation": "portrait",
+      "tags": [
+        "yoga",
+        "practice",
+        "studio",
+        "mindful"
+      ],
+      "template_keys": [
+        "yoga"
+      ],
+      "pages": [
+        "home",
+        "classes",
+        "memberships",
+        "contact"
+      ],
+      "slots": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ],
+      "recommended_for": [
+        "home.hero.primary",
+        "home.story.secondary",
+        "classes.hero.primary",
+        "classes.schedule.support",
+        "memberships.hero.primary",
+        "memberships.feature.secondary",
+        "contact.hero.primary",
+        "contact.visit.secondary"
+      ]
+    }
+  ]
+}

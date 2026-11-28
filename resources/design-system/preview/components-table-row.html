@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+:root {
+  --gs-bg:#030712; --gs-bg-soft:#07111f; --gs-surface:rgba(10,18,32,0.76); --gs-surface-strong:#0b1220;
+  --gs-text:#f8fafc; --gs-muted:#a7b0c0; --gs-faint:#64748b; --gs-border:rgba(255,255,255,0.10);
+  --gs-accent:#006bff; --gs-accent-2:#65a9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:20px;color:var(--gs-text);background:var(--gs-bg);min-height:100vh;position:relative}
+body.light{background:#fff;color:#111827}
+body.aura::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 78% 9%,rgba(0,107,255,.22),transparent 31rem),radial-gradient(circle at 16% 17%,rgba(101,169,255,.10),transparent 29rem),linear-gradient(180deg,#030712,#07111f 47%,#030712)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gs-faint)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gs-muted)}
+body{padding:18px}</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script></head>
+<body class="light">
+<div style="border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff">
+  <div style="display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr;padding:12px 16px;font:700 11px 'Plus Jakarta Sans';color:#6b7280;text-transform:uppercase;letter-spacing:.04em;background:#f8fafc;border-bottom:1px solid #e5e7eb">
+    <span>Member</span><span>Plan</span><span>Last check-in</span><span>Status</span>
+  </div>
+  
+    <div style="display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr;padding:12px 16px;align-items:center;border-bottom:1px solid #f3f4f6">
+      <div class="row" style="gap:10px"><div style="width:32px;height:32px;border-radius:999px;background:linear-gradient(135deg,#93c5fd,#fed7aa);display:grid;place-items:center;font:900 11px 'Plus Jakarta Sans';color:#172033">OB</div><div class="col" style="gap:0"><span style="font:700 14px 'Plus Jakarta Sans';color:#111827">Olivia Bennett</span><span style="font:500 12px 'Plus Jakarta Sans';color:#6b7280">olivia@…</span></div></div>
+      <span style="font:600 13px 'Plus Jakarta Sans';color:#111827">Premium</span>
+      <span style="font:500 13px 'Plus Jakarta Sans';color:#6b7280">Today, 07:14</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#166534;font:800 11px 'Plus Jakarta Sans';width:fit-content">Active</span>
+    </div>
+  
+    <div style="display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr;padding:12px 16px;align-items:center;border-bottom:1px solid #f3f4f6">
+      <div class="row" style="gap:10px"><div style="width:32px;height:32px;border-radius:999px;background:linear-gradient(135deg,#93c5fd,#fed7aa);display:grid;place-items:center;font:900 11px 'Plus Jakarta Sans';color:#172033">ML</div><div class="col" style="gap:0"><span style="font:700 14px 'Plus Jakarta Sans';color:#111827">Marcus Liu</span><span style="font:500 12px 'Plus Jakarta Sans';color:#6b7280">marcus@…</span></div></div>
+      <span style="font:600 13px 'Plus Jakarta Sans';color:#111827">Standard</span>
+      <span style="font:500 13px 'Plus Jakarta Sans';color:#6b7280">Yesterday</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#166534;font:800 11px 'Plus Jakarta Sans';width:fit-content">Active</span>
+    </div>
+  
+    <div style="display:grid;grid-template-columns:1.6fr 1fr .9fr .8fr;padding:12px 16px;align-items:center;border-bottom:1px solid #f3f4f6">
+      <div class="row" style="gap:10px"><div style="width:32px;height:32px;border-radius:999px;background:linear-gradient(135deg,#93c5fd,#fed7aa);display:grid;place-items:center;font:900 11px 'Plus Jakarta Sans';color:#172033">PS</div><div class="col" style="gap:0"><span style="font:700 14px 'Plus Jakarta Sans';color:#111827">Priya Shah</span><span style="font:500 12px 'Plus Jakarta Sans';color:#6b7280">priya@…</span></div></div>
+      <span style="font:600 13px 'Plus Jakarta Sans';color:#111827">Standard</span>
+      <span style="font:500 13px 'Plus Jakarta Sans';color:#6b7280">12 days ago</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font:800 11px 'Plus Jakarta Sans';width:fit-content">At risk</span>
+    </div>
+  
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script></body></html>

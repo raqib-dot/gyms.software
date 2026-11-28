@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Aplikasi Gim Berjenama | Web, iOS & Android',
+    'description' => 'Gim anda pada telefon ahli. Satukan akaun, tempahan kelas, pembayaran dan lawatan dalam aplikasi web berjenama, dengan aplikasi iOS dan Android pilihan.',
+    'featuresLabel' => 'Terokai aplikasi ahli',
+    'hero' => [
+        'eyebrow' => 'Aplikasi mudah alih',
+        'title' => 'Gim anda pada telefon mereka.',
+        'highlight' => 'Web, iOS & Android.',
+        'body' => 'Ahli boleh mengurus akaun, tempahan, pembayaran dan lawatan melalui telefon. Mulakan dengan aplikasi web berjenama, kemudian tambah aplikasi iOS dan Android yang boleh dimuat turun dengan yuran bulanan.',
+        'cta' => 'Mulakan percubaan 14 hari',
+        'notes' => [
+            0 => 'Aplikasi web mudah alih serta-merta',
+            1 => 'Aplikasi iOS & Android pilihan',
+            2 => 'Ahli mengurus akaun sendiri',
+        ],
+        'imageAlt' => 'Contoh papan pemuka ahli dan skrin tempahan kelas mudah alih',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Akaun ahli',
+            'body' => 'Urus maklumat peribadi',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Tempahan kelas',
+            'body' => 'Layari dan tempah kelas',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Pembayaran',
+            'body' => 'Lihat bil dan buat bayaran',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Sejarah lawatan',
+            'body' => 'Jejaki lawatan ke gim',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Laman web gim anda',
+            'body' => 'Benarkan ahli baharu menyertai dalam talian',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Daftar masuk gim',
+            'body' => 'Paparkan kad keahlian digital',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Akaun ahli',
+            'title' => 'Segala keperluan ahli dalam satu akaun.',
+            'body' => 'Berikan ahli tempat yang mudah untuk mengurus keahlian, maklumat peribadi, tempahan dan pembayaran melalui telefon.',
+            'bullets' => [
+                0 => 'Lihat dan kemas kini maklumat peribadi',
+                1 => 'Semak status keahlian dan tarikh pembaharuan',
+                2 => 'Akses tempahan, pembayaran dan sejarah lawatan',
+                3 => 'Hubungi gim anda dan dapatkan bantuan',
+            ],
+            'link' => 'Terokai akaun ahli',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Tempahan kelas',
+            'title' => 'Benarkan ahli menempah kelas sendiri.',
+            'body' => 'Ahli boleh melihat jadual, menempah tempat dan mengurus tempahan di mana sahaja mereka berada.',
+            'bullets' => [
+                0 => 'Lihat jadual dan tempat yang tersedia',
+                1 => 'Tempah atau batalkan mengikut peraturan gim',
+                2 => 'Sertai senarai menunggu apabila kelas penuh',
+                3 => 'Semak baki kuota kelas',
+            ],
+            'link' => 'Terokai tempahan kelas',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Pembayaran',
+            'title' => 'Jadikan pembayaran lebih mudah diurus.',
+            'body' => 'Ahli boleh melihat bil, membayar jumlah tertunggak dan mengemas kini maklumat pembayaran melalui telefon. Pasukan anda kurang meluangkan masa menjawab soalan pembayaran rutin.',
+            'bullets' => [
+                0 => 'Lihat bil dan sejarah pembayaran',
+                1 => 'Bayar baki tertunggak dalam talian',
+                2 => 'Simpan dan kemas kini kad pembayaran',
+                3 => 'Sediakan Debit Terus dan urus pembaharuan',
+            ],
+            'link' => 'Terokai pembayaran',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Alat gim',
+            'title' => 'Bantu ahli mengikuti rutin gim mereka.',
+            'body' => 'Berikan ahli gambaran jelas lawatan terkini dan kelas akan datang supaya mereka dapat merancang sesi gim seterusnya.',
+            'bullets' => [
+                0 => 'Lihat lawatan terkini dalam kalendar aktiviti',
+                1 => 'Jejaki hari kehadiran berturut-turut',
+                2 => 'Lihat maklumat daftar masuk dan tempoh lawatan',
+                3 => 'Akses tempahan kelas akan datang dengan mudah',
+            ],
+            'link' => 'Terokai sejarah lawatan',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Sertai dalam talian',
+            'title' => 'Berikan ahli baharu tempat untuk mendaftar.',
+            'body' => 'Mudahkan pemilihan keahlian dan pendaftaran melalui telefon. Laman web gim menyatukan pelan, maklumat pendaftaran dan pilihan pembayaran.',
+            'bullets' => [
+                0 => 'Layari pilihan keahlian anda',
+                1 => 'Lengkapkan borang pendaftaran dalam talian',
+                2 => 'Terima pelepasan liabiliti gim anda',
+                3 => 'Pilih daripada kaedah pembayaran yang diaktifkan',
+            ],
+            'link' => 'Terokai pelan keahlian',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Kaunter hadapan',
+            'title' => 'Gunakan penjenamaan anda di kaunter hadapan.',
+            'body' => 'Berikan ahli pengalaman daftar masuk yang biasa dengan nama dan logo gim anda. Kad keahlian digital mereka sedia diimbas semasa tiba.',
+            'bullets' => [
+                0 => 'Kod QR ahli untuk daftar masuk mudah',
+                1 => 'Skrin kiosk dengan penjenamaan gim anda',
+                2 => 'Terhubung dengan rekod ahli sedia ada',
+                3 => 'Identiti gim yang sama dalam talian dan di pintu masuk',
+            ],
+            'link' => 'Terokai kawalan akses awan',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Tambahan aplikasi natif',
+        'title' => 'Mahukan aplikasi sendiri di App Store dan Google Play?',
+        'body' => 'Tambah aplikasi iOS dan Android berjenama sepenuhnya dengan yuran bulanan. Berikan ahli aplikasi yang boleh dimuat turun dengan nama, logo dan warna gim anda.',
+        'link' => 'Tanya tentang aplikasi natif',
+        'badge' => 'Tersedia sebagai tambahan bulanan',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Aplikasi web mudah alih',
+                'bullets' => [
+                    0 => 'Buka melalui alamat web gim anda',
+                    1 => 'Tidak perlu memuat turun aplikasi',
+                    2 => 'Gunakan pada telefon, tablet atau komputer',
+                    3 => 'Cara mudah untuk bermula',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Aplikasi natif iOS & Android',
+                'bullets' => [
+                    0 => 'Aplikasi sendiri di App Store',
+                    1 => 'Aplikasi sendiri di Google Play',
+                    2 => 'Nama, logo dan warna gim anda',
+                    3 => 'Pengalaman ahli yang boleh dimuat turun',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Aplikasi yang sesuai untuk gim anda',
+        'title' => 'Pilih pengalaman aplikasi yang sesuai untuk perniagaan anda.',
+        'body' => 'Mulakan dengan aplikasi web mudah alih atau tambah aplikasi iOS dan Android untuk lebih banyak cara berhubung.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Mudah untuk bermula',
+                'body' => 'Ahli membuka aplikasi web dan mendaftar masuk.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Lebih banyak cara berhubung',
+                'body' => 'Pilih pilihan web, iOS dan Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Jenama anda sendiri',
+                'body' => 'Kekalkan identiti gim pada setiap skrin.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Kekal terhubung',
+                'body' => 'Akses tempahan dan maklumat gim dengan mudah.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Bermula',
+        'title' => 'Satukan pengalaman ahli anda.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Berikan ahli cara lebih mudah',
+        'highlight' => 'untuk kekal terhubung.',
+        'body' => 'Aplikasi web berjenama anda, dengan pilihan aplikasi iOS dan Android. Alat gim yang diperlukan ahli, di dalam poket mereka.',
+        'signature' => 'Gim anda. Jenama anda. Telefon mereka.',
+    ],
+];

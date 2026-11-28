@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Private and non-public application areas
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /settings/
+Disallow: /kiosk/
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://gym.software/sitemap.xml

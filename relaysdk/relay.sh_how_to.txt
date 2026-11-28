@@ -1,0 +1,158 @@
+how to
+chmod +x relay.sh
+
+# ON or OFF relay
+./relay.sh 192.168.1.100 on  1
+./relay.sh 192.168.1.100 off 1
+./relay.sh 192.168.1.100 on  2
+./relay.sh 192.168.1.100 off 2
+./relay.sh 192.168.1.100 on  3
+./relay.sh 192.168.1.100 off 3
+./relay.sh 192.168.1.100 on  4
+./relay.sh 192.168.1.100 off 4
+./relay.sh 192.168.1.100 on  5
+./relay.sh 192.168.1.100 off 5
+./relay.sh 192.168.1.100 on  6
+./relay.sh 192.168.1.100 off 6
+./relay.sh 192.168.1.100 on  7
+./relay.sh 192.168.1.100 off 7
+./relay.sh 192.168.1.100 on  8
+./relay.sh 192.168.1.100 off 8
+...
+./relay.sh 192.168.1.100 on  32
+./relay.sh 192.168.1.100 off 32
+./relay.sh 192.168.1.100 on  X
+./relay.sh 192.168.1.100 off X
+
+
+# delay relay(example delay 5 second)
+./relay.sh 192.168.1.100 delay on  1 5
+./relay.sh 192.168.1.100 delay off 1 5
+./relay.sh 192.168.1.100 delay on  2 5
+./relay.sh 192.168.1.100 delay off 2 5
+./relay.sh 192.168.1.100 delay on  3 5
+./relay.sh 192.168.1.100 delay off 3 5
+./relay.sh 192.168.1.100 delay on  4 5
+./relay.sh 192.168.1.100 delay off 4 5
+./relay.sh 192.168.1.100 delay on  5 5
+./relay.sh 192.168.1.100 delay off 5 5
+./relay.sh 192.168.1.100 delay on  6 5
+./relay.sh 192.168.1.100 delay off 6 5
+./relay.sh 192.168.1.100 delay on  7 5
+./relay.sh 192.168.1.100 delay off 7 5
+./relay.sh 192.168.1.100 delay on  8 5
+./relay.sh 192.168.1.100 delay off 8 5
+...
+./relay.sh 192.168.1.100 delay on  32 5
+./relay.sh 192.168.1.100 delay off 32 5
+./relay.sh 192.168.1.100 delay on  X 5
+./relay.sh 192.168.1.100 delay off X 5
+
+
+# jogging relay(example jogging 500, you can change jogging time at relay board web page)
+./relay.sh 192.168.1.100 jogging on  1
+./relay.sh 192.168.1.100 jogging off 1
+./relay.sh 192.168.1.100 jogging on  2
+./relay.sh 192.168.1.100 jogging off 2
+./relay.sh 192.168.1.100 jogging on  3
+./relay.sh 192.168.1.100 jogging off 3
+./relay.sh 192.168.1.100 jogging on  4
+./relay.sh 192.168.1.100 jogging off 4
+./relay.sh 192.168.1.100 jogging on  5
+./relay.sh 192.168.1.100 jogging off 5
+./relay.sh 192.168.1.100 jogging on  6
+./relay.sh 192.168.1.100 jogging off 6
+./relay.sh 192.168.1.100 jogging on  7
+./relay.sh 192.168.1.100 jogging off 7
+./relay.sh 192.168.1.100 jogging on  8
+./relay.sh 192.168.1.100 jogging off 8
+...
+./relay.sh 192.168.1.100 jogging on  32
+./relay.sh 192.168.1.100 jogging off 32
+./relay.sh 192.168.1.100 jogging on  X
+./relay.sh 192.168.1.100 jogging off X
+
+# jogging relay with time 500ms(100ms*5=500ms)
+./relay.sh 192.168.1.100 jogging on  1 5
+./relay.sh 192.168.1.100 jogging off 1 5
+
+
+# toggle relay
+./relay.sh 192.168.1.100 toggle 1
+./relay.sh 192.168.1.100 toggle 2
+./relay.sh 192.168.1.100 toggle 3
+./relay.sh 192.168.1.100 toggle 4
+./relay.sh 192.168.1.100 toggle 5
+./relay.sh 192.168.1.100 toggle 6
+./relay.sh 192.168.1.100 toggle 7
+./relay.sh 192.168.1.100 toggle 8
+...
+./relay.sh 192.168.1.100 toggle 32
+./relay.sh 192.168.1.100 toggle X
+
+
+# use dingtian-string protocol
+./relay.sh 192.168.1.100 raw 11		# relay 1 on
+./relay.sh 192.168.1.100 raw 21		# relay 1 off
+./relay.sh 192.168.1.100 raw 12		# relay 2 on
+./relay.sh 192.168.1.100 raw 22		# relay 2 off
+./relay.sh 192.168.1.100 raw 13		# relay 3 on
+./relay.sh 192.168.1.100 raw 23		# relay 3 off
+./relay.sh 192.168.1.100 raw 14		# relay 4 on
+./relay.sh 192.168.1.100 raw 24		# relay 4 off
+./relay.sh 192.168.1.100 raw 15		# relay 5 on
+./relay.sh 192.168.1.100 raw 25		# relay 5 off
+./relay.sh 192.168.1.100 raw 16		# relay 6 on
+./relay.sh 192.168.1.100 raw 26		# relay 6 off
+./relay.sh 192.168.1.100 raw 17		# relay 7 on
+./relay.sh 192.168.1.100 raw 27		# relay 7 off
+./relay.sh 192.168.1.100 raw 18		# relay 8 on
+./relay.sh 192.168.1.100 raw 28		# relay 8 off
+...
+./relay.sh 192.168.1.100 raw 132	# relay 32 on
+./relay.sh 192.168.1.100 raw 232	# relay 32 off
+
+./relay.sh 192.168.1.100 raw 11:5	# relay delay 1 on  5second then off
+./relay.sh 192.168.1.100 raw 21:5	# relay delay 1 off 5second then on
+./relay.sh 192.168.1.100 raw 12:5	# relay delay 2 on  5second then off
+./relay.sh 192.168.1.100 raw 22:5	# relay delay 2 off 5second then on
+./relay.sh 192.168.1.100 raw 13:5	# relay delay 3 on  5second then off
+./relay.sh 192.168.1.100 raw 23:5	# relay delay 3 off 5second then on
+./relay.sh 192.168.1.100 raw 14:5	# relay delay 4 on  5second then off
+./relay.sh 192.168.1.100 raw 24:5	# relay delay 4 off 5second then on
+./relay.sh 192.168.1.100 raw 15:5	# relay delay 5 on  5second then off
+./relay.sh 192.168.1.100 raw 25:5	# relay delay 5 off 5second then on
+./relay.sh 192.168.1.100 raw 16:5	# relay delay 6 on  5second then off
+./relay.sh 192.168.1.100 raw 26:5	# relay delay 6 off 5second then on
+./relay.sh 192.168.1.100 raw 17:5	# relay delay 7 on  5second then off
+./relay.sh 192.168.1.100 raw 27:5	# relay delay 7 off 5second then on
+./relay.sh 192.168.1.100 raw 18:5	# relay delay 8 on  5second then off
+./relay.sh 192.168.1.100 raw 28:5	# relay delay 8 off 5second then on
+...
+./relay.sh 192.168.1.100 raw 132:5	# relay delay 32 on  5second then off
+./relay.sh 192.168.1.100 raw 232:5	# relay delay 32 off 5second then on
+
+./relay.sh 192.168.1.100 raw 11*		# relay jogging 1 on  500ms then off
+./relay.sh 192.168.1.100 raw 21*		# relay jogging 1 off 500ms then on
+./relay.sh 192.168.1.100 raw 12*		# relay jogging 2 on  500ms then off
+./relay.sh 192.168.1.100 raw 22*		# relay jogging 2 off 500ms then on
+./relay.sh 192.168.1.100 raw 13*		# relay jogging 3 on  500ms then off
+./relay.sh 192.168.1.100 raw 23*		# relay jogging 3 off 500ms then on
+./relay.sh 192.168.1.100 raw 14*		# relay jogging 4 on  500ms then off
+./relay.sh 192.168.1.100 raw 24*		# relay jogging 4 off 500ms then on
+./relay.sh 192.168.1.100 raw 15*		# relay jogging 5 on  500ms then off
+./relay.sh 192.168.1.100 raw 25*		# relay jogging 5 off 500ms then on
+./relay.sh 192.168.1.100 raw 16*		# relay jogging 6 on  500ms then off
+./relay.sh 192.168.1.100 raw 26*		# relay jogging 6 off 500ms then on
+./relay.sh 192.168.1.100 raw 17*		# relay jogging 7 on  500ms then off
+./relay.sh 192.168.1.100 raw 27*		# relay jogging 7 off 500ms then on
+./relay.sh 192.168.1.100 raw 18*		# relay jogging 8 on  500ms then off
+./relay.sh 192.168.1.100 raw 28*		# relay jogging 8 off 500ms then on
+...
+./relay.sh 192.168.1.100 raw 132*		# relay jogging 32 on  500ms then off
+./relay.sh 192.168.1.100 raw 232*		# relay jogging 32 off 500ms then on
+
+
+# get relay and input stauts
+./relay.sh 192.168.1.100 status
+

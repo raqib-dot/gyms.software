@@ -1,0 +1,38 @@
+/* Feature preview accessibility and layout only. Reading typography and
+   common spacing belong to marketing-layout.css and marketing-components.css. */
+/* Readable controls and scrollable data, rather than compressed table labels. */
+body[data-feature-page="true"] #main-content :is(.ac-table, .ac-table th, .mm-table-scroll table, .mm-table-scroll thead th) { font-size: 12px; line-height: 1.5; }
+body[data-feature-page="true"] #main-content :is(.ac-table td, .mm-table-scroll td, .mm-table-scroll th) { padding: 7px 9px; }
+body[data-feature-page="true"] #main-content .ac-entry-status { font-size: 11px; }
+body[data-feature-page="true"] #main-content :is(.ac-preview-heading button, .mm-plan-filters button) { min-height: 36px; font-size: 12px; }
+body[data-feature-page="true"] #main-content .mm-plan-filters { flex-wrap: wrap; }
+body[data-feature-page="true"] #main-content .ac-rule { min-height: 44px; font-size: 12px; }
+body[data-feature-page="true"] #main-content :is(.ac-preview-note, .ac-example-label, .mm-table-note, .mm-example-note, .mf-photo figcaption) { font-size: 11px; line-height: 1.5; }
+body[data-feature-page="true"] #main-content .ac-rules-preview > small { font-size: 11px; line-height: 1.5; }
+
+/* Make room for the reading scale inside the compact mockup layouts. */
+body[data-feature-page="true"] #main-content :is(.ac-hero, .mm-hero) { grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); gap: 32px; padding-bottom: 32px; }
+body[data-feature-page="true"] #main-content :is(.ac-hero-copy, .mm-hero-copy) { min-width: 0; }
+body[data-feature-page="true"] #main-content .ac-method-grid { gap: 20px 16px; }
+body[data-feature-page="true"] #main-content .ac-method { gap: 12px; }
+body[data-feature-page="true"] #main-content .ac-rules-section { grid-template-columns: minmax(0, 1fr) 220px; }
+body[data-feature-page="true"] #main-content .ac-closing-star { display: none; }
+
+@media (max-width: 1279px) {
+    body[data-feature-page="true"] #main-content :is(.ac-features, .mm-feature-grid) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    body[data-feature-page="true"] #main-content .ac-methods-rules { grid-template-columns: minmax(0, 1fr); }
+    body[data-feature-page="true"] #main-content .ac-benefits-section { grid-template-columns: minmax(0, 1fr); }
+    body[data-feature-page="true"] #main-content .ac-proof { padding-bottom: 18px; }
+    body[data-feature-page="true"] #main-content .ac-proof-stats { margin-inline: 0; }
+    body[data-feature-page="true"] #main-content :is(.ac-benefit-grid, .mm-benefit-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+    body[data-feature-page="true"] #main-content :is(.ac-hero, .mm-hero) { grid-template-columns: minmax(0, 1fr); }
+    body[data-feature-page="true"] #main-content :is(.ac-hero-copy, .mm-hero-copy) { max-width: 650px; }
+}
+@media (max-width: 639px) {
+    body[data-feature-page="true"] #main-content :is(.ac-features, .mm-feature-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body[data-feature-page="true"] #main-content .ac-rules-section { grid-template-columns: minmax(0, 1fr); }
+    body[data-feature-page="true"] #main-content .ac-method { flex-direction: column; }
+    body[data-feature-page="true"] #main-content :is(.ac-hero, .mm-hero) { padding-inline: 0; }
+}

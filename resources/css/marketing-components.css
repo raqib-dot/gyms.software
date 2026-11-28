@@ -1,0 +1,610 @@
+/* Shared marketing components. New markup should use the mk-* roles below.
+   Existing page class names are adapters so React and Blade use the same rules.
+   Only reading copy is selected: dashboards, phone screens and illustrative
+   tables keep the independent scale defined in their page stylesheet. */
+
+/* Real comparison data stays readable; miniature dashboard tables opt out. */
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(.mk-table, .pr-table) {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-body-size);
+    line-height: var(--marketing-body-leading);
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(.mk-table, .pr-table) :is(th, td) {
+    padding: var(--marketing-table-cell-padding);
+    font-size: inherit;
+    line-height: inherit;
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) .mk-label {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-label-size);
+    line-height: 1.5;
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) .mk-disclosure > summary {
+    padding: var(--marketing-compact-padding);
+    min-height: 44px;
+    font-weight: 600;
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) .mk-disclosure > p {
+    padding: 0 var(--marketing-compact-padding) var(--marketing-compact-padding);
+}
+
+/* Grids make room for readable copy instead of shrinking the type. */
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .ac-features, .mm-feature-grid, .bp-shortcuts, .ba-features, .cs-shortcuts,
+    .crm-feature-grid, .sm-shortcuts, .ml-shortcuts, .cs-steps, .sm-steps, .ml-steps,
+    .bp-workflow-grid, .crm-workflow-grid
+) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin-inline: 0;
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .ac-benefit-grid, .bp-benefit-grid, .ba-benefit-grid, .cs-benefit-grid,
+    .crm-benefit-grid, .sm-benefit-grid, .ml-benefits-grid
+) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    margin-inline: 0;
+}
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .ac-methods-rules, .ac-photo-section, .ac-live-section, .ac-setup-section,
+    .ac-benefits-section, .bp-benefits, .bp-workflow, .bp-closing,
+    .mm-benefits, .mm-examples-section, .mm-closing, .ba-apps, .ba-benefits,
+    .ba-closing, .cs-benefits, .cs-workflow, .cs-closing, .crm-benefits,
+    .crm-workflows, .crm-closing, .sm-benefits, .sm-workflow, .sm-closing,
+    .ml-benefits, .ml-workflow, .ml-closing
+) { margin-top: var(--marketing-block-gap); }
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .ac-methods-rules, .ac-photo-section, .ac-live-section, .ac-setup-section,
+    .ac-benefits-section
+) { gap: var(--marketing-grid-gap); }
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-body,
+    .mp-unavailable,
+    .mk-legal-copy p,
+    .mk-legal-copy li,
+    .re-cat p,
+    .re-article p,
+    .cp-channel p,
+    .fx-card-copy > p,
+    .fx-checklist li,
+    .fx-closing p,
+    .mp-plan-heading p,
+    .mp-section-heading > p,
+    .mp-section-heading > div > p,
+    .mp-question > p,
+    .mp-question summary,
+    .mp-trial p,
+    .hp-integrations p,
+    .hp-trial p,
+    .ac-section-copy > p,
+    .ac-checklist li,
+    .ac-feature p,
+    .ac-benefit p,
+    .ac-benefit-grid p,
+    .ac-closing p,
+    .ac-method p,
+    .ac-setup > p,
+    .ac-proof > p,
+    .ac-benefits > header > p,
+    .ac-benefits header > p,
+    .bp-section-copy > p,
+    .bp-checklist li,
+    .bp-shortcut p,
+    .bp-benefit p,
+    .bp-benefit-grid p,
+    .bp-workflow-grid p,
+    .bp-step p,
+    .bp-workflow p,
+    .bp-closing p,
+    .bp-method p,
+    .bp-benefits > header > p,
+    .bp-benefits header > p,
+    .mm-section-copy > p,
+    .mm-checklist li,
+    .mm-feature p,
+    .mm-benefit p,
+    .mm-benefit-grid p,
+    .mm-closing p,
+    .mm-proof > p,
+    .mm-proof-card > p,
+    .mm-benefits > header > p,
+    .mm-benefits header > p,
+    .ba-section-copy > p,
+    .ba-checklist li,
+    .ba-feature p,
+    .ba-benefit p,
+    .ba-benefit-grid p,
+    .ba-closing p,
+    .ba-apps-copy > p,
+    .ba-benefits > header > p,
+    .ba-benefits header > p,
+    .cs-section-copy > p,
+    .cs-checklist li,
+    .cs-shortcut p,
+    .cs-benefit p,
+    .cs-benefit-grid p,
+    .cs-steps p,
+    .cs-step p,
+    .cs-workflow p,
+    .cs-closing p,
+    .cs-benefits > header > p,
+    .cs-benefits header > p,
+    .cs-section-heading > p,
+    .crm-section-copy > p,
+    .crm-checklist li,
+    .crm-feature p,
+    .crm-benefit p,
+    .crm-benefit-grid p,
+    .crm-workflow-grid p,
+    .crm-workflow p,
+    .crm-closing p,
+    .crm-benefits > header > p,
+    .crm-benefits header > p,
+    .sm-section-copy > p,
+    .sm-checklist li,
+    .sm-shortcut p,
+    .sm-benefit p,
+    .sm-benefit-grid p,
+    .sm-steps p,
+    .sm-step p,
+    .sm-workflow p,
+    .sm-closing p,
+    .sm-benefits > header > p,
+    .sm-benefits header > p,
+    .ml-section-copy > p,
+    .ml-checklist li,
+    .ml-shortcut p,
+    .ml-benefit p,
+    .ml-benefits-grid p,
+    .ml-steps p,
+    .ml-step p,
+    .ml-workflow p,
+    .ml-closing p,
+    .ml-benefits > header > p,
+    .ml-benefits header > p,
+    .ig-section-copy > p,
+    .ig-checklist li,
+    .ig-feature p,
+    .ig-benefit p,
+    .ig-benefit-grid p,
+    .ig-workflow-grid p,
+    .ig-workflow p,
+    .ig-closing p,
+    .ig-benefits > header > p,
+    .ig-benefits header > p,
+    .ig-section-heading > p,
+    .mm-examples-section > p,
+    .mm-benefits > div > p,
+    .hp-benefit p,
+    .hp-feature-heading p,
+    .mp-plan-features li
+) {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-body-size);
+    line-height: var(--marketing-body-leading);
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-wrap: pretty;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-lead,
+    .fx-hero-copy > p,
+    .mp-hero-copy > p,
+    .ac-hero-copy > p,
+    .ac-hero-description,
+    .bp-hero-copy > p,
+    .mm-hero-copy > p,
+    .mm-hero-description,
+    .ba-hero-copy > p,
+    .cs-hero-copy > p,
+    .crm-hero-copy > p,
+    .sm-hero-copy > p,
+    .ml-hero-copy > p,
+    .ig-hero-copy > p,
+    .hp-hero-copy > p,
+    .sp-lede
+) {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-lead-size);
+    line-height: var(--marketing-body-leading);
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-wrap: pretty;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-subtitle,
+    .ac-hero-subtitle,
+    .mm-hero-subtitle
+) {
+    font-family: var(--marketing-font-display);
+    font-size: var(--marketing-subtitle-size);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: normal;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-heading,
+    .fx-closing h2,
+    .mp-section-heading h2,
+    .mp-trial h2,
+    .ac-section-copy h2,
+    .ac-benefits > h2,
+    .ac-benefits h2,
+    .ac-benefits > header h2,
+    .ac-closing h2,
+    .bp-section-copy h2,
+    .bp-benefits > h2,
+    .bp-benefits h2,
+    .bp-workflow > h2,
+    .bp-workflow h2,
+    .bp-benefits > header h2,
+    .bp-closing h2,
+    .mm-section-copy h2,
+    .mm-benefits > h2,
+    .mm-benefits h2,
+    .mm-benefits > header h2,
+    .mm-closing h2,
+    .ba-section-copy h2,
+    .ba-benefits > h2,
+    .ba-benefits h2,
+    .ba-benefits > header h2,
+    .ba-closing h2,
+    .ba-apps-copy h2,
+    .cs-section-copy h2,
+    .cs-section-heading h2,
+    .cs-benefits > h2,
+    .cs-benefits h2,
+    .cs-workflow > h2,
+    .cs-workflow h2,
+    .cs-benefits > header h2,
+    .cs-closing h2,
+    .crm-section-copy h2,
+    .crm-benefits > h2,
+    .crm-benefits h2,
+    .crm-workflow > h2,
+    .crm-workflow h2,
+    .crm-workflows > header h2,
+    .crm-benefits > header h2,
+    .crm-closing h2,
+    .sm-section-copy h2,
+    .sm-benefits > h2,
+    .sm-benefits h2,
+    .sm-workflow > h2,
+    .sm-workflow h2,
+    .sm-benefits > header h2,
+    .sm-closing h2,
+    .ml-section-copy h2,
+    .ml-benefits > h2,
+    .ml-benefits h2,
+    .ml-workflow > h2,
+    .ml-workflow h2,
+    .ml-benefits > header h2,
+    .ml-closing h2,
+    .ig-section-copy h2,
+    .ig-section-heading h2,
+    .ig-benefits > h2,
+    .ig-benefits h2,
+    .ig-workflow > h2,
+    .ig-workflow h2,
+    .ig-workflows > header h2,
+    .ig-benefits > header h2,
+    .ig-closing h2,
+    .mm-examples-section > h2
+) {
+    font-family: var(--marketing-font-display);
+    font-size: var(--marketing-split-size);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-cardTitle,
+    .mk-card-title,
+    .mp-plan h2,
+    .fx-card h2,
+    .ac-feature h2,
+    .ac-benefit h3,
+    .ac-benefit-grid h3,
+    .ac-method h3,
+    .ac-setup h3,
+    .bp-shortcut h2,
+    .bp-benefit h3,
+    .bp-benefit-grid h3,
+    .bp-workflow-grid h3,
+    .bp-step h3,
+    .bp-workflow h3,
+    .bp-method h3,
+    .mm-feature h2,
+    .mm-benefit h3,
+    .mm-benefit-grid h3,
+    .ba-feature h2,
+    .ba-benefit h3,
+    .ba-benefit-grid h3,
+    .ba-app-option h3,
+    .cs-shortcut h2,
+    .cs-benefit h3,
+    .cs-benefit-grid h3,
+    .cs-steps h3,
+    .cs-step h3,
+    .cs-workflow h3,
+    .crm-feature h2,
+    .crm-benefit h3,
+    .crm-benefit-grid h3,
+    .crm-workflow-grid h3,
+    .crm-workflow h3,
+    .sm-shortcut h2,
+    .sm-benefit h3,
+    .sm-benefit-grid h3,
+    .sm-steps h3,
+    .sm-step h3,
+    .sm-workflow h3,
+    .ml-shortcut h2,
+    .ml-benefit h3,
+    .ml-benefits-grid h3,
+    .ml-steps h3,
+    .ml-step h3,
+    .ml-workflow h3,
+    .ig-feature h2,
+    .ig-benefit h3,
+    .ig-benefit-grid h3,
+    .ig-workflow-grid h3,
+    .ig-workflow h3,
+    .hp-benefit h2
+) {
+    font-family: var(--marketing-font-display);
+    font-size: var(--marketing-card-size);
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-meta,
+    .mp-price > span,
+    .mp-currencies,
+    .fx-trust li,
+    .ac-trust li,
+    .ac-closing > small,
+    .bp-trust li,
+    .bp-closing > small,
+    .mm-trust li,
+    .mm-closing > small,
+    .ba-trust li,
+    .ba-closing > small,
+    .cs-trust li,
+    .cs-closing > small,
+    .crm-trust li,
+    .crm-closing > small,
+    .sm-trust li,
+    .sm-closing > small,
+    .ml-trust li,
+    .ml-closing > small,
+    .ig-trust li,
+    .ig-closing > small,
+    .mp-assurances
+) {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-meta-size);
+    line-height: 1.5;
+    letter-spacing: normal;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-button,
+    .mp-billing-toggle button,
+    .mp-contact-link,
+    .mp-waitlist,
+    .fx-button,
+    .ac-button,
+    .ac-text-link,
+    .bp-button,
+    .mm-button,
+    .mm-text-link,
+    .ba-button,
+    .ba-text-link,
+    .cs-button,
+    .crm-button,
+    .crm-text-link,
+    .sm-button,
+    .ml-button,
+    .ig-button,
+    .ig-text-link,
+    .mp-button,
+    .hp-button
+) {
+    font-family: var(--marketing-font-body);
+    font-size: var(--marketing-body-size);
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: normal;
+    min-height: 44px;
+    padding: 10px 20px;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-card,
+    .ac-feature,
+    .bp-shortcut,
+    .mm-feature,
+    .ba-feature,
+    .cs-shortcut,
+    .crm-feature,
+    .sm-shortcut,
+    .ml-shortcut,
+    .ig-feature
+) {
+    padding: var(--marketing-compact-padding);
+    min-width: 0;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-tile,
+    .re-cat,
+    .re-article,
+    .cp-channel,
+    .cust-workflow,
+    .sp-card-content,
+    .sol-persona-content,
+    .ac-benefit,
+    .ac-benefit-grid article,
+    .bp-benefit,
+    .bp-benefit-grid article,
+    .bp-workflow-grid article,
+    .bp-step,
+    .mm-benefit,
+    .mm-benefit-grid article,
+    .ba-benefit,
+    .ba-benefit-grid article,
+    .ba-app-option,
+    .cs-benefit,
+    .cs-benefit-grid article,
+    .cs-steps article,
+    .cs-step,
+    .crm-benefit,
+    .crm-benefit-grid article,
+    .crm-workflow-grid article,
+    .sm-benefit,
+    .sm-benefit-grid article,
+    .sm-steps article,
+    .sm-step,
+    .ml-benefit,
+    .ml-benefits-grid article,
+    .ml-steps article,
+    .ml-step,
+    .ig-benefit,
+    .ig-benefit-grid article,
+    .ig-workflow-grid article,
+    .ig-workflow,
+    .sp-feature,
+    .hp-benefit
+) {
+    padding: var(--marketing-card-padding);
+    min-width: 0;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-panel,
+    .fx-card,
+    .fx-closing,
+    .mp-panel,
+    .mp-plan,
+    .mp-trial,
+    .hp-trial-card,
+    .ac-card,
+    .bp-section,
+    .mm-section,
+    .ba-section,
+    .cs-section,
+    .crm-section,
+    .ml-section,
+    .ig-section,
+    .ac-closing,
+    .bp-closing,
+    .mm-closing,
+    .ba-closing,
+    .cs-closing,
+    .crm-closing,
+    .sm-closing,
+    .ml-closing,
+    .ig-closing-copy,
+    .bp-benefits,
+    .mm-benefits,
+    .ba-apps
+) {
+    padding: var(--marketing-panel-padding);
+    min-width: 0;
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-grid,
+    .mp-faq-grid,
+    .re-cat-grid,
+    .re-articles,
+    .cust-workflow-grid,
+    .fx-cards,
+    .mp-plan-grid,
+    .mp-content,
+    .ac-features,
+    .ac-benefit-grid,
+    .bp-shortcuts,
+    .bp-benefit-grid,
+    .bp-workflow-grid,
+    .mm-feature-grid,
+    .mm-benefit-grid,
+    .ba-features,
+    .ba-benefit-grid,
+    .ba-app-options,
+    .cs-shortcuts,
+    .cs-benefit-grid,
+    .cs-steps,
+    .crm-feature-grid,
+    .crm-benefit-grid,
+    .crm-workflow-grid,
+    .sm-shortcuts,
+    .sm-benefit-grid,
+    .sm-steps,
+    .ml-shortcuts,
+    .ml-benefits-grid,
+    .ml-steps,
+    .ig-feature-grid,
+    .ig-benefit-grid,
+    .ig-workflow-grid
+) {
+    gap: var(--marketing-grid-gap);
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-stack,
+    .bp-sections,
+    .ba-sections,
+    .cs-sections,
+    .crm-sections,
+    .sm-sections,
+    .ml-sections,
+    .ig-sections
+) {
+    gap: var(--marketing-block-gap);
+}
+
+body.gs-page.mk-shell[data-marketing="true"] main.mp-page,
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-page,
+    .mp-page,
+    .fx-page,
+    .ac-page,
+    .bp-page,
+    .mm-page,
+    .ba-page,
+    .cs-page,
+    .crm-page,
+    .sm-page,
+    .ml-page,
+    .ig-page
+) {
+    padding-block: var(--marketing-page-top) var(--marketing-rhythm);
+}
+
+body.gs-page.mk-shell[data-marketing="true"] :is(main, #main-content) :is(
+    .mk-container,
+    .ac-container,
+    .bp-container,
+    .mm-container,
+    .ba-container,
+    .cs-container,
+    .crm-container,
+    .sm-container,
+    .ml-container,
+    .ig-container,
+    .mp-container
+) {
+    width: var(--marketing-container);
+    max-width: none;
+    margin-inline: auto;
+}

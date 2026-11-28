@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         executionOrder="depends,defects"
+         beStrictAboutTestsThatDoNotTestAnything="true"
+         failOnRisky="true"
+         failOnWarning="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+        <exclude>
+            <directory>app/Console</directory>
+            <directory>app/Exceptions</directory>
+        </exclude>
+    </source>
+    <coverage>
+        <report>
+            <html outputDirectory="storage/coverage"/>
+            <clover outputFile="storage/coverage/clover.xml"/>
+        </report>
+    </coverage>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <!-- Use a valid Laravel app key for testing so the encrypter can boot -->
+        <env name="APP_KEY" value="base64:uLIik1sDMeTsX/yU3N4V2q7bAAJkC1VCNUbKpjdYD0Y="/>
+        <env name="APP_DEBUG" value="true"/>
+        <env name="CLOUDFLARE_TURNSTILE_ENABLED" value="false"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="CLUSTER_REPLAY_CACHE_STORE" value="array"/>
+        <!-- Use MySQL for tests to match the application environment -->
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="127.0.0.1"/>
+        <env name="DB_PORT" value="3306"/>
+        <env name="DB_DATABASE" value="gym_software"/>
+        <env name="DB_USERNAME" value="root"/>
+        <env name="DB_PASSWORD" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="FILESYSTEM_DISK" value="local"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <!-- Payment Mocking -->
+        <env name="GOCARDLESS_ENV" value="sandbox"/>
+        <env name="GOCARDLESS_ACCESS_TOKEN" value="test_token"/>
+        <env name="TIDE_ENV" value="sandbox"/>
+        <env name="TIDE_API_KEY" value="test_key"/>
+        <env name="TIDE_ACCOUNT_ID" value="account-test-1"/>
+        <env name="TIDE_WEBHOOK_SECRET" value="tide-webhook-test-secret"/>
+        <env name="TURNSTILE_DIRECT_ALLOWED_CIDRS" value="10.0.0.0/8"/>
+        <env name="TURNSTILE_DIRECT_ALLOWED_PORTS" value="80,443"/>
+        <env name="TURNSTILE_RELAY_ALLOWED_ORIGINS" value="http://127.0.0.1:8787,http://relay-gateway.local"/>
+        <env name="TURNSTILE_RELAY_ALLOWED_PORTS" value="80,443,8787"/>
+        <!-- Biometric Mocking -->
+        <env name="BIOMETRIC_SDK_ENV" value="test"/>
+        <env name="BIOMETRIC_SDK_API_KEY" value="test_biometric_key"/>
+    </php>
+</phpunit>

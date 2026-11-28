@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+  <title>Your invitation to {{platform_name}}</title>
+  <style>
+    @media only screen and (max-width: 600px) {
+      .invite-shell { padding:20px 12px !important; }
+      .invite-content { padding:28px 22px !important; }
+      .invite-footer { padding:24px 22px !important; }
+      .invite-heading { font-size:26px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;width:100%;background-color:#f1f4f8;font-family:Arial,Helvetica,sans-serif;color:#172b4d;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+  <div style="display:none;font-size:1px;line-height:1px;color:#f1f4f8;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">Your invitation to set up {{gym_name}} is ready. Create your account by {{invite_expires_at}}.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1f4f8" style="width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+    <tr>
+      <td class="invite-shell" align="center" style="padding:40px 20px;">
+        <!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:640px;table-layout:fixed;border:1px solid #e0e6ef;border-spacing:0;border-radius:16px;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+          <tr>
+            <td align="center" bgcolor="#10233f" style="padding:24px 32px;background-color:#10233f;border-radius:15px 15px 0 0;border-bottom:4px solid #1672ec;">
+              <img src="{{platform_logo_light_url}}" width="148" height="69" alt="Gym.Software" style="display:block;width:148px;max-width:100%;height:auto;border:0;color:#ffffff;font-size:18px;">
+            </td>
+          </tr>
+          <tr>
+            <td class="invite-content" style="padding:34px 36px 32px;overflow-wrap:break-word;word-wrap:break-word;">
+              <p style="margin:0 0 12px;color:#1664cb;font-size:11px;line-height:1.5;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;">Your gym invitation</p>
+              <h1 class="invite-heading" style="margin:0 0 24px;color:#10233f;font-size:30px;line-height:1.25;letter-spacing:-0.5px;font-weight:700;">A new chapter for {{gym_name}}</h1>
+              <p style="margin:0 0 14px;color:#172b4d;font-size:15px;line-height:1.75;">Hi {{owner_full_name}},</p>
+              <p style="margin:0 0 24px;color:#526176;font-size:15px;line-height:1.75;">You have been invited to set up an account for {{gym_name}} on {{platform_name}}. Get started with one place to manage your members, memberships and day-to-day operations.</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8fafc" style="width:100%;table-layout:fixed;background-color:#f8fafc;border:1px solid #e3e9f1;border-radius:10px;">
+                <tr>
+                  <td style="padding:18px 20px;overflow-wrap:break-word;word-wrap:break-word;">
+                    <p style="margin:0 0 5px;color:#65748a;font-size:11px;line-height:1.5;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Your sign-up email</p>
+                    <p style="margin:0 0 14px;color:#172b4d;font-size:15px;line-height:1.6;font-weight:600;word-break:break-all;">{{invite_email}}</p>
+                    <p style="margin:0;color:#526176;font-size:13px;line-height:1.7;">Accept your invitation by <strong style="color:#172b4d;">{{invite_expires_at}}</strong>.</p>
+                  </td>
+                </tr>
+              </table>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;">
+                <tr>
+                  <td bgcolor="#1672ec" style="background-color:#1672ec;border-radius:8px;text-align:center;mso-padding-alt:16px 26px;">
+                    <a href="{{invite_url}}" style="display:inline-block;border:1px solid #1672ec;border-radius:8px;padding:16px 26px;color:#ffffff;font-size:15px;line-height:1.2;font-weight:700;text-decoration:none;mso-padding-alt:0;">Create your account</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;color:#65748a;font-size:13px;line-height:1.7;">Use the email address above to register. This invitation is intended for you, so please keep the link private.</p>
+              <p style="margin:24px 0 0;color:#526176;font-size:14px;line-height:1.75;">If you need a hand getting started, reply to this email and our team will help.</p>
+              <p style="margin:24px 0 0;color:#526176;font-size:14px;line-height:1.75;">Kind regards,<br><strong style="color:#172b4d;font-weight:600;">The {{platform_name}} team</strong></p>
+              <div style="margin-top:26px;padding-top:20px;border-top:1px solid #e3e9f1;">
+                <p style="margin:0 0 8px;color:#65748a;font-size:12px;line-height:1.7;">If the button does not open, copy and paste this link into your browser:</p>
+                <a href="{{invite_url}}" style="color:#285d9b;font-size:12px;line-height:1.7;text-decoration:underline;word-break:break-all;overflow-wrap:anywhere;">{{invite_url}}</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="invite-footer" bgcolor="#f8fafc" style="padding:24px 36px;background-color:#f8fafc;border-top:1px solid #e3e9f1;border-radius:0 0 15px 15px;">
+              <p style="margin:0;color:#172b4d;font-size:14px;line-height:1.5;font-weight:700;">Gym.Software</p>
+              <p style="margin:4px 0 14px;color:#65748a;font-size:12px;line-height:1.6;">All-in-one gym management software.</p>
+              <p style="margin:0;color:#65748a;font-size:11px;line-height:1.7;">You received this email because {{platform_name}} invited you to create a gym account. If you were not expecting it, you can ignore this invitation.</p>
+              <p style="margin:14px 0 0;color:#65748a;font-size:11px;line-height:1.7;">&copy; {{year}} {{platform_name}}. All rights reserved.</p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

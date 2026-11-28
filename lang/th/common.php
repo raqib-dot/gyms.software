@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => 'ภาษา',
+    'choose_language' => 'เลือกภาษา',
+    'language_updated' => 'อัปเดตภาษาเรียบร้อยแล้ว',
+    'apply' => 'นำไปใช้',
+    'save' => 'บันทึก',
+    'save_changes' => 'บันทึกการเปลี่ยนแปลง',
+    'cancel' => 'ยกเลิก',
+    'close' => 'ปิด',
+    'continue' => 'ดำเนินการต่อ',
+    'back' => 'ย้อนกลับ',
+    'back_to_settings' => 'กลับไปที่การตั้งค่า',
+    'previous' => 'ก่อนหน้า',
+    'next' => 'ถัดไป',
+    'enabled' => 'เปิดใช้งาน',
+    'disabled' => 'ปิดใช้งาน',
+    'configured' => 'กำหนดค่าแล้ว',
+    'not_configured' => 'ยังไม่ได้กำหนดค่า',
+    'connected' => 'เชื่อมต่อแล้ว',
+    'not_connected' => 'ยังไม่ได้เชื่อมต่อ',
+    'setup_required' => 'ต้องตั้งค่า',
+    'setup_pending' => 'รอการตั้งค่า',
+    'verification_in_review' => 'อยู่ระหว่างการตรวจสอบ',
+    'coming_soon' => 'เร็ว ๆ นี้',
+    'unknown' => 'ไม่ทราบ',
+]);

@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Phần mềm quản lý hội viên phòng gym | Gói hội viên và kế hoạch',
+    'description' => 'Tạo gói hội viên gia hạn liên tục, có hợp đồng và một lần với cách tính phí linh hoạt, quyền lợi hội viên, bảo lưu và nhắc gia hạn tự động. Tất cả trên một nền tảng.',
+    'featuresLabel' => 'Tính năng quản lý gói hội viên',
+    'hero' => [
+        'eyebrow' => 'Tính năng',
+        'title' => 'Hội viên và các gói',
+        'highlight' => '',
+        'subtitle' => 'Phần mềm quản lý hội viên dành cho',
+        'accent' => 'những gói linh hoạt.',
+        'body' => 'Tạo và quản lý gói gia hạn liên tục, có hợp đồng và một lần với 7 chu kỳ tính phí. Thiết lập quyền lợi, xử lý bảo lưu và tự động nhắc hết hạn, chưa thanh toán, tất cả trên một nền tảng mạnh mẽ.',
+        'cta' => 'Bắt đầu dùng thử 14 ngày',
+        'notes' => [
+            0 => 'Không có phí thiết lập',
+            1 => 'Truy cập đầy đủ tính năng',
+            2 => 'Hủy bất cứ lúc nào',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Gói gia hạn liên tục',
+            'body' => 'Gói hội viên liên tục, linh hoạt',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Gói có hợp đồng',
+            'body' => 'Gói hội viên có thời hạn cố định',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Gói một lần',
+            'body' => 'Gói lớp và gói lượt học',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 chu kỳ tính phí',
+            'body' => 'Hằng ngày, hằng tuần, hằng tháng và nhiều tùy chọn khác',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Bảo lưu gói hội viên',
+            'body' => 'Tạm dừng và tự động kéo dài ngày kết thúc',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Quyền lợi',
+            'body' => 'Lượt học, giới hạn lượt đến, giờ ra vào',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Nhắc nhở tự động',
+            'body' => 'Cảnh báo hết hạn và chưa thanh toán',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Quy tắc ra vào',
+            'body' => 'Kiểm soát thời điểm hội viên được đến',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Thiết lập dễ dàng, linh hoạt toàn diện',
+            'title' => 'Tạo và quản lý gói hội viên',
+            'highlight' => 'một cách dễ dàng.',
+            'body' => 'Thiết lập gói hội viên phù hợp với cơ sở kinh doanh. Chọn gói gia hạn liên tục, có hợp đồng hoặc một lần với 7 chu kỳ tính phí. Quản lý mọi thứ tại một nơi, từ giá, thời hạn đến quyền lợi, bảo lưu và cài đặt gia hạn.',
+            'bullets' => [
+                0 => 'Gói gia hạn liên tục, có hợp đồng và một lần',
+                1 => '7 chu kỳ tính phí linh hoạt',
+                2 => 'Cài đặt giá và gia hạn linh hoạt',
+                3 => 'Xem hội viên còn hiệu lực và doanh thu theo thời gian thực',
+            ],
+            'link' => 'Xem cách hoạt động',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Quyền lợi hội viên',
+            'title' => 'Trao đúng quyền sử dụng cho hội viên.',
+            'body' => 'Gắn quyền lợi vào mọi gói, gồm lượt học, giới hạn lượt đến và giờ ra vào. Hệ thống tự động áp dụng quyền lợi trên hệ thống đặt chỗ, cổng xoay và ứng dụng hội viên.',
+            'bullets' => [
+                0 => 'Lượt học và giới hạn lượt đến',
+                1 => 'Giờ ra vào, ví dụ chỉ ngoài giờ cao điểm',
+                2 => 'Hoạt động với đặt trực tuyến và ra vào qua cổng xoay',
+                3 => 'Quy tắc ra vào rõ ràng cho nhân viên và hội viên',
+            ],
+            'link' => 'Khám phá quyền lợi',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Bảo lưu và tính phí',
+            'title' => 'Tự động xử lý bảo lưu và tính phí.',
+            'body' => 'Cho hội viên bảo lưu gói khi không thể đến tập. Khi tiếp tục, thời hạn tự động được kéo dài để họ giữ trọn thời gian đã trả tiền. Chọn trong 7 chu kỳ tính phí linh hoạt phù hợp với cơ sở.',
+            'bullets' => [
+                0 => 'Bảo lưu gói hội viên và tự động kéo dài thời hạn',
+                1 => 'Tính phí hằng ngày, hằng tuần, hằng tháng, hằng quý, mỗi 6 tháng, hằng năm hoặc theo buổi',
+                2 => 'Toàn quyền kiểm soát cài đặt gia hạn',
+                3 => 'Xem lịch sử bảo lưu và ngày kết thúc',
+            ],
+            'link' => 'Khám phá bảo lưu',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Liên lạc tự động',
+            'title' => 'Không bỏ lỡ gia hạn hay thanh toán.',
+            'body' => 'Tiết kiệm thời gian với email tự động nhắc gói sắp hết hạn và số dư chưa thanh toán. Cập nhật thông tin kịp thời cho hội viên để đội ngũ tập trung vào người trước mặt.',
+            'bullets' => [
+                0 => 'Nhắc hết hạn trước khi gói kết thúc',
+                1 => 'Thông báo gói hội viên chưa thanh toán',
+                2 => 'Cài đặt thời điểm nhắc',
+                3 => 'Giảm việc theo dõi cho đội ngũ',
+            ],
+            'link' => 'Khám phá tính năng liên lạc',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Ví dụ gói hội viên',
+        'title' => 'Gói dành cho mọi loại hội viên.',
+        'body' => 'Từ gói không giới hạn đến hợp đồng có thời hạn và gói lớp, gym.software cho bạn sự linh hoạt để tạo gói phù hợp với hội viên.',
+        'note' => 'Gói hội viên minh họa. Bạn tự đặt giá.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Dành cho cơ sở kinh doanh thể hình',
+        'title' => 'Vì sao chọn gym.software?',
+        'body' => 'Công cụ hội viên mạnh mẽ giúp phát triển, tiết kiệm thời gian và giữ hội viên lâu hơn.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Thiết lập gói linh hoạt',
+                'body' => 'Tạo gói lý tưởng cho hội viên.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Giảm công việc hành chính',
+                'body' => 'Tự động gia hạn, nhắc nhở và bảo lưu.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Giữ chân tốt hơn',
+                'body' => 'Duy trì sự tham gia và giữ liên lạc với hội viên.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Sẵn sàng kết nối cổng xoay',
+                'body' => 'Quyền lợi hoạt động cùng kiểm soát ra vào và cửa vào.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Một nền tảng kết nối',
+        'title' => 'Thêm thời gian cho hội viên.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Xây dựng các gói',
+                'body' => 'Chọn giá, thời hạn cam kết và chu kỳ tính phí.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Thiết lập quy tắc ra vào',
+                'body' => 'Kết nối lớp, lượt đến và giờ ra vào với từng gói.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Giữ mọi việc vận hành trôi chảy',
+                'body' => 'Quản lý gia hạn, bảo lưu và nhắc nhở tại một nơi.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Dùng thử gym.software',
+        'title' => 'Bắt đầu quản lý gói hội viên',
+        'highlight' => 'trong 14 ngày.',
+        'body' => 'Khám phá toàn bộ nền tảng trong 14 ngày. Truy cập đầy đủ tính năng, không phí thiết lập, hủy bất cứ lúc nào.',
+        'signature' => 'Gói của bạn. Hội viên của bạn. Tất cả tại một nơi.',
+    ],
+];

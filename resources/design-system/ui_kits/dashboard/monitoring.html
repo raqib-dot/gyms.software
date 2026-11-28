@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Monitoring station — gym.software</title>
+<link rel="icon" href="../../assets/logo/favicon-180.png" />
+<link rel="stylesheet" href="dashboard.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body data-screen-label="Monitoring station">
+<div id="root"></div>
+
+<script type="text/babel" src="DashIcon.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="Topbar.jsx"></script>
+<script type="text/babel" src="MonitoringStation.jsx"></script>
+
+<script type="text/babel">
+  const { useState } = React;
+
+  function App() {
+    const [active, setActive] = useState("Monitoring station");
+    const today = new Date().toLocaleDateString(undefined, {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+
+    return (
+      <div className="app-shell">
+        <Sidebar active={active} onNavigate={setActive} />
+        <div className="app-main">
+          <Topbar />
+          <div className="app-page">
+
+            <div className="app-page-head">
+              <div>
+                <h1 className="app-page-title">Monitoring station</h1>
+                <p className="app-page-sub">Live operational view · {today}</p>
+              </div>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                <a href="index.html" className="app-btn app-btn-secondary">
+                  <DashIcon name="layout-dashboard" size={14}/> Back to dashboard
+                </a>
+                <button className="app-btn app-btn-primary">
+                  <DashIcon name="bell" size={14}/> Manage alerts
+                </button>
+              </div>
+            </div>
+
+            <MonLiveBanner />
+
+            {/* Row 1 — In-gym + Devices + Integrations */}
+            <div className="mon-row">
+              <MonInGym />
+              <MonKiosks />
+              <MonIntegrations />
+            </div>
+
+            {/* Row 2 — Now playing + Alerts */}
+            <div className="mon-row-2" style={{ marginBottom: 16 }}>
+              <MonNowPlaying />
+              <MonAlerts />
+            </div>
+
+            {/* Row 3 — Hourly chart full-width */}
+            <div style={{ marginBottom: 16 }}>
+              <MonHourlyChart />
+            </div>
+
+            {/* Row 4 — Check-in stream full-width */}
+            <MonCheckInStream />
+
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Software zur Studio-Mitgliederverwaltung | Mitgliedschaften und Tarife',
+    'description' => 'Erstellen Sie fortlaufende, befristete und einmalige Studiomitgliedschaften mit flexibler Abrechnung, enthaltenen Leistungen, Ruhezeiten und automatischen Verlängerungserinnerungen. Alles auf einer Plattform.',
+    'featuresLabel' => 'Funktionen zur Mitgliederverwaltung',
+    'hero' => [
+        'eyebrow' => 'Funktionen',
+        'title' => 'Mitgliedschaften und Tarife',
+        'highlight' => '',
+        'subtitle' => 'Software zur Mitgliederverwaltung für',
+        'accent' => 'flexible Tarife.',
+        'body' => 'Erstellen und verwalten Sie fortlaufende, befristete und einmalige Tarife mit 7 Abrechnungsintervallen. Legen Sie Leistungen fest, verwalten Sie Ruhezeiten und automatisieren Sie Ablauf- und Zahlungserinnerungen — alles auf einer leistungsstarken Plattform.',
+        'cta' => '14 Tage testen',
+        'notes' => [
+            0 => 'Keine Einrichtungsgebühren',
+            1 => 'Zugriff auf alle Funktionen',
+            2 => 'Jederzeit kündbar',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Fortlaufende Tarife',
+            'body' => 'Flexible unbefristete Mitgliedschaften',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Laufzeitverträge',
+            'body' => 'Befristete Mitgliedschaften',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Einmalige Tarife',
+            'body' => 'Kurspakete und Guthabenpakete',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 Abrechnungsintervalle',
+            'body' => 'Täglich, wöchentlich, monatlich und mehr',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Mitgliedschaftsruhezeiten',
+            'body' => 'Pausieren und Enddaten automatisch verlängern',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Enthaltene Leistungen',
+            'body' => 'Kursguthaben, Besuchslimits, Zutrittszeiten',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Automatische Erinnerungen',
+            'body' => 'Hinweise zu Ablauf und offenen Zahlungen',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Zutrittsregeln',
+            'body' => 'Steuern, wann Mitglieder kommen dürfen',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Einfach einrichten, flexibel gestalten',
+            'title' => 'Mitgliedschaftstarife',
+            'highlight' => 'einfach erstellen und verwalten.',
+            'body' => 'Richten Sie passende Mitgliedschaftstarife für Ihr Unternehmen ein. Wählen Sie fortlaufende, befristete oder einmalige Tarife mit 7 verschiedenen Abrechnungsintervallen. Verwalten Sie alles zentral — von Preis und Dauer bis zu Leistungen, Ruhezeiten und Verlängerungseinstellungen.',
+            'bullets' => [
+                0 => 'Fortlaufende, befristete und einmalige Tarife',
+                1 => '7 flexible Abrechnungsintervalle',
+                2 => 'Flexible Preise und Verlängerungseinstellungen',
+                3 => 'Aktive Mitglieder und Umsätze in Echtzeit sehen',
+            ],
+            'link' => 'In Aktion erleben',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Mitgliedsleistungen',
+            'title' => 'Mitgliedern die passenden Zutrittsrechte geben.',
+            'body' => 'Ordnen Sie jedem Tarif Leistungen wie Kursguthaben, Besuchslimits und Zutrittszeiten zu. Ihr System setzt diese automatisch im Buchungssystem, am Drehkreuz und in der Mitglieder-App durch.',
+            'bullets' => [
+                0 => 'Kursguthaben und Besuchslimits',
+                1 => 'Zutrittszeiten, etwa nur außerhalb der Stoßzeiten',
+                2 => 'Funktioniert mit Onlinebuchung und Drehkreuzzutritt',
+                3 => 'Klare Zutrittsregeln für Team und Mitglieder',
+            ],
+            'link' => 'Mitgliedsleistungen entdecken',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Ruhezeiten und Abrechnung',
+            'title' => 'Ruhezeiten und Abrechnung automatisch verwalten.',
+            'body' => 'Mitglieder können ihre Mitgliedschaft pausieren, wenn sie nicht trainieren können. Bei Wiederaufnahme verlängert sich die Laufzeit automatisch, sodass die bezahlte Zeit erhalten bleibt. Wählen Sie aus 7 flexiblen Abrechnungsintervallen das passende für Ihr Unternehmen.',
+            'bullets' => [
+                0 => 'Ruhezeiten mit automatischer Verlängerung',
+                1 => 'Tägliche, wöchentliche, monatliche, vierteljährliche, 6-monatliche, jährliche oder terminweise Abrechnung',
+                2 => 'Volle Kontrolle über Verlängerungseinstellungen',
+                3 => 'Ruhezeitenverlauf und Enddaten ansehen',
+            ],
+            'link' => 'Ruhezeiten entdecken',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Automatische Kommunikation',
+            'title' => 'Keine Verlängerung oder Zahlung verpassen.',
+            'body' => 'Sparen Sie Zeit mit automatischen E-Mail-Erinnerungen für auslaufende Mitgliedschaften und offene Beträge. Informieren Sie Mitglieder rechtzeitig, damit sich Ihr Team auf die Menschen vor Ort konzentrieren kann.',
+            'bullets' => [
+                0 => 'Erinnerungen vor dem Ende einer Mitgliedschaft',
+                1 => 'Benachrichtigungen zu unbezahlten Mitgliedsbeiträgen',
+                2 => 'Erinnerungszeitpunkte frei einstellen',
+                3 => 'Weniger Nachfassen für Ihr Team',
+            ],
+            'link' => 'Kommunikation entdecken',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Mitgliedschaftsbeispiele',
+        'title' => 'Tarife für jeden Mitgliedstyp.',
+        'body' => 'Von unbegrenzten Mitgliedschaften über Laufzeitverträge bis zu Kurspaketen: Mit gym.software erstellen Sie flexibel die passenden Tarife für Ihre Mitglieder.',
+        'note' => 'Beispielhafte Mitgliedschaftstarife. Sie legen Ihre eigenen Preise fest.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Für Fitnessunternehmen entwickelt',
+        'title' => 'Warum gym.software?',
+        'body' => 'Leistungsstarke Mitgliederfunktionen, mit denen Sie wachsen, Zeit sparen und Mitglieder länger binden.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Flexible Tarifgestaltung',
+                'body' => 'Die passenden Tarife für Ihre Mitglieder erstellen.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Weniger Verwaltung',
+                'body' => 'Verlängerungen, Erinnerungen und Ruhezeiten automatisieren.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Stärkere Mitgliederbindung',
+                'body' => 'Mitglieder aktiv einbinden und in Kontakt bleiben.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Für Drehkreuze geeignet',
+                'body' => 'Mitgliedsleistungen greifen bei Zutrittskontrolle und Einlass.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Eine vernetzte Plattform',
+        'title' => 'Mehr Zeit für Ihre Mitglieder.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Ihre Tarife erstellen',
+                'body' => 'Preis, Vertragsbindung und Abrechnungsintervall wählen.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Ihre Zutrittsregeln festlegen',
+                'body' => 'Kurse, Besuche und Zutrittszeiten mit jedem Tarif verknüpfen.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Den Betrieb am Laufen halten',
+                'body' => 'Verlängerungen, Ruhezeiten und Erinnerungen zentral verwalten.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'gym.software testen',
+        'title' => 'Mit der Mitgliederverwaltung starten',
+        'highlight' => 'für 14 Tage.',
+        'body' => 'Entdecken Sie die gesamte Plattform 14 Tage lang. Alle Funktionen, keine Einrichtungsgebühren, jederzeit kündbar.',
+        'signature' => 'Ihre Tarife. Ihre Mitglieder. Alles an einem Ort.',
+    ],
+];

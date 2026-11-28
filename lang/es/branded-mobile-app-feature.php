@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Aplicación de gimnasio con tu marca | Web, iOS y Android',
+    'description' => 'Tu gimnasio en el teléfono de tus socios. Reúne cuentas, reservas de clases, pagos y visitas en una aplicación web con tu marca y aplicaciones opcionales para iOS y Android.',
+    'featuresLabel' => 'Explorar la aplicación para socios',
+    'hero' => [
+        'eyebrow' => 'Aplicación móvil',
+        'title' => 'Tu gimnasio en su teléfono.',
+        'highlight' => 'Web, iOS y Android.',
+        'body' => 'Los socios pueden gestionar su cuenta, reservas, pagos y visitas desde el teléfono. Empieza con tu aplicación web de marca y añade después aplicaciones descargables para iOS y Android por una cuota mensual.',
+        'cta' => 'Comenzar prueba de 14 días',
+        'notes' => [
+            0 => 'Aplicación web móvil inmediata',
+            1 => 'Aplicaciones opcionales para iOS y Android',
+            2 => 'Los socios gestionan su propia cuenta',
+        ],
+        'imageAlt' => 'Ilustración del panel del socio y de las pantallas de reserva de clases en el móvil',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Cuenta del socio',
+            'body' => 'Gestiona tus datos personales',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Reserva de clases',
+            'body' => 'Consulta y reserva clases',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Pagos',
+            'body' => 'Consulta facturas y realiza pagos',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Historial de visitas',
+            'body' => 'Lleva un registro de las visitas al gimnasio',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'La web de tu gimnasio',
+            'body' => 'Permite que nuevos socios se inscriban por internet',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Registro de entrada al gimnasio',
+            'body' => 'Muestra una tarjeta de socio digital',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Cuenta del socio',
+            'title' => 'Todo lo que los socios necesitan en una sola cuenta.',
+            'body' => 'Ofrece a los socios un lugar sencillo para gestionar su membresía, datos personales, reservas y pagos desde el teléfono.',
+            'bullets' => [
+                0 => 'Consulta y actualiza la información personal',
+                1 => 'Comprueba el estado de la membresía y las fechas de renovación',
+                2 => 'Accede a reservas, pagos e historial de visitas',
+                3 => 'Contacta con tu gimnasio y encuentra ayuda',
+            ],
+            'link' => 'Explorar las cuentas de socios',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Reserva de clases',
+            'title' => 'Permite a los socios reservar sus propias clases.',
+            'body' => 'Los socios pueden consultar tu horario, reservar una plaza y gestionar sus reservas estén donde estén.',
+            'bullets' => [
+                0 => 'Consulta el horario y las plazas disponibles',
+                1 => 'Reserva o cancela conforme a las reglas del gimnasio',
+                2 => 'Apúntate a la lista de espera cuando una clase esté completa',
+                3 => 'Consulta cuántas clases te quedan',
+            ],
+            'link' => 'Explorar la reserva de clases',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Pagos',
+            'title' => 'Simplifica la gestión de los pagos.',
+            'body' => 'Los socios pueden consultar facturas, pagar importes vencidos y actualizar sus datos de pago desde el teléfono. Tu equipo dedica menos tiempo a las consultas habituales sobre pagos.',
+            'bullets' => [
+                0 => 'Consulta facturas e historial de pagos',
+                1 => 'Paga un saldo pendiente por internet',
+                2 => 'Guarda y actualiza tarjetas de pago',
+                3 => 'Configura la domiciliación bancaria y gestiona las renovaciones',
+            ],
+            'link' => 'Explorar los pagos',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Herramientas del gimnasio',
+            'title' => 'Ayuda a los socios a seguir su rutina de gimnasio.',
+            'body' => 'Ofrece a los socios una vista clara de sus visitas recientes y próximas clases para que tengan presente su siguiente sesión de gimnasio.',
+            'bullets' => [
+                0 => 'Consulta las visitas recientes en un calendario de actividad',
+                1 => 'Sigue los días consecutivos de asistencia',
+                2 => 'Consulta los datos de entrada y la duración de la visita',
+                3 => 'Ten a mano las próximas reservas de clases',
+            ],
+            'link' => 'Explorar el historial de visitas',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Inscribirse por internet',
+            'title' => 'Ofrece a los nuevos socios un lugar para inscribirse.',
+            'body' => 'Facilita la elección de una membresía y la inscripción desde el teléfono. La web de tu gimnasio reúne planes, información de inscripción y opciones de pago.',
+            'bullets' => [
+                0 => 'Consulta las opciones de membresía',
+                1 => 'Completa el formulario de inscripción por internet',
+                2 => 'Acepta la exención de responsabilidad de tu gimnasio',
+                3 => 'Elige entre los métodos de pago habilitados',
+            ],
+            'link' => 'Explorar los planes de membresía',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Recepción',
+            'title' => 'Utiliza tu marca en recepción.',
+            'body' => 'Ofrece a los socios una experiencia de entrada familiar con el nombre y el logotipo de tu gimnasio. Su tarjeta digital de socio estará lista para escanear al llegar.',
+            'bullets' => [
+                0 => 'Códigos QR de socios para registrar la entrada fácilmente',
+                1 => 'Una pantalla de quiosco con la marca de tu gimnasio',
+                2 => 'Conectado con tus registros de socios existentes',
+                3 => 'La misma identidad del gimnasio en internet y en la entrada',
+            ],
+            'link' => 'Explorar el control de acceso en la nube',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Complemento de aplicaciones nativas',
+        'title' => '¿Quieres tu propia aplicación en App Store y Google Play?',
+        'body' => 'Añade aplicaciones para iOS y Android totalmente personalizadas por una cuota mensual. Ofrece a tus socios una aplicación descargable con el nombre, logotipo y colores de tu gimnasio.',
+        'link' => 'Consulta sobre las aplicaciones nativas',
+        'badge' => 'Disponible como complemento mensual',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Aplicación web móvil',
+                'bullets' => [
+                    0 => 'Ábrela desde la dirección web de tu gimnasio',
+                    1 => 'No es necesario descargar ninguna aplicación',
+                    2 => 'Úsala en un teléfono, tableta u ordenador',
+                    3 => 'Una forma sencilla de empezar',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Aplicaciones nativas para iOS y Android',
+                'bullets' => [
+                    0 => 'Tu propia aplicación en App Store',
+                    1 => 'Tu propia aplicación en Google Play',
+                    2 => 'El nombre, logotipo y colores de tu gimnasio',
+                    3 => 'Una experiencia descargable para tus socios',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Una aplicación que se adapta a tu gimnasio',
+        'title' => 'Elige la experiencia de aplicación que se adapte a tu negocio.',
+        'body' => 'Empieza con la aplicación web móvil o añade aplicaciones para iOS y Android para ofrecer más formas de conectar.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Fácil de empezar',
+                'body' => 'Los socios abren tu aplicación web e inician sesión.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Más formas de conectar',
+                'body' => 'Elige entre opciones web, iOS y Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Tu propia marca',
+                'body' => 'Mantén la identidad de tu gimnasio en cada pantalla.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Mantente conectado',
+                'body' => 'Ten a mano las reservas y los datos del gimnasio.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Primeros pasos',
+        'title' => 'Unifica la experiencia de tus socios.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Ofrece a los socios una forma más sencilla',
+        'highlight' => 'de seguir conectados.',
+        'body' => 'Tu aplicación web de marca, con aplicaciones opcionales para iOS y Android. Las herramientas del gimnasio que tus socios necesitan, en su bolsillo.',
+        'signature' => 'Tu gimnasio. Tu marca. Su teléfono.',
+    ],
+];

@@ -1,0 +1,196 @@
+{
+  "updated": "2026-09-11",
+  "license": "https://www.pexels.com/license/",
+  "note": "Real Pexels photography for the five solution pages. Mobile UI overlays are illustrative. Photos do not imply endorsement by the people shown.",
+  "assets": [
+    {
+      "solution": "gyms",
+      "slot": "hero",
+      "id": 6550840,
+      "photographer": "Andres Ayrton",
+      "page": "https://www.pexels.com/photo/a-man-and-a-woman-training-at-the-gym-6550840/",
+      "download": "https://images.pexels.com/photos/6550840/pexels-photo-6550840.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/gyms/hero-pexels-6550840.jpg"
+    },
+    {
+      "solution": "gyms",
+      "slot": "checkin",
+      "id": 3757941,
+      "photographer": "Andrea Piacquadio",
+      "page": "https://www.pexels.com/photo/fit-smiling-sportswoman-waiting-at-gym-reception-desk-3757941/",
+      "download": "https://images.pexels.com/photos/3757941/pexels-photo-3757941.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/gyms/checkin-pexels-3757941.jpg"
+    },
+    {
+      "solution": "gyms",
+      "slot": "community",
+      "id": 6285245,
+      "photographer": "Gustavo Fring",
+      "page": "https://www.pexels.com/photo/plus-size-woman-standing-by-window-with-smartphone-6285245/",
+      "download": "https://images.pexels.com/photos/6285245/pexels-photo-6285245.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/gyms/community-pexels-6285245.jpg"
+    },
+    {
+      "solution": "gyms",
+      "slot": "equipment",
+      "id": 8611937,
+      "photographer": "RDNE Stock project",
+      "page": "https://www.pexels.com/photo/black-and-gray-dumbbells-on-rack-8611937/",
+      "download": "https://images.pexels.com/photos/8611937/pexels-photo-8611937.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/gyms/equipment-pexels-8611937.jpg"
+    },
+    {
+      "solution": "personal-training",
+      "slot": "hero",
+      "id": 6740311,
+      "photographer": "Mikhail Nilov",
+      "page": "https://www.pexels.com/photo/woman-doing-stretching-exercise-6740311/",
+      "download": "https://images.pexels.com/photos/6740311/pexels-photo-6740311.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/personal-training/hero-pexels-6740311.jpg"
+    },
+    {
+      "solution": "personal-training",
+      "slot": "booking",
+      "id": 39219660,
+      "photographer": "Vitaly Gariev",
+      "page": "https://www.pexels.com/photo/personal-trainer-consulting-with-client-at-gym-39219660/",
+      "download": "https://images.pexels.com/photos/39219660/pexels-photo-39219660.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/personal-training/booking-pexels-39219660.jpg"
+    },
+    {
+      "solution": "personal-training",
+      "slot": "engagement",
+      "id": 6582566,
+      "photographer": "Tima Miroshnichenko",
+      "page": "https://www.pexels.com/photo/a-woman-using-a-smartphone-6582566/",
+      "download": "https://images.pexels.com/photos/6582566/pexels-photo-6582566.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/personal-training/engagement-pexels-6582566.jpg"
+    },
+    {
+      "solution": "personal-training",
+      "slot": "closing",
+      "id": 6455926,
+      "photographer": "Julia Larson",
+      "page": "https://www.pexels.com/photo/black-trainer-teaching-woman-doing-dumbbell-exercise-correctly-6455926/",
+      "download": "https://images.pexels.com/photos/6455926/pexels-photo-6455926.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/personal-training/closing-pexels-6455926.jpg"
+    },
+    {
+      "solution": "yoga",
+      "slot": "hero",
+      "id": 8436626,
+      "photographer": "Yan Krukau",
+      "page": "https://www.pexels.com/photo/photo-of-people-doing-yoga-8436626/",
+      "download": "https://images.pexels.com/photos/8436626/pexels-photo-8436626.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/yoga/hero-pexels-8436626.jpg"
+    },
+    {
+      "solution": "yoga",
+      "slot": "booking",
+      "id": 7900310,
+      "photographer": "Ivan S",
+      "page": "https://www.pexels.com/photo/woman-holding-yoga-mat-and-cell-phone-7900310/",
+      "download": "https://images.pexels.com/photos/7900310/pexels-photo-7900310.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/yoga/booking-pexels-7900310.jpg"
+    },
+    {
+      "solution": "yoga",
+      "slot": "community",
+      "id": 8436470,
+      "photographer": "Yan Krukau",
+      "page": "https://www.pexels.com/photo/young-women-talking-while-sitting-on-yoga-mats-8436470/",
+      "download": "https://images.pexels.com/photos/8436470/pexels-photo-8436470.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/yoga/community-pexels-8436470.jpg"
+    },
+    {
+      "solution": "yoga",
+      "slot": "mats",
+      "id": 8437013,
+      "photographer": "Yan Krukau",
+      "page": "https://www.pexels.com/photo/still-life-photography-of-rolled-yoga-mats-8437013/",
+      "download": "https://images.pexels.com/photos/8437013/pexels-photo-8437013.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/yoga/mats-pexels-8437013.jpg"
+    },
+    {
+      "solution": "yoga",
+      "slot": "closing",
+      "id": 8436409,
+      "photographer": "Yan Krukau",
+      "page": "https://www.pexels.com/photo/a-man-and-woman-stretching-their-arms-8436409/",
+      "download": "https://images.pexels.com/photos/8436409/pexels-photo-8436409.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/yoga/closing-pexels-8436409.jpg"
+    },
+    {
+      "solution": "wellness",
+      "slot": "hero",
+      "id": 8436943,
+      "photographer": "Yan Krukau",
+      "page": "https://www.pexels.com/photo/women-doing-yoga-together-8436943/",
+      "download": "https://images.pexels.com/photos/8436943/pexels-photo-8436943.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/wellness/hero-pexels-8436943.jpg"
+    },
+    {
+      "solution": "wellness",
+      "slot": "booking",
+      "id": 7592372,
+      "photographer": "Miriam Alonso",
+      "page": "https://www.pexels.com/photo/close-up-photo-of-a-woman-meditating-on-a-black-yoga-mat-7592372/",
+      "download": "https://images.pexels.com/photos/7592372/pexels-photo-7592372.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/wellness/booking-pexels-7592372.jpg"
+    },
+    {
+      "solution": "wellness",
+      "slot": "engagement",
+      "id": 27176007,
+      "photographer": "Helena Lopes",
+      "page": "https://www.pexels.com/photo/woman-chatting-online-using-her-smartphone-27176007/",
+      "download": "https://images.pexels.com/photos/27176007/pexels-photo-27176007.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/wellness/engagement-pexels-27176007.jpg"
+    },
+    {
+      "solution": "wellness",
+      "slot": "closing",
+      "id": 4056730,
+      "photographer": "Cliff Booth",
+      "page": "https://www.pexels.com/photo/photo-of-woman-stretching-4056730/",
+      "download": "https://images.pexels.com/photos/4056730/pexels-photo-4056730.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/wellness/closing-pexels-4056730.jpg"
+    },
+    {
+      "solution": "cycling",
+      "slot": "hero",
+      "id": 12905809,
+      "photographer": "Winny Rivas",
+      "page": "https://www.pexels.com/photo/a-woman-in-blue-sportswear-riding-stationary-bike-12905809/",
+      "download": "https://images.pexels.com/photos/12905809/pexels-photo-12905809.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/cycling/hero-pexels-12905809.jpg"
+    },
+    {
+      "solution": "cycling",
+      "slot": "booking",
+      "id": 7031717,
+      "photographer": "Max Vakhtbovych",
+      "page": "https://www.pexels.com/photo/fitness-machines-and-reception-desk-in-modern-sports-club-7031717/",
+      "download": "https://images.pexels.com/photos/7031717/pexels-photo-7031717.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/cycling/booking-pexels-7031717.jpg"
+    },
+    {
+      "solution": "cycling",
+      "slot": "engagement",
+      "id": 7689285,
+      "photographer": "cottonbro studio",
+      "page": "https://www.pexels.com/photo/man-and-woman-exercising-using-a-stationary-bicycle-7689285/",
+      "download": "https://images.pexels.com/photos/7689285/pexels-photo-7689285.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/cycling/engagement-pexels-7689285.jpg"
+    },
+    {
+      "solution": "cycling",
+      "slot": "closing",
+      "id": 11870841,
+      "photographer": "Yuliya Mulyukina",
+      "page": "https://www.pexels.com/photo/woman-pulled-up-on-sports-equipment-11870841/",
+      "download": "https://images.pexels.com/photos/11870841/pexels-photo-11870841.jpeg?auto=compress&fm=jpg&w=1400&q=82",
+      "path": "public/images/solutions/cycling/closing-pexels-11870841.jpg"
+    }
+  ]
+}

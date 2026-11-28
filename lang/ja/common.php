@@ -1,0 +1,28 @@
+<?php
+
+return array_replace_recursive(require __DIR__ . '/../en/common.php', [
+    'language' => '言語',
+    'choose_language' => '言語を選択',
+    'language_updated' => '言語を更新しました。',
+    'apply' => '適用',
+    'save' => '保存',
+    'save_changes' => '変更を保存',
+    'cancel' => 'キャンセル',
+    'close' => '閉じる',
+    'continue' => '続ける',
+    'back' => '戻る',
+    'back_to_settings' => '設定に戻る',
+    'previous' => '前へ',
+    'next' => '次へ',
+    'enabled' => '有効',
+    'disabled' => '無効',
+    'configured' => '設定済み',
+    'not_configured' => '未設定',
+    'connected' => '接続済み',
+    'not_connected' => '未接続',
+    'setup_required' => 'セットアップが必要です',
+    'setup_pending' => 'セットアップ保留中',
+    'verification_in_review' => '確認審査中',
+    'coming_soon' => '近日公開',
+    'unknown' => '不明',
+]);

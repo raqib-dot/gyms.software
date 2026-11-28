@@ -1,0 +1,6 @@
+#include <windows.h>
+#include "resource.h"
+
+IDI_CONFIGURATOR_ICON ICON "..\\..\\images\\favicon.ico"
+// GLFW looks for an icon resource with this exact name and uses it for the window and the taskbar.
+GLFW_ICON ICON "..\\..\\images\\favicon.ico"

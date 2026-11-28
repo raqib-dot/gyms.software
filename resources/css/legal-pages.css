@@ -1,0 +1,68 @@
+/* Public policy pages share the marketing theme and a comfortable reading measure. */
+.mk-shell.mk-legal-page { background: transparent; }
+.mk-legal-page .mk-legal-container {
+    width: min(76ch, calc(100% - 40px));
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+.mk-legal-page .mk-legal-hero {
+    padding: 152px 0 48px;
+    background: transparent;
+    color: var(--gs-text);
+}
+.mk-legal-page .mk-legal-hero h1 {
+    font-size: clamp(32px, 3.8vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+.mk-legal-page .mk-legal-hero p { color: var(--gs-muted); line-height: 1.75; }
+.mk-legal-page .mk-legal-hero strong { color: var(--gs-text); }
+.mk-legal-page .mk-legal-hero .btn {
+    flex-shrink: 0;
+    width: fit-content;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--gs-border);
+    border-radius: 10px;
+    background: var(--gs-surface);
+    color: var(--gs-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.mk-legal-page .mk-legal-body {
+    padding: 48px 0 80px;
+    border-top: 1px solid var(--gs-border);
+    background: var(--gs-surface-strong);
+}
+.mk-legal-page .mk-legal-copy {
+    color: var(--gs-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.mk-legal-copy > section + section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--gs-border);
+}
+.mk-legal-page .mk-legal-copy h2 {
+    color: var(--gs-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+}
+.mk-legal-copy :is(p, ul, ol) { margin-top: 12px; }
+.mk-legal-copy :is(ul, ol) { padding-left: 24px; }
+.mk-legal-copy li + li { margin-top: 8px; }
+.mk-legal-copy strong { color: var(--gs-text); }
+.mk-legal-copy a { color: var(--gs-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.mk-legal-page .mk-legal-hero p a { color: var(--gs-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.mk-legal-page a:focus-visible { outline: 2px solid var(--gs-accent-2); outline-offset: 4px; }
+@media (max-width: 640px) {
+    .mk-legal-page .mk-legal-hero { padding: 120px 0 36px; }
+    .mk-legal-page .mk-legal-body { padding: 32px 0 56px; }
+    .mk-legal-page .mk-legal-hero p.text-lg { font-size: 16px; }
+}

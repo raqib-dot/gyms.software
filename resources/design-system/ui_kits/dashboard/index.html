@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Dashboard — gym.software</title>
+<link rel="icon" href="../../assets/logo/favicon-180.png" />
+<link rel="stylesheet" href="dashboard.css" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body data-screen-label="Owner dashboard">
+<div id="root"></div>
+
+<script type="text/babel" src="DashIcon.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="Topbar.jsx"></script>
+<script type="text/babel" src="QuickActions.jsx"></script>
+<script type="text/babel" src="MetricCards.jsx"></script>
+<script type="text/babel" src="RevenueChart.jsx"></script>
+<script type="text/babel" src="ActivityFeed.jsx"></script>
+<script type="text/babel" src="UpcomingClasses.jsx"></script>
+<script type="text/babel" src="RecentPayments.jsx"></script>
+<script type="text/babel" src="MemberTable.jsx"></script>
+<script type="text/babel" src="ActionList.jsx"></script>
+
+<script type="text/babel">
+  const { useState } = React;
+
+  function App() {
+    const [active, setActive] = useState("Dashboard");
+    const [range,  setRange]  = useState("30d");
+    const [drawer, setDrawer] = useState(null);
+
+    const greetingTime = (() => {
+      const h = new Date().getHours();
+      if (h < 12) return "morning"; if (h < 17) return "afternoon"; return "evening";
+    })();
+    const today = new Date().toLocaleDateString(undefined, {
+      weekday: "long", day: "numeric", month: "long"
+    });
+
+    return (
+      <div className="app-shell">
+        <Sidebar active={active} onNavigate={setActive} />
+        <div className="app-main">
+          <Topbar />
+          <div className="app-page">
+
+            {/* page head */}
+            <div className="app-page-head">
+              <div>
+                <h1 className="app-page-title">Good {greetingTime}, Alex</h1>
+                <p className="app-page-sub">Iron Paradise · {today}</p>
+              </div>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                <TimeRangePicker value={range} onChange={setRange} />
+                <button className="app-btn app-btn-secondary"><DashIcon name="download" size={14}/>Export</button>
+                <button className="app-btn app-btn-primary"><DashIcon name="plus" size={14}/>Add member</button>
+              </div>
+            </div>
+
+            {/* quick actions strip */}
+            <QuickActions />
+
+            {/* row 1 — metrics */}
+            <MetricCards range={range} />
+
+            {/* row 2 — revenue chart + activity feed */}
+            <div className="app-row-grid-2to1" style={{ marginTop: 16 }}>
+              <RevenueChart />
+              <ActivityFeed />
+            </div>
+
+            {/* row 3 — upcoming classes + recent payments */}
+            <div className="app-row-grid-1to1" style={{ marginTop: 16 }}>
+              <UpcomingClasses />
+              <RecentPayments />
+            </div>
+
+            {/* row 4 — member table + today action list */}
+            <div className="app-row-grid-2to1" style={{ marginTop: 16 }}>
+              <MemberTable onSelect={setDrawer} />
+              <ActionList />
+            </div>
+          </div>
+        </div>
+
+        {drawer && (
+          <div style={{
+            position: "fixed", inset: 0, background: "rgba(15,23,42,0.4)", zIndex: 100,
+            display: "flex", justifyContent: "flex-end"
+          }} onClick={() => setDrawer(null)}>
+            <div style={{
+              width: 420, maxWidth: "100%", background: "#fff", padding: 28,
+              boxShadow: "-20px 0 60px rgba(0,0,0,0.18)",
+              display: "flex", flexDirection: "column", gap: 18
+            }} onClick={e => e.stopPropagation()}>
+              <div className="app-member-cell" style={{ gap: 14 }}>
+                <div className="app-member-avatar" style={{ width: 56, height: 56, fontSize: 18 }}>
+                  {drawer.name.split(" ").map(s=>s[0]).join("").slice(0,2)}
+                </div>
+                <div>
+                  <div style={{ fontSize: 18, fontWeight: 800 }}>{drawer.name}</div>
+                  <div className="app-member-meta">{drawer.email}</div>
+                </div>
+              </div>
+              <div className="app-metric-grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div className="app-metric">
+                  <span className="app-metric-label">Plan</span>
+                  <div className="app-metric-value" style={{ fontSize: 18 }}>{drawer.plan}</div>
+                </div>
+                <div className="app-metric">
+                  <span className="app-metric-label">Last check-in</span>
+                  <div className="app-metric-value" style={{ fontSize: 18 }}>{drawer.last}</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 10 }}>
+                <button className="app-btn app-btn-primary" style={{ flex: 1 }}><DashIcon name="fingerprint" size={14}/>Sign in now</button>
+                <button className="app-btn app-btn-secondary" style={{ flex: 1 }}><DashIcon name="message-circle" size={14}/>Message</button>
+              </div>
+              <button className="app-btn app-btn-ghost" style={{ marginTop: "auto", alignSelf: "flex-end" }} onClick={() => setDrawer(null)}>Close</button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+/* Import Members (/members/import) — React page styles. Scoped under .members-import. */
+
+.members-import {
+    --mi-surface: #ffffff;
+    --mi-surface-soft: #f8fafc;
+    --mi-surface-sunken: #f4f7fb;
+    --mi-border: #e3e8f1;
+    --mi-border-strong: #d7dfeb;
+    --mi-text: #0f172a;
+    --mi-muted: #60708a;
+    --mi-faint: #8190a7;
+    --mi-blue: #006bff;
+    --mi-blue-strong: #0057d6;
+    --mi-blue-soft: #eaf2ff;
+    --mi-green: #15803d;
+    --mi-green-soft: #e8f7ee;
+    --mi-amber: #b45309;
+    --mi-amber-soft: #fdf3e2;
+    --mi-red: #be123c;
+    --mi-red-soft: #fdeaef;
+    --mi-violet: #6d28d9;
+    --mi-violet-soft: #f1ecfd;
+    --mi-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    color: var(--mi-text);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark .members-import {
+    --mi-surface: #0d1526;
+    --mi-surface-soft: #111b30;
+    --mi-surface-sunken: #0a1120;
+    --mi-border: rgba(255, 255, 255, 0.09);
+    --mi-border-strong: rgba(255, 255, 255, 0.16);
+    --mi-text: #f1f5f9;
+    --mi-muted: #9aa7bd;
+    --mi-faint: #74829b;
+    --mi-blue: #3b82f6;
+    --mi-blue-strong: #60a5fa;
+    --mi-blue-soft: rgba(59, 130, 246, 0.16);
+    --mi-green: #34d399;
+    --mi-green-soft: rgba(5, 150, 105, 0.18);
+    --mi-amber: #fbbf24;
+    --mi-amber-soft: rgba(180, 83, 9, 0.22);
+    --mi-red: #fb7185;
+    --mi-red-soft: rgba(244, 63, 94, 0.18);
+    --mi-violet: #a78bfa;
+    --mi-violet-soft: rgba(109, 40, 217, 0.2);
+    --mi-shadow: none;
+}
+
+.members-import *,
+.members-import *::before,
+.members-import *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.mi-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mi-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.mi-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--mi-muted);
+}
+
+.mi-head-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.mi-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mi-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mi-btn-primary {
+    background: var(--mi-blue);
+    color: #ffffff;
+}
+
+.mi-btn-primary:hover:not(:disabled) {
+    background: var(--mi-blue-strong);
+}
+
+html.dark .mi-btn-primary {
+    color: #0a1120;
+}
+
+.mi-btn-secondary {
+    background: var(--mi-surface);
+    border-color: var(--mi-border-strong);
+    color: var(--mi-text);
+}
+
+.mi-btn-secondary:hover {
+    background: var(--mi-surface-soft);
+}
+
+.mi-btn-ghost {
+    background: var(--mi-surface-sunken);
+    color: var(--mi-text);
+}
+
+.mi-btn-ghost:hover {
+    background: var(--mi-surface-soft);
+}
+
+.mi-btn-block {
+    width: 100%;
+}
+
+.mi-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--mi-border);
+    background: var(--mi-surface);
+    color: var(--mi-muted);
+    cursor: pointer;
+}
+
+.mi-icon-btn:hover {
+    color: var(--mi-text);
+    background: var(--mi-surface-soft);
+}
+
+.mi-spin {
+    animation: mi-spin 0.9s linear infinite;
+}
+
+@keyframes mi-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Cards / layout ---------- */
+
+.mi-card {
+    background: var(--mi-surface);
+    border: 1px solid var(--mi-border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--mi-shadow);
+    min-width: 0;
+}
+
+.mi-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .mi-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Upload card ---------- */
+
+.mi-upload-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mi-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 56px 24px;
+    border: 1.5px dashed var(--mi-border-strong);
+    border-radius: 12px;
+    background: var(--mi-surface-soft);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mi-dropzone-active {
+    border-color: var(--mi-blue);
+    background: var(--mi-blue-soft);
+}
+
+.mi-dropzone-filled {
+    border-style: solid;
+    border-color: var(--mi-border);
+}
+
+.mi-file-input {
+    display: none;
+}
+
+.mi-drop-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--mi-surface-sunken);
+    color: var(--mi-muted);
+    margin-bottom: 8px;
+}
+
+.mi-dropzone-active .mi-drop-icon,
+.mi-dropzone-filled .mi-drop-icon {
+    background: var(--mi-blue-soft);
+    color: var(--mi-blue);
+}
+
+.mi-drop-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+}
+
+.mi-drop-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--mi-muted);
+}
+
+.mi-drop-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--mi-faint);
+}
+
+.mi-drop-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ---------- Feature blurbs ---------- */
+
+.mi-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 1px solid var(--mi-border);
+    padding-top: 16px;
+}
+
+@media (max-width: 640px) {
+    .mi-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mi-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.mi-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 9px;
+    background: var(--mi-blue-soft);
+    color: var(--mi-blue);
+}
+
+.mi-feature-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mi-feature-sub {
+    margin: 1px 0 0;
+    font-size: 12px;
+    color: var(--mi-muted);
+}
+
+/* ---------- Requirements panel ---------- */
+
+.mi-req-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.mi-req-subtitle {
+    margin: 16px 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mi-req-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mi-req-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mi-req-check {
+    display: inline-flex;
+    flex: none;
+    color: var(--mi-green);
+}
+
+.mi-req-dot {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: var(--mi-border-strong);
+}
+
+.mi-req-name {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mi-text);
+}
+
+.mi-req-hint {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--mi-faint);
+    text-align: right;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mi-req-divider {
+    border-top: 1px solid var(--mi-border);
+    margin: 16px 0;
+}
+
+/* ---------- Banners ---------- */
+
+.mi-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.mi-banner svg {
+    flex: none;
+    margin-top: 1px;
+}
+
+.mi-banner-ok {
+    background: var(--mi-green-soft);
+    color: var(--mi-green);
+}
+
+.mi-banner-warn {
+    background: var(--mi-amber-soft);
+    color: var(--mi-amber);
+}
+
+/* ---------- Results ---------- */
+
+.mi-results {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mi-results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .mi-results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.mi-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--mi-border);
+    border-radius: 12px;
+    background: var(--mi-surface-soft);
+}
+
+.mi-metric-value {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.mi-metric-label {
+    font-size: 12px;
+    color: var(--mi-muted);
+}
+
+.mi-metric-green .mi-metric-value {
+    color: var(--mi-green);
+}
+
+.mi-metric-blue .mi-metric-value {
+    color: var(--mi-blue);
+}
+
+.mi-metric-red .mi-metric-value {
+    color: var(--mi-red);
+}
+
+.mi-errors-title {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.mi-errors-table-wrap {
+    max-height: 260px;
+    overflow: auto;
+    border: 1px solid var(--mi-border);
+    border-radius: 10px;
+}
+
+.mi-errors-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.mi-errors-table th {
+    position: sticky;
+    top: 0;
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--mi-surface-sunken);
+    color: var(--mi-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mi-errors-table td {
+    padding: 8px 12px;
+    border-top: 1px solid var(--mi-border);
+    color: var(--mi-text);
+    vertical-align: top;
+}
+
+.mi-errors-table td:first-child {
+    width: 60px;
+    color: var(--mi-muted);
+}
+
+.mi-errors-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--mi-muted);
+}
+
+/* ---------- Info card ---------- */
+
+.mi-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mi-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--mi-violet-soft);
+    color: var(--mi-violet);
+}
+
+.mi-info-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.mi-info-sub {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: var(--mi-muted);
+}
+
+/* ---------- Footer ---------- */
+
+.mi-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ---------- Example CSV modal ---------- */
+
+.mi-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.mi-modal {
+    width: min(560px, 100%);
+    max-height: min(640px, calc(100vh - 48px));
+    display: flex;
+    flex-direction: column;
+    background: var(--mi-surface);
+    border: 1px solid var(--mi-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.mi-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mi-modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mi-modal-sub {
+    margin: 6px 0 12px;
+    font-size: 12.5px;
+    color: var(--mi-muted);
+}
+
+.mi-modal-table-wrap {
+    overflow: auto;
+    border: 1px solid var(--mi-border);
+    border-radius: 10px;
+}
+
+.mi-modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.mi-modal-table th {
+    position: sticky;
+    top: 0;
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--mi-surface-sunken);
+    color: var(--mi-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mi-modal-table td {
+    padding: 7px 12px;
+    border-top: 1px solid var(--mi-border);
+    overflow-wrap: anywhere;
+}
+
+.mi-modal-table code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+}

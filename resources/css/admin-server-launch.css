@@ -1,0 +1,148 @@
+/* Launch New Node (/admin/servers/launch) — additions on top of admin-server-node-edit.css. */
+
+body:has(#admin-server-launch-root) .app-page-content {
+    background: #f8fafd;
+}
+
+html.dark body:has(#admin-server-launch-root) .app-page-content {
+    background: #06101c;
+}
+
+.sne-label-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.sne-label-row small {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--sne-faint);
+}
+
+.sne-control-suffix {
+    flex-shrink: 0;
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border-left: 1px solid var(--sne-border);
+    background: var(--sne-surface-soft);
+    border-radius: 0 10px 10px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--sne-muted);
+    white-space: nowrap;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sne-inline-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.sne-inline-note svg { flex-shrink: 0; margin-top: 2px; }
+.sne-inline-note.is-warn { background: var(--sne-amber-soft); color: var(--sne-amber); }
+
+.sne-banner.is-warn { background: var(--sne-amber-soft); color: var(--sne-amber); }
+
+.sne-meta-row dd.is-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+/* Summary card: steps sit under the meta list without their own icon column. */
+.admin-server-launch .sne-steps li { align-items: flex-start; }
+.admin-server-launch .sne-steps .sne-steps-num { margin-top: 1px; }
+
+/* Options card body */
+
+.sne-launch-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
+}
+
+.sne-launch-options[hidden] { display: none; }
+
+.sne-launch-repo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+}
+
+.sne-launch-hardware {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-left: 20px;
+    border-left: 1px solid var(--sne-border);
+}
+
+/* Modal (How it works) */
+
+.sne-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sne-modal-panel {
+    background: var(--sne-surface, #fff);
+    color: var(--sne-text, #0f172a);
+    border: 1px solid var(--sne-border, #e3e8f1);
+    border-radius: 16px;
+    width: min(560px, 100%);
+    max-height: min(85vh, 760px);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.sne-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sne-modal-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.sne-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 1100px) {
+    .sne-launch-options { grid-template-columns: minmax(0, 1fr); }
+    .sne-launch-hardware { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--sne-border); }
+}
+
+@media (max-width: 640px) {
+    .sne-launch-repo { grid-template-columns: minmax(0, 1fr); }
+    .sne-control-suffix { max-width: 45%; font-size: 10.5px; padding: 0 8px; }
+}

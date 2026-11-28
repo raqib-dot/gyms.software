@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Software di gestione abbonamenti per palestre | Abbonamenti e piani',
+    'description' => 'Crea abbonamenti continuativi, con contratto e una tantum, con fatturazione flessibile, diritti di utilizzo, sospensioni e promemoria automatici di rinnovo. Tutto in una piattaforma.',
+    'featuresLabel' => 'Funzionalità di gestione degli abbonamenti',
+    'hero' => [
+        'eyebrow' => 'Funzionalità',
+        'title' => 'Abbonamenti e piani',
+        'highlight' => '',
+        'subtitle' => 'Software di gestione degli abbonamenti pensato per',
+        'accent' => 'piani flessibili.',
+        'body' => 'Crea e gestisci piani continuativi, con contratto e una tantum con 7 periodi di fatturazione. Imposta diritti di utilizzo, gestisci sospensioni e automatizza promemoria di scadenza e mancato pagamento in un’unica piattaforma.',
+        'cta' => 'Inizia la prova di 14 giorni',
+        'notes' => [
+            0 => 'Nessun costo di configurazione',
+            1 => 'Accesso a tutte le funzionalità',
+            2 => 'Annulla quando vuoi',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Piani continuativi',
+            'body' => 'Abbonamenti continuativi flessibili',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Piani con contratto',
+            'body' => 'Abbonamenti a durata fissa',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Piani una tantum',
+            'body' => 'Pacchetti di corsi e crediti',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 periodi di fatturazione',
+            'body' => 'Giornaliera, settimanale, mensile e altro',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Sospensioni degli abbonamenti',
+            'body' => 'Metti in pausa e prolunga automaticamente le date di fine',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Diritti di utilizzo',
+            'body' => 'Crediti per corsi, limiti di visita, orari di accesso',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Promemoria automatici',
+            'body' => 'Avvisi di scadenza e mancato pagamento',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Regole di accesso',
+            'body' => 'Controlla quando gli iscritti possono venire',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Configurazione semplice, flessibilità totale',
+            'title' => 'Crea e gestisci piani di abbonamento',
+            'highlight' => 'con facilità.',
+            'body' => 'Configura piani adatti alla tua attività. Scegli piani continuativi, con contratto o una tantum, con 7 periodi di fatturazione diversi. Gestisci tutto in un posto, da prezzi e durata a diritti, sospensioni e rinnovi.',
+            'bullets' => [
+                0 => 'Piani continuativi, con contratto e una tantum',
+                1 => '7 periodi di fatturazione flessibili',
+                2 => 'Prezzi e impostazioni di rinnovo flessibili',
+                3 => 'Visualizza iscritti attivi e ricavi in tempo reale',
+            ],
+            'link' => 'Guardalo in azione',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Diritti degli iscritti',
+            'title' => 'Offri agli iscritti l’accesso giusto.',
+            'body' => 'Associa diritti di utilizzo a qualsiasi piano, inclusi crediti per corsi, limiti di visita e orari di accesso. Il sistema li applica automaticamente a prenotazioni, tornello e app degli iscritti.',
+            'bullets' => [
+                0 => 'Crediti per corsi e limiti di visita',
+                1 => 'Orari di accesso, ad esempio solo fuori punta',
+                2 => 'Funziona con prenotazioni online e ingresso al tornello',
+                3 => 'Regole di accesso chiare per personale e iscritti',
+            ],
+            'link' => 'Scopri i diritti di utilizzo',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Sospensioni e fatturazione',
+            'title' => 'Gestisci automaticamente sospensioni e fatturazione.',
+            'body' => 'Consenti agli iscritti di sospendere l’abbonamento quando non possono venire. La ripresa prolunga automaticamente le date, preservando il tempo pagato. Scegli tra 7 periodi di fatturazione flessibili per la tua attività.',
+            'bullets' => [
+                0 => 'Sospensioni degli abbonamenti con proroga automatica',
+                1 => 'Fatturazione giornaliera, settimanale, mensile, trimestrale, ogni 6 mesi, annuale o per sessione',
+                2 => 'Controllo completo delle impostazioni di rinnovo',
+                3 => 'Visualizza la cronologia delle sospensioni e le date di fine',
+            ],
+            'link' => 'Scopri le sospensioni',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Comunicazioni automatiche',
+            'title' => 'Non perdere nessun rinnovo o pagamento.',
+            'body' => 'Risparmia tempo con promemoria e-mail automatici per abbonamenti in scadenza e saldi non pagati. Informa gli iscritti al momento giusto, così il team può concentrarsi sulle persone che ha davanti.',
+            'bullets' => [
+                0 => 'Promemoria prima della scadenza degli abbonamenti',
+                1 => 'Notifiche di abbonamenti non pagati',
+                2 => 'Tempistiche dei promemoria configurabili',
+                3 => 'Meno solleciti per il team',
+            ],
+            'link' => 'Scopri le comunicazioni',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Esempi di abbonamento',
+        'title' => 'Piani per ogni tipo di iscritto.',
+        'body' => 'Dagli abbonamenti illimitati ai contratti a durata fissa e pacchetti di corsi, gym.software offre la flessibilità per creare i piani giusti per i tuoi iscritti.',
+        'note' => 'Piani di abbonamento illustrativi. Sei tu a stabilire i prezzi.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Progettato per le attività fitness',
+        'title' => 'Perché gym.software?',
+        'body' => 'Strumenti avanzati per gli abbonamenti che aiutano a crescere, risparmiare tempo e fidelizzare gli iscritti.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Configurazione flessibile dei piani',
+                'body' => 'Crea i piani ideali per i tuoi iscritti.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Meno burocrazia',
+                'body' => 'Automatizza rinnovi, promemoria e sospensioni.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Maggiore fidelizzazione',
+                'body' => 'Mantieni gli iscritti coinvolti e resta in contatto.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Compatibile con i tornelli',
+                'body' => 'I diritti di utilizzo si applicano al controllo accessi e all’ingresso.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Un’unica piattaforma connessa',
+        'title' => 'Più tempo per i tuoi iscritti.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Crea i tuoi piani',
+                'body' => 'Scegli prezzo, impegno e periodo di fatturazione.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Imposta le regole di accesso',
+                'body' => 'Collega corsi, visite e orari di accesso a ogni piano.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Mantieni tutto in movimento',
+                'body' => 'Gestisci rinnovi, sospensioni e promemoria in un solo posto.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Prova gym.software',
+        'title' => 'Inizia con la gestione degli abbonamenti',
+        'highlight' => 'per 14 giorni.',
+        'body' => 'Esplora l’intera piattaforma per 14 giorni. Accesso completo a tutte le funzionalità, nessun costo di configurazione, annullamento in qualsiasi momento.',
+        'signature' => 'I tuoi piani. I tuoi iscritti. Tutto in un posto.',
+    ],
+];

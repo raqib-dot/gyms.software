@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign in — gym.software</title>
+<link rel="icon" href="../../assets/logo/favicon-180.png" />
+<link rel="stylesheet" href="auth.css" />
+</head>
+<body data-screen-label="Software admin login">
+
+<main class="admin-shell">
+
+  <div class="admin-card">
+
+    <!-- ── HEAD ──────────────────────────────────────────────── -->
+    <header class="admin-head">
+      <div class="admin-logo-badge" aria-hidden="true">
+        <!-- Shield icon — admin/ops feel -->
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ── FORM ──────────────────────────────────────────────── -->
+    <form class="admin-form" onsubmit="event.preventDefault(); doAdminSignIn();">
+
+      <div class="auth-field">
+        <label class="admin-label" for="adminEmail">Work email</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon admin-input-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m4 7 7.4 5.3a2 2 0 0 0 2.2 0L21 7"/>
+            </svg>
+          </span>
+          <input class="admin-input" type="email" id="adminEmail" name="email" required
+                 placeholder="tom@gym.software" autocomplete="email" autofocus />
+        </div>
+      </div>
+
+      <div class="auth-field">
+        <label class="admin-label" for="adminPw">Password</label>
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon admin-input-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <input class="admin-input" type="password" id="adminPw" name="password" required
+                 placeholder="••••••••••••" autocomplete="current-password" />
+        </div>
+      </div>
+
+      <div class="admin-mfa" style="display:none"></div>
+
+      <button type="submit" class="admin-submit">
+        Sign in
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </button>
+
+      <div class="auth-divider" style="color:#64748b; margin: 18px 0 4px;">
+        <span style="background:transparent">Or</span>
+      </div>
+
+      <button type="button" class="auth-oauth-btn"
+              style="background: rgba(3,7,18,0.4); border-color: rgba(255,255,255,0.10); color: #f8fafc;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Continue with SSO
+      </button>
+    </form>
+
+  </div>
+</main>
+
+<script>
+  function doAdminSignIn() {
+    const btn = document.querySelector(".admin-submit");
+    const orig = btn.innerHTML;
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" style="animation: spin 0.8s linear infinite;">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      Signing you in…`;
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      window.alert("Demo only — this is a design recreation, not a live admin login.");
+    }, 1100);
+  }
+</script>
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+</body>
+</html>

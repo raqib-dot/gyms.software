@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Link this kiosk"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="On your gym's website go to Settings → Terminals, pick the licence for this kiosk and type these three words under “Link a kiosk”. This screen connects itself once you do." />
+
+        <LinearLayout
+            android:id="@+id/pairingCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#EEF2FF"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="KIOSK KEY"
+                android:textColor="#4338CA"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.18" />
+
+            <TextView
+                android:id="@+id/pairingKeyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="…"
+                android:textColor="#1E1B4B"
+                android:textSize="56sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pairingStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Asking Gym.Software for a key…"
+                android:textColor="#475569"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/newKeyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="New key" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/toggleManualButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Set up manually instead (QR or setup code)" />
+
+        <LinearLayout
+            android:id="@+id/manualSetupContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="1) Scan the terminal URL QR. 2) Scan the kiosk secret QR. 3) Tap Connect." />
+
+        <Button
+            android:id="@+id/scanUrlButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Scan Link QR" />
+
+        <LinearLayout
+            android:id="@+id/scanContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#111111"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="260dp" />
+
+            <TextView
+                android:id="@+id/scanHintText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#80000000"
+                android:padding="10dp"
+                android:text="Point the camera at the QR code"
+                android:textColor="#ffffff" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/stopScanButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Stop Scanner"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Setup code or URL"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/valueInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Paste URL or enter setup code"
+            android:inputType="textUri" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Server base URL (only needed when entering a code)"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/baseUrlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://your-domain"
+            android:inputType="textUri" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Kiosk secret"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/secretInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Scan or paste kiosk secret"
+            android:inputType="textNoSuggestions|textVisiblePassword" />
+
+        <Button
+            android:id="@+id/scanSecretButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Scan Secret QR" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Turnstile relay (manual setup only)"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Normally set on the Terminals page and sent to the kiosk when it is linked. Only fill this in for a manual setup." />
+
+        <EditText
+            android:id="@+id/relayGatewayUrlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="http://192.168.1.183:8787"
+            android:inputType="textUri" />
+
+        <EditText
+            android:id="@+id/relayGatewayTokenInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Relay gateway token"
+            android:inputType="textNoSuggestions|textVisiblePassword" />
+
+        <EditText
+            android:id="@+id/terminalIdInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="front-kiosk-1"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/relayTopicPrefixInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="/dingtian/relay100"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/relayChannelInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Relay channel, e.g. 1"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/relayPulseMsInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Pulse duration ms, e.g. 1000"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/relayContactModeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="normally_open"
+            android:inputType="textNoSuggestions" />
+
+        <Button
+            android:id="@+id/connectButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Connect" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/cancelButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Cancel" />
+
+    </LinearLayout>
+</ScrollView>

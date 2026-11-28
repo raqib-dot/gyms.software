@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Application de salle de sport à votre marque | Web, iOS et Android',
+    'description' => 'Votre salle dans le téléphone de vos adhérents. Regroupez comptes, réservations de cours, paiements et visites dans une application web à votre marque, avec des applications iOS et Android en option.',
+    'featuresLabel' => 'Découvrir l’application adhérent',
+    'hero' => [
+        'eyebrow' => 'Application mobile',
+        'title' => 'Votre salle dans leur téléphone.',
+        'highlight' => 'Web, iOS et Android.',
+        'body' => 'Les adhérents gèrent leur compte, leurs réservations, paiements et visites depuis leur téléphone. Commencez par votre application web à votre marque, puis ajoutez des applications iOS et Android téléchargeables moyennant un forfait mensuel.',
+        'cta' => 'Commencer l’essai de 14 jours',
+        'notes' => [
+            0 => 'Application web mobile disponible immédiatement',
+            1 => 'Applications iOS et Android en option',
+            2 => 'Les adhérents gèrent leur propre compte',
+        ],
+        'imageAlt' => 'Illustration du tableau de bord adhérent et des écrans mobiles de réservation de cours',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Compte adhérent',
+            'body' => 'Gérer ses informations personnelles',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Réservation de cours',
+            'body' => 'Consulter et réserver des cours',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Paiements',
+            'body' => 'Consulter ses factures et effectuer des paiements',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Historique des visites',
+            'body' => 'Suivre ses visites à la salle',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Le site web de votre salle',
+            'body' => 'Permettre aux nouveaux adhérents de s’inscrire en ligne',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Pointage à la salle',
+            'body' => 'Présenter une carte d’adhérent numérique',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Compte adhérent',
+            'title' => 'Tout ce dont les adhérents ont besoin dans un seul compte.',
+            'body' => 'Offrez aux adhérents un espace simple pour gérer leur abonnement, leurs informations personnelles, réservations et paiements depuis leur téléphone.',
+            'bullets' => [
+                0 => 'Consulter et mettre à jour ses informations personnelles',
+                1 => 'Vérifier le statut de son abonnement et les dates de renouvellement',
+                2 => 'Accéder aux réservations, paiements et à l’historique des visites',
+                3 => 'Contacter sa salle et obtenir de l’aide',
+            ],
+            'link' => 'Découvrir les comptes adhérents',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Réservation de cours',
+            'title' => 'Laissez les adhérents réserver leurs cours eux-mêmes.',
+            'body' => 'Les adhérents peuvent consulter le planning, réserver une place et gérer leurs réservations où qu’ils soient.',
+            'bullets' => [
+                0 => 'Consulter le planning et les places disponibles',
+                1 => 'Réserver ou annuler selon les règles de la salle',
+                2 => 'Rejoindre une liste d’attente lorsqu’un cours est complet',
+                3 => 'Vérifier le nombre de cours restants',
+            ],
+            'link' => 'Découvrir la réservation de cours',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Paiements',
+            'title' => 'Simplifiez la gestion des paiements.',
+            'body' => 'Les adhérents peuvent consulter leurs factures, régler les montants en retard et mettre à jour leurs coordonnées de paiement depuis leur téléphone. Votre équipe passe moins de temps à répondre aux questions courantes sur les paiements.',
+            'bullets' => [
+                0 => 'Consulter ses factures et son historique de paiement',
+                1 => 'Réglez un solde restant dû en ligne',
+                2 => 'Enregistrer et mettre à jour ses cartes de paiement',
+                3 => 'Mettre en place un prélèvement et gérer les renouvellements',
+            ],
+            'link' => 'Découvrir les paiements',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Outils pour la salle',
+            'title' => 'Aidez les adhérents à suivre leur routine sportive.',
+            'body' => 'Donnez aux adhérents une vue claire de leurs dernières visites et des cours à venir pour garder leur prochaine séance en tête.',
+            'bullets' => [
+                0 => 'Consulter ses visites récentes dans un calendrier d’activité',
+                1 => 'Suivre ses jours de présence consécutifs',
+                2 => 'Voir les détails de pointage et la durée des visites',
+                3 => 'Garder ses prochaines réservations de cours à portée de main',
+            ],
+            'link' => 'Découvrir l’historique des visites',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'S’inscrire en ligne',
+            'title' => 'Offrez un espace d’inscription aux nouveaux adhérents.',
+            'body' => 'Facilitez le choix d’un abonnement et l’inscription depuis un téléphone. Le site de votre salle rassemble les formules, les informations d’inscription et les moyens de paiement.',
+            'bullets' => [
+                0 => 'Consulter les formules d’abonnement',
+                1 => 'Remplir le formulaire d’inscription en ligne',
+                2 => 'Accepter la décharge de responsabilité de la salle',
+                3 => 'Choisir parmi les moyens de paiement activés',
+            ],
+            'link' => 'Découvrir les formules d’abonnement',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Accueil',
+            'title' => 'Affichez votre marque à l’accueil.',
+            'body' => 'Offrez aux adhérents une expérience de pointage familière avec le nom et le logo de votre salle. Leur carte numérique est prête à être scannée à leur arrivée.',
+            'bullets' => [
+                0 => 'QR codes adhérents pour un pointage facile',
+                1 => 'Un écran de borne aux couleurs de votre salle',
+                2 => 'Connecté à vos dossiers adhérents existants',
+                3 => 'La même identité en ligne et à l’entrée de la salle',
+            ],
+            'link' => 'Découvrir le contrôle d’accès cloud',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Option applications natives',
+        'title' => 'Vous souhaitez votre propre application sur l’App Store et Google Play ?',
+        'body' => 'Ajoutez des applications iOS et Android entièrement à votre marque moyennant un forfait mensuel. Offrez aux adhérents une application téléchargeable avec le nom, le logo et les couleurs de votre salle.',
+        'link' => 'Se renseigner sur les applications natives',
+        'badge' => 'Disponible en option mensuelle',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Application web mobile',
+                'bullets' => [
+                    0 => 'Ouvrir depuis l’adresse web de votre salle',
+                    1 => 'Aucun téléchargement d’application nécessaire',
+                    2 => 'Utiliser sur téléphone, tablette ou ordinateur',
+                    3 => 'Un moyen simple de commencer',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Applications natives iOS et Android',
+                'bullets' => [
+                    0 => 'Votre propre application sur l’App Store',
+                    1 => 'Votre propre application sur Google Play',
+                    2 => 'Le nom, le logo et les couleurs de votre salle',
+                    3 => 'Une expérience adhérent à télécharger',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Une application adaptée à votre salle',
+        'title' => 'Choisissez l’expérience qui convient à votre activité.',
+        'body' => 'Commencez avec l’application web mobile ou ajoutez des applications iOS et Android pour multiplier les possibilités de connexion.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Un démarrage facile',
+                'body' => 'Les adhérents ouvrent votre application web et se connectent.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Plus de moyens de se connecter',
+                'body' => 'Choisissez parmi les options web, iOS et Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Votre propre marque',
+                'body' => 'Affichez l’identité de votre salle sur chaque écran.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Gardez le contact',
+                'body' => 'Gardez les réservations et les informations de la salle à portée de main.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Premiers pas',
+        'title' => 'Unifiez l’expérience de vos adhérents.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Offrez aux adhérents un moyen plus simple',
+        'highlight' => 'de garder le contact.',
+        'body' => 'Votre application web à votre marque, avec des applications iOS et Android en option. Les outils dont vos adhérents ont besoin, dans leur poche.',
+        'signature' => 'Votre salle. Votre marque. Leur téléphone.',
+    ],
+];

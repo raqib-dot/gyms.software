@@ -1,0 +1,258 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ── Version ──────────────────────────────────────────────────────────────────
+// The version lives in version.properties so the upgrade counter survives
+// across builds and machines. A published release build bumps it (see the
+// publishKioskApp task at the bottom of this file).
+def versionPropsFile = rootProject.file('version.properties')
+def versionProps = new Properties()
+if (versionPropsFile.exists()) {
+    versionPropsFile.withInputStream { versionProps.load(it) }
+}
+def fileVersionCode = (versionProps.getProperty('versionCode') ?: '1') as int
+def kioskVersionName = versionProps.getProperty('versionName') ?: '1.0.0'
+
+// Testing the app's self-update needs two builds that differ only in their
+// version code. -PkioskVersionCode=9 makes one without touching the counter in
+// version.properties, which is what published builds are numbered from.
+def kioskVersionCode = (project.findProperty('kioskVersionCode') ?: fileVersionCode) as int
+
+// ── Signing ──────────────────────────────────────────────────────────────────
+// Release builds must be signed or Android will not install them. The keystore
+// details come from keystore.properties (gitignored) or, for a build machine,
+// the KIOSK_KEYSTORE_* environment variables. Never commit either.
+//
+// Create the keystore once and keep it backed up — every future update must be
+// signed with the same key, or tablets will reject it as a different app:
+//   keytool -genkeypair -v -keystore kiosk-release.jks -keyalg RSA \
+//           -keysize 2048 -validity 10000 -alias kiosk
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def keystorePath = keystoreProps.getProperty('storeFile') ?: System.getenv('KIOSK_KEYSTORE_FILE')
+def keystorePassword = keystoreProps.getProperty('storePassword') ?: System.getenv('KIOSK_KEYSTORE_PASSWORD')
+def keystoreAlias = keystoreProps.getProperty('keyAlias') ?: System.getenv('KIOSK_KEYSTORE_ALIAS')
+def keystoreAliasPassword = keystoreProps.getProperty('keyPassword') ?: System.getenv('KIOSK_KEYSTORE_KEY_PASSWORD')
+def hasReleaseSigning = keystorePath != null && !keystorePath.trim().isEmpty() && rootProject.file(keystorePath).exists()
+
+android {
+    namespace = 'com.gymsoftware.kioskwebview'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'com.gymsoftware.kioskwebview'
+        minSdk = 21
+        targetSdk = 34
+        versionCode = kioskVersionCode
+        versionName = kioskVersionName
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile = rootProject.file(keystorePath)
+                storePassword = keystorePassword
+                keyAlias = keystoreAlias
+                keyPassword = keystoreAliasPassword
+            }
+        }
+    }
+
+    // Build separate wrapper apps per kiosk mode.
+    // Each flavor overrides app_name + kiosk_url via src/<flavor>/res/values/strings.xml.
+    flavorDimensions = ['mode']
+
+    productFlavors {
+        // ── Card reader flavors ──────────────────────────────────────────
+        // Three of the five take money: check-in renews a membership,
+        // registration sells a joining fee, and the till sells everything
+        // else. Those three carry the Stripe Terminal SDK so a Bluetooth
+        // reader (a BBPOS WisePad 3) can be paired to the tablet and collect
+        // the card itself — Stripe cannot push an amount to a handheld
+        // reader, and the SDK on the device is the only thing that can.
+        //
+        // The SDK requires API 26 and checks that at runtime, so it cannot be
+        // talked down to the 21 this app otherwise supports. That floor is
+        // kept on these three flavors alone: a check-out screen and a classes
+        // kiosk take no payments, so an old tablet can still run those.
+        checkin {
+            dimension = 'mode'
+            applicationIdSuffix = '.checkin'
+            versionNameSuffix = '-checkin'
+            minSdk = 26
+        }
+        checkout {
+            dimension = 'mode'
+            applicationIdSuffix = '.checkout'
+            versionNameSuffix = '-checkout'
+        }
+        registration {
+            dimension = 'mode'
+            applicationIdSuffix = '.registration'
+            versionNameSuffix = '-registration'
+            minSdk = 26
+        }
+        classes {
+            dimension = 'mode'
+            applicationIdSuffix = '.classes'
+            versionNameSuffix = '-classes'
+        }
+        pos {
+            dimension = 'mode'
+            applicationIdSuffix = '.pos'
+            versionNameSuffix = '-pos'
+            minSdk = 26
+        }
+    }
+
+    // The reader code is one shared folder, not a copy per flavor. Flavors
+    // without a reader get the stub instead, so nothing in src/main has to
+    // know whether the Terminal SDK is on the classpath — CardReaderBridge is
+    // an interface in main, and each half supplies the factory that makes one.
+    sourceSets {
+        checkin.java.srcDirs += 'src/cardreader/java'
+        registration.java.srcDirs += 'src/cardreader/java'
+        pos.java.srcDirs += 'src/cardreader/java'
+
+        checkin.manifest.srcFile 'src/cardreader/AndroidManifest.xml'
+        registration.manifest.srcFile 'src/cardreader/AndroidManifest.xml'
+        pos.manifest.srcFile 'src/cardreader/AndroidManifest.xml'
+
+        checkout.java.srcDirs += 'src/nocardreader/java'
+        classes.java.srcDirs += 'src/nocardreader/java'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            // Without a keystore the build still runs, but produces an unsigned
+            // APK that no tablet will install. The publish task says so plainly.
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Kotlin alignment: some AndroidX libs bring kotlin-stdlib, while older SDKs may pull
+    // kotlin-stdlib-jdk7/jdk8. Use the BOM to keep a single Kotlin version.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+
+    // DigitalPersona U.are.U SDK (local file; do not commit the AAR)
+    implementation files('libs/dpuareu.aar')
+
+    // Optional AndroidX helpers
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core:1.12.0'
+
+    // Stripe Terminal, for the flavors that take card payments. A Bluetooth
+    // reader is collected on by this SDK and by nothing else: the server can
+    // only create the PaymentIntent and read back how it went.
+    checkinImplementation 'com.stripe:stripeterminal:5.8.1'
+    registrationImplementation 'com.stripe:stripeterminal:5.8.1'
+    posImplementation 'com.stripe:stripeterminal:5.8.1'
+
+    // QR scanning (CameraX + ML Kit)
+    implementation 'androidx.camera:camera-camera2:1.3.4'
+    implementation 'androidx.camera:camera-lifecycle:1.3.4'
+    implementation 'androidx.camera:camera-view:1.3.4'
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Remove legacy Kotlin modules that duplicate classes already present in kotlin-stdlib.
+configurations.configureEach {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}
+
+// ── Publish to the downloads page ────────────────────────────────────────────
+// After a release build, hand the APKs to Laravel, which puts them on the gym
+// downloads page. Skip it for one build with:  gradlew assembleRelease -PkioskAutoPublish=false
+def laravelRoot = rootProject.projectDir.parentFile
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+
+tasks.register('publishKioskApp') {
+    group = 'publishing'
+    description = 'Publish the built kiosk APKs to the Gym.Software downloads page'
+
+    // Wait for every flavor that is being assembled, so `assembleRelease`
+    // publishes once all five APKs are new (see the finalizer below).
+    mustRunAfter(tasks.matching { it.name ==~ /assemble.*Release/ })
+
+    doLast {
+        if (!new File(laravelRoot, 'artisan').exists()) {
+            logger.lifecycle("Skipping publish: no Laravel app found at ${laravelRoot}.")
+            return
+        }
+
+        if (!hasReleaseSigning) {
+            logger.warn('WARNING: no keystore configured, so this build is unsigned and tablets cannot install it.')
+            logger.warn('         See the signing notes at the top of app/build.gradle.')
+        }
+
+        def command = isWindows
+                ? ['cmd', '/c', 'php', 'artisan', 'kiosk:publish-app']
+                : ['php', 'artisan', 'kiosk:publish-app']
+
+        // Plain ProcessBuilder rather than a Gradle exec API: this runs inside
+        // doLast, where project.exec is deprecated and providers.exec is meant
+        // for configuration time.
+        def process = new ProcessBuilder(command)
+                .directory(laravelRoot)
+                .redirectErrorStream(true)
+                .start()
+
+        process.inputStream.eachLine { line -> logger.lifecycle(line) }
+
+        if (process.waitFor() != 0) {
+            throw new GradleException('Publishing the kiosk app failed — see the output above.')
+        }
+
+        // Only once the build is out does the next one need a higher number.
+        // The file is written by hand rather than with Properties.store(), which
+        // drops the comments below and stamps a timestamp that dirties the diff
+        // on every single build.
+        // Whichever is higher, so a build numbered by hand can never pull the
+        // counter backwards.
+        def nextCode = Math.max(kioskVersionCode, fileVersionCode) + 1
+        versionPropsFile.text = """\
+# Version of the kiosk wrapper app.
+#
+# versionCode is Android's upgrade counter: a tablet only offers an update when
+# the new build's code is higher than the installed one. A published release
+# build bumps it automatically, so the next build is always newer. Keep this
+# file in version control — the counter must never go backwards, or tablets
+# will refuse the update.
+#
+# versionName is the human version shown on the downloads page. Set it by hand.
+versionCode=${nextCode}
+versionName=${kioskVersionName}
+"""
+        logger.lifecycle("Next build will be versionCode ${nextCode}.")
+    }
+}
+
+// Whole-string match, so assembleCheckinReleaseAndroidTest is left alone.
+// Every flavor's assemble task is finalized by the publish, and the publish
+// must wait for all of them: without the ordering, `assembleRelease` published
+// as soon as the first flavor was packaged, while the others were still
+// building, and the downloads page got a mix of new and stale APKs.
+tasks.configureEach { task ->
+    if (task.name ==~ /assemble.*Release/ && project.findProperty('kioskAutoPublish') != 'false') {
+        task.finalizedBy(tasks.named('publishKioskApp'))
+    }
+}

@@ -1,0 +1,83 @@
+/* Member portal billing-setup page. Rides on member-dashboard.css
+   (mpd-* shell) and member-profile.css (mpp-btn); this file adds the
+   two-card grid, the step rows and the flash-error banner. */
+
+.mbs-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.mbs-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.1rem;
+    align-items: start;
+}
+
+.mbs-grid .mpd-card {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+}
+
+.mbs-error {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--mpd-red);
+    border-radius: 12px;
+    background: var(--mpd-red-soft);
+    color: var(--mpd-red);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.mbs-rows {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.mbs-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.mbs-row-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue);
+}
+
+.mbs-row-copy {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.mbs-row-copy strong {
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.mbs-row-copy span {
+    font-size: 0.85rem;
+    color: var(--mpd-muted);
+}
+
+.mbs-actions {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 920px) {
+    .mbs-grid {
+        grid-template-columns: 1fr;
+    }
+}

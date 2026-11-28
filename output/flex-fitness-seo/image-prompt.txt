@@ -1,0 +1,11 @@
+Built-in image generation tool, using the existing Flex Fitness logo as reference.
+
+Use case: ads-marketing; compositing.
+Create a polished Open Graph social sharing card for Flex Fitness Gym in Birmingham, UK. Edit/expand the supplied brand logo into a complete wide landscape banner at exactly 1200 x 630 pixels (1.9048:1). Reference image: the real Flex logo with its gold bodybuilding silhouette inside a fine gold circle and FLEX wordmark on white. Preserve this brand identity faithfully and integrate the gold mark as a tasteful compact white logo tile near the upper-left, not as a huge central logo.
+Design: premium strength-training editorial advertisement; deep charcoal-black background with subtle grain and elegant warm metallic gold accents matching the logo. On the right, cinematic close-up photography of black iron weight plates and the textured end of a barbell, dramatic low-key lighting, restrained warm gold rim light, believable equipment geometry. This is atmospheric equipment imagery, not a depiction of the gym premises. Left two-thirds clean for typography; all text and logo inside 60-pixel safe margins, excellent legibility in small link previews.
+Text verbatim:
+"FLEX FITNESS GYM" (dominant bold condensed uppercase white sans-serif, break after FITNESS if needed)
+"SERIOUS TRAINING. REAL RESULTS." (smaller uppercase metallic gold)
+"BIRMINGHAM" (small label)
+"flexfitnessgym.uk" (clear footer)
+Hierarchy: brand is the largest text, tagline secondary, location and URL small but readable. Spacious professional layout, minimal visual clutter, sharp typography. No extra text, no prices, no button, no QR code, no watermarks, no unrelated logos, no people. Keep the supplied logo silhouette and FLEX text accurate.

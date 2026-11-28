@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gym Software Design System</title>
+  <link rel="icon" href="assets/logo/favicon-180.png">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--gs-bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--gs-bg-aura);
+    }
+
+    .ds-shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0;
+    }
+
+    .ds-logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 42px;
+    }
+
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .ds-card {
+      display: grid;
+      gap: 14px;
+      min-height: 210px;
+      padding: 24px;
+      border: 1px solid var(--gs-border);
+      border-radius: 22px;
+      color: var(--gs-muted);
+      background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(5, 12, 24, 0.9)),
+        var(--gs-surface);
+      box-shadow: var(--gs-shadow-card);
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .ds-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 107, 255, 0.38);
+      box-shadow: var(--gs-shadow-blue-soft);
+    }
+
+    .ds-card h2 {
+      margin: 0;
+      color: var(--gs-text);
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .ds-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .ds-card span {
+      align-self: end;
+      color: var(--gs-accent-2);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .ds-link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .ds-link-row a {
+      min-height: 42px;
+    }
+
+    @media (max-width: 860px) {
+      .ds-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="ds-shell">
+    <img class="ds-logo" src="assets/logo/gymsoftware-logo.png" alt="gym.software">
+    <span class="gs-eyebrow">Design system import</span>
+    <h1 class="gs-h1">Gym Software design system</h1>
+    <p class="gs-lede">Static tokens, documentation, preview cards, assets, and UI kits imported from the local design-system bundle.</p>
+
+    <div class="ds-link-row">
+      <a class="gs-btn gs-btn-secondary" href="README.md">Read README</a>
+      <a class="gs-btn gs-btn-secondary" href="DESIGN.md">Read DESIGN.md</a>
+      <a class="gs-btn gs-btn-secondary" href="colors_and_type.css">Open tokens</a>
+    </div>
+
+    <section class="ds-grid" aria-label="Design system entry points">
+      <a class="ds-card" href="ui_kits/marketing/index.html">
+        <h2>Marketing UI kit</h2>
+        <p>Dark blue-glow public-site components, homepage sections, cards, nav, and final CTA patterns.</p>
+        <span>Open marketing kit</span>
+      </a>
+
+      <a class="ds-card" href="ui_kits/dashboard/index.html">
+        <h2>Dashboard UI kit</h2>
+        <p>Clean owner-app shell with sidebar, topbar, metric cards, tables, charts, and operational panels.</p>
+        <span>Open dashboard kit</span>
+      </a>
+
+      <a class="ds-card" href="ui_kits/kiosk/index.html">
+        <h2>Kiosk UI kit</h2>
+        <p>Touch-first member sign-in, PIN, fingerprint, welcome-back, and registration patterns.</p>
+        <span>Open kiosk kit</span>
+      </a>
+
+      <a class="ds-card" href="ui_kits/auth/gym-login.html">
+        <h2>Auth screens</h2>
+        <p>Gym owner and admin login references with the imported auth styling.</p>
+        <span>Open gym login</span>
+      </a>
+
+      <a class="ds-card" href="preview/components-card-glass.html">
+        <h2>Component previews</h2>
+        <p>Static preview cards for buttons, inputs, badges, glass cards, metrics, spacing, color, and type.</p>
+        <span>Open previews</span>
+      </a>
+
+      <a class="ds-card" href="assets/imagery/gym-interior-1.webp">
+        <h2>Assets</h2>
+        <p>Logo files, screenshots, curated imagery, and visual scraps preserved exactly as imported.</p>
+        <span>Open imagery</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

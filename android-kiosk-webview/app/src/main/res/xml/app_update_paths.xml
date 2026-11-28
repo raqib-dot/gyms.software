@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the updater's FileProvider may share: only cacheDir/app-update, where AppUpdater keeps the downloaded build. -->
+<paths>
+    <cache-path
+        name="app-update"
+        path="app-update/" />
+</paths>

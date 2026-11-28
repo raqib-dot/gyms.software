@@ -1,0 +1,453 @@
+/* The supplied boxing composition, scoped to this solution page.
+   Reading sizes, container width and section rhythm come from
+   marketing-layout.css, shared with the homepage. */
+body.gs-light.mk-shell:has(.bx-page)::before { background: radial-gradient(ellipse at 78% 7%, #dcefff 0, transparent 37%), linear-gradient(110deg, #f8fcff, #eef9ff 50%, #fafdff); }
+body.gs-light.mk-shell:has(.bx-page)::after { background: none; }
+
+body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+    --bx-ink: #15213c;
+    --bx-muted: #63738e;
+    --bx-surface: #fff;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+
+    .ig-hero { grid-template-columns: .95fr 1.05fr; align-items: start; gap: 40px; }
+    .ig-hero-copy { padding-left: 8px; }
+    :is(h1, h2, h3) { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .ig-hero h1 { margin-top: 20px; }
+    .ig-hero h1 > span { display: inline; background: none; -webkit-text-fill-color: currentColor; color: var(--ig-blue); }
+    .ig-hero-copy > p { margin-top: 18px; }
+    .ig-eyebrow { padding: 7px 12px; border-color: #90c6ff36; }
+    .ig-trust { margin-top: 28px !important; gap: 10px 18px; }
+    .ig-trust .ig-check { width: 17px; height: 17px; flex-basis: 17px; background: #39c77c; color: white; }
+    .bx-blue { color: var(--ig-blue); }
+    .bx-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 18px; }
+    .ig-button, .bx-secondary { min-height: 49px; border-radius: 8px; padding: 13px 22px; font-size: 16px; line-height: 1.5; font-weight: 600; }
+    .ig-button { gap: 15px; }
+    .ig-button svg, .bx-secondary svg { width: 16px; height: 16px; }
+    .bx-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: 1px solid var(--ig-line); background: var(--ig-card); color: var(--gs-text); box-shadow: 0 2px 5px #294d7904; text-align: center; cursor: pointer; transition: background .2s, border-color .2s; }
+    .bx-secondary:hover { border-color: var(--ig-accent); background: var(--ig-soft); }
+    .bx-waitlist { max-width: 100%; overflow-wrap: anywhere; }
+    button:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid #1684ff; outline-offset: 4px; }
+
+    /* Dashboard and phone are independent HTML/SVG illustrations. */
+    :is(.ig-preview, .ig-phone, .bx-plans, .ig-checkin-card, .ig-notification) { line-height: 1.5; }
+    .bx-dashboard { padding: 0 29px 40px 0; }
+    .ig-dashboard-preview { transform: none; border: 12px solid #ffffffef; border-radius: 16px; box-shadow: 0 16px 45px #37668e18; }
+    .ig-dashboard-preview .ig-window-bar { height: 10px; padding-inline: 3px; }
+    .ig-dashboard-preview .ig-preview-content { padding: 9px 8px 13px 13px; }
+    .ig-dashboard-preview .ig-preview-header { margin-bottom: 12px; }
+    .ig-dashboard-preview .ig-preview-header strong { font-size: 15px; }
+    .ig-preview-header small { font-size: 9px; }
+    .ig-dashboard-preview .ig-preview-layout { grid-template-columns: 30px 1fr; }
+    .ig-preview-sidebar { background: #f2f6fa; border-radius: 8px; border: 0; gap: 23px; }
+    .ig-preview-brand { border-radius: 5px; width: 23px; height: 24px; box-shadow: 0 3px 8px #0e82ff36; }
+    .ig-preview-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .ig-preview-stats > div { padding: 10px 7px; border-radius: 7px; }
+    .ig-preview-stats span { font-size: 7px; white-space: nowrap; }
+    .ig-preview-stats strong { font-size: 21px; margin-block: 5px; }
+    .ig-preview-stats small { display: inline-block; background: #e9faf0; color: #26a867; padding: 2px 5px; border-radius: 5px; font-size: 7px; font-weight: 700; }
+    .bx-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bx-preview-heading strong { font-size: 12px; font-weight: 750; letter-spacing: -.2px; }
+    .bx-preview-heading a { color: #087bfa; background: #edf5ff; padding: 3px 7px; font-size: 8px; font-weight: 700; border-radius: 5px; white-space: nowrap; }
+    .bx-chart { margin-top: 12px; padding: 10px 10px 7px; background: #fff; border: 1px solid #eff3f8; border-radius: 8px; }
+    .bx-chart select { border: 0; background: #f1f6fc; color: #61728a; border-radius: 5px; padding: 5px 2px; font: inherit; font-size: 8px; max-width: 100px; cursor: pointer; }
+    .bx-chart svg { display: block; width: 100%; height: 99px; margin-top: 10px; }
+    .bx-chart-axis { display: flex; justify-content: space-between; font-size: 7px; color: #77879d; }
+    .bx-upcoming { padding: 12px 7px 0; }
+    .bx-upcoming-row { display: grid; grid-template-columns: 22px 34px 1.1fr 1fr 43px; align-items: center; gap: 6px; padding-top: 8px; font-size: 8px; color: #63738e; }
+    .bx-upcoming-row > strong { color: #33415b; font-weight: 600; font-size: 8px; }
+    .bx-mini-avatar { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #d8e5ef; font-size: 8px; font-weight: 700; color: #41576c; }
+    .bx-avatar-1 { background: #f4e4d9; color: #976243; }
+    .bx-avatar-2 { background: #e5def6; color: #765d99; }
+    .bx-avatar-3 { background: #d6eae3; color: #43806a; }
+    .bx-spots { color: #2db371; font-weight: 700; white-space: nowrap; }
+    .bx-dashboard > figcaption { margin-top: 12px; padding-right: 190px; text-align: left; padding-left: 12px; }
+    .bx-phone { width: 178px; right: 12px; bottom: 6px; padding: 13px 12px 9px; transform: rotate(3deg); border-width: 6px; border-radius: 29px; box-shadow: 7px 15px 28px #22344d42, inset 0 0 0 1px #b6bec7; }
+    .bx-phone-success { display: flex; justify-content: center; margin: 27px 0 10px; }
+    .bx-phone-success .ig-check-large { width: 38px; height: 38px; flex-basis: 38px; margin: 0; }
+    .bx-phone > strong { text-align: center; font-size: 15px; margin-top: 0; }
+    .bx-phone > p { text-align: center; color: #63738e; font-size: 9px; line-height: 1.5; margin-top: 5px; }
+    .bx-phone-details { display: grid; gap: 10px; margin-top: 17px; }
+    .bx-phone-details > span { display: flex; align-items: center; gap: 8px; font-size: 8px; color: #546682; }
+    .bx-phone-details svg { width: 13px; height: 13px; color: #087bfa; flex-shrink: 0; }
+    .bx-phone .ig-phone-action { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 13px; min-height: 28px; font-size: 9px; padding: 7px 2px; background: #006bea; }
+    .bx-phone .ig-phone-action svg { width: 11px; height: 11px; }
+    .bx-phone .ig-phone-nav { margin-top: 7px; padding-top: 7px; }
+    .bx-phone .ig-phone-nav > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .bx-phone .ig-phone-nav small { font-size: 5px; }
+
+    /* Feature navigation and the four alternating panels. */
+    .ig-feature { border-radius: 14px; box-shadow: 0 8px 22px #365d8003; }
+    .ig-feature h2 { margin-top: 14px; }
+    .ig-feature p { margin-top: 8px; }
+    .ig-icon-tile { width: 38px; height: 40px; border-radius: 9px; color: #087bfa; background: #e6f2ff; border: 1px solid #c7e2ff66; }
+    .ig-icon-tile svg { width: 24px; height: 24px; }
+    .ig-section { grid-template-columns: .93fr 1.07fr; gap: 36px; padding: 26px; border: 1px solid #86b9eb0c; border-radius: 18px; }
+    .ig-section-copy { padding: 0 10px; }
+    .ig-section h2 { margin-top: 16px; }
+    .ig-section-copy > p { margin-top: 14px; }
+    .ig-checklist { margin-top: 18px !important; gap: 10px; }
+    .ig-checklist li { gap: 10px; }
+    .ig-checklist .ig-check { height: 19px; width: 19px; flex-basis: 19px; }
+    .ig-section .bx-actions { margin-top: 20px; gap: 12px; }
+    .bx-section-operations { min-height: 437px; }
+    .bx-section-bookings, .bx-section-engagement { padding: 0; overflow: hidden; gap: 25px; }
+    .bx-section-bookings { grid-template-columns: 1.07fr .93fr; }
+    .bx-section-bookings .ig-section-copy { padding: 19px 24px 19px 0; }
+    .bx-section-engagement .ig-section-copy { padding: 19px 0 19px 26px; }
+    .bx-section-bookings .ig-section-visual, .bx-section-engagement .ig-section-visual { align-self: stretch; }
+    .ig-photo { border-radius: 12px; min-height: 398px; height: 100%; }
+    .studio-booking-photo > img { object-position: 38% center; }
+    .studio-booking-card { right: 20px; bottom: 34px; width: 202px; padding: 17px 12px 13px; border-radius: 11px; }
+    .studio-booking-card .ig-check-large { width: 37px; height: 37px; flex-basis: 37px; margin-bottom: 11px; }
+    .studio-booking-card > strong { font-size: 13px; }
+    .studio-booking-card > span:not(.ig-check) { font-size: 10px; }
+    .studio-experience-photo > img { object-position: 62% center; }
+    .studio-experience-photo .ig-notifications { width: 44%; margin: 46px 0 26px 23px; gap: 11px; }
+    .ig-notification { border-radius: 8px; padding: 14px 12px; gap: 12px; }
+    .ig-notification .ig-icon-tile { flex-shrink: 0; background: transparent; }
+    .ig-notification strong { font-size: 10px; }
+    .ig-notification span:not(.ig-icon-tile) { font-size: 10px; line-height: 1.35; }
+    .ig-notification:nth-of-type(2) .ig-icon-tile { color: #efba00; }
+
+    .bx-timetable .ig-preview { border: 10px solid white; border-radius: 13px; box-shadow: 0 8px 25px #294d7908; }
+    .bx-timetable .ig-preview-layout { grid-template-columns: 34px 1fr; }
+    .bx-timetable .ig-window-bar { display: none; }
+    .bx-timetable .ig-preview-content { padding: 8px 9px 15px 15px; }
+    .bx-timetable .ig-preview-header { margin-bottom: 10px; }
+    .bx-timetable .ig-preview-header strong { font-size: 18px; }
+    .bx-timetable .ig-preview-header .ig-preview-avatar { font-size: 7px; width: 21px; height: 21px; flex-basis: 21px; }
+    .bx-timetable-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .bx-timetable-toolbar > span { border-radius: 6px; background: #edf5ff; color: #3489f4; padding: 8px 10px; font-size: 9px; font-weight: 650; white-space: nowrap; }
+    .bx-filters { display: flex; gap: 5px; }
+    .bx-filters button { padding: 8px 11px; border: 0; border-radius: 6px; background: #edf1f7; color: #596b86; font: inherit; font-size: 10px; cursor: pointer; }
+    .bx-filters button[aria-pressed="true"] { background: #e3f0ff; color: #0864c9; }
+    .bx-table-scroll { max-height: 292px; overflow: auto; scrollbar-width: thin; scrollbar-color: #c8dcf4 transparent; border-radius: 6px; }
+    .bx-session-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10px; color: #677790; text-align: left; }
+    .bx-session-table th, .bx-session-table td { padding: 10px 9px; border-bottom: 1px solid #edf2f8; }
+    .bx-session-table thead { position: sticky; top: 0; background: #f1f5fa; z-index: 1; }
+    .bx-session-table thead th { font-size: 8px; text-transform: uppercase; font-weight: 650; }
+    .bx-session-table thead th:first-child { width: 17%; }
+    .bx-session-table thead th:nth-child(2) { width: 34%; }
+    .bx-session-table thead th:nth-child(3) { width: 32%; }
+    .bx-session-table thead th:last-child { width: 17%; }
+    .bx-session-table tbody th { color: #53637a; font-weight: 600; }
+    .bx-session-table tbody tr:last-child > * { border-bottom: 0; }
+    .bx-session-table small { display: block; font-size: 8px; }
+    .bx-timetable > figcaption { text-align: center; color: var(--gs-muted); margin-top: 10px; }
+
+    .bx-section-payments { grid-template-columns: 1.12fr .88fr; gap: 28px; }
+    .bx-plans { padding: 13px 9px 8px; background: #fbfdff; border-radius: 10px; color: var(--bx-ink); }
+    .bx-plans .bx-preview-heading { padding: 0 3px; }
+    .bx-plans .bx-preview-heading strong { font-size: 15px; }
+    .bx-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+    .bx-plan { display: flex; flex-direction: column; padding: 13px 8px 8px; border: 1px solid #e3ecf7; border-radius: 7px; background: #fff; text-align: center; }
+    .bx-plan-title { font-size: 11px; font-weight: 700; line-height: 1.4; }
+    .bx-plan-price { margin-top: 7px; font-size: 27px; line-height: 1.1; font-weight: 750; letter-spacing: -.9px; }
+    .bx-plan-price small { display: block; margin-top: 4px; color: #63738e; font-size: 9px; font-weight: 500; letter-spacing: 0; }
+    .bx-plan ul { display: grid; gap: 8px; list-style: none; padding: 0; margin: 17px 0 15px; text-align: left; }
+    .bx-plan li { display: flex; align-items: center; gap: 6px; color: #6a7b96; font-size: 10px; line-height: 1.45; }
+    .bx-plan .ig-check { flex-basis: 14px; width: 14px; height: 14px; background: #edf6ff; color: #087bfa; }
+    .bx-plan .ig-check svg { width: 12px; height: 12px; }
+    .bx-plan-link { display: block; padding: 10px 3px; margin-top: auto; border-radius: 6px; background: #006bea; color: #fff; font-size: 11px; font-weight: 650; }
+    .bx-plan-link:hover { background: #0064dc; }
+    .bx-plans figcaption { margin-top: 12px; color: #6a7b96; text-align: center; }
+
+    .ig-benefit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .ig-benefit { border-radius: 14px; padding: 24px; }
+    .ig-benefit h3 { margin-top: 14px; }
+    .ig-benefit p { margin-top: 8px; }
+    .bx-stories { margin-top: var(--marketing-rhythm); }
+    .bx-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: var(--marketing-block-gap); }
+    .bx-story { padding: 24px 26px 22px; border-radius: 14px; background: var(--ig-card); border: 1px solid var(--ig-line); }
+    .bx-stars { color: #f9b500; font-size: 19px; line-height: 1.1; letter-spacing: 1.5px; }
+    .bx-story blockquote { margin: 10px 0 16px; font-size: var(--marketing-body-size); line-height: 1.8; color: var(--gs-muted); }
+    .bx-story figcaption { display: flex; align-items: center; gap: 12px; }
+    .bx-story-avatar { display: grid; place-items: center; flex-shrink: 0; width: 41px; height: 41px; border-radius: 50%; color: #706b63; background: linear-gradient(140deg, #eee7e0, #d6c8b8); font-size: 12px; font-weight: 700; }
+    .bx-story:nth-child(2) .bx-story-avatar { background: linear-gradient(140deg, #d9e4e7, #afc7cf); color: #435863; }
+    .bx-story:nth-child(3) .bx-story-avatar { background: linear-gradient(140deg, #eee2e9, #d6bdcb); color: #7d526c; }
+    .bx-story figcaption strong { display: block; font-size: 16px; font-weight: 700; }
+    .bx-story figcaption small { display: block; font-size: 14px; color: var(--gs-muted); margin-top: 3px; }
+    .bx-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: var(--marketing-block-gap); }
+    .bx-metric { display: flex; align-items: center; justify-content: center; gap: 23px; padding: 16px 18px; border-radius: 11px; background: var(--ig-card); }
+    .bx-metric > svg { flex-shrink: 0; width: 33px; height: 33px; color: #087bfa; stroke-width: 2.2px; }
+    .bx-metric strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -.6px; }
+    .bx-metric span { display: block; color: var(--gs-muted); font-size: 14px; margin-top: 4px; }
+    .bx-example-note { margin-top: 14px; text-align: center; font-size: 14px; color: var(--gs-muted); }
+    .bx-closing { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: 320px; border-radius: 18px; text-align: left; }
+    .bx-closing-photo { position: absolute; z-index: -2; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 47%; }
+    .bx-closing::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #111e32 34%, #111e32ef 42%, #111e3200 68%); }
+    .bx-closing .ig-closing-copy { padding: 44px 48px; width: 54%; }
+    .bx-closing h2 { margin-top: 0; }
+    .bx-closing h2 > span { color: var(--ig-blue); background: none; -webkit-text-fill-color: currentColor; }
+    .bx-closing p { max-width: 480px; margin-top: 16px; }
+    .bx-closing .bx-actions { margin-top: 24px; }
+
+    /* Keep meaningful server-rendered content when JavaScript is unavailable. */
+    .ig-fallback-hero, .ig-fallback-section { grid-template-columns: 1fr; min-height: 0; }
+}
+
+body.gs-light.mk-shell[data-marketing="true"] .bx-page { --gs-muted: #687b99; --gs-text: #101b34; }
+body.gs-light.mk-shell[data-marketing="true"] .bx-page .bx-closing::after { background: linear-gradient(90deg, #fff 35%, #ffffffeb 43%, #ffffff00 68%); }
+
+@media (max-width: 1100px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+        .ig-hero { min-height: 486px; }
+        .ig-hero-copy { padding-left: 12px; }
+        .ig-dashboard-preview { border-width: 8px; }
+        .ig-dashboard-preview .ig-preview-content { padding-left: 8px; }
+        .ig-preview-stats span { font-size: 6px; }
+        .ig-preview-stats strong { font-size: 18px; }
+        .ig-preview-stats small { font-size: 6px; }
+        .bx-phone { width: 155px; right: 12px; }
+        .bx-upcoming-row { grid-template-columns: 20px 31px 1fr 40px; gap: 5px; }
+        .bx-instructor { display: none; }
+        .bx-upcoming-row > strong { font-size: 7px; }
+        .ig-feature { padding: 15px 10px; min-height: 160px; }
+        .ig-section { gap: 20px; }
+        .ig-photo { min-height: 371px; }
+        .bx-timetable-toolbar { flex-wrap: wrap; }
+        .bx-session-table { font-size: 9px; }
+        .bx-session-table th, .bx-session-table td { padding: 10px 5px; }
+        .bx-plan-title { font-size: 9px; }
+        .bx-plan li { font-size: 8px; }
+        .studio-booking-card { width: 177px; }
+        .studio-experience-photo .ig-notifications { width: 48%; margin-left: 16px; }
+        .ig-notification { padding: 12px 8px; gap: 7px; }
+        .ig-notification strong, .ig-notification span:not(.ig-icon-tile) { font-size: 9px; }
+        .ig-benefit { padding: 17px; }
+        .bx-story { padding: 18px; }
+        .bx-metric { gap: 15px; padding-inline: 12px; }
+        .bx-metric strong { font-size: 24px; }
+    }
+}
+
+@media (max-width: 860px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+        .ig-hero { grid-template-columns: 1fr; gap: 30px; max-width: 620px; padding-top: 0; }
+        .ig-hero-copy { padding: 0; text-align: center; }
+        .ig-hero h1 { max-width: 570px; margin-inline: auto; }
+        .bx-actions, .ig-trust { justify-content: center; }
+        .bx-dashboard { width: min(100%, 570px); padding-right: 30px; margin-inline: auto; }
+        .ig-preview-stats span { font-size: 7px; }
+        .ig-preview-stats strong { font-size: 22px; }
+        .ig-preview-stats small { font-size: 7px; }
+        .bx-phone { width: 174px; right: 12px; }
+        .bx-upcoming-row { grid-template-columns: 22px 34px 1.1fr 1fr 43px; font-size: 8px; }
+        .bx-upcoming-row > strong { font-size: 8px; }
+        .bx-instructor { display: block; }
+        .ig-feature { min-height: 145px; padding: 18px; }
+        .ig-section, .bx-section-payments, .bx-section-bookings { grid-template-columns: 1fr; padding: 25px; gap: 24px; }
+        .ig-section-copy, .bx-section-bookings .ig-section-copy, .bx-section-engagement .ig-section-copy { order: 0; padding: 0; }
+        .ig-section-visual, .ig-section-reverse .ig-section-visual { order: 1; }
+        .ig-section h2 { max-width: 580px; }
+        .ig-section .bx-actions { justify-content: flex-start; }
+        .bx-timetable .ig-preview-content { padding: 12px 16px; }
+        .bx-timetable-toolbar { flex-wrap: nowrap; }
+        .bx-session-table { font-size: 11px; }
+        .bx-table-scroll { max-height: 314px; }
+        .bx-session-table th, .bx-session-table td { padding: 11px 9px; }
+        .ig-photo { min-height: 390px; }
+        .studio-experience-photo .ig-notifications { max-width: 242px; width: 44%; margin: 48px 0 32px 25px; }
+        .ig-notification { padding: 16px 12px; }
+        .ig-notification strong, .ig-notification span:not(.ig-icon-tile) { font-size: 11px; }
+        .bx-plan-title { font-size: 12px; }
+        .bx-plan li { font-size: 11px; }
+        .bx-plan { padding: 18px 12px 11px; }
+        .bx-plans { padding: 0; }
+        .ig-benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .ig-benefit { padding: 23px; }
+        .bx-story-grid { gap: 12px; }
+        .bx-story { padding: 16px 14px; }
+        .bx-story figcaption { gap: 8px; align-items: flex-start; }
+        .bx-story-avatar { width: 32px; height: 32px; font-size: 10px; }
+        .bx-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .bx-metric { justify-content: flex-start; padding: 18px 25px; gap: 22px; }
+        .bx-metric strong { font-size: 22px; }
+        .bx-closing .ig-closing-copy { width: 63%; padding: 28px; }
+        .bx-closing .bx-actions { justify-content: flex-start; }
+    }
+}
+
+@media (max-width: 540px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+        .ig-hero { gap: 25px; padding-bottom: 8px; }
+        .bx-dashboard { padding: 0 19px 48px 0; }
+        .ig-dashboard-preview { border-width: 7px; border-radius: 12px; }
+        .ig-dashboard-preview .ig-preview-layout { grid-template-columns: 21px 1fr; }
+        .ig-dashboard-preview .ig-preview-content { padding: 7px 3px 12px 7px; }
+        .ig-dashboard-preview .ig-preview-header strong { font-size: 12px; }
+        .ig-preview-header small { font-size: 6px; }
+        .ig-dashboard-preview .ig-preview-brand { width: 17px; height: 19px; font-size: 16px; }
+        .ig-dashboard-preview .ig-preview-sidebar { gap: 20px; }
+        .ig-dashboard-preview .ig-preview-sidebar > svg { width: 10px; height: 10px; }
+        .ig-preview-stats { gap: 4px; }
+        .ig-preview-stats > div { padding: 7px 4px; }
+        .ig-preview-stats span { font-size: 4.8px; }
+        .ig-preview-stats strong { font-size: 14px; letter-spacing: -.5px; }
+        .ig-preview-stats small { font-size: 5px; padding: 2px; }
+        .bx-chart { padding: 9px 7px 6px; }
+        .bx-preview-heading strong { font-size: 9px; }
+        .bx-preview-heading a { font-size: 6px; }
+        .bx-chart select { font-size: 7px; }
+        .bx-chart svg { height: 79px; }
+        .bx-chart-axis { font-size: 5px; }
+        .bx-upcoming { padding: 12px 0 0; }
+        .bx-upcoming > .bx-preview-heading { padding-right: 60px; }
+        .bx-upcoming-row { grid-template-columns: 16px 25px 1fr; gap: 4px; padding-right: 75px; font-size: 6px; }
+        .bx-mini-avatar { width: 16px; height: 16px; font-size: 6px; }
+        .bx-upcoming-row > strong { font-size: 6px; }
+        .bx-upcoming-row .bx-instructor, .bx-upcoming-row .bx-spots { display: none; }
+        .bx-phone { width: 127px; right: 10px; bottom: 6px; padding: 11px 8px 7px; border-width: 4px; border-radius: 23px; }
+        .bx-phone .ig-phone-island { width: 46px; height: 9px; }
+        .bx-phone-success { margin-top: 18px; margin-bottom: 7px; }
+        .bx-phone-success .ig-check-large { width: 29px; height: 29px; flex-basis: 29px; }
+        .bx-phone-success .ig-check-large svg { width: 20px; height: 20px; }
+        .bx-phone > strong { font-size: 11px; }
+        .bx-phone > p { font-size: 7px; }
+        .bx-phone-details { gap: 7px; margin-top: 12px; }
+        .bx-phone-details > span { font-size: 6px; gap: 5px; }
+        .bx-phone-details svg { width: 10px; height: 10px; }
+        .bx-phone .ig-phone-action { font-size: 7px; min-height: 25px; margin-top: 10px; }
+        .bx-phone .ig-phone-nav { margin-top: 5px; padding-top: 5px; }
+        .bx-phone .ig-phone-nav svg { width: 10px; height: 10px; }
+        .bx-phone .ig-phone-nav small { font-size: 4px; }
+        .bx-dashboard > figcaption { font-size: 6px; max-width: 190px; padding-right: 0; }
+        .ig-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .ig-feature { min-height: 150px; padding: 17px; }
+        .ig-section { padding: 21px 17px; gap: 22px; border-radius: 13px; }
+        .ig-section h2 { margin-top: 12px; }
+        .ig-checklist { gap: 8px; }
+        .ig-checklist .ig-check { width: 17px; height: 17px; flex-basis: 17px; }
+        .bx-timetable .ig-preview { border-width: 5px; }
+        .bx-timetable .ig-preview-layout { grid-template-columns: 20px 1fr; }
+        .bx-timetable .ig-preview-sidebar > svg { width: 10px; height: 10px; }
+        .bx-timetable .ig-preview-brand { width: 18px; height: 20px; font-size: 17px; }
+        .bx-timetable .ig-preview-content { padding: 9px 5px 10px 8px; }
+        .bx-timetable .ig-preview-header strong { font-size: 15px; }
+        .bx-timetable-toolbar { align-items: flex-start; flex-direction: column; gap: 7px; }
+        .bx-timetable-toolbar > span { font-size: 7px; padding: 6px 8px; }
+        .bx-filters button { padding: 7px 9px; font-size: 8px; min-height: 30px; }
+        .bx-session-table { font-size: 7px; }
+        .bx-session-table th, .bx-session-table td { padding: 10px 4px; }
+        .bx-session-table thead th { font-size: 6px; }
+        .bx-session-table thead th:first-child { width: 17%; }
+        .bx-session-table thead th:nth-child(2) { width: 32%; }
+        .bx-session-table thead th:nth-child(3) { width: 32%; }
+        .bx-session-table thead th:last-child { width: 19%; }
+        .bx-table-scroll { max-height: 290px; }
+        .bx-timetable > figcaption { font-size: 7px; }
+        .ig-photo { min-height: 300px; border-radius: 9px; }
+        .studio-booking-photo > img { object-position: 37% center; }
+        .studio-booking-card { width: 146px; right: 10px; bottom: 17px; padding: 13px 8px 10px; }
+        .studio-booking-card > strong { font-size: 11px; }
+        .studio-booking-card > span:not(.ig-check) { font-size: 8px; }
+        .studio-booking-card > small { font-size: 6px; }
+        .studio-booking-card .ig-check-large { width: 29px; height: 29px; flex-basis: 29px; margin-bottom: 8px; }
+        .studio-experience-photo .ig-notifications { width: 47%; margin: 28px 0 18px 11px; gap: 8px; }
+        .ig-notification { padding: 10px 8px; gap: 6px; }
+        .ig-notification .ig-icon-tile { width: 20px; height: 23px; }
+        .ig-notification .ig-icon-tile svg { width: 19px; height: 19px; }
+        .ig-notification strong, .ig-notification span:not(.ig-icon-tile) { font-size: 8px; }
+        .ig-photo-caption { font-size: 6px; }
+        .bx-plans .bx-preview-heading strong { font-size: 13px; }
+        .bx-plan-grid { grid-template-columns: 1fr; gap: 10px; }
+        .bx-plan { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 17px; text-align: left; }
+        .bx-plan-title { font-size: 13px; align-self: center; }
+        .bx-plan-price { grid-column: 2; grid-row: 1; margin-top: 0; text-align: right; }
+        .bx-plan ul { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+        .bx-plan li { font-size: 10px; align-items: flex-start; }
+        .bx-plan-link { grid-column: 1 / -1; text-align: center; padding: 12px; }
+        .ig-benefits, .bx-stories { margin-top: 26px; }
+        .ig-benefit-grid { gap: 10px; }
+        .ig-benefit { padding: 17px 14px; }
+        .bx-story-grid { grid-template-columns: 1fr; gap: 11px; }
+        .bx-story { padding: 21px; }
+        .bx-story blockquote { font-size: 14px; line-height: 1.5; }
+        .bx-story figcaption { align-items: center; gap: 12px; }
+        .bx-story-avatar { width: 38px; height: 38px; }
+        .bx-story figcaption strong { font-size: 13px; }
+        .bx-story figcaption small { font-size: 11px; }
+        .bx-metrics { gap: 10px; margin-top: 12px; }
+        .bx-metric { padding: 15px 12px; gap: 11px; }
+        .bx-metric > svg { width: 25px; height: 25px; }
+        .bx-metric strong { font-size: 17px; }
+        .bx-metric span { font-size: 9px; line-height: 1.3; }
+        .bx-example-note { font-size: 8px; line-height: 1.5; }
+        .bx-closing { display: flex; flex-direction: column; }
+        .bx-closing .ig-closing-copy { padding: 26px 22px; width: 100%; }
+        .bx-closing p { font-size: 14px; }
+        .bx-closing-photo { position: relative; width: 100%; height: 235px; object-position: center 44%; order: 2; z-index: 0; }
+        .bx-closing::after { display: none; }
+    }
+}
+
+/* Keep the schedule shortcut clear of the overlapping phone at every size. */
+body.gs-page.mk-shell[data-marketing="true"] .bx-page .bx-upcoming > .bx-preview-heading {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    padding-right: 150px;
+}
+@media (max-width: 1100px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page .bx-upcoming > .bx-preview-heading { padding-right: 135px; }
+}
+@media (max-width: 860px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page .bx-upcoming > .bx-preview-heading { padding-right: 150px; }
+}
+@media (max-width: 540px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page .bx-upcoming > .bx-preview-heading { padding-right: 105px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page :is(a, button) { transition: none; transform: none; }
+}
+
+/* Composition only. The reading scale, container width and section rhythm
+   all come from marketing-layout.css so this page matches the homepage. */
+body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+    :is(h1, h2, h3) { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 700; }
+    .ig-hero { grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
+    .ig-hero-copy { padding-left: 28px; }
+    .ig-hero-copy > p { margin-top: 24px; }
+    .ig-eyebrow { padding: 9px 17px; }
+    .bx-actions { margin-top: 28px; gap: 17px; }
+    .ig-button, .bx-secondary { min-height: 52px; padding: 14px 24px; }
+    .ig-checklist { gap: 10px; }
+    .ig-checklist .ig-check { margin-top: 5px; }
+    .bx-story blockquote { font-size: var(--marketing-body-size); line-height: 1.8; }
+    .bx-story figcaption strong, .bx-story figcaption small, .bx-example-note { font-size: 14px; line-height: 1.65; }
+    .bx-metric strong { font-size: 28px; line-height: 1.3; }
+    .bx-metric span { font-size: 14px; line-height: 1.5; }
+    .bx-plans .bx-preview-heading strong, .bx-plan-title { font-size: 16px; line-height: 1.4; }
+    .bx-plan li, .bx-plan-price small, .bx-plan-link, .bx-plans figcaption { font-size: 14px; line-height: 1.5; }
+    .bx-plan-price { font-size: 34px; }
+    .ig-fallback-hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 959px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+        .ig-hero { grid-template-columns: 1fr; max-width: 100%; }
+        .ig-hero-copy { padding-left: 0; max-width: 620px; margin-inline: auto; text-align: center; }
+        .ig-hero-copy > p { margin-inline: auto; }
+        .bx-actions, .ig-trust { justify-content: center; }
+        .bx-dashboard { width: min(100%, 620px); margin-inline: auto; }
+        .ig-section, .bx-section-payments { grid-template-columns: 1fr; }
+        .ig-section-copy, .ig-section-reverse .ig-section-copy { order: 0; }
+        .ig-section-visual, .ig-section-reverse .ig-section-visual { order: 1; }
+        .ig-section .bx-actions { justify-content: flex-start; }
+        .bx-story-grid { grid-template-columns: 1fr; }
+    }
+}
+
+@media (max-width: 639px) {
+    body.gs-page.mk-shell[data-marketing="true"] .bx-page {
+        .ig-button, .bx-secondary { min-height: 47px; padding: 12px 16px; }
+        .bx-actions { gap: 10px; }
+        .ig-benefit-grid, .bx-metrics { grid-template-columns: 1fr; }
+        .bx-closing { display: flex; flex-direction: column; }
+        .bx-closing .ig-closing-copy { width: 100%; }
+        .bx-closing-photo { position: relative; width: 100%; height: 235px; object-position: center 44%; order: 2; z-index: 0; }
+        .bx-closing::after { display: none; }
+    }
+}

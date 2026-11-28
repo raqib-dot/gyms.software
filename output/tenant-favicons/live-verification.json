@@ -1,0 +1,192 @@
+[
+  {
+    "domain": "flexfitnessgym.uk",
+    "pages": [
+      {
+        "requested": "https://flexfitnessgym.uk/",
+        "url": "https://flexfitnessgym.uk/en",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://flexfitnessgym.uk/en",
+        "url": "https://flexfitnessgym.uk/en",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://flexfitnessgym.uk/en/facilities",
+        "url": "https://flexfitnessgym.uk/en/facilities",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://flexfitnessgym.uk/en/memberships",
+        "url": "https://flexfitnessgym.uk/en/memberships",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://flexfitnessgym.uk/en/contact",
+        "url": "https://flexfitnessgym.uk/en/contact",
+        "icon_links": 8,
+        "status": 200
+      }
+    ],
+    "assets": [
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/favicon-32x32.png?v=1790331609",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "15bf94e06b8f79c3a2a1aaa7ed5ed01e25782ccf446af3c86f94ae748b80fb49",
+        "dimensions": [
+          32,
+          32
+        ]
+      },
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/favicon-16x16.png?v=1790331609",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "9f4d9226fd00f19bed2606cb697838c5ede17373bb831c981374ff5361263107",
+        "dimensions": [
+          16,
+          16
+        ]
+      },
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/favicon-180x180.png?v=1790331609",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "0cd681641ff61e90f300ee460c905bac8e80960e8b7390b03e106abe2b9f6579",
+        "dimensions": [
+          180,
+          180
+        ]
+      },
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/favicon-192x192.png?v=1790331609",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "b0248713d167bf1c28fe26b3f936b8fbc23421b3c4bbc7e0412801cb4d2791c1",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/favicon-512x512.png?v=1790331609",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "33bb2ec3ccd78683029ebe7564bd26b3d9b5265f4bbfd295b1bc615ab47bd3ff",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      {
+        "url": "https://flexfitnessgym.uk/storage/website/1/branding/20260925/site.webmanifest?v=1790331609",
+        "status": 200,
+        "content_type": "application/octet-stream",
+        "sha256": "fafedcafefeae160e0af072e8c766536c8b49b56f6ac99c64172ca6aebc37889",
+        "name": "Flex Fitness Gym"
+      }
+    ],
+    "platform_favicon_unchanged": true
+  },
+  {
+    "domain": "premiumfitness.one",
+    "pages": [
+      {
+        "requested": "https://premiumfitness.one/",
+        "url": "https://premiumfitness.one/en",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://premiumfitness.one/en",
+        "url": "https://premiumfitness.one/en",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://premiumfitness.one/en/facilities",
+        "url": "https://premiumfitness.one/en/facilities",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://premiumfitness.one/en/memberships",
+        "url": "https://premiumfitness.one/en/memberships",
+        "icon_links": 8,
+        "status": 200
+      },
+      {
+        "requested": "https://premiumfitness.one/en/contact",
+        "url": "https://premiumfitness.one/en/contact",
+        "icon_links": 8,
+        "status": 200
+      }
+    ],
+    "assets": [
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/favicon-32x32.png?v=1790331616",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "2327d5dc26ead09679b6b5e00c86cf7fca6d6b19cdc0b508f472320decbe78d9",
+        "dimensions": [
+          32,
+          32
+        ]
+      },
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/favicon-16x16.png?v=1790331616",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "cdcfd6de66d91861ead3730cb142073e5d610aaf8e2017388b94d7c81f5c2456",
+        "dimensions": [
+          16,
+          16
+        ]
+      },
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/favicon-180x180.png?v=1790331616",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "2a32f5132ce14f18548e68e4a79abad7afb8eddd6d5c3a2a830952bdc095e758",
+        "dimensions": [
+          180,
+          180
+        ]
+      },
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/favicon-192x192.png?v=1790331616",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "ffb6a2e77321844aa70a216e23ec959e30f314431a3a5bf5ea717ec66cc65bed",
+        "dimensions": [
+          192,
+          192
+        ]
+      },
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/favicon-512x512.png?v=1790331616",
+        "status": 200,
+        "content_type": "image/png",
+        "sha256": "2b644477d971e207aa9281d52e6c5cae1301018ce4bc4bedbc71181d74da6363",
+        "dimensions": [
+          512,
+          512
+        ]
+      },
+      {
+        "url": "https://premiumfitness.one/storage/website/2/branding/20260925/site.webmanifest?v=1790331616",
+        "status": 200,
+        "content_type": "application/octet-stream",
+        "sha256": "91249c8d9353881fee4efb30c527cc06e4a094cb6f6a36d55ff24f36cbeb5167",
+        "name": "Premium Fitness"
+      }
+    ],
+    "platform_favicon_unchanged": true
+  }
+]

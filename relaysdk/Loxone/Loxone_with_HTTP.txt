@@ -1,0 +1,271 @@
+-----------------------------2ch-input------------------------------------
+example response data: 
+&0&0&2&1&0&
+
+HTTP input1 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s7\v
+
+HTTP input2 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s9\v
+
+
+-----------------------------4ch-input------------------------------------
+example response data: 
+&0&0&4&1&0&1&0&
+
+HTTP input1 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s7\v
+
+HTTP input2 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s9\v
+
+HTTP input3 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s11\v
+
+HTTP input4 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s13\v
+
+
+-----------------------------8ch-input------------------------------------
+example response data: 
+&0&0&8&1&0&1&0&1&1&1&1&
+
+HTTP input1 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s7\v
+
+HTTP input2 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s9\v
+
+HTTP input3 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s11\v
+
+HTTP input4 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s13\v
+
+HTTP input5 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s15\v
+
+HTTP input6 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s17\v
+
+HTTP input7 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s19\v
+
+HTTP input8 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s21\v
+
+
+-----------------------------16ch-input------------------------------------
+example response data: 
+&0&0&16&1&0&1&0&1&1&1&1&1&0&1&0&1&1&1&1&
+
+HTTP input1 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s8\v
+
+HTTP input2 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s10\v
+
+HTTP input3 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s12\v
+
+HTTP input4 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s14\v
+
+HTTP input5 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s16\v
+
+HTTP input6 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s18\v
+
+HTTP input7 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s20\v
+
+HTTP input8 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s22\v
+
+HTTP input9 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s24\v
+
+HTTP input10 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s26\v
+
+HTTP input11 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s28\v
+
+HTTP input12 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s30\v
+
+HTTP input13 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s32\v
+
+HTTP input14 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s34\v
+
+HTTP input15 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s36\v
+
+HTTP input16 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s38\v
+
+
+-----------------------------32ch-input------------------------------------
+example response data: 
+&0&0&32&1&0&1&0&1&1&1&1&1&0&1&0&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&
+
+HTTP input1 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s8\v
+
+HTTP input2 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s10\v
+
+HTTP input3 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s12\v
+
+HTTP input4 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s14\v
+
+HTTP input5 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s16\v
+
+HTTP input6 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s18\v
+
+HTTP input7 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s20\v
+
+HTTP input8 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s22\v
+
+HTTP input9 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s24\v
+
+HTTP input10 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s26\v
+
+HTTP input11 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s28\v
+
+HTTP input12 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s30\v
+
+HTTP input13 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s32\v
+
+HTTP input14 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s34\v
+
+HTTP input15 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s36\v
+
+HTTP input16 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s38\v
+
+HTTP input17 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s40\v
+
+HTTP input18 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s42\v
+
+HTTP input19 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s44\v
+
+HTTP input20 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s46\v
+
+HTTP input21 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s48\v
+
+HTTP input22 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s50\v
+
+HTTP input23 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s52\v
+
+HTTP input24 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s54\v
+
+HTTP input25 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s56\v
+
+HTTP input26 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s58\v
+
+HTTP input27 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s60\v
+
+HTTP input28 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s62\v
+
+HTTP input29 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s64\v
+
+HTTP input30 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s66\v
+
+HTTP input31 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s68\v
+
+HTTP input32 status ///////////////////////////////////////
+URL: http://192.168.1.100/input.cgi
+Command recognition: \s70\v

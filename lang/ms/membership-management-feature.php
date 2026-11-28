@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Perisian Pengurusan Keahlian Gim | Keahlian & Pelan',
+    'description' => 'Cipta keahlian gim berterusan, kontrak dan sekali sahaja dengan pengebilan fleksibel, kelayakan ahli, pembekuan keahlian dan peringatan pembaharuan automatik. Semua dalam satu platform.',
+    'featuresLabel' => 'Ciri pengurusan keahlian',
+    'hero' => [
+        'eyebrow' => 'Ciri',
+        'title' => 'Keahlian & pelan',
+        'highlight' => '',
+        'subtitle' => 'Perisian pengurusan keahlian untuk',
+        'accent' => 'pelan yang fleksibel.',
+        'body' => 'Cipta dan urus pelan berterusan, kontrak dan sekali sahaja dengan 7 tempoh pengebilan. Tetapkan kelayakan, urus pembekuan dan automatikkan peringatan tamat tempoh serta bayaran tertunggak dalam satu platform berkuasa.',
+        'cta' => 'Mulakan percubaan 14 hari',
+        'notes' => [
+            0 => 'Tiada yuran persediaan',
+            1 => 'Akses semua ciri',
+            2 => 'Batalkan bila-bila masa',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Pelan berterusan',
+            'body' => 'Keahlian berterusan yang fleksibel',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Pelan kontrak',
+            'body' => 'Keahlian bertempoh tetap',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Pelan sekali sahaja',
+            'body' => 'Pakej kelas dan himpunan kredit',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 tempoh pengebilan',
+            'body' => 'Harian, mingguan, bulanan dan banyak lagi',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Pembekuan keahlian',
+            'body' => 'Jeda dan lanjutkan tarikh tamat secara automatik',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Kelayakan',
+            'body' => 'Kredit kelas, had lawatan, waktu akses',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Peringatan automatik',
+            'body' => 'Amaran tamat tempoh dan bayaran tertunggak',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Peraturan akses',
+            'body' => 'Kawal waktu ahli boleh datang',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Persediaan mudah, fleksibiliti menyeluruh',
+            'title' => 'Cipta dan urus pelan keahlian',
+            'highlight' => 'dengan mudah.',
+            'body' => 'Sediakan pelan keahlian yang sesuai untuk perniagaan. Pilih pelan berterusan, kontrak atau sekali sahaja dengan 7 tempoh pengebilan. Urus semuanya di satu tempat, daripada harga dan tempoh hingga kelayakan, pembekuan dan tetapan pembaharuan.',
+            'bullets' => [
+                0 => 'Pelan berterusan, kontrak dan sekali sahaja',
+                1 => '7 tempoh pengebilan fleksibel',
+                2 => 'Tetapan harga dan pembaharuan fleksibel',
+                3 => 'Lihat ahli aktif dan hasil dalam masa nyata',
+            ],
+            'link' => 'Lihat cara ia berfungsi',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Kelayakan ahli',
+            'title' => 'Berikan ahli akses yang sesuai.',
+            'body' => 'Tambahkan kelayakan pada sebarang pelan, termasuk kredit kelas, had lawatan dan waktu akses. Sistem menguatkuasakan kelayakan secara automatik dalam sistem tempahan, pintu putar dan aplikasi ahli.',
+            'bullets' => [
+                0 => 'Kredit kelas dan had lawatan',
+                1 => 'Waktu akses, contohnya waktu luar puncak sahaja',
+                2 => 'Berfungsi dengan tempahan dalam talian dan kemasukan pintu putar',
+                3 => 'Peraturan akses yang jelas untuk kakitangan dan ahli',
+            ],
+            'link' => 'Terokai kelayakan',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Pembekuan & pengebilan',
+            'title' => 'Urus pembekuan dan pengebilan secara automatik.',
+            'body' => 'Benarkan ahli membekukan keahlian apabila tidak dapat hadir. Apabila disambung semula, tarikh dilanjutkan secara automatik supaya tempoh berbayar dikekalkan. Pilih daripada 7 tempoh pengebilan fleksibel yang sesuai untuk perniagaan.',
+            'bullets' => [
+                0 => 'Pembekuan keahlian dengan pelanjutan automatik',
+                1 => 'Pengebilan harian, mingguan, bulanan, suku tahunan, setiap 6 bulan, tahunan atau setiap sesi',
+                2 => 'Kawalan penuh tetapan pembaharuan',
+                3 => 'Lihat sejarah pembekuan dan tarikh tamat',
+            ],
+            'link' => 'Terokai pembekuan',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Komunikasi automatik',
+            'title' => 'Jangan terlepas pembaharuan atau bayaran.',
+            'body' => 'Jimatkan masa dengan peringatan e-mel automatik bagi keahlian hampir tamat dan baki tertunggak. Maklumkan ahli pada masa yang tepat supaya pasukan boleh menumpukan perhatian kepada orang di hadapan mereka.',
+            'bullets' => [
+                0 => 'Peringatan sebelum keahlian tamat',
+                1 => 'Pemberitahuan keahlian belum dibayar',
+                2 => 'Masa peringatan boleh ditetapkan',
+                3 => 'Kurang susulan untuk pasukan',
+            ],
+            'link' => 'Terokai komunikasi',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Contoh keahlian',
+        'title' => 'Pelan untuk setiap jenis ahli.',
+        'body' => 'Daripada keahlian tanpa had hingga kontrak bertempoh dan pakej kelas, gym.software memberikan fleksibiliti untuk mencipta pelan yang sesuai bagi ahli anda.',
+        'note' => 'Contoh pelan keahlian. Anda tetapkan harga sendiri.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Dibina untuk perniagaan kecergasan',
+        'title' => 'Mengapa gym.software?',
+        'body' => 'Alat keahlian berkuasa untuk membantu anda berkembang, menjimatkan masa dan mengekalkan ahli lebih lama.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Persediaan pelan fleksibel',
+                'body' => 'Cipta pelan yang paling sesuai untuk ahli.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Kurang pentadbiran',
+                'body' => 'Automatikkan pembaharuan, peringatan dan pembekuan.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Pengekalan ahli lebih baik',
+                'body' => 'Pastikan ahli kekal terlibat dan terus berhubung.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Sedia untuk pintu putar',
+                'body' => 'Kelayakan berfungsi dengan kawalan akses dan kemasukan.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Satu platform terhubung',
+        'title' => 'Lebih masa untuk ahli anda.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Bina pelan anda',
+                'body' => 'Pilih harga, komitmen dan tempoh pengebilan.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Tetapkan peraturan akses anda',
+                'body' => 'Hubungkan kelas, lawatan dan waktu akses kepada setiap pelan.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Pastikan semuanya berjalan lancar',
+                'body' => 'Urus pembaharuan, pembekuan dan peringatan di satu tempat.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Cuba gym.software',
+        'title' => 'Mulakan pengurusan keahlian',
+        'highlight' => 'selama 14 hari.',
+        'body' => 'Terokai seluruh platform selama 14 hari. Akses semua ciri, tiada yuran persediaan dan batalkan bila-bila masa.',
+        'signature' => 'Pelan anda. Ahli anda. Semua di satu tempat.',
+    ],
+];

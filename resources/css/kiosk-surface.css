@@ -1,0 +1,2064 @@
+/* Everything that styles the kiosk terminal, shared by app.css and the
+   kiosk-only entry. Extracted from app.css so the two cannot drift apart.
+   The first block was inside app.css's @layer components and must stay
+   layered; the rest was unlayered and must stay unlayered, because unlayered
+   rules win over layered ones regardless of specificity. */
+
+@layer components {
+    #kiosk-react-root {
+        --font-kiosk: Roboto, 'Noto Sans', 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
+        font-family: var(--font-kiosk);
+        text-rendering: optimizeLegibility;
+    }
+
+    body.kiosk-react-body {
+        background: #f8fafc;
+    }
+
+    body.kiosk-react-body::before,
+    body.kiosk-react-body::after {
+        display: none;
+    }
+
+    body.kiosk-react-body .kiosk-react-main,
+    body.kiosk-react-body .kiosk-react-wrapper,
+    body.kiosk-react-body #kiosk-react-root {
+        height: 100%;
+    }
+
+    /* html and body are pinned, so the React stage is the kiosk's scroll
+       container — without it a form taller than the screen simply runs off the
+       bottom with no way to reach the rest of it. Scrollbars stay hidden; this
+       is a touchscreen. */
+    body.kiosk-react-body #kiosk-react-root {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    body.kiosk-react-body #kiosk-react-root::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* The on-screen keyboard reserves its own height at the bottom of the
+       stage, so the fields scroll above it rather than sitting behind it. */
+    body.kiosk-keyboard-open #kiosk-react-root {
+        padding-bottom: var(--kiosk-keyboard-height, 0px);
+    }
+
+    #kiosk-react-root :where(h1, h2, h3, h4, h5, h6, label, button, input, select, textarea, option):not(.font-mono) {
+        font-family: var(--font-kiosk);
+        letter-spacing: 0;
+    }
+
+    #kiosk-react-root :where(input::placeholder, textarea::placeholder) {
+        font-family: var(--font-kiosk);
+    }
+
+    /* Kiosk selects paint their closed state transparent over the dark shell,
+       but the OS draws the option popup itself — without an explicit scheme
+       and option colors, some engines paint white-on-white there. */
+    #kiosk-react-root select {
+        color-scheme: dark;
+    }
+
+    #kiosk-react-root select option {
+        background-color: #0f172a;
+        color: #ffffff;
+    }
+
+    #kiosk-react-root .kiosk-native-control {
+        -webkit-appearance: none;
+        appearance: none;
+        background-color: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        caret-color: rgb(103 232 249);
+        outline: none !important;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #kiosk-react-root .kiosk-native-control:focus,
+    #kiosk-react-root .kiosk-native-control:focus-visible {
+        --tw-ring-color: transparent !important;
+        --tw-ring-offset-shadow: 0 0 #0000 !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+        background-color: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+        outline-offset: 0 !important;
+    }
+
+    #kiosk-react-root .kiosk-react-registration-shell :where(input:not([type='hidden']):not([type='checkbox']):not([type='radio']), select, textarea) {
+        -webkit-appearance: none;
+        appearance: none;
+        outline: none !important;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #kiosk-react-root .kiosk-react-registration-shell :where(input:not([type='hidden']):not([type='checkbox']):not([type='radio']), select, textarea):focus,
+    #kiosk-react-root .kiosk-react-registration-shell :where(input:not([type='hidden']):not([type='checkbox']):not([type='radio']), select, textarea):focus-visible {
+        --tw-ring-color: transparent !important;
+        --tw-ring-offset-shadow: 0 0 #0000 !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+        outline-offset: 0 !important;
+    }
+
+    #kiosk-react-root .font-mono {
+        font-family: var(--font-mono);
+    }
+}
+
+/* ============================================================
+   KIOSK SURFACE — kiosk-* / reg-* classes
+   Sourced from: Gym Software Design System/ui_kits/kiosk/kiosk.css
+   ============================================================ */
+
+.kiosk-shell {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+    position: relative;
+}
+.kiosk-signin-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Inside the React stage the shell is 32px shorter than the viewport (the
+   layout pads its <main>), so a 100vh shell overhangs it. Now that the stage
+   scrolls, that overhang would show up as a screen that drifts under the
+   finger on every sign-in. Size it to the stage instead. */
+#kiosk-react-root .kiosk-shell,
+#kiosk-react-root .kiosk-signin-shell {
+    min-height: 100%;
+}
+.kiosk-shell::before {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 60rem 30rem at 20% -10%, rgba(0, 107, 255, 0.12), transparent 70%),
+        radial-gradient(ellipse 50rem 28rem at 100% 110%, rgba(101, 169, 255, 0.10), transparent 70%);
+    z-index: 0;
+}
+.kiosk-content {
+    flex: 1;
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 24px 32px 32px;
+}
+
+/* Kiosk header */
+.kiosk-header {
+    width: 100%; max-width: 1200px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e5e7eb;
+}
+.kiosk-header-brand { display: flex; align-items: center; gap: 14px; }
+.kiosk-header-brand img { height: 44px; }
+.kiosk-header-brand-meta { line-height: 1.2; min-width: 0; }
+.kiosk-header-brand-name { font-size: 16px; font-weight: 800; color: #111827; white-space: nowrap; }
+.kiosk-header-brand-sub  { font-size: 12px; font-weight: 600; color: #6b7280; white-space: nowrap; }
+.kiosk-header-actions { display: flex; align-items: center; gap: 14px; }
+.kiosk-time { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: #111827; }
+.kiosk-lang {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px; font-weight: 700; color: #374151;
+}
+
+/* Kiosk body */
+.kiosk-body {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    width: 100%; max-width: 1100px;
+    text-align: center;
+}
+.kiosk-title {
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    color: #111827;
+}
+.kiosk-subtitle { margin-top: 16px; font-size: 19px; font-weight: 500; color: #4b5563; max-width: 640px; line-height: 1.5; }
+
+/* Sign-in grid */
+.kiosk-layout-stage {
+    background:
+        radial-gradient(62rem 34rem at 14% 8%, rgba(37, 99, 235, 0.14), transparent 70%),
+        radial-gradient(48rem 30rem at 88% 16%, rgba(20, 184, 166, 0.12), transparent 72%);
+}
+.kiosk-layout-frame {
+    width: 100%;
+    max-width: min(90rem, calc(100vw - 2rem));
+}
+.kiosk-react-stage {
+    width: 100%;
+    isolation: isolate;
+}
+/* Whatever mix of sign-in methods a gym has enabled, the tiles sit centred. */
+.kiosk-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; width: 100%; margin-top: 56px; }
+.kiosk-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex: 1 1 9rem;
+    max-width: 17rem;
+    gap: 18px;
+    min-height: 72px;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    background: #fff;
+    color: #111827;
+    font-size: 22px; font-weight: 800;
+    box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 12px 24px 0;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease;
+    border: 0; cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-tile:hover { transform: translateY(-3px); box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.10) 0 0 0 1px, rgba(0, 107, 255, 0.20) 0 22px 40px 0; }
+.kiosk-tile.is-primary { background: linear-gradient(160deg, #006bff, #1684ff); color: #fff; box-shadow: 0 22px 50px rgba(0, 107, 255, 0.34); }
+.kiosk-tile svg { stroke-width: 1.5; }
+.kiosk-tile-sub { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; opacity: 0.7; }
+.kiosk-access-tile {
+    min-height: 6.4rem;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-access-tile:active { transform: scale(0.985); filter: brightness(1.08); }
+.kiosk-guidance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+.kiosk-guidance-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 82px;
+    border: 1px solid rgba(255,255,255,0.11);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.055);
+    padding: 14px;
+    color: rgba(255,255,255,0.72);
+    text-align: left;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.kiosk-guidance-card svg { color: #93c5fd; flex: 0 0 auto; }
+.kiosk-guidance-card strong { display: block; color: #fff; font-size: 0.92rem; line-height: 1.2; }
+.kiosk-guidance-card span { display: block; margin-top: 3px; font-size: 0.78rem; font-weight: 650; line-height: 1.35; }
+.kiosk-staff-btn {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(125, 211, 252, 0.24);
+    background: rgba(14, 165, 233, 0.10);
+    padding: 0 1.15rem;
+    color: rgba(224, 242, 254, 0.95);
+    font-size: 0.9rem;
+    font-weight: 850;
+    box-shadow: 0 12px 30px rgba(14, 165, 233, 0.10);
+    transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+.kiosk-staff-btn:active { transform: scale(0.98); }
+@media (max-width: 860px) {
+    .kiosk-guidance-grid { grid-template-columns: 1fr; }
+}
+.kiosk-help-modal-card {
+    width: min(32rem, calc(100vw - 2rem));
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    border-radius: 1.25rem;
+    background:
+        radial-gradient(26rem 16rem at 50% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+        rgba(2, 6, 23, 0.94);
+    color: #fff;
+    padding: 2rem;
+    box-shadow: 0 34px 90px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.kiosk-help-modal-card p {
+    color: rgba(226, 232, 240, 0.72);
+}
+.kiosk-help-modal-card strong {
+    color: rgba(224, 242, 254, 0.95);
+}
+
+/* Fingerprint prompt */
+.kiosk-print-card { display: flex; flex-direction: column; align-items: center; gap: 32px; margin-top: 56px; }
+.kiosk-print-circle {
+    position: relative;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: linear-gradient(160deg, #006bff, #1684ff);
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: 0 30px 70px rgba(0, 107, 255, 0.38);
+}
+.kiosk-print-circle::before, .kiosk-print-circle::after {
+    content: "";
+    position: absolute;
+    border: 2px solid rgba(0, 107, 255, 0.4);
+    border-radius: 50%;
+    inset: -20px;
+    animation: kioskRing 2.4s ease-out infinite;
+}
+.kiosk-print-circle::after { inset: -40px; animation-delay: 1.2s; }
+@keyframes kioskRing {
+    0%   { opacity: 0.8; transform: scale(0.92); }
+    100% { opacity: 0;   transform: scale(1.12); }
+}
+.kiosk-fingerprint-card {
+    background:
+        radial-gradient(360px 180px at 50% 0%, rgba(168, 85, 247, 0.18), transparent 64%),
+        rgba(2, 6, 23, 0.94);
+}
+.kiosk-fingerprint-orb {
+    position: relative;
+    overflow: visible;
+}
+.kiosk-fingerprint-orb::before,
+.kiosk-fingerprint-orb::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    opacity: 0;
+    animation: kioskFingerprintRing 2.1s ease-out infinite;
+}
+.kiosk-fingerprint-orb::after {
+    inset: -24px;
+    animation-delay: 1.05s;
+}
+@keyframes kioskFingerprintRing {
+    0% { opacity: 0.72; transform: scale(0.9); }
+    100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* PIN pad */
+.kiosk-pin { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 32px; }
+.kiosk-pin-dots { display: flex; gap: 18px; }
+.kiosk-pin-dot {
+    width: 26px; height: 26px;
+    border-radius: 999px;
+    border: 2px solid #e5e7eb;
+    background: #fff;
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.kiosk-pin-dot.is-filled { background: #006bff; border-color: #006bff; transform: scale(1.05); }
+.kiosk-pad { display: grid; grid-template-columns: repeat(3, 96px); gap: 16px; }
+.kiosk-pad-key {
+    width: 96px; height: 96px;
+    border-radius: 24px;
+    background: #fff;
+    font-size: 30px; font-weight: 700;
+    color: #111827;
+    box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 4px 10px 0;
+    transition: background 120ms ease, transform 120ms ease;
+    border: 0; cursor: pointer;
+}
+.kiosk-pad-key:active { transform: scale(0.96); background: #f1f5f9; }
+.kiosk-pad-key.is-action { font-size: 14px; font-weight: 800; color: #6b7280; }
+.kiosk-pad-key.is-primary { background: linear-gradient(135deg, #006bff, #1684ff); color: #fff; font-size: 14px; }
+
+/* PIN entry overlay — the keypad a member signs in on */
+.kiosk-pin-overlay {
+    position: fixed; inset: 0; z-index: 80;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.80);
+    backdrop-filter: blur(16px);
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-pin-card {
+    position: relative;
+    display: flex; flex-direction: column;
+    width: min(60rem, 100%);
+    height: 100%;
+    max-height: 62rem;
+    border-radius: 20px;
+    background: #f7f8fa;
+    box-shadow: 0 40px 90px rgba(2, 6, 23, 0.45);
+    overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+}
+.kiosk-pin-tools {
+    position: absolute; top: 18px; right: 18px; z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+}
+.kiosk-pin-close {
+    display: grid; place-items: center;
+    width: 56px; height: 56px;
+    border: 1px solid #e5e7eb; border-radius: 16px;
+    background: #fff;
+    color: #111827;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-pin-close:active { transform: scale(0.96); background: #f1f5f9; }
+.kiosk-pin-main {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 32px;
+    overflow-y: auto;
+    text-align: center;
+}
+.kiosk-pin-eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #8a93a2;
+}
+.kiosk-pin-heading {
+    margin-top: 14px;
+    font-size: clamp(34px, 3vw + 18px, 54px); font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    color: #111827;
+}
+.kiosk-pin-lede { margin-top: 14px; font-size: 20px; font-weight: 500; color: #6b7280; }
+.kiosk-pin-beads { display: flex; justify-content: center; gap: 52px; margin-top: 34px; }
+.kiosk-pin-bead {
+    width: 17px; height: 17px;
+    border: 2px solid #d8dce3; border-radius: 999px;
+    background: #fff;
+    transition: background-color 80ms linear, border-color 80ms linear, transform 80ms ease;
+}
+.kiosk-pin-bead.is-filled { background: #1f2937; border-color: #1f2937; transform: scale(1.08); }
+.kiosk-pin-keys {
+    margin-top: 40px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+    width: min(31.5rem, 100%);
+}
+.kiosk-pin-key {
+    display: grid; place-items: center;
+    height: clamp(70px, 8.5vh, 92px);
+    border: 0; border-radius: 16px;
+    background: #fff;
+    color: #1f2937;
+    font-family: inherit; font-size: 34px; font-weight: 600;
+    box-shadow: rgba(16,24,40,.06) 0 1px 2px 0, rgba(16,24,40,.05) 0 4px 10px 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-pin-key:active,
+.kiosk-pin-key.is-pressed { transform: scale(0.96); background: #eef1f6; }
+.kiosk-pin-key.is-clear { color: #ef4444; font-weight: 700; }
+.kiosk-pin-key.is-delete { color: #374151; }
+.kiosk-pin-feedback {
+    display: flex; align-items: center; justify-content: center;
+    width: min(31.5rem, 100%); min-height: 58px; margin-top: 22px;
+}
+.kiosk-pin-note {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid transparent; border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 16px; font-weight: 700;
+}
+.kiosk-pin-note.is-info { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.kiosk-pin-note.is-error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.kiosk-pin-note.is-success { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.kiosk-pin-assurance {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #e6e8ec;
+    background: #fff;
+    padding: 22px 32px;
+}
+.kiosk-pin-assurance-item { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; }
+.kiosk-pin-assurance-item + .kiosk-pin-assurance-item { border-left: 1px solid #e6e8ec; }
+.kiosk-pin-assurance-icon {
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 46px; height: 46px; border-radius: 999px;
+    background: #f1f3f7; color: #4b5563;
+}
+.kiosk-pin-assurance-title { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; color: #111827; }
+.kiosk-pin-assurance-sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; line-height: 1.25; color: #8a93a2; }
+
+/* The check-out and class-booking screens keep the darker kiosk panels. */
+.kiosk-pin-beads.is-dark .kiosk-pin-bead { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); }
+.kiosk-pin-beads.is-dark .kiosk-pin-bead.is-filled { border-color: #93c5fd; background: #93c5fd; }
+.kiosk-pin-keys.is-dark { margin-inline: auto; }
+.kiosk-pin-keys.is-dark .kiosk-pin-key {
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(255,255,255,0.16);
+}
+.kiosk-pin-keys.is-dark .kiosk-pin-key:active,
+.kiosk-pin-keys.is-dark .kiosk-pin-key.is-pressed { background: rgba(255,255,255,0.20); }
+.kiosk-pin-keys.is-dark .kiosk-pin-key.is-clear { color: #fca5a5; }
+.kiosk-pin-keys.is-dark .kiosk-pin-key.is-delete { color: #e2e8f0; }
+
+@media (max-height: 820px) {
+    .kiosk-pin-main { padding: 24px; }
+    .kiosk-pin-lede { margin-top: 10px; font-size: 18px; }
+    .kiosk-pin-beads { margin-top: 24px; gap: 40px; }
+    .kiosk-pin-keys { margin-top: 26px; gap: 16px; }
+    .kiosk-pin-feedback { min-height: 48px; margin-top: 16px; }
+    .kiosk-pin-assurance { padding: 16px 24px; }
+}
+@media (max-width: 640px) {
+    .kiosk-pin-overlay { padding: 10px; }
+    .kiosk-pin-beads { gap: 26px; }
+    .kiosk-pin-keys { gap: 14px; }
+    .kiosk-pin-assurance { grid-template-columns: 1fr; gap: 12px; padding: 16px 20px; }
+    .kiosk-pin-assurance-item + .kiosk-pin-assurance-item { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kiosk-pin-bead, .kiosk-pin-key, .kiosk-pin-close { transition: none; }
+}
+
+/* Every kiosk button paints its own press the moment the finger lands, rather
+   than waiting for a re-render these boards are too slow to give quickly. */
+#kiosk-react-root .kiosk-pressed {
+    transform: scale(0.97);
+    filter: brightness(1.12);
+    transition: transform 60ms ease, filter 60ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #kiosk-react-root .kiosk-pressed { transform: none; transition: none; }
+}
+
+/* On-screen keyboard — the terminals have no hardware keys, and Android's own
+   keyboard covers the form it is filling in. This one is part of the page: the
+   form area shrinks by --kiosk-keyboard-height instead of hiding behind it. */
+/* Above the QR (z-80) and photo-capture (z-85) overlays, which carry fields of
+   their own; below the success and desk-hold screens (z-90/92), which take the
+   terminal over and have nothing to type into. */
+.kiosk-kb {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 88;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: #0b111c;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 -20px 56px rgba(2, 6, 23, 0.6);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+}
+.kiosk-kb-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 2px 2px;
+}
+.kiosk-kb-caption { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.kiosk-kb-caption-label {
+    flex: 0 0 auto;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.42);
+}
+.kiosk-kb-caption-value {
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-size: 16px; font-weight: 700; color: #fff;
+}
+.kiosk-kb-hide {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    height: 40px; padding: 0 14px;
+    border: 0; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: inherit; font-size: 14px; font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-kb-hide:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.12); }
+.kiosk-kb-row { display: flex; gap: 7px; }
+.kiosk-kb-row.is-inset { padding-inline: calc(2.5% + 4px); }
+/* The email row is a shortcut strip, not a row you type on. */
+.kiosk-kb-row.is-shortcuts { gap: 8px; }
+.kiosk-kb-row.is-shortcuts .kiosk-kb-key {
+    height: clamp(34px, 4.4vh, 42px);
+    background: rgba(34, 211, 238, 0.10);
+    color: #a5f3fc;
+    font-size: clamp(13px, 1.7vh, 16px); font-weight: 800;
+    box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.18);
+}
+.kiosk-kb-row.is-shortcuts .kiosk-kb-key:active,
+.kiosk-kb-row.is-shortcuts .kiosk-kb-key.is-pressed { background: rgba(34, 211, 238, 0.22); }
+.kiosk-kb-key {
+    flex: 1 1 0; min-width: 0;
+    display: grid; place-items: center;
+    height: clamp(44px, 7vh, 62px);
+    border: 0; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    font-family: inherit; font-size: clamp(16px, 2.1vh, 21px); font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.10);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-kb-key:active,
+.kiosk-kb-key.is-pressed { transform: scale(0.96); background: rgba(255, 255, 255, 0.24); }
+.kiosk-kb-key.is-modifier {
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: clamp(13px, 1.7vh, 16px); font-weight: 800;
+}
+.kiosk-kb-key.is-active { background: rgba(147, 197, 253, 0.92); color: #0b1220; }
+.kiosk-kb-key.is-locked { box-shadow: inset 0 -3px 0 rgba(11, 18, 32, 0.45); }
+.kiosk-kb-key.is-primary {
+    background: linear-gradient(135deg, #a3e635, #22d3ee);
+    color: #04121a;
+    font-size: clamp(14px, 1.9vh, 18px); font-weight: 900;
+    box-shadow: 0 0 26px rgba(34, 211, 238, 0.22);
+}
+/* The number pads are a third of the width, centred like the PIN keypad. */
+.kiosk-kb.is-digits .kiosk-kb-row { width: min(26rem, 100%); margin-inline: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+    .kiosk-kb-key, .kiosk-kb-hide { transition: none; }
+}
+
+/* Welcome back */
+.kiosk-welcome { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 32px; }
+.kiosk-welcome-check {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: linear-gradient(160deg, #22c55e, #16a34a);
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: 0 26px 60px rgba(34, 197, 94, 0.36);
+}
+.kiosk-welcome-name { font-size: 56px; font-weight: 800; letter-spacing: -0.02em; }
+.kiosk-welcome-plan {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: #eff6ff; color: #1d4ed8;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+/* Feedback */
+.kiosk-feedback { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 24px; }
+.kiosk-feedback-row { display: flex; gap: 16px; }
+.kiosk-feedback-btn {
+    width: 88px; height: 88px; border-radius: 22px;
+    background: #fff;
+    font-size: 38px;
+    box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 6px 14px 0;
+    transition: transform 160ms ease, background 160ms ease;
+    border: 0; cursor: pointer;
+}
+.kiosk-feedback-btn:hover { transform: translateY(-3px); }
+.kiosk-feedback-btn.is-chosen { background: linear-gradient(135deg, #006bff, #1684ff); }
+
+/* Registration form */
+.reg-shell { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.reg-head { text-align: left; }
+.reg-title { font-size: clamp(34px, 4vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #111827; }
+.reg-subtitle { margin-top: 10px; color: #4b5563; font-size: 16px; line-height: 1.5; font-weight: 500; }
+.reg-progress {
+    position: relative;
+    margin-top: 22px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    isolation: isolate;
+}
+.reg-progress-track {
+    position: absolute; top: 17px; left: 12%; right: 12%;
+    height: 3px; background: #e5e7eb; border-radius: 999px; z-index: -1;
+}
+.reg-progress-fill { height: 100%; background: linear-gradient(135deg, #006bff, #1684ff); border-radius: 999px; transition: width 240ms ease; }
+.reg-progress-step { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.reg-progress-num {
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: 14px; font-weight: 800;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.reg-progress-step.is-done .reg-progress-num { background: linear-gradient(135deg, #006bff, #1684ff); border-color: transparent; color: #fff; box-shadow: 0 8px 20px rgba(0, 107, 255, 0.34); }
+.reg-progress-label { font-size: 12px; font-weight: 700; color: #6b7280; }
+.reg-progress-step.is-done .reg-progress-label { color: #111827; }
+.reg-form { display: flex; flex-direction: column; gap: 18px; }
+.reg-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.reg-field { display: flex; flex-direction: column; gap: 7px; }
+.reg-label { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7280; }
+.reg-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    color: #111827;
+    font-family: inherit;
+    font-size: 18px; font-weight: 600;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    outline: 0;
+}
+.reg-input:focus { border-color: #006bff; box-shadow: 0 0 0 4px rgba(0, 107, 255, 0.14); }
+.reg-input::placeholder { color: #9ca3af; font-weight: 500; }
+.reg-card {
+    margin-top: 6px;
+    padding: 20px 22px;
+    border: 1.5px solid rgba(0, 107, 255, 0.24);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #eff6ff, #f0f7ff);
+}
+.reg-card-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #1d4ed8; }
+.reg-card-title { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; color: #111827; }
+.reg-card-meta { margin-top: 6px; color: #4b5563; font-size: 13.5px; line-height: 1.5; }
+.reg-next {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px;
+    border: 0; border-radius: 999px;
+    background: linear-gradient(135deg, #006bff, #1684ff);
+    color: #fff;
+    font-size: 16px; font-weight: 800;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 14px 32px rgba(0, 107, 255, 0.32);
+}
+.reg-next:hover { transform: translateY(-1px); }
+.reg-next:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; box-shadow: none; }
+.reg-next.is-finish { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 14px 32px rgba(34, 197, 94, 0.36); }
+.kiosk-footer { width: 100%; max-width: 1100px; padding-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.kiosk-footer-hint { color: #6b7280; font-size: 13px; font-weight: 600; text-align: center; }
+.kiosk-back { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: #fff; border: 1px solid #e5e7eb; font-size: 14px; font-weight: 700; color: #374151; }
+.kiosk-back:hover { background: #f1f5f9; }
+
+@media (max-width: 900px) { .kiosk-tile { flex-basis: calc(50% - 11px); max-width: 22rem; } }
+@media (max-width: 720px) {
+    .reg-field-row { grid-template-columns: 1fr; }
+    .kiosk-footer { justify-content: center; }
+    .kiosk-footer-hint { order: -1; width: 100%; }
+}
+
+/* The screen-switch guard starts invisible so a fast payload fetch never
+   flashes a spinner, but it absorbs taps from its very first frame. */
+.kiosk-switch-pending {
+    opacity: 0;
+    animation: kiosk-switch-pending-in 200ms ease-out 150ms forwards;
+}
+@keyframes kiosk-switch-pending-in {
+    to { opacity: 1; }
+}
+
+/* ============================================================
+   KIOSK CONTENT SCREENS
+   Sign-in centres one hero row of tiles; check-out, classes, POS,
+   registration and feedback all carry lists and forms that need to start at
+   the top and read left-to-right. Same surface, same tokens — only the body
+   alignment and the widened frame differ.
+   ============================================================ */
+
+.kiosk-shell--content .kiosk-body {
+    justify-content: flex-start;
+    text-align: left;
+    max-width: 1200px;
+    padding-top: 32px;
+}
+.kiosk-shell--content .kiosk-title { font-size: clamp(30px, 3.2vw, 42px); }
+.kiosk-shell--content .kiosk-subtitle { margin-top: 10px; font-size: 17px; max-width: none; }
+
+/* Screen content starts below the title block. */
+.kiosk-stack { width: 100%; margin-top: 28px; display: flex; flex-direction: column; gap: 20px; }
+.kiosk-split { width: 100%; margin-top: 28px; display: grid; gap: 20px; align-items: start; grid-template-columns: minmax(0, 1fr) 24rem; }
+@media (max-width: 1100px) { .kiosk-split { grid-template-columns: minmax(0, 1fr); } }
+
+.kiosk-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.05) 0 12px 24px 0;
+}
+.kiosk-panel-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 800; color: #111827;
+    margin-bottom: 16px;
+}
+.kiosk-panel-title svg { color: #006bff; }
+
+/* Toolbar chips: category filters, view switches. Unlike .kiosk-tile these are
+   selectable rather than navigational, so they carry a pressed state. */
+.kiosk-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.kiosk-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    font-size: 15px; font-weight: 700; color: #374151;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-chip:hover { background: #f1f5f9; }
+.kiosk-chip[aria-pressed="true"] { background: #006bff; border-color: #006bff; color: #fff; }
+
+/* One row in a list of choices — a class, a product, a basket line. */
+.kiosk-card-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.kiosk-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    text-align: left;
+    color: #111827;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-card:hover { transform: translateY(-2px); box-shadow: rgba(0, 107, 255, 0.18) 0 16px 32px 0; }
+.kiosk-card[aria-pressed="true"] { border-color: #006bff; box-shadow: 0 0 0 2px rgba(0, 107, 255, 0.35); }
+.kiosk-card:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+.kiosk-card-title { font-size: 19px; font-weight: 800; }
+.kiosk-card-meta { font-size: 14px; font-weight: 600; color: #6b7280; }
+.kiosk-card-price { margin-top: 4px; font-size: 20px; font-weight: 800; color: #006bff; }
+
+.kiosk-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    background: #f1f5f9; color: #374151;
+}
+.kiosk-badge--ok { background: rgba(16, 185, 129, 0.14); color: #047857; }
+.kiosk-badge--full { background: rgba(244, 63, 94, 0.12); color: #be123c; }
+
+.kiosk-input, .kiosk-select {
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    font-size: 17px; font-weight: 600; color: #111827;
+    outline: none;
+}
+.kiosk-input:focus, .kiosk-select:focus { border-color: #006bff; box-shadow: 0 0 0 3px rgba(0, 107, 255, 0.18); }
+.kiosk-input::placeholder { color: #9ca3af; font-weight: 500; }
+.kiosk-field-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: #374151; }
+.kiosk-field-row { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) { .kiosk-field-row { grid-template-columns: 1fr; } }
+
+.kiosk-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 60px;
+    padding: 16px 28px;
+    border-radius: 16px;
+    border: 0;
+    background: linear-gradient(160deg, #006bff, #1684ff);
+    color: #fff;
+    font-size: 17px; font-weight: 800;
+    box-shadow: 0 18px 40px rgba(0, 107, 255, 0.28);
+    cursor: pointer;
+    transition: filter 160ms ease, box-shadow 160ms ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-cta:hover { filter: brightness(1.05); }
+.kiosk-cta:disabled { opacity: 0.5; box-shadow: none; cursor: not-allowed; filter: none; }
+.kiosk-cta--ghost {
+    background: #fff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+}
+.kiosk-cta--ghost:hover { background: #f1f5f9; filter: none; }
+.kiosk-cta--wide { width: 100%; }
+
+/* Basket lines and any label/value summary. */
+.kiosk-line {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+}
+.kiosk-line-name { font-size: 16px; font-weight: 700; color: #111827; }
+.kiosk-line-meta { font-size: 13px; font-weight: 600; color: #6b7280; }
+.kiosk-line-amount { font-size: 17px; font-weight: 800; color: #111827; white-space: nowrap; }
+.kiosk-total {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 18px; padding-top: 18px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 24px; font-weight: 800; color: #111827;
+}
+
+/* Quantity control on a basket line. */
+.kiosk-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.kiosk-stepper button {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-stepper button:hover { background: #f1f5f9; }
+.kiosk-stepper-value { min-width: 2.25rem; text-align: center; font-size: 16px; font-weight: 800; color: #111827; }
+
+.kiosk-empty {
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px dashed #d1d5db;
+    background: #f8fafc;
+    text-align: center;
+    font-size: 16px; font-weight: 600; color: #6b7280;
+}
+
+/* Inline result banner. Tone matches the status the screen reports. */
+.kiosk-note {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 16px; font-weight: 700;
+    border: 1px solid #e5e7eb;
+    background: #f8fafc;
+    color: #374151;
+}
+.kiosk-note--success { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3); color: #047857; }
+.kiosk-note--error { background: rgba(244, 63, 94, 0.10); border-color: rgba(244, 63, 94, 0.28); color: #be123c; }
+
+/* Stars on the feedback screen. */
+.kiosk-stars { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.kiosk-star { border: 0; background: none; padding: 6px; cursor: pointer; color: #d1d5db; touch-action: manipulation; }
+.kiosk-star[aria-pressed="true"] { color: #f59e0b; }
+
+/* Check-out confirmation: who left, when, and how long they trained. */
+.kiosk-receipt { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; margin-top: 28px; }
+.kiosk-receipt-photo { width: 96px; height: 96px; border-radius: 999px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18); }
+.kiosk-receipt-stat { text-align: center; }
+.kiosk-receipt-stat-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+.kiosk-receipt-stat-value { margin-top: 4px; font-size: 26px; font-weight: 800; color: #111827; }
+
+/* Sign-out landing: one card per way of identifying yourself on the way out,
+   plus the before-you-leave bar. Cards centre for any number of methods, the
+   same rule the sign-in tiles follow. */
+.kiosk-clock-block { text-align: right; line-height: 1.2; }
+.kiosk-date { font-size: 13px; font-weight: 600; color: #6b7280; }
+.kiosk-signout-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; width: 100%; margin-top: 48px; }
+.kiosk-signout-tile {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1 1 11rem;
+    max-width: 15rem;
+    padding: 30px 18px 24px;
+    border-radius: 22px;
+    background: #fff;
+    color: #111827;
+    text-align: center;
+    border: 0; cursor: pointer;
+    box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 12px 24px 0;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-signout-tile:hover { transform: translateY(-3px); box-shadow: rgba(19,19,22,.7) 0 1px 5px -4px, rgba(34,42,53,.10) 0 0 0 1px, rgba(0, 107, 255, 0.20) 0 22px 40px 0; }
+.kiosk-signout-tile:active { transform: scale(0.985); }
+.kiosk-signout-tile-icon { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 999px; background: #e8effa; color: #0f1d40; }
+.kiosk-signout-tile-icon svg { width: 44px; height: 44px; stroke-width: 1.6; }
+.kiosk-signout-tile-label { margin-top: 20px; font-size: 22px; font-weight: 800; }
+.kiosk-signout-tile-desc { margin-top: 8px; font-size: 15px; font-weight: 500; color: #4b5563; line-height: 1.45; min-height: 2.9em; }
+.kiosk-signout-tile-arrow { margin-top: 18px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: #0f1d40; color: #fff; transition: background 160ms ease; }
+.kiosk-signout-tile-arrow svg { width: 22px; height: 22px; }
+.kiosk-signout-tile:hover .kiosk-signout-tile-arrow { background: #006bff; }
+.kiosk-signout-bar {
+    width: 100%; max-width: 1200px;
+    margin-top: 40px;
+    display: flex; align-items: center;
+    padding: 18px 24px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 10px 22px 0;
+}
+.kiosk-signout-bar-item { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; }
+button.kiosk-signout-bar-item { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.kiosk-signout-bar-item + .kiosk-signout-bar-item { flex: 0 1 auto; border-left: 1px solid #e5e7eb; padding-left: 24px; margin-left: 24px; }
+.kiosk-signout-bar-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 999px; background: #eef3fb; color: #0f1d40; }
+.kiosk-signout-bar-icon svg { width: 26px; height: 26px; }
+.kiosk-signout-bar-title { display: block; font-size: 16px; font-weight: 800; color: #111827; }
+.kiosk-signout-bar-text { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: #6b7280; }
+@media (max-width: 900px) {
+    .kiosk-signout-tile { flex-basis: calc(50% - 10px); max-width: 22rem; }
+    .kiosk-signout-bar { flex-direction: column; align-items: stretch; gap: 16px; }
+    .kiosk-signout-bar-item + .kiosk-signout-bar-item { border-left: 0; padding-left: 0; margin-left: 0; border-top: 1px solid #e5e7eb; padding-top: 16px; }
+}
+
+/* Sign-out confirmation: the goodbye mockup every sign-out method lands on. */
+.kiosk-signout-done-badge {
+    display: grid; place-items: center;
+    width: 148px; height: 148px;
+    border-radius: 999px;
+    background: #fff;
+    border: 7px solid #22c55e;
+    color: #22c55e;
+    box-shadow: 0 0 0 18px rgba(34, 197, 94, 0.08), 0 0 70px 24px rgba(34, 197, 94, 0.16);
+}
+.kiosk-signout-done-badge svg { width: 64px; height: 64px; stroke-width: 2.6; }
+.kiosk-signout-done-title { margin-top: 44px; }
+.kiosk-signout-done-name { color: #006bff; }
+.kiosk-signout-done-subtitle { font-size: 21px; }
+.kiosk-signout-done-card {
+    margin-top: 48px;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap;
+    gap: 36px 48px;
+    padding: 34px 56px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: rgba(34,42,53,.08) 0 0 0 1px, rgba(15, 23, 42, 0.07) 0 20px 44px 0;
+}
+.kiosk-signout-done-card-icon {
+    display: grid; place-items: center;
+    width: 118px; height: 118px;
+    border-radius: 999px;
+    background: #e8effa;
+    color: #006bff;
+}
+.kiosk-signout-done-card-icon svg { width: 52px; height: 52px; stroke-width: 1.9; }
+.kiosk-signout-done-stat { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.kiosk-signout-done-stat-label { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; }
+.kiosk-signout-done-stat-value { font-size: 40px; font-weight: 800; letter-spacing: -0.01em; color: #111827; }
+.kiosk-signout-done-card-divider { align-self: stretch; width: 1px; min-height: 72px; background: #e5e7eb; }
+.kiosk-signout-done-actions { margin-top: 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.kiosk-signout-done-feedback,
+.kiosk-signout-done-close {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 26px 46px;
+    border: 0; border-radius: 18px;
+    font: inherit; font-size: 22px; font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.kiosk-signout-done-feedback {
+    background: linear-gradient(135deg, #006bff, #1684ff);
+    color: #fff;
+    box-shadow: 0 18px 38px rgba(0, 107, 255, 0.35);
+}
+.kiosk-signout-done-feedback:hover { transform: translateY(-1px); }
+.kiosk-signout-done-close {
+    background: #fff;
+    color: #111827;
+    box-shadow: rgba(34,42,53,.12) 0 0 0 1px, rgba(15, 23, 42, 0.06) 0 12px 26px 0;
+}
+.kiosk-signout-done-close:hover { background: #f8fafc; }
+.kiosk-signout-done-feedback svg,
+.kiosk-signout-done-close svg { width: 26px; height: 26px; }
+.kiosk-signout-done-footer {
+    width: 100%; max-width: 1200px;
+    margin-top: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+}
+.kiosk-signout-done-nav {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px;
+    border: 0; border-radius: 20px;
+    background: #fff;
+    box-shadow: rgba(34,42,53,.08) 0 0 0 1px, rgba(34,42,53,.05) 0 10px 22px 0;
+    font: inherit; text-align: left;
+    cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.kiosk-signout-done-nav > svg { width: 28px; height: 28px; color: #111827; flex: none; }
+.kiosk-signout-done-nav .kiosk-signout-done-nav-arrow { width: 24px; height: 24px; color: #006bff; margin-left: 6px; }
+.kiosk-signout-done-nav-title { display: block; font-size: 17px; font-weight: 800; color: #111827; }
+.kiosk-signout-done-nav-text { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: #6b7280; }
+.kiosk-signout-done-return { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #374151; }
+.kiosk-signout-done-return svg { width: 26px; height: 26px; color: #16a34a; flex: none; }
+@media (max-width: 900px) {
+    .kiosk-signout-done-card { flex-direction: column; padding: 28px 32px; gap: 20px; }
+    .kiosk-signout-done-stat { text-align: center; align-items: center; }
+    .kiosk-signout-done-card-divider { width: 100%; min-height: 0; height: 1px; align-self: auto; }
+    .kiosk-signout-done-footer { flex-direction: column; align-items: stretch; }
+    .kiosk-signout-done-return { order: -1; justify-content: center; }
+}
+
+/* Visitor sign-out sheet: the light card over the washed-out landing where a
+   visitor finds their own row and taps it. */
+.kiosk-visitor-overlay {
+    position: fixed; inset: 0; z-index: 80;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(243, 246, 250, 0.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-visitor-card {
+    position: relative;
+    display: flex; flex-direction: column;
+    width: min(56rem, 100%);
+    max-height: 100%;
+    padding: 32px 36px;
+    border-radius: 24px;
+    background: #eef0f3;
+    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.22);
+    -webkit-user-select: none; user-select: none;
+}
+.kiosk-visitor-tools {
+    position: absolute; top: 26px; right: 26px; z-index: 2;
+    display: flex; align-items: center; gap: 14px;
+}
+.kiosk-visitor-close {
+    display: grid; place-items: center;
+    width: 52px; height: 52px;
+    border: 0; border-radius: 999px;
+    background: #e1e4e9;
+    color: #111827;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-visitor-close:active { transform: scale(0.94); background: #d6dae0; }
+.kiosk-visitor-eyebrow {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
+    color: #6b7280;
+}
+.kiosk-visitor-heading {
+    margin-top: 10px; padding-right: 132px;
+    font-size: clamp(28px, 2vw + 16px, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08;
+    color: #111827;
+}
+.kiosk-visitor-lede { margin-top: 10px; font-size: 17px; font-weight: 500; color: #6b7280; }
+.kiosk-visitor-table {
+    position: relative;
+    display: flex; flex-direction: column; min-height: 0;
+    margin-top: 24px;
+    padding: 5px;
+    border-radius: 16px;
+    background: #e3e6ea;
+}
+.kiosk-visitor-cols {
+    display: grid; grid-template-columns: minmax(0, 1fr) 12rem 11rem 2.25rem;
+    align-items: center; column-gap: 16px;
+}
+.kiosk-visitor-table-head {
+    padding: 17px 15px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #6b7280;
+}
+/* What the visitor signed in as. A quiet pill, not a warning: this column is
+   read by whoever is leaving, looking for their own row. */
+.kiosk-visitor-type {
+    justify-self: start;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: #334155;
+    font-size: 15px; font-weight: 700; line-height: 1.25;
+}
+.kiosk-visitor-table-body {
+    display: flex; flex-direction: column; gap: 5px;
+    min-height: 0; overflow-y: auto;
+    border-radius: 12px;
+}
+.kiosk-visitor-row {
+    min-height: 62px;
+    padding: 8px 15px;
+    border: 0; border-radius: 12px;
+    background: #fbfcfd;
+    text-align: left; font: inherit; color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-visitor-row:active { transform: scale(0.995); background: #f0f3f7; }
+.kiosk-visitor-row:disabled { cursor: not-allowed; opacity: 0.55; }
+.kiosk-visitor-who { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.kiosk-visitor-avatar {
+    flex: none; display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 999px;
+    background: #e4e7eb; color: #374151;
+}
+.kiosk-visitor-avatar svg { width: 22px; height: 22px; }
+.kiosk-visitor-name { display: block; font-size: 18px; font-weight: 800; color: #111827; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kiosk-visitor-detail { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: #6b7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kiosk-visitor-in { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #111827; white-space: nowrap; }
+.kiosk-visitor-in svg { width: 20px; height: 20px; color: #4b5563; }
+.kiosk-visitor-chevron { display: grid; place-items: center; color: #6b7280; }
+.kiosk-visitor-chevron svg { width: 22px; height: 22px; }
+/* Floating "rows continue below" arrow: a touch screen shows no scrollbar,
+   so a long list needs its own cue. Hidden once the bottom is reached. */
+.kiosk-visitor-scroll-hint {
+    position: absolute; left: 50%; bottom: 14px; z-index: 2;
+    transform: translateX(-50%);
+    display: grid; place-items: center;
+    width: 46px; height: 46px;
+    border: 0; border-radius: 999px;
+    background: #0f1d40; color: #fff;
+    box-shadow: 0 10px 24px rgba(15, 29, 64, 0.35);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease;
+}
+.kiosk-visitor-scroll-hint:active { transform: translateX(-50%) scale(0.94); }
+.kiosk-visitor-scroll-hint svg { width: 22px; height: 22px; }
+.kiosk-visitor-state {
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding: 36px 20px;
+    border-radius: 12px;
+    background: #fbfcfd;
+    text-align: center; font-size: 16px; font-weight: 600; color: #6b7280;
+}
+.kiosk-visitor-retry {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    border: 1px solid #d8dce3; border-radius: 14px;
+    background: #fff;
+    font-size: 15px; font-weight: 700; color: #111827;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-visitor-retry:active { transform: scale(0.96); background: #f1f5f9; }
+.kiosk-visitor-feedback { display: flex; justify-content: center; }
+/* Collapses via :empty when React renders no note — the JSX div must stay
+   free of literal text/whitespace children or the gap sticks permanently. */
+.kiosk-visitor-feedback:not(:empty) { margin-top: 16px; }
+.kiosk-visitor-note {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid transparent; border-radius: 14px;
+    padding: 12px 18px;
+    font-size: 16px; font-weight: 700;
+}
+.kiosk-visitor-note.is-info { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.kiosk-visitor-note.is-error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.kiosk-visitor-note.is-success { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+@media (max-width: 760px) {
+    .kiosk-visitor-card { padding: 22px 18px; }
+    .kiosk-visitor-heading { padding-right: 118px; }
+    /* Fixed, not auto: each row is its own grid, so an auto column would
+       size to its own text and the rows' time columns would not line up. */
+    .kiosk-visitor-cols { grid-template-columns: minmax(0, 1fr) 7.5rem 7.5rem 1.75rem; column-gap: 10px; }
+    .kiosk-visitor-in { font-size: 15px; }
+    .kiosk-visitor-type { padding: 5px 9px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kiosk-visitor-close, .kiosk-visitor-row, .kiosk-visitor-retry, .kiosk-visitor-scroll-hint { transition: none; }
+}
+
+/* Renewal required — a member whose membership has run out is stopped here
+   until they pick a plan and pay. A frosted light card on a soft grey ground
+   with two faint rings in opposite corners, as drawn in the kiosk mockup. */
+.kiosk-renewal-overlay {
+    position: fixed; inset: 0; z-index: 85;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 62% 50% at 50% 36%, rgba(246, 247, 249, 0.95), rgba(246, 247, 249, 0) 72%),
+        radial-gradient(ellipse 60% 42% at 50% 100%, rgba(236, 238, 242, 0.9), rgba(236, 238, 242, 0) 70%),
+        linear-gradient(90deg, #c6cbd3 0%, #dcdfe4 26%, #e3e5e9 50%, #dcdfe4 74%, #c8cdd5 100%);
+    color: #111827;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-renewal-overlay::before,
+.kiosk-renewal-overlay::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+}
+.kiosk-renewal-overlay::before { width: 76vmax; height: 76vmax; left: -48vmax; top: -60vmax; }
+.kiosk-renewal-overlay::after { width: 51vmax; height: 51vmax; right: -30vmax; bottom: -31vmax; }
+/* The rings stay put; only this layer scrolls, for a long list of plans. */
+.kiosk-renewal-scroll {
+    position: relative; z-index: 1;
+    display: flex;
+    height: 100%;
+    padding: 32px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+.kiosk-renewal-scroll::-webkit-scrollbar { display: none; }
+.kiosk-renewal-card {
+    position: relative;
+    width: min(63rem, 100%);
+    margin: 24px auto 0;
+    padding: 64px 44px 52px 60px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 36px;
+    background: linear-gradient(160deg, rgba(248, 249, 251, 0.92), rgba(234, 237, 241, 0.86));
+    box-shadow: 0 36px 80px rgba(15, 23, 42, 0.16), 0 10px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: #111827;
+    font-family: Roboto, 'Noto Sans', 'Segoe UI', Inter, ui-sans-serif, system-ui, sans-serif;
+    text-align: left;
+    -webkit-user-select: none; user-select: none;
+}
+/* Centred in the overlay, and free to scroll once the plans make it tall. */
+.kiosk-renewal-scroll > .kiosk-renewal-card { margin: auto; }
+.kiosk-renewal-card.is-expanded { width: min(76rem, 100%); }
+.kiosk-renewal-close {
+    position: absolute; top: 30px; right: 34px; z-index: 2;
+    display: grid; place-items: center;
+    width: 62px; height: 62px;
+    border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(240, 242, 245, 0.9));
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.08);
+    color: #111827;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-renewal-close svg { width: 28px; height: 28px; stroke-width: 2.2; }
+.kiosk-renewal-close:active { transform: scale(0.94); background: #e9ecf0; }
+.kiosk-renewal-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    column-gap: 84px;
+    align-items: start;
+}
+.kiosk-renewal-top.is-single { grid-template-columns: minmax(0, 1fr); }
+/* With no plan column the close button sits over the text instead. */
+.kiosk-renewal-top.is-single .kiosk-renewal-main { padding-right: 76px; }
+.kiosk-renewal-eyebrow {
+    font-size: 18px; font-weight: 700; letter-spacing: 0.3em; line-height: 1.25; text-transform: uppercase;
+    color: #6b7280;
+}
+.kiosk-renewal-heading {
+    margin-top: 18px;
+    font-family: inherit; font-size: clamp(40px, 2.4vw + 18px, 64px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05;
+    color: #1a1f2b;
+    text-wrap: balance;
+}
+.kiosk-renewal-lede {
+    margin-top: 18px;
+    font-size: 25px; font-weight: 400; line-height: 1.4;
+    color: #4b5563;
+    text-wrap: balance;
+}
+.kiosk-renewal-notice {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 28px;
+    padding: 16px 20px;
+    border: 1px solid #bfdbfe; border-radius: 16px;
+    background: rgba(239, 246, 255, 0.9);
+    color: #1e3a8a;
+    font-size: 19px; font-weight: 600;
+}
+.kiosk-renewal-notice svg { flex: none; width: 24px; height: 24px; color: #006bff; }
+.kiosk-renewal-actions { display: flex; flex-wrap: wrap; gap: 16px 24px; margin-top: 48px; }
+.kiosk-renewal-notice + .kiosk-renewal-actions { margin-top: 24px; }
+/* "Renew automatically from now on?" — reuses the audience pills below. */
+.kiosk-renewal-auto { margin-top: 32px; }
+.kiosk-renewal-auto-hint { margin-top: 12px; font-size: 17px; font-weight: 500; line-height: 1.4; color: #6b7280; }
+.kiosk-renewal-auto + .kiosk-renewal-actions { margin-top: 32px; }
+.kiosk-renewal-audience-option:disabled { opacity: 0.55; cursor: not-allowed; }
+.kiosk-renewal-pay,
+.kiosk-renewal-secondary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 22px;
+    min-height: 80px;
+    padding: 0 44px;
+    border-radius: 999px;
+    font-family: inherit; font-size: 24px; line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, filter 60ms linear, background-color 60ms linear;
+}
+.kiosk-renewal-pay {
+    border: 0;
+    background: linear-gradient(180deg, #1f7dff 0%, #0066f5 100%);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 24px rgba(0, 107, 255, 0.38), 0 12px 26px rgba(0, 107, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.kiosk-renewal-pay svg { width: 30px; height: 30px; stroke-width: 1.9; }
+.kiosk-renewal-secondary {
+    border: 1.5px solid rgba(200, 205, 213, 0.95);
+    background: rgba(255, 255, 255, 0.4);
+    color: #1f2937;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.kiosk-renewal-pay:active { transform: scale(0.97); filter: brightness(1.08); }
+.kiosk-renewal-secondary:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.7); }
+.kiosk-renewal-pay:disabled,
+.kiosk-renewal-secondary:disabled { opacity: 0.55; box-shadow: none; cursor: not-allowed; transform: none; filter: none; }
+.kiosk-renewal-aside {
+    position: relative;
+    display: flex; flex-direction: column; gap: 15px;
+    margin-top: 51px;
+}
+.kiosk-renewal-aside::before {
+    content: "";
+    position: absolute; left: -42px; top: -15px; bottom: -19px;
+    width: 1px;
+    background: rgba(15, 23, 42, 0.11);
+}
+.kiosk-renewal-plan {
+    padding: 23px 25px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 20px;
+    background: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.kiosk-renewal-plan-label {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.22em; line-height: 1.2; text-transform: uppercase;
+    color: #6b7280;
+}
+.kiosk-renewal-plan-value {
+    margin-top: 15px;
+    font-size: 27px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+}
+.kiosk-renewal-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: 20px;
+    min-height: 83px;
+    padding: 0 20px;
+    border: 2px solid rgba(75, 85, 99, 0.6); border-radius: 20px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #1f2937;
+    font-family: inherit; font-size: 24px; font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, background-color 60ms linear;
+}
+.kiosk-renewal-toggle svg { width: 30px; height: 30px; stroke-width: 1.8; }
+.kiosk-renewal-toggle:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.45); }
+.kiosk-renewal-toggle[aria-expanded="true"] { border-color: #006bff; background: rgba(0, 107, 255, 0.06); color: #0b5bd3; }
+.kiosk-renewal-plans {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+.kiosk-renewal-plans-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.kiosk-renewal-plans-title { font-size: 24px; font-weight: 700; color: #111827; }
+.kiosk-renewal-plans-sub { margin-top: 4px; font-size: 17px; font-weight: 500; color: #6b7280; }
+.kiosk-renewal-chip {
+    display: inline-flex; align-items: center;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    font-size: 16px; font-weight: 700; color: #1f2937;
+}
+.kiosk-renewal-audience { margin-top: 24px; }
+.kiosk-renewal-audience-title { font-size: 19px; font-weight: 700; color: #111827; }
+.kiosk-renewal-audience-options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.kiosk-renewal-audience-option {
+    min-height: 60px;
+    padding: 0 26px;
+    border: 1.5px solid rgba(200, 205, 213, 0.95); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    color: #1f2937;
+    font-family: inherit; font-size: 19px; font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+.kiosk-renewal-audience-option.is-quiet { color: #6b7280; font-weight: 600; }
+.kiosk-renewal-audience-option[aria-pressed="true"] { border-color: #006bff; background: rgba(0, 107, 255, 0.08); color: #0b5bd3; }
+.kiosk-renewal-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.kiosk-renewal-option {
+    display: flex; flex-direction: column; align-items: stretch;
+    min-height: 150px;
+    padding: 20px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9); border-radius: 22px;
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    color: #111827;
+    font-family: inherit; text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 60ms ease, border-color 60ms linear, background-color 60ms linear;
+}
+.kiosk-renewal-option:active { transform: scale(0.985); }
+.kiosk-renewal-option.is-selected {
+    border-color: #006bff;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 0 0 4px rgba(0, 107, 255, 0.14), 0 12px 28px rgba(0, 107, 255, 0.14);
+}
+.kiosk-renewal-option-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.kiosk-renewal-option-name { display: block; font-size: 21px; font-weight: 700; line-height: 1.2; color: #111827; }
+.kiosk-renewal-option-tag {
+    display: block; margin-top: 6px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #0b5bd3;
+}
+.kiosk-renewal-option-tag.is-current { color: #047857; }
+.kiosk-renewal-option-check {
+    display: grid; place-items: center; flex: none;
+    width: 28px; height: 28px;
+    border: 2px solid #cbd0d8; border-radius: 999px;
+    color: transparent;
+}
+.kiosk-renewal-option-check svg { width: 16px; height: 16px; stroke-width: 3; }
+.kiosk-renewal-option.is-selected .kiosk-renewal-option-check { border-color: #006bff; background: #006bff; color: #fff; }
+.kiosk-renewal-option-price { display: block; margin-top: 14px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #111827; }
+.kiosk-renewal-option-term { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; color: #4b5563; }
+.kiosk-renewal-option-desc { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.4; color: #6b7280; }
+.kiosk-renewal-option-highlights { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kiosk-renewal-option-highlights span {
+    padding: 5px 11px;
+    border: 1px solid #e5e7eb; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 13px; font-weight: 600; color: #374151;
+}
+.kiosk-renewal-status {
+    margin-top: 28px;
+    padding: 16px 20px;
+    border: 1px solid transparent; border-radius: 16px;
+    font-size: 18px; font-weight: 600; line-height: 1.4;
+}
+.kiosk-renewal-status.is-info { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.kiosk-renewal-status.is-error { border-color: #fecaca; background: #fef2f2; color: #b91c1c; }
+.kiosk-renewal-status.is-success { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+@media (max-width: 900px) {
+    .kiosk-renewal-card { padding: 60px 28px 36px; border-radius: 28px; }
+    .kiosk-renewal-close { top: 18px; right: 18px; width: 56px; height: 56px; }
+    .kiosk-renewal-main { padding-right: 60px; }
+    .kiosk-renewal-top { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+    .kiosk-renewal-aside { margin-top: 0; padding-top: 28px; border-top: 1px solid rgba(15, 23, 42, 0.1); }
+    .kiosk-renewal-aside::before { display: none; }
+    .kiosk-renewal-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .kiosk-renewal-scroll { padding: 16px 12px; }
+    .kiosk-renewal-lede { font-size: 20px; }
+    .kiosk-renewal-pay, .kiosk-renewal-secondary { flex: 1 1 100%; }
+    .kiosk-renewal-plan-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kiosk-renewal-close, .kiosk-renewal-pay, .kiosk-renewal-secondary, .kiosk-renewal-toggle, .kiosk-renewal-option { transition: none; }
+}
+
+/* "Powered by gym.software" brand mark — every kiosk page carries it. The
+   pill is solid near-white so the blue wordmark reads on the light shell,
+   the dark registration backdrop, and the lock screen alike. */
+.kiosk-powered-by {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 18px auto 0;
+    padding: 0.4rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+}
+.kiosk-powered-by__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+}
+.kiosk-powered-by__logo {
+    height: 1.05rem;
+    width: auto;
+}
+
+/* ============================================================
+   MEMBER REGISTRATION — kreg-*
+   One screen, never a scrolling one: the shell is exactly as tall as the
+   stage, its rows share that height, and every size below is tied to the
+   viewport height so the same layout fits a 768px tablet and a 1080p panel.
+
+   Nothing here blurs. The backdrop is already soft, so a translucent card
+   over it reads as glass without backdrop-filter, which the RK3566 boards
+   repaint slowly on every keystroke.
+   ============================================================ */
+/* The fingerprint prompt after sign-in draws the same panel outside the
+   registration shell, so it takes the same tokens. */
+.kreg-shell,
+.kreg-enrol {
+    --kreg-accent: #d4f56a;
+    --kreg-accent-strong: #bfe84e;
+    --kreg-ink: #151c0a;
+    --kreg-line: rgba(255, 255, 255, 0.18);
+    --kreg-card: rgba(255, 255, 255, 0.085);
+    --kreg-field: rgba(255, 255, 255, 0.10);
+    --kreg-muted: rgba(255, 255, 255, 0.72);
+    --kreg-gap: clamp(10px, 1.9vh, 22px);
+    --kreg-pad: clamp(14px, 2.7vh, 30px);
+    --kreg-field-h: clamp(42px, 6.1vh, 58px);
+    --kreg-btn-h: clamp(44px, 6.2vh, 60px);
+    --kreg-label: clamp(13px, 1.8vh, 17px);
+    --kreg-text: clamp(13px, 1.75vh, 17px);
+    --kreg-small: clamp(11px, 1.5vh, 14px);
+    --kreg-title: clamp(20px, 3.2vh, 31px);
+    --kreg-radius: clamp(14px, 2.2vh, 22px);
+}
+.kreg-shell {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--kreg-gap);
+    /* The on-screen keyboard pads the stage, and a percentage height follows
+       the padded box. Adding the keyboard's height back keeps the screen its
+       full size, so the stage scrolls the field clear of the keys rather than
+       squeezing every row into what is left. */
+    height: calc(100% + var(--kiosk-keyboard-height, 0px));
+    width: 100%;
+    overflow-x: hidden;
+    padding: clamp(10px, calc(7vh - 30px), 44px) clamp(16px, calc(8vw - 40px), 96px) clamp(8px, 1.6vh, 18px);
+    color: #fff;
+    font-size: var(--kreg-text);
+}
+/* Fixed, so it also covers the margin the kiosk layout leaves round the stage. */
+.kreg-shell::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -1;
+    background:
+        radial-gradient(60vw 52vh at 10% 6%, rgba(255, 255, 255, 0.20), transparent 70%),
+        radial-gradient(48vw 46vh at 90% 32%, rgba(255, 255, 255, 0.12), transparent 70%),
+        radial-gradient(56vw 50vh at 72% 104%, rgba(14, 18, 22, 0.46), transparent 70%),
+        radial-gradient(44vw 42vh at -2% 82%, rgba(14, 18, 22, 0.36), transparent 70%),
+        linear-gradient(180deg, #6b7278 0%, #575e64 55%, #484e54 100%);
+}
+
+/* Header: brand, the four steps, language and Home. */
+.kreg-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    /* Breathing room under the header, but only where the screen has it. */
+    padding-bottom: clamp(0px, calc(4vh - 26px), 18px);
+}
+.kreg-brand { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 18px); min-width: 0; }
+/* On a near-white tile: gym logos are drawn for the light sign-in screen, and
+   the blue gym.software mark has no contrast against grey either. */
+.kreg-brand-logo {
+    flex: none;
+    height: clamp(42px, 6.4vh, 62px); width: auto; max-width: clamp(96px, 11vw, 160px);
+    padding: clamp(5px, 0.8vh, 8px) clamp(7px, 1vh, 11px);
+    border-radius: clamp(10px, 1.6vh, 16px);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 28px rgba(10, 14, 18, 0.22);
+    object-fit: contain;
+}
+.kreg-brand-meta { min-width: 0; }
+/* A long gym name takes a second line rather than being cut short. */
+.kreg-brand-name {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: clamp(16px, 2.7vh, 28px); font-weight: 800; line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+.kreg-brand-sub {
+    margin-top: 3px;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    font-size: clamp(9px, 1.25vh, 12px); font-weight: 700; text-transform: uppercase;
+    /* Wide tracking on a wide screen, tightened where the stepper leaves the
+       brand less room, so the line is never cut short. */
+    letter-spacing: clamp(1px, calc(0.6vw - 5px), 3.6px);
+    color: var(--kreg-muted);
+}
+
+.kreg-stepper { display: flex; align-items: flex-start; justify-content: center; gap: clamp(4px, 0.7vw, 12px); }
+.kreg-step {
+    display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 0.9vh, 9px);
+    min-width: clamp(58px, 6vw, 84px);
+    padding: 0; border: 0; background: none;
+    color: var(--kreg-muted);
+    font-family: inherit; font-size: var(--kreg-small); font-weight: 700;
+    cursor: pointer;
+}
+.kreg-step:disabled { cursor: default; }
+.kreg-step-dot {
+    display: grid; place-items: center;
+    width: clamp(32px, 4.9vh, 46px); height: clamp(32px, 4.9vh, 46px);
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    font-size: clamp(14px, 2.1vh, 19px); font-weight: 800;
+}
+.kreg-step.is-reached .kreg-step-dot { border-color: var(--kreg-accent); color: var(--kreg-accent); }
+.kreg-step.is-current { color: #fff; }
+.kreg-step.is-current .kreg-step-dot {
+    border-color: transparent;
+    background: linear-gradient(180deg, #e2f985 0%, var(--kreg-accent-strong) 100%);
+    color: var(--kreg-ink);
+    box-shadow: 0 0 0 5px rgba(212, 245, 106, 0.20), 0 0 26px rgba(212, 245, 106, 0.45);
+}
+.kreg-step-line {
+    width: clamp(16px, calc(9vw - 78px), 74px); height: 2px;
+    margin-top: clamp(15px, 2.4vh, 22px);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.28);
+}
+.kreg-step-line.is-reached { background: var(--kreg-accent); }
+
+.kreg-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: clamp(8px, 1vw, 18px); }
+.kreg-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: clamp(40px, 5.6vh, 52px); padding: 0 clamp(12px, 1.3vw, 22px);
+    border: 1px solid var(--kreg-line); border-radius: clamp(10px, 1.5vh, 14px);
+    background: var(--kreg-card);
+    color: #fff;
+    font-family: inherit; font-size: var(--kreg-text); font-weight: 700; text-decoration: none;
+}
+.kreg-chip svg { width: clamp(16px, 2.3vh, 21px); height: clamp(16px, 2.3vh, 21px); }
+a.kreg-chip { cursor: pointer; }
+
+/* Workspace: capture panels beside the form, or the form alone. */
+.kreg-workspace {
+    display: grid; gap: var(--kreg-gap);
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    margin-inline: clamp(0px, calc(6vw - 48px), 54px);
+}
+.kreg-workspace.has-side { grid-template-columns: minmax(250px, 0.475fr) minmax(0, 1fr); }
+.kreg-side { display: flex; flex-direction: column; gap: var(--kreg-gap); min-height: 0; }
+
+.kreg-card {
+    position: relative;
+    display: flex; flex-direction: column; gap: var(--kreg-gap);
+    min-width: 0; min-height: 0;
+    padding: var(--kreg-pad);
+    border: 1px solid var(--kreg-line); border-radius: var(--kreg-radius);
+    background: var(--kreg-card);
+    box-shadow: 0 24px 60px rgba(10, 14, 18, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.kreg-card.is-grow { flex: 1 1 0; }
+.kreg-card.is-done { border-color: rgba(212, 245, 106, 0.55); }
+.kreg-card.is-locked > * { opacity: 0.55; }
+
+.kreg-card-head { display: flex; align-items: center; gap: clamp(10px, 1.1vw, 18px); min-width: 0; }
+.kreg-badge {
+    flex: none; display: grid; place-items: center;
+    width: clamp(30px, 4.5vh, 42px); height: clamp(30px, 4.5vh, 42px);
+    border-radius: 50%;
+    background: #d9e6ee; color: #1b2730;
+    font-size: clamp(14px, 2.1vh, 19px); font-weight: 800;
+}
+.kreg-badge svg { width: 55%; height: 55%; }
+.kreg-card.is-done .kreg-badge { background: var(--kreg-accent); color: var(--kreg-ink); }
+.kreg-card-title { font-size: clamp(16px, 2.35vh, 22px); font-weight: 800; line-height: 1.2; }
+.kreg-card-sub { margin-top: 2px; font-size: var(--kreg-text); font-weight: 500; color: var(--kreg-muted); }
+.kreg-card-flag { margin-left: auto; font-size: var(--kreg-small); font-weight: 800; color: var(--kreg-accent); }
+.kreg-card-sub.is-error { color: #fcd34d; font-weight: 700; }
+
+/* Fingerprint enrolment after sign-in or sign-up: the registration form's
+   fingerprint card on its own, over whatever screen asked for it. Sits under
+   the full-page "Are you still there?" (z-95). */
+.kreg-enrol {
+    position: fixed; inset: 0; z-index: 90;
+    display: grid; place-items: center;
+    padding: 16px;
+    background: rgba(28, 33, 38, 0.86);
+    color: #fff;
+    font-size: var(--kreg-text);
+}
+.kreg-enrol-card {
+    width: min(100%, 640px);
+    background: linear-gradient(180deg, #6b7278 0%, #575e64 55%, #484e54 100%);
+}
+.kreg-enrol-lead { font-size: var(--kreg-text); font-weight: 500; line-height: 1.45; color: var(--kreg-muted); }
+
+/* Camera preview takes whatever height the column has left, so the panel
+   never pushes the fingerprint card off the screen. */
+.kreg-camera {
+    position: relative; flex: 1 1 0; min-height: clamp(84px, 14vh, 150px);
+    overflow: hidden;
+    border-radius: clamp(10px, 1.7vh, 16px);
+    background: #1d2125;
+}
+.kreg-camera video, .kreg-camera img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kreg-camera-ghost {
+    position: absolute; inset: 9% 21%;
+    display: grid; place-items: center;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.13);
+    color: rgba(255, 255, 255, 0.34);
+}
+.kreg-camera-ghost svg { width: clamp(44px, 9vh, 90px); height: clamp(44px, 9vh, 90px); stroke-width: 1.4; }
+.kreg-corner {
+    position: absolute; width: clamp(20px, 3.4vh, 32px); height: clamp(20px, 3.4vh, 32px);
+    border: 0 solid var(--kreg-accent);
+    pointer-events: none;
+}
+.kreg-corner.is-tl { top: 9%; left: 5.5%; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 10px; }
+.kreg-corner.is-tr { top: 9%; right: 5.5%; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 10px; }
+.kreg-corner.is-bl { bottom: 9%; left: 5.5%; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 10px; }
+.kreg-corner.is-br { bottom: 9%; right: 5.5%; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 10px; }
+.kreg-camera-actions { display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr); gap: clamp(8px, 1vw, 16px); }
+
+/* Fingerprint: three tiles that stay inside the card at any width. */
+.kreg-scans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); }
+.kreg-scan {
+    display: flex; flex-direction: column; align-items: center; gap: clamp(4px, 0.9vh, 10px);
+    min-width: 0; overflow: hidden;
+    padding: clamp(8px, 1.5vh, 16px) 6px;
+    border: 1px solid var(--kreg-line); border-radius: clamp(10px, 1.6vh, 14px);
+    background: rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+.kreg-scan-name { font-size: var(--kreg-small); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.kreg-scan-icon {
+    display: grid; place-items: center;
+    width: clamp(36px, 5.7vh, 54px); height: clamp(36px, 5.7vh, 54px);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.88);
+}
+.kreg-scan-icon svg { width: 58%; height: 58%; }
+.kreg-scan-state { font-size: var(--kreg-small); font-weight: 600; color: var(--kreg-muted); white-space: nowrap; }
+.kreg-scan.is-active { border-color: #fff; background: rgba(255, 255, 255, 0.14); }
+.kreg-scan.is-active .kreg-scan-state { color: #fff; }
+.kreg-scan.is-captured { border-color: rgba(212, 245, 106, 0.6); }
+.kreg-scan.is-captured .kreg-scan-icon { background: var(--kreg-accent); color: var(--kreg-ink); }
+.kreg-scan.is-captured .kreg-scan-state { color: var(--kreg-accent); }
+
+/* Buttons */
+.kreg-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: clamp(8px, 0.9vw, 14px);
+    min-width: 0; height: var(--kreg-btn-h); padding: 0 clamp(14px, 1.8vw, 30px);
+    border: 1px solid var(--kreg-line); border-radius: clamp(12px, 2vh, 18px);
+    background: var(--kreg-card);
+    color: #fff;
+    font-family: inherit; font-size: var(--kreg-text); font-weight: 800; white-space: nowrap; text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 60ms ease, filter 60ms linear;
+}
+.kreg-btn svg { flex: none; width: clamp(16px, 2.4vh, 22px); height: clamp(16px, 2.4vh, 22px); }
+.kreg-btn:active { transform: scale(0.98); }
+.kreg-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+.kreg-btn.is-primary {
+    border-color: transparent;
+    background: linear-gradient(180deg, #e2f985 0%, var(--kreg-accent-strong) 100%);
+    color: var(--kreg-ink);
+    box-shadow: 0 10px 26px rgba(190, 232, 78, 0.22);
+}
+.kreg-btn.is-wide { width: 100%; }
+.kreg-btn.is-continue { min-width: clamp(150px, 16vw, 230px); }
+
+/* The form card */
+.kreg-form { flex: 1 1 0; }
+.kreg-form-head { display: flex; align-items: center; gap: clamp(12px, 1.3vw, 22px); min-width: 0; }
+.kreg-form-icon {
+    flex: none; display: grid; place-items: center;
+    width: clamp(44px, 7.3vh, 70px); height: clamp(44px, 7.3vh, 70px);
+    border: 1px solid var(--kreg-line); border-radius: clamp(12px, 2vh, 18px);
+    background: rgba(255, 255, 255, 0.10);
+}
+.kreg-form-icon svg { width: 52%; height: 52%; stroke-width: 1.6; }
+.kreg-form-title { font-size: var(--kreg-title); font-weight: 800; line-height: 1.15; }
+.kreg-form-sub { margin-top: clamp(1px, 0.5vh, 6px); font-size: var(--kreg-text); font-weight: 500; color: var(--kreg-muted); }
+
+.kreg-form-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--kreg-gap); }
+/* Still readable: the member can see what they will be asked next. */
+.kreg-form-body.is-locked { opacity: 0.6; }
+.kreg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--kreg-gap) clamp(12px, 1.5vw, 26px); }
+.kreg-span-2 { grid-column: 1 / -1; }
+
+.kreg-field { display: flex; flex-direction: column; gap: clamp(4px, 0.9vh, 9px); min-width: 0; }
+.kreg-label { font-size: var(--kreg-label); font-weight: 700; line-height: 1.2; color: #fff; }
+.kreg-req { margin-left: 4px; color: #ff5c5c; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); }
+.kreg-control {
+    display: flex; align-items: center; gap: clamp(8px, 0.9vw, 14px);
+    min-width: 0; height: var(--kreg-field-h); padding: 0 clamp(10px, 1.1vw, 18px);
+    border: 1px solid var(--kreg-line); border-radius: clamp(10px, 1.5vh, 13px);
+    background: var(--kreg-field);
+    cursor: text;
+}
+.kreg-control.is-select { cursor: pointer; }
+.kreg-control:focus-within { border-color: var(--kreg-accent); box-shadow: 0 0 0 3px rgba(212, 245, 106, 0.22); }
+.kreg-control > svg { flex: none; width: clamp(17px, 2.4vh, 22px); height: clamp(17px, 2.4vh, 22px); color: rgba(255, 255, 255, 0.9); }
+.kreg-control > svg.kreg-chevron { width: clamp(15px, 2.1vh, 20px); height: clamp(15px, 2.1vh, 20px); pointer-events: none; }
+#kiosk-react-root .kreg-control input,
+#kiosk-react-root .kreg-control select {
+    flex: 1 1 0; min-width: 0; height: 100%; padding: 0;
+    background-image: none;
+    color: #fff; caret-color: var(--kreg-accent);
+    font-size: var(--kreg-text); font-weight: 500;
+    cursor: inherit;
+}
+#kiosk-react-root .kreg-control input::placeholder { color: rgba(255, 255, 255, 0.62); }
+#kiosk-react-root .kreg-control select:invalid,
+#kiosk-react-root .kreg-control select.is-empty { color: rgba(255, 255, 255, 0.78); }
+.kreg-dob { display: grid; grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(8px, 1.2vw, 20px); }
+
+/* Terms: a button, so the whole row takes the tap. */
+.kreg-terms {
+    display: flex; align-items: center; gap: clamp(10px, 1vw, 16px);
+    width: 100%; padding: clamp(8px, 1.6vh, 18px) 0 0;
+    border: 0; border-top: 1px solid var(--kreg-line);
+    background: none;
+    color: #fff; text-align: left;
+    font-family: inherit; font-size: var(--kreg-small); font-weight: 500; line-height: 1.35;
+    cursor: pointer;
+}
+.kreg-terms:disabled { cursor: not-allowed; }
+.kreg-terms.is-plain { padding-top: 0; border-top: 0; }
+.kreg-terms strong { font-weight: 800; }
+.kreg-check {
+    flex: none; display: grid; place-items: center;
+    width: clamp(24px, 3.3vh, 30px); height: clamp(24px, 3.3vh, 30px);
+    border: 1.5px solid rgba(255, 255, 255, 0.8); border-radius: 7px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--kreg-ink);
+}
+.kreg-check svg { width: 74%; height: 74%; stroke-width: 3; }
+.kreg-terms[aria-checked='true'] .kreg-check { border-color: transparent; background: var(--kreg-accent); }
+
+/* Bottom row: notes and messages on the left, the way forward on the right. */
+.kreg-actions { display: flex; align-items: center; gap: clamp(10px, 1.2vw, 20px); margin-top: auto; min-width: 0; }
+.kreg-actions-notes { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.2vw, 20px); }
+.kreg-note { flex: none; font-size: var(--kreg-small); font-weight: 600; color: var(--kreg-muted); white-space: nowrap; }
+.kreg-status {
+    min-width: 0; padding: clamp(5px, 0.9vh, 9px) clamp(10px, 1vw, 14px);
+    border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 10px;
+    background: rgba(20, 26, 32, 0.42);
+    font-size: var(--kreg-small); font-weight: 700; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.kreg-status.is-success { border-color: rgba(212, 245, 106, 0.55); color: #ecfbb9; }
+.kreg-status.is-error { border-color: rgba(255, 138, 138, 0.6); color: #ffd7d7; }
+
+/* Step 2 side panel */
+.kreg-info-list { display: grid; gap: clamp(6px, 1.1vh, 12px); margin: 0; padding: 0; list-style: none; }
+.kreg-info-list li {
+    display: flex; align-items: center; gap: 10px;
+    padding: clamp(7px, 1.3vh, 13px) clamp(10px, 1vw, 14px);
+    border: 1px solid var(--kreg-line); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: var(--kreg-text); font-weight: 700;
+}
+.kreg-info-list svg { flex: none; width: 18px; height: 18px; color: var(--kreg-accent); }
+.kreg-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 32px); }
+.kreg-link svg { width: 17px; height: 17px; }
+.kreg-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: clamp(4px, 0.8vh, 8px) 0; border: 0; background: none;
+    color: var(--kreg-accent);
+    font-family: inherit; font-size: var(--kreg-text); font-weight: 800;
+    cursor: pointer;
+}
+
+/* Step 4: plans beside the summary and payment. Each column scrolls inside
+   itself if a gym sells more plans than the card is tall; the page does not. */
+.kreg-confirm { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: clamp(12px, 1.5vw, 26px); }
+.kreg-scroll {
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    display: flex; flex-direction: column; gap: clamp(7px, 1.2vh, 12px);
+}
+.kreg-scroll::-webkit-scrollbar { display: none; }
+.kreg-subhead { display: flex; align-items: center; gap: 8px; font-size: var(--kreg-label); font-weight: 800; }
+.kreg-subhead svg { flex: none; width: 17px; height: 17px; color: var(--kreg-accent); }
+.kreg-option {
+    display: flex; align-items: center; gap: clamp(10px, 1vw, 16px);
+    width: 100%; min-height: clamp(44px, 6.4vh, 60px); padding: clamp(7px, 1.2vh, 12px) clamp(10px, 1.1vw, 16px);
+    border: 1px solid var(--kreg-line); border-radius: 13px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff; text-align: left;
+    font-family: inherit; font-size: var(--kreg-text);
+    cursor: pointer;
+}
+.kreg-option:disabled { opacity: 0.45; cursor: not-allowed; }
+.kreg-option.is-selected { border-color: var(--kreg-accent); background: rgba(212, 245, 106, 0.12); }
+.kreg-option-main { flex: 1 1 0; min-width: 0; }
+.kreg-option-title { display: block; font-weight: 800; }
+.kreg-option-sub { display: block; margin-top: 1px; font-size: var(--kreg-small); font-weight: 500; color: var(--kreg-muted); }
+.kreg-option-price { flex: none; font-weight: 800; color: var(--kreg-accent); }
+.kreg-option > svg { flex: none; width: 20px; height: 20px; }
+.kreg-radio {
+    flex: none; display: grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.kreg-option.is-selected .kreg-radio { border-color: var(--kreg-accent); background: var(--kreg-accent); }
+.kreg-option.is-selected .kreg-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--kreg-ink); }
+.kreg-box {
+    padding: clamp(9px, 1.5vh, 16px) clamp(10px, 1.1vw, 16px);
+    border: 1px solid var(--kreg-line); border-radius: 13px;
+    background: rgba(255, 255, 255, 0.05);
+}
+.kreg-box.is-warning { border-color: rgba(255, 209, 102, 0.6); color: #ffe8b0; font-weight: 700; }
+.kreg-box.is-success { border-color: rgba(212, 245, 106, 0.55); }
+/* What they typed, played back in one line so the column keeps its room for
+   the renewal question and the email notice above it. */
+.kreg-recap {
+    display: flex; flex-wrap: wrap; gap: 2px clamp(10px, 1vw, 16px);
+    padding: clamp(7px, 1.2vh, 12px) clamp(10px, 1.1vw, 16px);
+    border: 1px solid var(--kreg-line); border-radius: 13px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: var(--kreg-small); font-weight: 500; line-height: 1.4;
+    color: var(--kreg-muted);
+    overflow-wrap: anywhere;
+}
+.kreg-recap strong { color: #fff; font-weight: 800; }
+.kreg-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(3px, 0.7vh, 8px) 14px; margin: 0; font-size: var(--kreg-small); }
+.kreg-summary dt { color: var(--kreg-muted); }
+.kreg-summary dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+/* Waiting on the member's phone: the one box on this screen that is telling
+   them to look somewhere else, so it is the one that stands out. */
+.kreg-box.is-waiting { border-color: rgba(212, 245, 106, 0.55); background: rgba(212, 245, 106, 0.08); }
+.kreg-box-text { margin-top: 6px; font-size: var(--kreg-small); font-weight: 500; line-height: 1.45; color: var(--kreg-muted); }
+.kreg-box-text strong { color: #fff; font-weight: 800; overflow-wrap: anywhere; }
+.kreg-box .kreg-link { padding-top: 6px; font-size: var(--kreg-small); }
+
+/* Renew automatically, or pay at the gym. Same two-row shape as the plan list
+   directly beside it, so the screen reads as one set of choices. */
+.kreg-choice { display: grid; gap: clamp(6px, 1vh, 10px); margin-top: 8px; }
+.kreg-choice .kreg-option { min-height: clamp(40px, 5.6vh, 54px); }
+
+/* "£39 a month" — the period is quieter than the number. */
+.kreg-option-period { font-weight: 600; color: var(--kreg-muted); }
+.kreg-qr { display: inline-block; margin-top: 8px; padding: 8px; border-radius: 12px; background: #fff; }
+.kreg-qr svg { display: block; width: clamp(96px, 16vh, 144px); height: clamp(96px, 16vh, 144px); }
+
+/* Already registered, fingerprint already known, and the finish screen. */
+.kreg-notice { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--kreg-gap); text-align: center; }
+.kreg-notice-icon {
+    display: grid; place-items: center;
+    width: clamp(64px, 11vh, 104px); height: clamp(64px, 11vh, 104px);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.05);
+}
+.kreg-notice-icon svg { width: 48%; height: 48%; }
+.kreg-notice-icon.is-accent { background: var(--kreg-accent); color: var(--kreg-ink); }
+.kreg-notice-eyebrow { font-size: var(--kreg-small); font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--kreg-accent); }
+.kreg-notice-title { font-size: clamp(24px, 4.2vh, 40px); font-weight: 800; line-height: 1.15; }
+.kreg-notice-text { max-width: 44em; font-size: var(--kreg-text); font-weight: 500; line-height: 1.5; color: var(--kreg-muted); }
+.kreg-notice-text strong { color: #fff; font-weight: 800; }
+.kreg-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(10px, 1.2vw, 18px); }
+
+.kreg-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-width: 0;
+    font-size: var(--kreg-small); font-weight: 500; color: var(--kreg-muted);
+}
+.kreg-footer-text { display: flex; align-items: center; gap: 12px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.kreg-footer-text strong { color: #fff; font-weight: 800; }
+.kreg-footer-sep { opacity: 0.6; }
+.kreg-footer .kiosk-powered-by { margin: 0; padding: 0.28rem 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .kreg-btn { transition: none; }
+    .kreg-btn:active { transform: none; }
+}

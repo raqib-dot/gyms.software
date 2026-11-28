@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>preview</title><style>
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+@import url("https://fonts.bunny.net/css?family=inter:400,500,600,700");
+:root {
+  --gs-bg:#030712; --gs-bg-soft:#07111f; --gs-surface:rgba(10,18,32,0.76); --gs-surface-strong:#0b1220;
+  --gs-text:#f8fafc; --gs-muted:#a7b0c0; --gs-faint:#64748b; --gs-border:rgba(255,255,255,0.10);
+  --gs-accent:#006bff; --gs-accent-2:#65a9ff; --gs-accent-3:#1684ff; --gs-accent-4:#60a5fa;
+  --gs-good:#22c55e; --gs-warn:#f59e0b; --gs-risk:#fb7185; --gs-risk-2:#ef4444;
+  --gs-shadow:0 30px 90px rgba(0,21,56,0.5); --gs-shadow-blue:0 18px 42px rgba(0,107,255,0.32);
+  --app-bg:#fff; --app-bg-soft:#f8fafc; --app-bg-muted:#f1f5f9; --app-border:#e5e7eb;
+  --app-text:#111827; --app-text-2:#374151; --app-text-3:#6b7280; --app-text-4:#9ca3af;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Plus Jakarta Sans","Inter",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:20px;color:var(--gs-text);background:var(--gs-bg);min-height:100vh}
+body.light{color:var(--gs-text);background:#fff}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gs-faint)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gs-muted)}
+</style></head>
+<body>
+<div class="col" style="gap:14px">
+  <span style="display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:7px 11px;border:1px solid rgba(0,107,255,0.4);border-radius:999px;background:rgba(0,107,255,0.09);color:var(--gs-accent-2);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase">
+    <span style="width:7px;height:7px;border-radius:999px;background:var(--gs-accent);box-shadow:0 0 22px var(--gs-accent)"></span>
+    Operating system for gyms
+  </span>
+  <span style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:48px;line-height:1;background:linear-gradient(110deg,#ffffff,#60a5fa 42%,#006bff);-webkit-background-clip:text;background-clip:text;color:transparent">Run the entire gym</span>
+  <span class="code">.gs-eyebrow + .gs-gradient-text</span>
+</div>
+</body></html>

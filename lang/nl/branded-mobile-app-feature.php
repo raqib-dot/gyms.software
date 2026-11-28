@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Sportschoolapp met je eigen merk | Web, iOS en Android',
+    'description' => 'Je sportschool op de telefoon van je leden. Breng accounts, lesboekingen, betalingen en bezoeken samen in een webapp met je eigen merk, met optionele iOS- en Android-apps.',
+    'featuresLabel' => 'Ontdek de ledenapp',
+    'hero' => [
+        'eyebrow' => 'Mobiele app',
+        'title' => 'Jouw sportschool op hun telefoon.',
+        'highlight' => 'Web, iOS en Android.',
+        'body' => 'Leden beheren hun account, boekingen, betalingen en bezoeken vanaf hun telefoon. Begin met je eigen webapp en voeg later downloadbare iOS- en Android-apps toe tegen een maandbedrag.',
+        'cta' => 'Start de proefperiode van 14 dagen',
+        'notes' => [
+            0 => 'Direct beschikbare mobiele webapp',
+            1 => 'Optionele iOS- en Android-apps',
+            2 => 'Leden beheren hun eigen account',
+        ],
+        'imageAlt' => 'Illustratie van het ledendashboard en mobiele schermen voor lesboekingen',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Ledenaccount',
+            'body' => 'Persoonlijke gegevens beheren',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Lessen boeken',
+            'body' => 'Lessen bekijken en boeken',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Betalingen',
+            'body' => 'Facturen bekijken en betalen',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Bezoekgeschiedenis',
+            'body' => 'Sportschoolbezoeken bijhouden',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Je sportschoolwebsite',
+            'body' => 'Laat nieuwe leden zich online aanmelden',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Inchecken bij de sportschool',
+            'body' => 'Een digitale ledenpas tonen',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Ledenaccount',
+            'title' => 'Alles wat leden nodig hebben in één account.',
+            'body' => 'Geef leden een eenvoudige plek om hun lidmaatschap, persoonlijke gegevens, boekingen en betalingen te beheren, allemaal vanaf hun telefoon.',
+            'bullets' => [
+                0 => 'Persoonlijke informatie bekijken en bijwerken',
+                1 => 'Lidmaatschapsstatus en verlengdatums controleren',
+                2 => 'Boekingen, betalingen en bezoekgeschiedenis openen',
+                3 => 'Contact opnemen met je sportschool en hulp vinden',
+            ],
+            'link' => 'Ontdek ledenaccounts',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Lessen boeken',
+            'title' => 'Laat leden zelf hun lessen boeken.',
+            'body' => 'Leden kunnen je rooster bekijken, een plek boeken en hun boekingen beheren waar ze ook zijn.',
+            'bullets' => [
+                0 => 'Het rooster en beschikbare plekken bekijken',
+                1 => 'Boeken of annuleren volgens de regels van je sportschool',
+                2 => 'Op de wachtlijst gaan als een les vol is',
+                3 => 'Resterende lesrechten bekijken',
+            ],
+            'link' => 'Ontdek lessen boeken',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Betalingen',
+            'title' => 'Maak betalingen eenvoudiger te beheren.',
+            'body' => 'Leden kunnen facturen bekijken, achterstallige bedragen betalen en hun betaalgegevens bijwerken vanaf hun telefoon. Je team besteedt minder tijd aan terugkerende betaalvragen.',
+            'bullets' => [
+                0 => 'Facturen en betaalgeschiedenis bekijken',
+                1 => 'Betaal een openstaand saldo online',
+                2 => 'Betaalkaarten opslaan en bijwerken',
+                3 => 'Automatische incasso instellen en verlengingen beheren',
+            ],
+            'link' => 'Ontdek betalingen',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Sportschoolhulpmiddelen',
+            'title' => 'Help leden hun sportschoolroutine te volgen.',
+            'body' => 'Geef leden een helder overzicht van recente bezoeken en komende lessen, zodat hun volgende training in beeld blijft.',
+            'bullets' => [
+                0 => 'Recente bezoeken in een activiteitenkalender bekijken',
+                1 => 'Opeenvolgende dagen van aanwezigheid volgen',
+                2 => 'Incheckgegevens en bezoekduur bekijken',
+                3 => 'Komende lesboekingen binnen handbereik houden',
+            ],
+            'link' => 'Ontdek bezoekgeschiedenis',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Online aanmelden',
+            'title' => 'Geef nieuwe leden een plek om zich aan te melden.',
+            'body' => 'Maak het eenvoudig om een lidmaatschap te kiezen en je vanaf een telefoon aan te melden. Je sportschoolwebsite brengt plannen, aanmeldinformatie en betaalopties samen.',
+            'bullets' => [
+                0 => 'Je lidmaatschapsopties bekijken',
+                1 => 'Het aanmeldformulier online invullen',
+                2 => 'De aansprakelijkheidsverklaring van je sportschool accepteren',
+                3 => 'Kiezen uit je ingeschakelde betaalmethoden',
+            ],
+            'link' => 'Ontdek lidmaatschapsplannen',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Balie',
+            'title' => 'Gebruik je eigen merk aan de balie.',
+            'body' => 'Geef leden een vertrouwde check-inervaring met de naam en het logo van je sportschool. Hun digitale ledenpas is bij aankomst klaar om te scannen.',
+            'bullets' => [
+                0 => 'QR-codes van leden voor eenvoudig inchecken',
+                1 => 'Een kioskscherm met je sportschoolmerk',
+                2 => 'Gekoppeld aan je bestaande ledengegevens',
+                3 => 'Dezelfde sportschoolidentiteit online en bij de deur',
+            ],
+            'link' => 'Ontdek toegangscontrole in de cloud',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Uitbreiding met native apps',
+        'title' => 'Wil je een eigen app in de App Store en Google Play?',
+        'body' => 'Voeg volledig gepersonaliseerde iOS- en Android-apps toe tegen een maandbedrag. Geef leden een downloadbare app met de naam, het logo en de kleuren van je sportschool.',
+        'link' => 'Vraag naar native apps',
+        'badge' => 'Beschikbaar als maandelijkse uitbreiding',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Mobiele webapp',
+                'bullets' => [
+                    0 => 'Openen via het webadres van je sportschool',
+                    1 => 'Geen app downloaden nodig',
+                    2 => 'Te gebruiken op telefoon, tablet of computer',
+                    3 => 'Een eenvoudige manier om te beginnen',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Native iOS- en Android-apps',
+                'bullets' => [
+                    0 => 'Je eigen app in de App Store',
+                    1 => 'Je eigen app op Google Play',
+                    2 => 'De naam, het logo en de kleuren van je sportschool',
+                    3 => 'Een downloadbare ervaring voor leden',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Een app die bij je sportschool past',
+        'title' => 'Kies de appervaring die bij je bedrijf past.',
+        'body' => 'Begin met de mobiele webapp of voeg iOS- en Android-apps toe voor meer manieren om verbonden te blijven.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Eenvoudig beginnen',
+                'body' => 'Leden openen je webapp en loggen in.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Meer manieren om contact te houden',
+                'body' => 'Kies uit web, iOS en Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Je eigen merk',
+                'body' => 'Behoud de identiteit van je sportschool op elk scherm.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Blijf verbonden',
+                'body' => 'Houd boekingen en sportschoolinformatie binnen handbereik.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Aan de slag',
+        'title' => 'Breng de ledenervaring samen.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Geef leden een eenvoudigere manier',
+        'highlight' => 'om verbonden te blijven.',
+        'body' => 'Je webapp met eigen merk, met optionele iOS- en Android-apps. De sportschoolhulpmiddelen die leden nodig hebben, in hun broekzak.',
+        'signature' => 'Jouw sportschool. Jouw merk. Hun telefoon.',
+    ],
+];

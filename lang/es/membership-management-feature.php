@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Software de gestión de membresías para gimnasios | Membresías y planes',
+    'description' => 'Crea membresías continuas, con contrato y de pago único con facturación flexible, derechos de uso, suspensiones de membresía y recordatorios automáticos de renovación. Todo en una plataforma.',
+    'featuresLabel' => 'Funciones de gestión de membresías',
+    'hero' => [
+        'eyebrow' => 'Funciones',
+        'title' => 'Membresías y planes',
+        'highlight' => '',
+        'subtitle' => 'Software de gestión de membresías diseñado para',
+        'accent' => 'planes flexibles.',
+        'body' => 'Crea y gestiona planes continuos, con contrato y de pago único con 7 períodos de facturación. Define derechos de uso, gestiona suspensiones y automatiza recordatorios de vencimiento e impago en una plataforma potente.',
+        'cta' => 'Comenzar prueba de 14 días',
+        'notes' => [
+            0 => 'Sin gastos de configuración',
+            1 => 'Acceso a todas las funciones',
+            2 => 'Cancela cuando quieras',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Planes continuos',
+            'body' => 'Membresías continuas flexibles',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Planes con contrato',
+            'body' => 'Membresías de duración determinada',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Planes de pago único',
+            'body' => 'Paquetes de clases y bonos de créditos',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 períodos de facturación',
+            'body' => 'Diaria, semanal, mensual y más',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Suspensiones de membresía',
+            'body' => 'Pausa y amplía automáticamente las fechas de finalización',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Derechos de uso',
+            'body' => 'Créditos de clases, límites de visitas y horarios de acceso',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Recordatorios automáticos',
+            'body' => 'Avisos de vencimiento e impago',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Reglas de acceso',
+            'body' => 'Controla cuándo pueden venir los socios',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Configuración sencilla, flexibilidad total',
+            'title' => 'Crea y gestiona planes de membresía',
+            'highlight' => 'con facilidad.',
+            'body' => 'Configura planes de membresía adaptados a tu negocio. Elige planes continuos, con contrato o de pago único, con 7 períodos de facturación distintos. Gestiona todo desde un lugar, desde precios y duración hasta derechos de uso, suspensiones y renovación.',
+            'bullets' => [
+                0 => 'Planes continuos, con contrato y de pago único',
+                1 => '7 períodos de facturación flexibles',
+                2 => 'Precios y ajustes de renovación flexibles',
+                3 => 'Consulta los socios activos y los ingresos en tiempo real',
+            ],
+            'link' => 'Descubre cómo funciona',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Derechos de uso de los socios',
+            'title' => 'Da a los socios el acceso adecuado.',
+            'body' => 'Asocia derechos de uso a cualquier plan, incluidos créditos de clases, límites de visitas y horarios de acceso. El sistema los aplica automáticamente en las reservas, el torno y la aplicación del socio.',
+            'bullets' => [
+                0 => 'Créditos de clases y límites de visitas',
+                1 => 'Horarios de acceso, por ejemplo solo en horas valle',
+                2 => 'Funciona con reservas en línea y entrada por torno',
+                3 => 'Reglas de acceso claras para personal y socios',
+            ],
+            'link' => 'Explorar los derechos de uso',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Suspensiones y facturación',
+            'title' => 'Gestiona automáticamente las suspensiones y la facturación.',
+            'body' => 'Permite a los socios suspender su membresía cuando no puedan asistir. Al reanudarla, las fechas se amplían automáticamente para conservar el tiempo que han pagado. Elige entre 7 períodos de facturación flexibles para tu negocio.',
+            'bullets' => [
+                0 => 'Suspensiones de membresía con ampliación automática',
+                1 => 'Facturación diaria, semanal, mensual, trimestral, cada 6 meses, anual o por sesión',
+                2 => 'Control total de los ajustes de renovación',
+                3 => 'Consulta el historial de suspensiones y las fechas de finalización',
+            ],
+            'link' => 'Explorar las suspensiones',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Comunicaciones automáticas',
+            'title' => 'No pierdas de vista ninguna renovación ni pago.',
+            'body' => 'Ahorra tiempo con recordatorios automáticos por correo de membresías próximas a vencer y saldos impagados. Mantén informados a los socios con mensajes oportunos para que tu equipo se centre en las personas que tiene delante.',
+            'bullets' => [
+                0 => 'Recordatorios de vencimiento antes de que finalice la membresía',
+                1 => 'Notificaciones de membresías impagadas',
+                2 => 'Horarios de recordatorio configurables',
+                3 => 'Menos seguimiento para tu equipo',
+            ],
+            'link' => 'Explorar las comunicaciones',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Ejemplos de membresías',
+        'title' => 'Planes para cada tipo de socio.',
+        'body' => 'Desde membresías ilimitadas hasta contratos de duración determinada y paquetes de clases, gym.software te ofrece flexibilidad para crear los planes adecuados para tus socios.',
+        'note' => 'Planes de membresía ilustrativos. Tú defines tus precios.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Diseñado para negocios de fitness',
+        'title' => '¿Por qué gym.software?',
+        'body' => 'Herramientas de membresía potentes para crecer, ahorrar tiempo y conservar a los socios durante más tiempo.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Configuración flexible de planes',
+                'body' => 'Crea los planes ideales para tus socios.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Menos tareas administrativas',
+                'body' => 'Automatiza renovaciones, recordatorios y suspensiones.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Mayor fidelización',
+                'body' => 'Mantén el interés de los socios y sigue en contacto.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Compatible con tornos',
+                'body' => 'Los derechos de uso se aplican al control de acceso y a la entrada.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Una plataforma conectada',
+        'title' => 'Más tiempo para tus socios.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Crea tus planes',
+                'body' => 'Elige el precio, la permanencia y el período de facturación.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Define tus reglas de acceso',
+                'body' => 'Asocia clases, visitas y horarios de acceso a cada plan.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Mantén todo en marcha',
+                'body' => 'Gestiona renovaciones, suspensiones y recordatorios desde un lugar.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Prueba gym.software',
+        'title' => 'Empieza con la gestión de membresías',
+        'highlight' => 'durante 14 días.',
+        'body' => 'Explora toda la plataforma durante 14 días. Acceso completo a todas las funciones, sin gastos de configuración y cancelación en cualquier momento.',
+        'signature' => 'Tus planes. Tus socios. Todo en un lugar.',
+    ],
+];

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Registration</string>
+    <string name="kiosk_path_suffix">/registration</string>
+    <string name="kiosk_pairing_type">registration</string>
+</resources>

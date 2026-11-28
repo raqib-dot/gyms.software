@@ -1,0 +1,8 @@
+Use case: ads-marketing.
+Create a finished Open Graph social sharing image for Premium Fitness, a strength and conditioning gym in Sparkbrook, Birmingham, UK, website premiumfitness.one.
+Canvas: landscape 1200 x 630 pixels, aspect ratio 1.90476:1. All text fully legible with generous 60-pixel safe margins.
+Match the live site's visual identity: pitch black, bright acid lime #c8ff00 and clean white; bold condensed uppercase sports typography; serious, confident, premium fitness editorial design.
+Composition: sophisticated dark strength-training equipment photograph at right: a substantial black kettlebell in the foreground, orderly dumbbells receding behind it, realistic iron texture and subtle lime edge light. Atmospheric black gradient on the left for crisp headline. This is an evocative equipment close-up, not a claimed photograph of the actual venue. No people.
+Top left brand lockup: a restrained black rounded square with white letters "PF", followed by white "PREMIUM FITNESS" and small grey "STRENGTH & CONDITIONING". Main headline in large white type "SERIOUS TRAINING." with "REAL RESULTS." directly underneath in lime, readable at thumbnail size. Keep clear hierarchy and do not make the brand small. Under the headline, smaller white location "SPARKBROOK, BIRMINGHAM". Bottom left or bottom edge "premiumfitness.one". One thin lime rule for polish; no clutter, no buttons, no UI cards, no price, no additional copy, no stock watermark, no fake logos.
+Exact text only: "PF", "PREMIUM FITNESS", "STRENGTH & CONDITIONING", "SERIOUS TRAINING.", "REAL RESULTS.", "SPARKBROOK, BIRMINGHAM", "premiumfitness.one".
+Produce a complete polished image ready for link previews, not a webpage screenshot or a framed mockup.

@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+:root {
+  --gs-bg:#030712; --gs-bg-soft:#07111f; --gs-surface:rgba(10,18,32,0.76); --gs-surface-strong:#0b1220;
+  --gs-text:#f8fafc; --gs-muted:#a7b0c0; --gs-faint:#64748b; --gs-border:rgba(255,255,255,0.10);
+  --gs-accent:#006bff; --gs-accent-2:#65a9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:20px;color:var(--gs-text);background:var(--gs-bg);min-height:100vh;position:relative}
+body.light{background:#fff;color:#111827}
+body.aura::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 78% 9%,rgba(0,107,255,.22),transparent 31rem),radial-gradient(circle at 16% 17%,rgba(101,169,255,.10),transparent 29rem),linear-gradient(180deg,#030712,#07111f 47%,#030712)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gs-faint)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gs-muted)}
+body{padding:30px 20px}</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script></head>
+<body class="aura">
+<div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);align-items:center;gap:20px;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 24px;background:rgba(255,255,255,.94)">
+  <p style="margin:0;font:800 13px 'Plus Jakarta Sans';color:#334155">Connects with the tools you already pay for</p>
+  
+    <div style="font:900 14px 'Plus Jakarta Sans';color:#0f172a;opacity:.78;text-align:center">GoCardless</div>
+  
+    <div style="font:900 14px 'Plus Jakarta Sans';color:#0f172a;opacity:.78;text-align:center">Stripe</div>
+  
+    <div style="font:900 14px 'Plus Jakarta Sans';color:#0f172a;opacity:.78;text-align:center">Mailgun</div>
+  
+    <div style="font:900 14px 'Plus Jakarta Sans';color:#0f172a;opacity:.78;text-align:center">Twilio</div>
+  
+    <div style="font:900 14px 'Plus Jakarta Sans';color:#0f172a;opacity:.78;text-align:center">Xero</div>
+  
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script></body></html>

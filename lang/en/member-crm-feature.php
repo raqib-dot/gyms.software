@@ -1,0 +1,90 @@
+<?php
+
+return [
+    'title' => 'Gym CRM & Member Management Software | Gym Software',
+    'description' => 'Keep gym member profiles, memberships, payments, visits and staff notes together. Spot members who need a follow-up and support stronger member relationships.',
+    'featuresLabel' => 'Explore member CRM features',
+    'hero' => [
+        'eyebrow' => 'Member CRM',
+        'title' => 'Know your members.',
+        'highlight' => 'Keep every detail connected.',
+        'body' => 'Give your team a complete view of every member. See profiles, memberships, payments, visits and notes, with the tools to follow up in one place.',
+        'cta' => 'Start 14-day trial',
+        'notes' => ['Member profiles', 'Visit history', 'Follow-up tools'],
+        'imageAlt' => 'Example gym dashboard showing members, recent activity and follow-ups',
+    ],
+    'features' => [
+        ['icon' => 'user', 'title' => 'Member profiles', 'body' => 'Store contact details, memberships, notes and more.', 'target' => 'profile'],
+        ['icon' => 'calendar', 'title' => 'Visit history', 'body' => 'See attendance history at a glance.', 'target' => 'attendance'],
+        ['icon' => 'users', 'title' => 'Members to follow up', 'body' => 'Find members who may need a check-in.', 'target' => 'churn'],
+        ['icon' => 'mail', 'title' => 'Email & text messages', 'body' => 'Keep in touch with a member or a selected group.', 'target' => 'communication'],
+        ['icon' => 'database', 'title' => 'Import & export', 'body' => 'Bring in or download your member list.', 'target' => 'data'],
+        ['icon' => 'barcode', 'title' => 'Check-in details', 'body' => 'View gym visits and attendance patterns.', 'target' => 'attendance'],
+    ],
+    'sections' => [
+        [
+            'id' => 'profile', 'eyebrow' => 'Member profiles',
+            'title' => 'Find the details you need quickly.',
+            'body' => 'Open a member profile to see contact details, emergency contacts, memberships, payments, visit history and notes in one place.',
+            'bullets' => ['View contact and emergency details', 'Check membership status and payment history', 'See gym visits and recent account activity', 'Add useful notes for your team'],
+            'link' => 'Explore membership management', 'anchor' => 'feat-members',
+        ],
+        [
+            'id' => 'attendance', 'eyebrow' => 'Attendance insights',
+            'title' => 'See who has stopped coming.',
+            'body' => 'Notice longer gaps between visits and find members who may need a friendly check-in. Give your team a clearer view of attendance.',
+            'bullets' => ['View visit history and attendance trends', 'Find members who have not visited for 30 days', 'Spot changes in a member’s usual routine', 'Filter your member list by plan and attendance'],
+            'link' => 'Explore attendance reports', 'anchor' => 'feat-reports',
+        ],
+        [
+            'id' => 'churn', 'eyebrow' => 'Follow-up tools',
+            'title' => 'Know who may need a check-in.',
+            'body' => 'Find members with fewer visits, memberships due to renew or payment problems. Use the list to decide who to contact and how you can help.',
+            'bullets' => ['Review members who may need attention', 'Check expiring memberships and payment issues', 'Follow up with a call, email or text message', 'Keep useful details in shared staff notes'],
+            'link' => 'Explore member reports', 'anchor' => 'feat-reports',
+        ],
+        [
+            'id' => 'communication', 'eyebrow' => 'Member communications',
+            'title' => 'Keep in touch with your members.',
+            'body' => 'Email members from their profile or contact a selected group. Send text messages with the SMS add-on, and keep staff notes to help your team respond.',
+            'bullets' => ['Send individual or group emails', 'Send text messages with the SMS add-on', 'View recorded email delivery history', 'Reply to support requests and add staff notes'],
+            'link' => 'See it in a live demo', 'anchor' => 'feat-marketing',
+        ],
+        [
+            'id' => 'data', 'eyebrow' => 'Mobile CRM',
+            'title' => 'Bring your member list with you.',
+            'body' => 'Open your gym account on your phone to search for members, view their details and add notes wherever you are.',
+            'bullets' => ['Search your member list quickly', 'View profiles and check-in details on mobile', 'Add notes to keep your team updated', 'Import or export member lists from your gym account'],
+            'link' => 'Explore the branded member app', 'anchor' => 'feat-members',
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'The benefits',
+        'title' => 'Give your team a clearer member record.',
+        'body' => 'Useful information for every conversation.',
+        'items' => [
+            ['icon' => 'target', 'title' => 'Focus your follow-ups', 'body' => 'Find the right members to contact at the right time.'],
+            ['icon' => 'chart', 'title' => 'Notice longer absences', 'body' => 'Spot changes in attendance and offer support.'],
+            ['icon' => 'users', 'title' => 'Contact the right group', 'body' => 'Filter members before sending your message.'],
+            ['icon' => 'help', 'title' => 'Reduce routine questions', 'body' => 'Give your team quick access to member details.'],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'A simple process',
+        'title' => 'Support members from the day they join.',
+        'items' => [
+            ['time' => '1', 'title' => 'Create the profile', 'body' => 'Add member and emergency contact details.', 'icon' => 'user'],
+            ['time' => '2', 'title' => 'Check the details', 'body' => 'View memberships, payments and notes.', 'icon' => 'check'],
+            ['time' => '3', 'title' => 'Record gym visits', 'body' => 'Build a history as members check in.', 'icon' => 'calendar'],
+            ['time' => '4', 'title' => 'Look for changes', 'body' => 'Spot fewer visits or overdue renewals.', 'icon' => 'chart'],
+            ['time' => '5', 'title' => 'Plan follow-ups', 'body' => 'Review the list and decide who to contact.', 'icon' => 'note'],
+            ['time' => '6', 'title' => 'Start conversations', 'body' => 'Reach out and help members stay involved.', 'icon' => 'message'],
+        ],
+    ],
+    'closing' => [
+        'title' => 'Get to know your members',
+        'highlight' => 'beyond their membership number.',
+        'body' => 'Build stronger relationships with a clearer picture of every member.',
+        'signature' => 'Member profiles · Visit history · Follow-up tools',
+    ],
+];

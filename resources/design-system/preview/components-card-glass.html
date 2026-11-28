@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@import url("https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800");
+:root {
+  --gs-bg:#030712; --gs-bg-soft:#07111f; --gs-surface:rgba(10,18,32,0.76); --gs-surface-strong:#0b1220;
+  --gs-text:#f8fafc; --gs-muted:#a7b0c0; --gs-faint:#64748b; --gs-border:rgba(255,255,255,0.10);
+  --gs-accent:#006bff; --gs-accent-2:#65a9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Plus Jakarta Sans",sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:20px;color:var(--gs-text);background:var(--gs-bg);min-height:100vh;position:relative}
+body.light{background:#fff;color:#111827}
+body.aura::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 78% 9%,rgba(0,107,255,.22),transparent 31rem),radial-gradient(circle at 16% 17%,rgba(101,169,255,.10),transparent 29rem),linear-gradient(180deg,#030712,#07111f 47%,#030712)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gs-faint)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--gs-muted)}
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script></head>
+<body class="aura">
+<div style="display:flex;gap:14px;align-items:stretch">
+  <div style="border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px;background:rgba(10,18,32,.76);width:240px;min-height:180px;backdrop-filter:blur(20px)">
+    <div style="width:44px;height:44px;border-radius:12px;background:rgba(0,107,255,.12);border:1px solid rgba(0,107,255,.18);display:grid;place-items:center;color:#65a9ff;margin-bottom:14px">
+      <i data-lucide="users" style="width:22px;height:22px"></i>
+    </div>
+    <div style="font:800 17px 'Plus Jakarta Sans';color:#f8fafc;margin-bottom:6px">Member CRM</div>
+    <div style="font:400 13px 'Plus Jakarta Sans';color:#a7b0c0;line-height:1.5">Profiles, plans, check-ins, risk scores — one screen per member.</div>
+  </div>
+  <div style="position:relative;overflow:hidden;border:1px solid rgba(96,165,250,.22);border-radius:22px;padding:22px;background:linear-gradient(145deg,rgba(15,23,42,.86),rgba(5,12,24,.9));box-shadow:0 26px 80px rgba(0,0,0,.26);width:240px;min-height:180px">
+    <div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 0%,rgba(0,107,255,.15),transparent 40%)"></div>
+    <div style="position:relative">
+      <div style="width:44px;height:44px;border-radius:12px;background:rgba(0,107,255,.18);display:grid;place-items:center;color:#60a5fa;margin-bottom:14px">
+        <i data-lucide="zap" style="width:22px;height:22px"></i>
+      </div>
+      <div style="font:800 17px 'Plus Jakarta Sans';color:#f8fafc;margin-bottom:6px">Platform tile</div>
+      <div style="font:400 13px 'Plus Jakarta Sans';color:#b6c2d6;line-height:1.5">Heavy dark card with blue corner-glow and 145° gradient.</div>
+    </div>
+  </div>
+  <div style="border:1px solid #e5e7eb;border-radius:12px;padding:18px;background:#fff;width:240px;min-height:180px;box-shadow:rgba(19,19,22,.7) 0 1px 5px -4px,rgba(34,42,53,.08) 0 0 0 1px,rgba(34,42,53,.05) 0 4px 8px 0">
+    <div style="width:40px;height:40px;border-radius:10px;background:#eff6ff;display:grid;place-items:center;color:#006bff;margin-bottom:12px">
+      <i data-lucide="bar-chart-3" style="width:20px;height:20px"></i>
+    </div>
+    <div style="font:700 15px 'Plus Jakarta Sans';color:#111827;margin-bottom:4px">App card</div>
+    <div style="font:400 13px 'Plus Jakarta Sans';color:#6b7280;line-height:1.5">Clean white surface for the dashboard — ring shadow lifts it.</div>
+  </div>
+</div>
+
+<script>if(window.lucide)lucide.createIcons();</script></body></html>

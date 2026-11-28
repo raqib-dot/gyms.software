@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Check Out</string>
+    <string name="kiosk_path_suffix">/checkout</string>
+    <string name="kiosk_pairing_type">check_out</string>
+</resources>

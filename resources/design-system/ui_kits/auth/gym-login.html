@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign in — gym.software</title>
+<link rel="icon" href="../../assets/logo/favicon-180.png" />
+<link rel="stylesheet" href="auth.css" />
+</head>
+<body data-screen-label="Gym owner login">
+
+<div class="auth-split">
+
+  <!-- ─── FORM PANE (left) ─────────────────────────────────────── -->
+  <aside class="auth-form-pane">
+    <div class="auth-form-inner">
+
+      <a class="auth-brand" href="../marketing/index.html" aria-label="gym.software home">
+        <img src="../../assets/logo/gymsoftware-logo.png" alt="gym.software" />
+      </a>
+
+      <div style="flex: 1.4"></div>
+
+      <span class="auth-eyebrow-form" data-i18n="auth.gym.eyebrow">Gym owner</span>
+      <h1 class="auth-h1" data-i18n="auth.gym.h1">Welcome back.</h1>
+      <p class="auth-sub">
+        <span data-i18n="auth.gym.sub">Sign in to run the gym from one screen — members, classes, billing, kiosk, and reports.</span>
+      </p>
+
+      <form class="auth-form" onsubmit="event.preventDefault(); doSignIn();">
+
+        <div class="auth-field">
+          <div class="auth-field-label-row">
+            <label class="auth-label" for="email" data-i18n="auth.email">Email</label>
+          </div>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <path d="m4 7 7.4 5.3a2 2 0 0 0 2.2 0L21 7"/>
+              </svg>
+            </span>
+            <input class="auth-input" type="email" id="email" name="email" required
+                   placeholder="you@yourgym.com" autocomplete="email" autofocus />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-field-label-row">
+            <label class="auth-label" for="password" data-i18n="auth.password">Password</label>
+            <a class="auth-forgot" href="#forgot" data-i18n="auth.forgot">Forgot password?</a>
+          </div>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input class="auth-input" type="password" id="password" name="password" required
+                   placeholder="••••••••••" autocomplete="current-password" />
+            <button type="button" class="auth-pass-toggle" aria-label="Show password" id="togglePw">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-row">
+          <label class="auth-check">
+            <input type="checkbox" name="remember" checked />
+            <span data-i18n="auth.remember">Keep me signed in</span>
+          </label>
+          <span style="color:#9ca3af; font-size: 12px;"><span data-i18n="auth.session">Single-device session</span></span>
+        </div>
+
+        <button type="submit" class="auth-submit" data-i18n="auth.signin">Sign in<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+
+        <div class="auth-divider" data-i18n="auth.or">Or</div>
+
+        <div class="auth-oauth">
+          <button type="button" class="auth-oauth-btn">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 8 3l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 8 3l5.7-5.7C34.2 6.1 29.4 4 24 4 16.1 4 9.3 8.6 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3c-2 1.5-4.5 2.5-7.3 2.5-5.2 0-9.6-3.3-11.3-8L6.3 33C9.2 39.2 16 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.5l6.3 5.3C40.6 35.8 44 30.4 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+            </svg>
+            <span data-i18n="auth.google">Continue with Google</span>
+          </button>
+          <button type="button" class="auth-oauth-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m22 2-11 11"/>
+              <path d="M22 2 15 22l-4-9-9-4z"/>
+            </svg>
+            <span data-i18n="auth.magic">Email me a magic link</span>
+          </button>
+        </div>
+
+      </form>
+
+      <p class="auth-footer-text">
+        <span data-i18n="auth.newhere">New to gym.software?</span> <a href="#trial" data-i18n="auth.starttrial">Start a 14-day trial</a>
+      </p>
+
+      <div class="auth-utility">
+        <div class="auth-utility-links">
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#status" style="display:inline-flex; align-items:center; gap:6px;">
+            <span style="width:6px; height:6px; border-radius:999px; background:#22c55e; box-shadow:0 0 8px #22c55e;"></span>
+            Status
+          </a>
+        </div>
+        <label class="auth-lang">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <select autocomplete="off">
+            <option>EN</option><option>ES</option><option>PT-BR</option>
+            <option>FR</option><option>DE</option><option>IT</option><option>NL</option>
+          </select>
+        </label>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ─── HERO PANE (right) ────────────────────────────────────── -->
+  <section class="auth-hero-pane" aria-hidden="true">
+    <div class="auth-hero-img" style="background-image: url('../../assets/imagery/trainer-coaching-1.webp');"></div>
+
+    <div class="auth-hero-content">
+      <span class="auth-eyebrow">The all-in-one gym platform</span>
+      <h2 class="auth-hero-h1">
+        Run the entire gym from <em>one screen.</em>
+      </h2>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <div class="auth-hero-stat">
+          <div class="auth-hero-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M9.07 6A6 6 0 0 1 18 11"/>
+            </svg>
+          </div>
+          <div>
+            <div class="auth-hero-stat-value">3 seconds</div>
+            <div class="auth-hero-stat-label">Avg member check-in</div>
+          </div>
+        </div>
+        <div class="auth-hero-stat">
+          <div class="auth-hero-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <div>
+            <div class="auth-hero-stat-value">+18%</div>
+            <div class="auth-hero-stat-label">90-day retention lift</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap: 12px; color: rgba(255,255,255,0.66); font-size: 12px; font-weight: 700;">
+        <div style="display:flex;">
+          <div style="width:28px; height:28px; border-radius:999px; border:2px solid #030712; margin-left:-6px; background:linear-gradient(135deg,#e0f2fe,#fef3c7); display:grid; place-items:center; color:#172033; font-size:10px; font-weight:900;">IP</div>
+          <div style="width:28px; height:28px; border-radius:999px; border:2px solid #030712; margin-left:-6px; background:linear-gradient(135deg,#fed7aa,#f0abfc); display:grid; place-items:center; color:#172033; font-size:10px; font-weight:900;">FC</div>
+          <div style="width:28px; height:28px; border-radius:999px; border:2px solid #030712; margin-left:-6px; background:linear-gradient(135deg,#a7f3d0,#93c5fd); display:grid; place-items:center; color:#172033; font-size:10px; font-weight:900;">BX</div>
+          <div style="width:28px; height:28px; border-radius:999px; border:2px solid #030712; margin-left:-6px; background:linear-gradient(135deg,#fbcfe8,#fef9c3); display:grid; place-items:center; color:#172033; font-size:10px; font-weight:900;">RG</div>
+        </div>
+        Trusted by 800+ gyms across the UK, EU, and US
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="../marketing/mk-i18n.js"></script>
+<script src="../marketing/mk-i18n-pages.js"></script>
+<script>
+  // password show/hide
+  const tog = document.getElementById("togglePw");
+  tog.addEventListener("click", () => {
+    const i = document.getElementById("password");
+    i.type = i.type === "password" ? "text" : "password";
+  });
+
+  function doSignIn() {
+    const btn = document.querySelector(".auth-submit");
+    const orig = btn.innerHTML;
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+           stroke-linecap="round" style="animation: spin 0.8s linear infinite;">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      Signing you in…`;
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      window.alert("Demo only — this is a design recreation, not a live login.");
+    }, 1100);
+  }
+</script>
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+body:has(#admin-new-gyms-root) .app-page-content {
+    background: #f6f8fc;
+    padding: 28px 32px 18px !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-bottom-color: #dce5f0 !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04) !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-row {
+    gap: 16px;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-actions {
+    gap: 10px !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-control,
+body:has(#admin-new-gyms-root) .app-topbar-search-btn,
+body:has(#admin-new-gyms-root) .app-topbar-kbd,
+body:has(#admin-new-gyms-root) #owner-language-switcher {
+    border-radius: 9px !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-quick-add {
+    align-items: center !important;
+    background: linear-gradient(180deg, #2779ff, #0f64eb) !important;
+    box-shadow: 0 12px 24px rgba(20, 104, 236, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    min-height: 44px !important;
+    min-width: 118px !important;
+    white-space: nowrap !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-quick-add span {
+    white-space: nowrap !important;
+}
+
+body:has(#admin-new-gyms-root) .app-topbar-menu {
+    border-radius: 12px !important;
+    box-shadow: 0 22px 56px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.03) !important;
+    margin-top: 10px !important;
+    z-index: 1100 !important;
+}
+
+body:has(#admin-new-gyms-root) #sidebar .app-nav-link.is-active {
+    background: linear-gradient(90deg, rgba(21, 109, 255, 0.14), rgba(21, 109, 255, 0.06)) !important;
+    color: #075ee5 !important;
+    font-weight: 800 !important;
+}
+
+body:has(#admin-new-gyms-root) #sidebar .app-nav-link.is-active svg {
+    color: #126bff !important;
+}
+
+html.dark body:has(#admin-new-gyms-root) .app-page-content {
+    background: #040b15;
+}
+
+html.dark body:has(#admin-new-gyms-root) .app-topbar {
+    background: rgba(3, 9, 19, 0.92) !important;
+    border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24) !important;
+}
+
+html.dark body:has(#admin-new-gyms-root) #sidebar {
+    background: linear-gradient(180deg, #06101f 0%, #081424 100%) !important;
+}
+
+html.dark body:has(#admin-new-gyms-root) .app-topbar-menu {
+    background: rgba(8, 18, 32, 0.98) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(148, 163, 184, 0.06) !important;
+}
+
+html.dark body:has(#admin-new-gyms-root) #sidebar .app-nav-link.is-active {
+    background: linear-gradient(90deg, rgba(22, 119, 255, 0.24), rgba(22, 119, 255, 0.08)) !important;
+    color: #dbeafe !important;
+}
+
+.admin-new-gyms-react {
+    --ang-bg: #f6f8fc;
+    --ang-panel: #ffffff;
+    --ang-panel-soft: #f8fbff;
+    --ang-border: #dce5f0;
+    --ang-border-strong: #ccd8e8;
+    --ang-text: #111827;
+    --ang-muted: #62708a;
+    --ang-faint: #8b9ab0;
+    --ang-blue: #1677ff;
+    --ang-green: #19b96f;
+    --ang-orange: #fb8500;
+    --ang-purple: #9b4dff;
+    --ang-red: #ef4444;
+    --ang-shadow: 0 18px 44px rgba(15, 23, 42, 0.07);
+    color: var(--ang-text);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.admin-new-gyms-react *,
+.admin-new-gyms-react *::before,
+.admin-new-gyms-react *::after {
+    box-sizing: border-box;
+    letter-spacing: 0;
+}
+
+.ang-page-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 18px;
+    justify-content: space-between;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ang-title-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ang-title-row h1 {
+    color: var(--ang-text);
+    font-size: 28px;
+    font-weight: 850;
+    line-height: 1.12;
+    margin: 0;
+}
+
+.ang-title-row span {
+    background: rgba(25, 185, 111, 0.12);
+    border: 1px solid rgba(25, 185, 111, 0.28);
+    border-radius: 7px;
+    color: #0f9f5f;
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 850;
+    line-height: 1;
+    padding: 8px 13px;
+}
+
+.ang-page-header p {
+    color: var(--ang-muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 0;
+}
+
+.ang-page-actions,
+.ang-panel-header,
+.ang-metric-main,
+.ang-button,
+.ang-search-control,
+.ang-select-control,
+.ang-row-actions,
+.ang-table-footer,
+.ang-table-footer nav,
+.ang-table-footer label,
+.ang-activity-panel header,
+.ang-activity-footer {
+    align-items: center;
+    display: flex;
+}
+
+.ang-page-actions {
+    flex: 0 0 auto;
+    gap: 12px;
+    justify-content: flex-end;
+    padding-top: 2px;
+}
+
+.ang-button {
+    border: 1px solid var(--ang-border-strong);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 850;
+    gap: 8px;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 104px;
+    padding: 0 16px;
+    text-decoration: none;
+    transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease;
+    white-space: nowrap;
+}
+
+.ang-button:hover,
+.ang-button:focus-visible,
+.ang-select-control:focus-within,
+.ang-search-control:focus-within,
+.ang-row-actions a:hover,
+.ang-row-actions button:hover,
+.ang-row-menu summary:hover,
+.ang-table-footer a:hover,
+.ang-table-footer select:focus-visible {
+    border-color: rgba(22, 119, 255, 0.56);
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.15);
+    outline: none;
+}
+
+.ang-button.is-primary {
+    background: linear-gradient(180deg, #2a7fff, #0e64ea);
+    border-color: #0e64ea;
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(22, 119, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ang-button.is-primary:hover {
+    transform: translateY(-1px);
+}
+
+.ang-button:disabled,
+.ang-button.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+    transform: none;
+}
+
+.ang-button.is-secondary,
+.ang-button.is-filter {
+    background: var(--ang-panel);
+    color: var(--ang-text);
+}
+
+.ang-button.is-filter {
+    color: var(--ang-blue);
+}
+
+.ang-button.is-filter em {
+    align-items: center;
+    background: var(--ang-blue);
+    border-radius: 999px;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 11px;
+    font-style: normal;
+    height: 20px;
+    justify-content: center;
+    min-width: 20px;
+    padding: 0 5px;
+}
+
+.ang-metrics-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ang-panel,
+.ang-metric-card {
+    background: var(--ang-panel);
+    border: 1px solid var(--ang-border);
+    border-radius: 8px;
+    box-shadow: var(--ang-shadow);
+}
+
+.ang-metric-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 132px;
+    padding: 22px 20px;
+    position: relative;
+}
+
+.ang-info-icon {
+    color: var(--ang-faint);
+    position: absolute;
+    right: 18px;
+    top: 18px;
+}
+
+.ang-metric-main {
+    gap: 18px;
+    min-width: 0;
+}
+
+.ang-metric-icon {
+    align-items: center;
+    border-radius: 999px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 58px;
+    justify-content: center;
+    width: 58px;
+}
+
+.ang-metric-main p {
+    color: var(--ang-muted);
+    font-size: 13px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.ang-metric-main strong {
+    color: var(--ang-text);
+    display: block;
+    font-size: 28px;
+    font-weight: 850;
+    line-height: 1;
+}
+
+.ang-trend {
+    align-items: center;
+    color: var(--ang-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 850;
+    gap: 5px;
+    margin-top: 12px;
+}
+
+.ang-trend small {
+    color: var(--ang-faint);
+    font-weight: 700;
+}
+
+.ang-trend.is-up {
+    color: var(--ang-green);
+}
+
+.ang-trend.is-down {
+    color: var(--ang-red);
+}
+
+.ang-trend.is-flat,
+.ang-metric-card.is-zero .ang-trend {
+    color: var(--ang-muted);
+}
+
+.ang-metric-card.is-zero .ang-metric-icon {
+    background: var(--ang-panel-soft);
+    color: var(--ang-faint);
+}
+
+.ang-sparkline {
+    bottom: 22px;
+    color: currentColor;
+    height: 34px;
+    position: absolute;
+    right: 19px;
+    width: 96px;
+}
+
+.ang-sparkline polyline {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+}
+
+.ang-sparkline line {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.8;
+}
+
+.ang-sparkline.is-empty {
+    color: var(--ang-faint);
+    opacity: 0.72;
+}
+
+/* Currency series colors (validated for CVD separation and contrast on the
+   card surfaces; dark steps are re-picked, not auto-flipped). */
+.ang-spark-gbp {
+    color: #1677ff;
+}
+
+.ang-spark-usd {
+    color: #fb8500;
+}
+
+.ang-spark-eur {
+    color: #0fa27c;
+}
+
+html.dark .ang-spark-usd {
+    color: #d97706;
+}
+
+html.dark .ang-spark-eur {
+    color: #0d9488;
+}
+
+.ang-currency-legend {
+    color: var(--ang-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 11px;
+    font-weight: 800;
+    gap: 4px 12px;
+    margin-top: 8px;
+}
+
+.ang-currency-legend-item {
+    align-items: center;
+    display: inline-flex;
+    gap: 5px;
+}
+
+.ang-currency-dot {
+    background: currentColor;
+    border-radius: 999px;
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+}
+
+.tone-blue {
+    color: var(--ang-blue);
+}
+
+.tone-blue .ang-metric-icon,
+.ang-funnel-step.tone-0 .ang-funnel-icon,
+.ang-funnel-step.tone-1 .ang-funnel-icon {
+    background: rgba(22, 119, 255, 0.12);
+    color: var(--ang-blue);
+}
+
+.tone-green,
+.ang-status-pill.tone-green {
+    color: var(--ang-green);
+}
+
+.tone-green .ang-metric-icon,
+.ang-funnel-step.tone-4 .ang-funnel-icon {
+    background: rgba(25, 185, 111, 0.14);
+    color: var(--ang-green);
+}
+
+.tone-orange,
+.ang-status-pill.tone-orange {
+    color: var(--ang-orange);
+}
+
+.tone-orange .ang-metric-icon,
+.ang-funnel-step.tone-3 .ang-funnel-icon {
+    background: rgba(251, 133, 0, 0.14);
+    color: var(--ang-orange);
+}
+
+.tone-purple {
+    color: var(--ang-purple);
+}
+
+.tone-purple .ang-metric-icon,
+.ang-funnel-step.tone-2 .ang-funnel-icon {
+    background: rgba(155, 77, 255, 0.13);
+    color: var(--ang-purple);
+}
+
+.tone-red,
+.ang-status-pill.tone-red {
+    color: var(--ang-red);
+}
+
+.ang-analytics-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: minmax(420px, 0.9fr) minmax(560px, 1fr);
+}
+
+.ang-panel {
+    min-width: 0;
+}
+
+.ang-signups-panel,
+.ang-funnel-panel {
+    padding: 20px 20px 22px;
+}
+
+.ang-panel-header {
+    gap: 10px;
+    justify-content: flex-start;
+    min-height: 28px;
+}
+
+.ang-panel-header h2,
+.ang-activity-panel h2 {
+    color: var(--ang-text);
+    font-size: 15px;
+    font-weight: 850;
+    margin: 0;
+}
+
+.ang-panel-header > svg {
+    color: var(--ang-faint);
+}
+
+.ang-panel-header select {
+    appearance: none;
+    background: var(--ang-panel-soft);
+    border: 1px solid var(--ang-border);
+    border-radius: 7px;
+    color: var(--ang-muted);
+    font-size: 12px;
+    font-weight: 750;
+    height: 34px;
+    margin-left: auto;
+    padding: 0 34px 0 12px;
+}
+
+.ang-chart-wrap {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: 30px minmax(0, 1fr);
+    margin-top: 10px;
+    position: relative;
+}
+
+.ang-y-axis {
+    color: var(--ang-muted);
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    font-weight: 750;
+    height: 150px;
+    justify-content: space-between;
+    padding: 0 0 1px;
+    text-align: right;
+}
+
+.ang-line-chart {
+    color: var(--ang-blue);
+    display: block;
+    height: 150px;
+    min-width: 0;
+    overflow: visible;
+    width: 100%;
+}
+
+.ang-line-chart .ang-grid-lines line {
+    stroke: var(--ang-border-strong);
+    stroke-dasharray: 4 5;
+    stroke-width: 1;
+}
+
+.ang-line-chart polygon {
+    fill: url(#angSignupFill);
+}
+
+.ang-line-chart polyline {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3.5;
+}
+
+.ang-line-chart polyline.is-zero-line {
+    opacity: 0.55;
+    stroke-width: 2.5;
+}
+
+.ang-line-chart circle {
+    fill: var(--ang-panel);
+    stroke: currentColor;
+    stroke-width: 3;
+}
+
+.ang-x-axis {
+    color: var(--ang-muted);
+    display: flex;
+    font-size: 12px;
+    font-weight: 750;
+    grid-column: 2;
+    justify-content: space-between;
+}
+
+.ang-chart-empty {
+    align-items: center;
+    color: var(--ang-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    grid-column: 2;
+    inset: 42px 18px 34px;
+    justify-content: center;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+}
+
+.ang-chart-empty strong {
+    color: var(--ang-text);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.ang-chart-empty span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ang-funnel-steps {
+    align-items: center;
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(5, minmax(84px, 1fr));
+    min-height: 158px;
+    padding-top: 12px;
+}
+
+.ang-funnel-step {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 6px;
+    position: relative;
+    text-align: center;
+}
+
+.ang-funnel-icon {
+    align-items: center;
+    border-radius: 999px;
+    display: inline-flex;
+    height: 54px;
+    justify-content: center;
+    width: 54px;
+    z-index: 1;
+}
+
+.ang-funnel-step p {
+    color: var(--ang-muted);
+    font-size: 13px;
+    font-weight: 750;
+    margin: 14px 0 0;
+    max-width: 118px;
+    min-height: 32px;
+}
+
+.ang-funnel-step strong {
+    color: var(--ang-text);
+    display: block;
+    font-size: 25px;
+    font-weight: 850;
+    line-height: 1;
+    margin-top: 8px;
+}
+
+.ang-funnel-step small {
+    color: var(--ang-muted);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.ang-funnel-connector {
+    align-items: center;
+    color: var(--ang-muted);
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    left: calc(50% + 34px);
+    opacity: 0.74;
+    position: absolute;
+    right: calc(-50% + 34px);
+    top: 26px;
+}
+
+.ang-funnel-connector span {
+    border-top: 2px dotted currentColor;
+    display: block;
+    flex: 1 1 auto;
+    min-width: 12px;
+}
+
+.ang-content-grid {
+    align-items: start;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.ang-main-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.ang-filters-panel {
+    padding: 14px 16px;
+}
+
+.ang-filters-form {
+    align-items: center;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(260px, 1.4fr) minmax(138px, 0.52fr) minmax(150px, 0.58fr) minmax(158px, 0.62fr) minmax(150px, 0.58fr) minmax(112px, auto) minmax(104px, auto);
+}
+
+.ang-search-control,
+.ang-select-control {
+    background: var(--ang-panel);
+    border: 1px solid var(--ang-border);
+    border-radius: 7px;
+    color: var(--ang-faint);
+    min-height: 44px;
+}
+
+.ang-search-control {
+    gap: 9px;
+    padding: 0 12px;
+}
+
+.ang-search-control input {
+    background: transparent;
+    border: 0;
+    color: var(--ang-text);
+    flex: 1;
+    font-size: 13px;
+    min-width: 0;
+    outline: 0;
+}
+
+.ang-search-control input::placeholder {
+    color: var(--ang-faint);
+}
+
+.ang-select-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18px;
+    padding: 0 11px 0 12px;
+}
+
+.ang-select-control select {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--ang-text);
+    font-size: 13px;
+    font-weight: 750;
+    min-width: 0;
+    outline: 0;
+}
+
+.ang-select-control svg {
+    align-self: center;
+    pointer-events: none;
+}
+
+.ang-table-panel {
+    overflow: hidden;
+}
+
+.ang-table-scroll {
+    contain: paint;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-left: 0;
+}
+
+.ang-table {
+    border-collapse: collapse;
+    min-width: 1080px;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.ang-col-gym {
+    width: 230px;
+}
+
+.ang-col-location {
+    width: 120px;
+}
+
+.ang-col-package {
+    width: 105px;
+}
+
+.ang-col-users {
+    width: 60px;
+}
+
+.ang-col-onboarding {
+    width: 140px;
+}
+
+.ang-col-billing {
+    width: 120px;
+}
+
+.ang-col-created {
+    width: 115px;
+}
+
+.ang-col-actions {
+    width: 190px;
+}
+
+.ang-table th,
+.ang-table td {
+    border-bottom: 1px solid var(--ang-border);
+    padding: 15px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.ang-table th:first-child,
+.ang-table td:first-child {
+    padding-left: 18px;
+}
+
+.ang-table th:last-child,
+.ang-table td:last-child {
+    padding-right: 18px;
+}
+
+.ang-table th {
+    color: var(--ang-muted);
+    font-size: 12px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.ang-table td {
+    color: var(--ang-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ang-table tbody tr:hover {
+    background: color-mix(in srgb, var(--ang-blue) 5%, transparent);
+}
+
+.ang-table tbody tr:has(.ang-empty-state):hover {
+    background: transparent;
+}
+
+.ang-identity-cell,
+.ang-package-pill {
+    align-items: center;
+    display: flex;
+}
+
+.ang-identity-cell {
+    gap: 11px;
+    min-width: 0;
+}
+
+.ang-avatar {
+    align-items: center;
+    border-radius: 999px;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 850;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+}
+
+.ang-avatar {
+    background: rgba(22, 119, 255, 0.12);
+    color: var(--ang-blue);
+}
+
+.ang-identity-cell strong,
+.ang-created-cell strong,
+.ang-activity-item strong {
+    color: var(--ang-text);
+    display: block;
+    font-weight: 850;
+}
+
+.ang-identity-cell small,
+.ang-created-cell small,
+.ang-activity-item small {
+    color: var(--ang-muted);
+    display: block;
+    font-size: 12px;
+    font-weight: 650;
+    margin-top: 3px;
+}
+
+.ang-identity-cell > div {
+    min-width: 0;
+}
+
+.ang-identity-cell strong,
+.ang-identity-cell small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ang-package-pill,
+.ang-status-pill {
+    border-radius: 7px;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 850;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.ang-package-pill {
+    gap: 7px;
+    padding: 7px 9px;
+}
+
+.ang-package-pill.tone-enterprise {
+    background: rgba(155, 77, 255, 0.12);
+    color: var(--ang-purple);
+}
+
+.ang-package-pill.tone-pro {
+    background: rgba(22, 119, 255, 0.1);
+    color: var(--ang-blue);
+}
+
+.ang-package-pill.tone-starter {
+    background: rgba(25, 185, 111, 0.12);
+    color: var(--ang-green);
+}
+
+.ang-status-pill {
+    border: 1px solid currentColor;
+    min-height: 28px;
+    padding: 7px 10px;
+    white-space: nowrap;
+}
+
+.ang-status-pill.tone-green {
+    background: rgba(25, 185, 111, 0.1);
+}
+
+.ang-status-pill.tone-orange {
+    background: rgba(251, 133, 0, 0.1);
+}
+
+.ang-status-pill.tone-blue {
+    background: rgba(22, 119, 255, 0.08);
+    color: var(--ang-blue);
+}
+
+.ang-status-pill.tone-red {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.ang-row-actions {
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.ang-row-actions a,
+.ang-row-actions button,
+.ang-row-menu summary {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: var(--ang-blue);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 850;
+    padding: 6px 4px;
+    text-decoration: none;
+}
+
+.ang-row-actions button,
+.ang-row-menu summary {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.ang-row-menu {
+    position: relative;
+}
+
+.ang-row-menu summary {
+    list-style: none;
+}
+
+.ang-row-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.ang-row-menu > div {
+    background: var(--ang-panel);
+    border: 1px solid var(--ang-border);
+    border-radius: 8px;
+    box-shadow: var(--ang-shadow);
+    display: none;
+    min-width: 132px;
+    padding: 6px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 4;
+}
+
+.ang-row-menu[open] > div {
+    display: grid;
+}
+
+.ang-menu-sso-action {
+    display: block;
+}
+
+.ang-created-cell {
+    min-width: 0;
+}
+
+.ang-created-cell strong {
+    white-space: nowrap;
+}
+
+.ang-created-cell small {
+    line-height: 1.25;
+}
+
+.ang-empty-state {
+    align-items: center;
+    color: var(--ang-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    justify-content: center;
+    min-height: 222px;
+    text-align: center;
+}
+
+.ang-empty-state strong {
+    color: var(--ang-text);
+    font-size: 15px;
+}
+
+.ang-empty-state a {
+    color: var(--ang-blue);
+    font-size: 13px;
+    font-weight: 850;
+    margin-top: 4px;
+    text-decoration: none;
+}
+
+.ang-table-footer {
+    border-top: 1px solid var(--ang-border);
+    gap: 16px;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 0 18px;
+}
+
+.ang-table-footer p,
+.ang-table-footer label {
+    color: var(--ang-muted);
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.ang-table-footer nav {
+    gap: 8px;
+    justify-content: center;
+    min-width: 0;
+}
+
+.ang-table-footer a {
+    align-items: center;
+    border: 1px solid var(--ang-border);
+    border-radius: 7px;
+    color: var(--ang-text);
+    display: inline-flex;
+    font-size: 13px;
+    font-weight: 850;
+    height: 34px;
+    justify-content: center;
+    min-width: 34px;
+    text-decoration: none;
+}
+
+.ang-table-footer a.is-current {
+    background: var(--ang-blue);
+    border-color: var(--ang-blue);
+    color: #ffffff;
+}
+
+.ang-table-footer label {
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.ang-table-footer select {
+    appearance: none;
+    background: var(--ang-panel-soft);
+    border: 1px solid var(--ang-border);
+    border-radius: 7px;
+    color: var(--ang-text);
+    font-weight: 800;
+    height: 36px;
+    padding: 0 28px 0 11px;
+}
+
+.ang-activity-panel {
+    min-height: 522px;
+    padding: 22px 20px;
+}
+
+.ang-activity-panel header {
+    justify-content: space-between;
+}
+
+.ang-activity-panel header a,
+.ang-activity-footer {
+    color: var(--ang-blue);
+    font-size: 13px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+.ang-activity-list {
+    display: grid;
+    gap: 19px;
+    margin-top: 24px;
+}
+
+.ang-activity-empty {
+    align-items: center;
+    color: var(--ang-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    min-height: 310px;
+    padding: 18px;
+    text-align: center;
+}
+
+.ang-activity-empty > span {
+    align-items: center;
+    background: rgba(22, 119, 255, 0.1);
+    border-radius: 999px;
+    color: var(--ang-blue);
+    display: inline-flex;
+    height: 48px;
+    justify-content: center;
+    width: 48px;
+}
+
+.ang-activity-empty strong {
+    color: var(--ang-text);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.ang-activity-empty small {
+    color: var(--ang-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ang-activity-item {
+    align-items: flex-start;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+}
+
+.ang-activity-item > span {
+    align-items: center;
+    border-radius: 999px;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    width: 36px;
+}
+
+.ang-activity-item.tone-green > span {
+    background: rgba(25, 185, 111, 0.12);
+    color: var(--ang-green);
+}
+
+.ang-activity-item.tone-blue > span {
+    background: rgba(22, 119, 255, 0.12);
+    color: var(--ang-blue);
+}
+
+.ang-activity-item.tone-orange > span {
+    background: rgba(251, 133, 0, 0.12);
+    color: var(--ang-orange);
+}
+
+.ang-activity-item.tone-purple > span {
+    background: rgba(155, 77, 255, 0.12);
+    color: var(--ang-purple);
+}
+
+.ang-activity-item div {
+    min-width: 0;
+}
+
+.ang-activity-item strong,
+.ang-activity-item small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ang-activity-item time {
+    color: var(--ang-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding-top: 2px;
+}
+
+.ang-activity-footer {
+    bottom: 24px;
+    gap: 7px;
+    justify-content: center;
+    left: 20px;
+    position: absolute;
+    right: 20px;
+}
+
+.ang-activity-panel {
+    position: relative;
+}
+
+html.dark .admin-new-gyms-react {
+    --ang-bg: #040b15;
+    --ang-panel: #091423;
+    --ang-panel-soft: #0d1a2c;
+    --ang-border: #1d2c42;
+    --ang-border-strong: #2a3b52;
+    --ang-text: #f8fbff;
+    --ang-muted: #a8b5c8;
+    --ang-faint: #7f8ca2;
+    --ang-shadow: 0 22px 52px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .ang-panel,
+html.dark .ang-metric-card {
+    background: linear-gradient(180deg, rgba(12, 24, 41, 0.98), rgba(7, 15, 28, 0.98));
+}
+
+html.dark .ang-search-control,
+html.dark .ang-select-control,
+html.dark .ang-button.is-secondary,
+html.dark .ang-button.is-filter {
+    background: rgba(8, 17, 31, 0.84);
+}
+
+html.dark .ang-line-chart circle {
+    fill: #091423;
+}
+
+html.dark .ang-activity-empty > span {
+    background: rgba(96, 165, 250, 0.14);
+}
+
+html.dark .ang-package-pill.tone-enterprise {
+    background: rgba(155, 77, 255, 0.18);
+}
+
+html.dark .ang-package-pill.tone-pro,
+html.dark .ang-status-pill.tone-blue {
+    background: rgba(22, 119, 255, 0.16);
+}
+
+html.dark .ang-package-pill.tone-starter,
+html.dark .ang-status-pill.tone-green {
+    background: rgba(25, 185, 111, 0.15);
+}
+
+html.dark .ang-status-pill.tone-orange {
+    background: rgba(251, 133, 0, 0.15);
+}
+
+html.dark .ang-status-pill.tone-red {
+    background: rgba(239, 68, 68, 0.16);
+}
+
+@media (max-width: 1680px) {
+    .ang-metrics-grid {
+        gap: 18px;
+    }
+
+    .ang-analytics-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 1540px) {
+    .ang-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ang-analytics-grid,
+    .ang-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ang-activity-panel {
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 1320px) {
+    .ang-filters-form {
+        grid-template-columns: minmax(260px, 1.5fr) repeat(3, minmax(140px, 1fr));
+    }
+
+    .ang-search-control {
+        grid-column: span 2;
+    }
+
+    .ang-sso-action {
+        display: none;
+    }
+}
+
+@media (max-width: 1120px) {
+    body:has(#admin-new-gyms-root) .app-page-content {
+        padding: 22px !important;
+    }
+
+    .ang-filters-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ang-search-control {
+        grid-column: 1 / -1;
+    }
+
+    .ang-funnel-steps {
+        grid-template-columns: repeat(5, minmax(78px, 1fr));
+    }
+
+    .ang-funnel-connector {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    body:has(#admin-new-gyms-root) .app-page-content {
+        padding: 18px 14px !important;
+    }
+
+    body:has(#admin-new-gyms-root) .app-topbar-row {
+        overflow: hidden;
+    }
+
+    body:has(#admin-new-gyms-root) .app-topbar-actions {
+        gap: 6px !important;
+        max-width: calc(100vw - 58px);
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    body:has(#admin-new-gyms-root) .app-topbar-user {
+        display: none !important;
+    }
+
+    body:has(#admin-new-gyms-root) #owner-language-switcher {
+        max-width: 122px;
+    }
+
+    .admin-new-gyms-react {
+        gap: 14px;
+    }
+
+    .ang-page-header,
+    .ang-table-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ang-page-actions,
+    .ang-filters-form,
+    .ang-metrics-grid,
+    .ang-funnel-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .ang-page-actions {
+        display: grid;
+        width: 100%;
+    }
+
+    .ang-title-row h1 {
+        font-size: 24px;
+    }
+
+    .ang-metric-card {
+        min-height: 118px;
+    }
+
+    .ang-sparkline {
+        opacity: 0.7;
+        width: 78px;
+    }
+
+    .ang-chart-wrap {
+        grid-template-columns: 26px minmax(0, 1fr);
+    }
+
+    .ang-x-axis {
+        font-size: 11px;
+    }
+
+    .ang-funnel-steps {
+        gap: 14px;
+    }
+
+    .ang-funnel-step p {
+        min-height: 0;
+    }
+
+    .ang-activity-footer {
+        position: static;
+        margin-top: 28px;
+    }
+}

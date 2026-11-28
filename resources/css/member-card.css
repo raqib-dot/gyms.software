@@ -1,0 +1,711 @@
+/* Member portal membership card page (React). Builds on the mpd- shell
+   styles from member-dashboard.css; page-specific classes are prefixed mpc-. */
+
+/* The shell caps .mpd-content at 1200px; the card page runs full width. */
+.mpd-content {
+    max-width: none;
+}
+
+.mpc-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mpd-blue);
+}
+
+.mpc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 1.15rem;
+    align-items: stretch;
+}
+
+.mpc-hero-pill {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.mpc-hero-pill.is-inactive {
+    background: var(--mpd-amber-soft);
+    color: var(--mpd-amber);
+}
+
+.mpc-stack {
+    min-width: 0;
+    display: grid;
+    gap: 1.15rem;
+    align-content: start;
+}
+
+/* ---------- the card itself ---------- */
+
+.mpc-card {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 1.35rem 1.45rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 88% 0%, var(--mpd-teal-soft), transparent 46%),
+        linear-gradient(160deg, #ffffff, #f7fafd);
+    box-shadow: 0 14px 34px rgba(22, 35, 59, 0.1);
+}
+
+.mpc-card-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mpc-card-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    flex: none;
+    border-radius: 0.7rem;
+    background: linear-gradient(135deg, #0fb5c9, var(--mpd-teal));
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.mpc-card-brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mpc-card-gym {
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mpc-card-body {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.1rem;
+}
+
+.mpc-card-details {
+    min-width: 0;
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+}
+
+.mpc-card-name {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.mpc-card-field {
+    display: grid;
+    gap: 0.1rem;
+    justify-items: start;
+}
+
+.mpc-card-field > span:first-child {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpc-card-field strong {
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.mpc-qr-frame {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    padding: 0.55rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.mpc-qr-frame svg {
+    width: 100%;
+    height: 100%;
+}
+
+.mpc-card-validity {
+    display: grid;
+    gap: 0.05rem;
+    justify-items: end;
+    justify-self: end;
+    text-align: right;
+}
+
+.mpc-card-validity span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpc-card-validity strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+/* ---------- card actions ---------- */
+
+.mpc-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.mpc-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.7rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 11px;
+    background: var(--mpd-surface);
+    color: var(--mpd-ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 140ms ease, background 140ms ease;
+}
+
+.mpc-action-btn:hover,
+.mpc-action-btn:focus-visible {
+    filter: brightness(0.96);
+}
+
+.mpc-action-btn.is-apple {
+    background: #101115;
+    border-color: #101115;
+    color: #ffffff;
+}
+
+.mpc-fullscreen-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    justify-self: center;
+    margin: 0 auto;
+    padding: 0.3rem 0.6rem;
+    border: 0;
+    background: transparent;
+    color: var(--mpd-blue);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mpc-fullscreen-link:hover,
+.mpc-fullscreen-link:focus-visible {
+    text-decoration: underline;
+}
+
+/* ---------- membership details ---------- */
+
+.mpc-plan-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 0.95rem;
+    border: 1px solid rgba(23, 160, 94, 0.35);
+    border-radius: 12px;
+    background: var(--mpd-green-soft);
+}
+
+.mpc-plan-banner.is-inactive {
+    border-color: var(--mpd-line);
+    background: #fbfcfe;
+}
+
+.mpc-plan-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--mpd-green);
+}
+
+.mpc-plan-banner.is-inactive .mpc-plan-icon {
+    color: var(--mpd-muted);
+}
+
+.mpc-plan-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+}
+
+.mpc-plan-copy strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.mpc-plan-copy span {
+    color: var(--mpd-muted);
+    font-size: 0.8rem;
+}
+
+.mpc-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.mpc-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.7rem 0.75rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 12px;
+    background: #fbfcfe;
+}
+
+.mpc-detail-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9px;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue);
+}
+
+.mpc-detail-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+    justify-items: start;
+}
+
+.mpc-detail-copy > span:first-child {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpc-detail-copy strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.mpc-head-stack {
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+}
+
+.mpc-head-subtitle {
+    color: var(--mpd-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---------- access status ---------- */
+
+.mpc-status-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.mpc-status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 12px;
+    background: #fbfcfe;
+}
+
+.mpc-status-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue);
+}
+
+.mpc-status-copy {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.05rem;
+}
+
+.mpc-status-copy span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--mpd-muted);
+}
+
+.mpc-status-copy strong {
+    font-size: 0.94rem;
+    font-weight: 800;
+}
+
+.mpc-status-copy strong.is-muted {
+    color: var(--mpd-muted);
+    font-weight: 700;
+}
+
+.mpc-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding: 0.75rem 0.85rem;
+    border-radius: 12px;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue-dark);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.mpc-note svg {
+    flex: none;
+    margin-top: 0.1rem;
+}
+
+/* ---------- steps ---------- */
+
+.mpc-steps {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.mpc-step {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+    padding: 0.5rem 0.2rem;
+}
+
+.mpc-step-number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.mpc-step strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.mpc-step p {
+    margin: 0;
+    color: var(--mpd-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.mpc-step-arrow {
+    align-self: center;
+    color: #c3ccdb;
+    flex: none;
+}
+
+/* ---------- access methods ---------- */
+
+.mpc-methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.mpc-method {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.95rem 0.75rem 0.85rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 12px;
+    background: #fbfcfe;
+    text-align: center;
+}
+
+.mpc-method.is-recommended {
+    border-color: rgba(23, 160, 94, 0.45);
+    background: #f7fcf9;
+}
+
+.mpc-method-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue);
+}
+
+.mpc-method.is-recommended .mpc-method-icon {
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+}
+
+.mpc-method strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.mpc-method p {
+    margin: 0;
+    color: var(--mpd-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.mpc-recommended {
+    display: inline-flex;
+    margin-top: 0.2rem;
+    padding: 0.16rem 0.6rem;
+    border-radius: 999px;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mpc-method-pin {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.mpc-method-pin strong {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.mpc-method-pin button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.9rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 8px;
+    background: var(--mpd-surface);
+    color: var(--mpd-ink);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mpc-method-pin button:hover,
+.mpc-method-pin button:focus-visible {
+    background: #f1f4fa;
+}
+
+.mpc-method-pin-note {
+    margin-top: 0.2rem;
+    color: var(--mpd-muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+/* ---------- recent activity ---------- */
+
+.mpc-activity-pill {
+    display: inline-flex;
+    flex: none;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.mpc-activity-pill.is-failed {
+    background: var(--mpd-red-soft);
+    color: var(--mpd-red);
+}
+
+/* ---------- help ---------- */
+
+.mpc-help-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.mpc-help-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 12px;
+    background: #fbfcfe;
+    color: var(--mpd-ink);
+    text-decoration: none;
+    transition: background 140ms ease, border-color 140ms ease;
+}
+
+.mpc-help-row:hover,
+.mpc-help-row:focus-visible {
+    background: #f1f4fa;
+    border-color: #d4dbe7;
+}
+
+.mpc-help-row > svg {
+    flex: none;
+    color: #c3ccdb;
+}
+
+.mpc-help-copy {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+}
+
+.mpc-help-copy strong {
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.mpc-help-copy span {
+    color: var(--mpd-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* ---------- fullscreen modal ---------- */
+
+.mpc-modal-qr {
+    cursor: default;
+}
+
+.mpc-modal-meta {
+    display: grid;
+    gap: 0.1rem;
+    text-align: center;
+}
+
+.mpc-modal-meta strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.mpc-modal-meta span {
+    color: var(--mpd-muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1080px) {
+    .mpc-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .mpc-card-body {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mpc-card-details {
+        justify-items: center;
+        text-align: center;
+    }
+
+    .mpc-card-field {
+        justify-items: center;
+    }
+
+    .mpc-card-validity {
+        justify-self: center;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .mpc-steps {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mpc-step-arrow {
+        transform: rotate(90deg);
+    }
+
+    .mpc-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .mpc-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .mpc-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mpc-hero-pill {
+        position: static;
+        margin-bottom: 0.6rem;
+    }
+}

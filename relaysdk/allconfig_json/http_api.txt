@@ -1,0 +1,19 @@
+http api use the same json format
+
+# HTTP GET all config
+HTTP GET API: /api/v2/config.cgi
+call example:
+fetch("/api/v2/config.cgi", {
+method: 'GET',
+})
+
+# HTTP POST set all config
+HTTP GET API: /api/v2/config_set.cgi
+call example:
+fetch("/api/v2/config_set.cgi", {
+method: 'POST',
+headers: {
+  "Content-Type": "application/json"
+},
+body: json_data,
+})

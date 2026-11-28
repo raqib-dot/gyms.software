@@ -1,0 +1,6409 @@
+{
+  "mqtt:broker:dingtianbroker": {
+    "class": "org.openhab.core.thing.internal.BridgeImpl",
+    "value": {
+      "label": "MQTT Broker",
+      "channels": [],
+      "configuration": {
+        "properties": {
+          "certificatepin": false,
+          "clientid": "b1e677c2-577c-4678-86f6-5e0a060827b6",
+          "enableDiscovery": false,
+          "host": "192.168.1.9",
+          "keepAlive": 60,
+          "lwtQos": 1,
+          "lwtRetain": true,
+          "password": "123",
+          "port": 1883,
+          "publickeypin": false,
+          "qos": 1,
+          "reconnectTime": 60000,
+          "secure": false,
+          "username": "mqtt"
+        }
+      },
+      "properties": {},
+      "uid": {
+        "segments": [
+          "mqtt",
+          "broker",
+          "dingtianbroker"
+        ],
+        "uid": "mqtt:broker:dingtianbroker"
+      },
+      "thingTypeUID": {
+        "segments": [
+          "mqtt",
+          "broker"
+        ],
+        "uid": "mqtt:broker"
+      }
+    }
+  },
+  "mqtt:topic:dingtianbroker:DingtianRelay8616": {
+    "class": "org.openhab.core.thing.internal.ThingImpl",
+    "value": {
+      "label": "Relay8616",
+      "bridgeUID": {
+        "segments": [
+          "mqtt",
+          "broker",
+          "dingtianbroker"
+        ],
+        "uid": "mqtt:broker:dingtianbroker"
+      },
+      "channels": [
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r1",
+              "off": "OFF",
+              "on": "ON",
+              "postCommand": true,
+              "qos": 1,
+              "stateTopic": "/dingtian/relay8616/out/r1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r2",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r3",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r4",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r5",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r6",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r7",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r8",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r9",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r10",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r11",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r12",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r13",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r14",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r15",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r16",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r17",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r18",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r19",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r20",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r21",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r22",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r23",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r24",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r25",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r26",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r27",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r28",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r29",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r30",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r31",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "R32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:R32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-R32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8616/in/r32",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8616/out/r32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I30",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8616",
+              "I32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616:I32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8616-I32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8616/out/i32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        }
+      ],
+      "configuration": {
+        "properties": {
+          "availabilityTopic": "/dingtian/relay8616/out/lwt_availability",
+          "payloadAvailable": "online",
+          "payloadNotAvailable": "offline"
+        }
+      },
+      "properties": {},
+      "uid": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "dingtianbroker",
+          "DingtianRelay8616"
+        ],
+        "uid": "mqtt:topic:dingtianbroker:DingtianRelay8616"
+      },
+      "thingTypeUID": {
+        "segments": [
+          "mqtt",
+          "topic"
+        ],
+        "uid": "mqtt:topic"
+      }
+    }
+  },
+  "mqtt:topic:dingtianbroker:DingtianRelay8598": {
+    "class": "org.openhab.core.thing.internal.ThingImpl",
+    "value": {
+      "label": "Relay8598",
+      "bridgeUID": {
+        "segments": [
+          "mqtt",
+          "broker",
+          "dingtianbroker"
+        ],
+        "uid": "mqtt:broker:dingtianbroker"
+      },
+      "channels": [
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r1",
+              "off": "OFF",
+              "on": "ON",
+              "postCommand": true,
+              "qos": 1,
+              "stateTopic": "/dingtian/relay8598/out/r1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r2",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r3",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r4",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r5",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r6",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r7",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r8",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r9",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r10",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r11",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r12",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r13",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r14",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r15",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r16",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r17",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r18",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r19",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r20",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r21",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r22",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r23",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r24",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r25",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r26",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r27",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r28",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r29",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r30",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r31",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "R32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:R32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-R32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8598/in/r32",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8598/out/r32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I30",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8598",
+              "I32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598:I32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8598-I32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8598/out/i32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        }
+      ],
+      "configuration": {
+        "properties": {
+          "availabilityTopic": "/dingtian/relay8598/out/lwt_availability",
+          "payloadAvailable": "online",
+          "payloadNotAvailable": "offline"
+        }
+      },
+      "properties": {},
+      "uid": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "dingtianbroker",
+          "DingtianRelay8598"
+        ],
+        "uid": "mqtt:topic:dingtianbroker:DingtianRelay8598"
+      },
+      "thingTypeUID": {
+        "segments": [
+          "mqtt",
+          "topic"
+        ],
+        "uid": "mqtt:topic"
+      }
+    }
+  },
+  "mqtt:topic:dingtianbroker:DingtianRelay8596": {
+    "class": "org.openhab.core.thing.internal.ThingImpl",
+    "value": {
+      "label": "Relay8596",
+      "bridgeUID": {
+        "segments": [
+          "mqtt",
+          "broker",
+          "dingtianbroker"
+        ],
+        "uid": "mqtt:broker:dingtianbroker"
+      },
+      "channels": [
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r1",
+              "off": "OFF",
+              "on": "ON",
+              "postCommand": true,
+              "qos": 1,
+              "stateTopic": "/dingtian/relay8596/out/r1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r2",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r3",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r4",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r5",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r6",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r7",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r8",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r9",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r10",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r11",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r12",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r13",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r14",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r15",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r16",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r17",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r18",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r19",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r20",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r21",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r22",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r23",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r24",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r25",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r26",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r27",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r28",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r29",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r30",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r31",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "R32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:R32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-R32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "commandTopic": "/dingtian/relay8596/in/r32",
+              "off": "OFF",
+              "on": "ON",
+              "stateTopic": "/dingtian/relay8596/out/r32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I1"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I1"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I01",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i1"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I2"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I2"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I02",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i2"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I3"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I3"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I03",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i3"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I4"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I4"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I04",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i4"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I5"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I5"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I05",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i5"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I6"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I6"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I06",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i6"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I7"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I7"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I07",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i7"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I8"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I8"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I08",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i8"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I9"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I9"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I09",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i9"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I10"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I10"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I10",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i10"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I11"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I11"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I11",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i11"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I12"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I12"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I12",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i12"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I13"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I13"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I13",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i13"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I14"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I14"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I14",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i14"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I15"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I15"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I15",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i15"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I16"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I16"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I16",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i16"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I17"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I17"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I17",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i17"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I18"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I18"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I18",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i18"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I19"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I19"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I19",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i19"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I20"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I20"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I20",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i20"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I21"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I21"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I21",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i21"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I22"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I22"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I22",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i22"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I23"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I23"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I23",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i23"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I24"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I24"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I24",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i24"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I25"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I25"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I25",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i25"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I26"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I26"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I26",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i26"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I27"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I27"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I27",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i27"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I28"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I28"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I28",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i28"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I29"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I29"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I29",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i29"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I30"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I30"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I30",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i30"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I31"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I31"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I31",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i31"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        },
+        {
+          "acceptedItemType": "Switch",
+          "kind": "STATE",
+          "uid": {
+            "segments": [
+              "mqtt",
+              "topic",
+              "dingtianbroker",
+              "DingtianRelay8596",
+              "I32"
+            ],
+            "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596:I32"
+          },
+          "channelTypeUID": {
+            "segments": [
+              "mqtt",
+              "switch"
+            ],
+            "uid": "mqtt:switch"
+          },
+          "label": "DingtianRelay8596-I32",
+          "description": "",
+          "configuration": {
+            "properties": {
+              "stateTopic": "/dingtian/relay8596/out/i32"
+            }
+          },
+          "properties": {},
+          "defaultTags": [],
+          "autoUpdatePolicy": "DEFAULT"
+        }
+      ],
+      "configuration": {
+        "properties": {
+          "availabilityTopic": "/dingtian/relay8596/out/lwt_availability",
+          "payloadAvailable": "online",
+          "payloadNotAvailable": "offline"
+        }
+      },
+      "properties": {},
+      "uid": {
+        "segments": [
+          "mqtt",
+          "topic",
+          "dingtianbroker",
+          "DingtianRelay8596"
+        ],
+        "uid": "mqtt:topic:dingtianbroker:DingtianRelay8596"
+      },
+      "thingTypeUID": {
+        "segments": [
+          "mqtt",
+          "topic"
+        ],
+        "uid": "mqtt:topic"
+      }
+    }
+  }
+}

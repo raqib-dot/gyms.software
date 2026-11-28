@@ -1,0 +1,516 @@
+/* Member portal profile page (React). Builds on the mpd- shell styles from
+   member-dashboard.css; page-specific classes are prefixed mpp-. */
+
+/* The shell caps .mpd-content at 1200px; the profile page runs full width. */
+.mpd-content {
+    max-width: none;
+}
+
+.mpp-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mpd-blue);
+}
+
+.mpp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 0.95fr);
+    gap: 1.15rem;
+    align-items: start;
+}
+
+.mpp-column {
+    min-width: 0;
+    display: grid;
+    gap: 1.15rem;
+    align-content: start;
+}
+
+/* ---------- profile overview ---------- */
+
+.mpp-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.mpp-avatar {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    flex: none;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0fb5c9, var(--mpd-teal));
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.mpp-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mpp-identity-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.35rem;
+    justify-items: start;
+}
+
+.mpp-identity-copy strong {
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+.mpp-overview-rows {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.mpp-overview-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--mpd-line);
+}
+
+.mpp-overview-row:last-child {
+    border-bottom: 0;
+}
+
+.mpp-row-icon {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    border-radius: 0.55rem;
+    background: var(--mpd-blue-soft);
+    color: var(--mpd-blue);
+}
+
+.mpp-row-label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+    color: var(--mpd-muted);
+}
+
+.mpp-row-value {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- buttons ---------- */
+
+.mpp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.mpp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 10px;
+    background: var(--mpd-surface);
+    color: var(--mpd-blue);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mpp-btn:hover,
+.mpp-btn:focus-visible {
+    background: var(--mpd-blue-soft);
+    border-color: var(--mpd-blue);
+}
+
+.mpp-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.mpp-btn.is-primary {
+    background: var(--mpd-blue);
+    border-color: var(--mpd-blue);
+    color: #ffffff;
+}
+
+.mpp-btn.is-primary:hover,
+.mpp-btn.is-primary:focus-visible {
+    background: var(--mpd-blue-dark);
+}
+
+.mpp-hint {
+    margin: 0;
+    font-size: 0.78rem;
+}
+
+.mpp-panel-link {
+    justify-self: start;
+}
+
+/* ---------- forms ---------- */
+
+.mpp-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.mpp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.mpp-field {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.mpp-field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mpd-muted);
+}
+
+.mpp-field input,
+.mpp-field select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 10px;
+    background: var(--mpd-surface);
+    color: var(--mpd-ink);
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+.mpp-field input:focus,
+.mpp-field select:focus {
+    outline: 2px solid var(--mpd-blue);
+    outline-offset: 1px;
+}
+
+.mpp-field input:disabled {
+    background: var(--mpd-bg);
+    color: var(--mpd-muted);
+}
+
+.mpp-field.has-error input,
+.mpp-field.has-error select {
+    border-color: var(--mpd-red);
+}
+
+.mpp-field-error {
+    font-size: 0.76rem;
+    color: var(--mpd-red);
+}
+
+.mpp-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+/* ---------- membership summary ---------- */
+
+.mpp-plan {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 12px;
+    background: var(--mpd-blue-soft);
+}
+
+.mpp-plan.is-inactive {
+    background: var(--mpd-amber-soft);
+}
+
+.mpp-plan-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border-radius: 0.75rem;
+    background: var(--mpd-blue);
+    color: #ffffff;
+}
+
+.mpp-plan.is-inactive .mpp-plan-icon {
+    background: var(--mpd-amber);
+}
+
+.mpp-plan-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+}
+
+.mpp-plan-copy strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.mpp-plan-copy span {
+    font-size: 0.84rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- security ---------- */
+
+.mpp-security-rows {
+    display: grid;
+}
+
+.mpp-security-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--mpd-line);
+}
+
+.mpp-security-row:last-child {
+    border-bottom: 0;
+}
+
+.mpp-security-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.2rem;
+    justify-items: start;
+}
+
+.mpp-security-copy > span:first-child {
+    font-size: 0.82rem;
+    color: var(--mpd-muted);
+}
+
+.mpp-security-copy strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.mpp-security-copy strong.is-muted {
+    color: var(--mpd-soft);
+    font-weight: 600;
+}
+
+/* ---------- recent activity ---------- */
+
+.mpp-activity {
+    display: grid;
+}
+
+.mpp-activity-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--mpd-line);
+}
+
+.mpp-activity-row:last-child {
+    border-bottom: 0;
+}
+
+.mpp-activity-icon {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--mpd-green-soft);
+    color: var(--mpd-green);
+}
+
+.mpp-activity-icon.is-muted {
+    background: var(--mpd-amber-soft);
+    color: var(--mpd-amber);
+}
+
+.mpp-activity-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+}
+
+.mpp-activity-copy strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.mpp-activity-copy span {
+    font-size: 0.78rem;
+    color: var(--mpd-muted);
+}
+
+/* ---------- communication preferences ---------- */
+
+.mpp-toggles {
+    display: grid;
+}
+
+.mpp-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--mpd-line);
+}
+
+.mpp-toggle-row:last-child {
+    border-bottom: 0;
+}
+
+.mpp-toggle-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.12rem;
+}
+
+.mpp-toggle-copy strong {
+    font-size: 0.87rem;
+    font-weight: 700;
+}
+
+.mpp-toggle-copy span {
+    font-size: 0.78rem;
+    color: var(--mpd-muted);
+}
+
+.mpp-switch {
+    position: relative;
+    width: 2.7rem;
+    height: 1.55rem;
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.mpp-switch.is-on {
+    background: var(--mpd-teal);
+}
+
+.mpp-switch:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.mpp-switch:focus-visible {
+    outline: 2px solid var(--mpd-blue);
+    outline-offset: 2px;
+}
+
+.mpp-switch-knob {
+    position: absolute;
+    top: 0.18rem;
+    left: 0.18rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(22, 35, 59, 0.25);
+    transition: transform 0.18s ease;
+}
+
+.mpp-switch.is-on .mpp-switch-knob {
+    transform: translateX(1.13rem);
+}
+
+.mpp-language-pref {
+    display: grid;
+    gap: 0.3rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--mpd-line);
+}
+
+.mpp-language-pref label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--mpd-muted);
+}
+
+.mpp-language-pref select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--mpd-line);
+    border-radius: 10px;
+    background: var(--mpd-surface);
+    color: var(--mpd-ink);
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+/* ---------- toast ---------- */
+
+.mpp-toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: min(92vw, 26rem);
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    background: var(--mpd-ink);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(22, 35, 59, 0.25);
+}
+
+.mpp-toast.is-error {
+    background: var(--mpd-red);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1280px) {
+    .mpp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .mpp-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mpp-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mpp-row-value {
+        max-width: 55%;
+    }
+}

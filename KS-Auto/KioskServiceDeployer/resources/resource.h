@@ -1,0 +1,5 @@
+#pragma once
+
+#define IDS_APP_TITLE 1001
+#define IDI_CONFIGURATOR_ICON 2001
+#define IDI_INSTALLER_ICON 2002

@@ -1,0 +1,588 @@
+/* Sidebar navigation (React island), shared by the software-admin and
+   gym-owner/staff menus.
+   Replaces the Alpine-driven collapsible menu, which the CSP hardening
+   (script-src without 'unsafe-eval') silently disabled. Each section carries
+   its own accent color via the --asn-accent custom property. */
+
+.asn {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.asn-card {
+    --asn-accent: #2563eb;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: background-color 240ms ease, border-color 240ms ease,
+                box-shadow 240ms ease, transform 240ms ease;
+}
+
+.asn-card:hover {
+    border-color: color-mix(in srgb, var(--asn-accent) 28%, transparent);
+    background: color-mix(in srgb, var(--asn-accent) 5%, #ffffff);
+    box-shadow: 0 10px 28px -22px rgba(15, 23, 42, 0.22);
+    transform: translateY(-1px);
+}
+
+.asn-card[data-has-active="true"] {
+    border-color: color-mix(in srgb, var(--asn-accent) 35%, transparent);
+    background: color-mix(in srgb, var(--asn-accent) 8%, #ffffff);
+    box-shadow: inset 2px 0 0 var(--asn-accent);
+}
+
+.asn-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.625rem;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.asn-btn:hover {
+    background: color-mix(in srgb, var(--asn-accent) 7%, transparent);
+}
+
+.asn-icon {
+    display: flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--asn-accent) 12%, #ffffff);
+    color: var(--asn-accent);
+    transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+
+.asn-btn:hover .asn-icon {
+    background: color-mix(in srgb, var(--asn-accent) 20%, #ffffff);
+    transform: scale(1.05);
+}
+
+.asn-card[data-has-active="true"] .asn-icon {
+    background: color-mix(in srgb, var(--asn-accent) 22%, #ffffff);
+    color: color-mix(in srgb, var(--asn-accent) 88%, #000000);
+}
+
+.asn-icon svg {
+    height: 1rem;
+    width: 1rem;
+}
+
+.asn-label {
+    flex: 1 1 auto;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #64748b;
+    transition: color 200ms ease;
+}
+
+.asn-btn:hover .asn-label,
+.asn-card[data-has-active="true"] .asn-label {
+    color: color-mix(in srgb, var(--asn-accent) 82%, #1e293b);
+}
+
+.asn-chevron {
+    height: 0.875rem;
+    width: 0.875rem;
+    flex-shrink: 0;
+    color: #94a3b8;
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), color 200ms ease;
+}
+
+.asn-card[data-open="true"] .asn-chevron {
+    transform: rotate(90deg);
+    color: var(--asn-accent);
+}
+
+/* Smooth height collapse without measuring in JS. */
+.asn-body-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 240ms ease;
+}
+
+.asn-card[data-open="true"] .asn-body-wrap {
+    grid-template-rows: 1fr;
+}
+
+.asn-body {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.asn-body-inner {
+    margin-top: 0.25rem;
+    padding: 0 0.375rem 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.asn-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    border-left: 2px solid transparent;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+    transition: background-color 200ms ease, color 200ms ease;
+}
+
+.asn-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    color: #64748b;
+    transition: color 200ms ease;
+}
+
+.asn-link:hover {
+    background: color-mix(in srgb, var(--asn-accent) 8%, transparent);
+    color: #0f172a;
+}
+
+.asn-link:hover svg {
+    color: var(--asn-accent);
+}
+
+.asn-link.is-active {
+    border-left-color: var(--asn-accent);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    background: color-mix(in srgb, var(--asn-accent) 12%, #ffffff);
+    color: color-mix(in srgb, var(--asn-accent) 82%, #000000);
+}
+
+.asn-link.is-active svg {
+    color: var(--asn-accent);
+}
+
+.asn-link.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---- Nested item drawer (e.g. "More settings") ---- */
+.asn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.asn-group-btn {
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.asn-group-btn.has-active svg:first-child {
+    color: var(--asn-accent);
+}
+
+.asn-sub-chevron {
+    margin-left: auto;
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+    transition: transform 200ms ease;
+}
+
+.asn-group[data-open="true"] .asn-sub-chevron {
+    transform: rotate(90deg);
+}
+
+.asn-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-left: 1.0625rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid #e2e8f0;
+}
+
+.asn-sub .asn-link {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.6875rem;
+}
+
+.asn-sub .asn-link svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+html.dark .asn-sub {
+    border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+.asn-badge {
+    margin-left: auto;
+    display: inline-flex;
+    min-width: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #fee2e2;
+    padding: 0.125rem 0.375rem;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    color: #b91c1c;
+}
+
+/* ---- Dark theme ---- */
+html.dark .asn-card:hover {
+    background: color-mix(in srgb, var(--asn-accent) 22%, #0f172a);
+    border-color: color-mix(in srgb, var(--asn-accent) 40%, transparent);
+}
+
+html.dark .asn-card[data-has-active="true"] {
+    background: color-mix(in srgb, var(--asn-accent) 26%, #0f172a);
+    border-color: color-mix(in srgb, var(--asn-accent) 45%, transparent);
+}
+
+html.dark .asn-icon {
+    background: color-mix(in srgb, var(--asn-accent) 28%, #1e293b);
+    color: color-mix(in srgb, var(--asn-accent) 55%, #ffffff);
+}
+
+html.dark .asn-btn:hover .asn-icon,
+html.dark .asn-card[data-has-active="true"] .asn-icon {
+    background: color-mix(in srgb, var(--asn-accent) 40%, #1e293b);
+    color: color-mix(in srgb, var(--asn-accent) 45%, #ffffff);
+}
+
+html.dark .asn-label {
+    color: #94a3b8;
+}
+
+html.dark .asn-btn:hover .asn-label,
+html.dark .asn-card[data-has-active="true"] .asn-label {
+    color: color-mix(in srgb, var(--asn-accent) 45%, #ffffff);
+}
+
+html.dark #sidebar .asn-link {
+    color: #cbd5e1;
+}
+
+html.dark #sidebar .asn-link svg {
+    color: #94a3b8;
+}
+
+html.dark #sidebar .asn-link:hover {
+    background: color-mix(in srgb, var(--asn-accent) 24%, transparent);
+    color: #f8fafc;
+}
+
+html.dark #sidebar .asn-link:hover svg {
+    color: color-mix(in srgb, var(--asn-accent) 50%, #ffffff);
+}
+
+html.dark #sidebar .asn-link.is-active {
+    background: color-mix(in srgb, var(--asn-accent) 30%, #0f172a);
+    border-left-color: color-mix(in srgb, var(--asn-accent) 60%, #ffffff);
+    color: #eff6ff;
+}
+
+html.dark #sidebar .asn-link.is-active svg {
+    color: color-mix(in srgb, var(--asn-accent) 55%, #ffffff);
+}
+
+html.dark .asn-badge {
+    background: rgba(127, 29, 29, 0.6);
+    color: #fecaca;
+}
+
+/* A menu item that opens a dialog (Invite Gym) is a <button>; make it look
+   like the links around it. */
+.asn-link-btn {
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: inherit;
+    text-align: left;
+}
+
+/* Invite gym dialog (portalled to <body>). */
+.asn-invite-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.asn-invite-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.asn-invite {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 30rem;
+    max-height: calc(100vh - 2rem);
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.45);
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.asn-invite-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.asn-invite-head h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.asn-invite-head p {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.asn-invite-close {
+    display: flex;
+    flex-shrink: 0;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.asn-invite-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.asn-invite-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    overflow-y: auto;
+    padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.asn-invite-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.asn-invite-field > span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.asn-invite-field em {
+    font-style: normal;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.asn-invite-field input,
+.asn-invite-field select {
+    width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.625rem;
+    background: #ffffff;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+
+.asn-invite-field input:focus,
+.asn-invite-field select:focus {
+    border-color: #006bff;
+    outline: 2px solid rgba(0, 107, 255, 0.2);
+    outline-offset: 0;
+}
+
+.asn-invite-field.has-error input,
+.asn-invite-field.has-error select {
+    border-color: #dc2626;
+}
+
+.asn-invite-field small,
+.asn-invite-error {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #b91c1c;
+}
+
+.asn-invite-muted {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.asn-invite-muted a {
+    color: #006bff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.asn-invite-muted a:hover {
+    text-decoration: underline;
+}
+
+.asn-invite-sent {
+    margin: 0;
+    border: 1px solid #bbf7d0;
+    border-radius: 0.75rem;
+    background: #f0fdf4;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+.asn-invite-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid #f1f5f9;
+    padding: 0.875rem 1.25rem;
+}
+
+.asn-invite-btn {
+    min-height: 2.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.625rem;
+    background: #ffffff;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.asn-invite-btn:hover:not(:disabled) {
+    background: #f8fafc;
+}
+
+.asn-invite-btn.is-primary {
+    border-color: #006bff;
+    background: #006bff;
+    color: #ffffff;
+}
+
+.asn-invite-btn.is-primary:hover:not(:disabled) {
+    background: #0057d1;
+}
+
+.asn-invite-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+html.dark .asn-invite {
+    border-color: #262626;
+    background: #171717;
+    color: #f5f5f5;
+}
+
+html.dark .asn-invite-head p,
+html.dark .asn-invite-muted {
+    color: #a3a3a3;
+}
+
+html.dark .asn-invite-close:hover {
+    background: #262626;
+    color: #f5f5f5;
+}
+
+html.dark .asn-invite-field > span {
+    color: #d4d4d4;
+}
+
+html.dark .asn-invite-field input,
+html.dark .asn-invite-field select,
+html.dark .asn-invite-btn {
+    border-color: #404040;
+    background: #0a0a0a;
+    color: #f5f5f5;
+}
+
+html.dark .asn-invite-btn:hover:not(:disabled) {
+    background: #262626;
+}
+
+html.dark .asn-invite-btn.is-primary {
+    border-color: #006bff;
+    background: #006bff;
+    color: #ffffff;
+}
+
+html.dark .asn-invite-foot {
+    border-top-color: #262626;
+}
+
+html.dark .asn-invite-sent {
+    border-color: #14532d;
+    background: #052e16;
+    color: #86efac;
+}
+
+html.dark .asn-invite-field small,
+html.dark .asn-invite-error {
+    color: #fca5a5;
+}
+
+@media (max-width: 480px) {
+    .asn-invite-foot {
+        flex-direction: column-reverse;
+    }
+
+    .asn-invite-btn {
+        width: 100%;
+    }
+}

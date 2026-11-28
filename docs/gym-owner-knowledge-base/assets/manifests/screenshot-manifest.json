@@ -1,0 +1,383 @@
+{
+    "generated_at":  "2026-03-02T07:50:31.217Z",
+    "base_url":  "https://gym.software",
+    "screenshot_count":  47,
+    "screenshots":  [
+                        {
+                            "id":  "overview-sidebar-navigation",
+                            "category":  "overview",
+                            "path":  "assets/images/overview/sidebar-navigation.png",
+                            "deep_link_key":  "dashboard",
+                            "deep_link":  "/dashboard",
+                            "description":  "Sidebar map with owner navigation sections highlighted."
+                        },
+                        {
+                            "id":  "getting-started-dashboard-overview",
+                            "category":  "getting-started",
+                            "path":  "assets/images/getting-started/dashboard-overview.png",
+                            "deep_link_key":  "dashboard",
+                            "deep_link":  "/dashboard",
+                            "description":  "Dashboard orientation with quick action links highlighted."
+                        },
+                        {
+                            "id":  "getting-started-settings-setup-hub",
+                            "category":  "getting-started",
+                            "path":  "assets/images/getting-started/settings-setup-hub.png",
+                            "deep_link_key":  "settings-index",
+                            "deep_link":  "/settings",
+                            "description":  "Settings setup hub cards for core owner configuration."
+                        },
+                        {
+                            "id":  "member-management-members-directory",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/members-directory.png",
+                            "deep_link_key":  "members-index",
+                            "deep_link":  "/members",
+                            "description":  "Members directory with controls highlighted and sensitive cells obfuscated."
+                        },
+                        {
+                            "id":  "member-management-member-create-plan-selector",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-create-plan-selector.png",
+                            "deep_link_key":  "members-create",
+                            "deep_link":  "/members/create",
+                            "description":  "Membership plan selector in create member workflow."
+                        },
+                        {
+                            "id":  "howto-access-plan-step-1-member-create-plan",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/access-plan-step-1-member-create-plan.png",
+                            "deep_link_key":  "members-create",
+                            "deep_link":  "/members/create",
+                            "description":  "How-to step 1: choose plan during member creation."
+                        },
+                        {
+                            "id":  "member-management-member-profile-qr-card",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-profile-qr-card.png",
+                            "deep_link_key":  "members-show-pattern",
+                            "deep_link":  "/members/{member-id}",
+                            "description":  "Member profile Sign-in QR code block."
+                        },
+                        {
+                            "id":  "member-management-member-profile-quick-actions",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-profile-quick-actions.png",
+                            "deep_link_key":  "members-show-pattern",
+                            "deep_link":  "/members/{member-id}",
+                            "description":  "Member quick actions including credential email."
+                        },
+                        {
+                            "id":  "howto-qr-step-2-member-qr-card",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/qr-step-2-member-qr-card.png",
+                            "deep_link_key":  "members-show-pattern",
+                            "deep_link":  "/members/{member-id}",
+                            "description":  "How-to QR step 2: member QR card."
+                        },
+                        {
+                            "id":  "member-management-member-edit-membership-card",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-edit-membership-card.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "Member edit membership section for plan assignment."
+                        },
+                        {
+                            "id":  "member-management-member-edit-fingerprint-card",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-edit-fingerprint-card.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "Member fingerprint enrollment section."
+                        },
+                        {
+                            "id":  "member-management-member-edit-pin-management",
+                            "category":  "member-management",
+                            "path":  "assets/images/member-management/member-edit-pin-management.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "PIN generation and reset controls."
+                        },
+                        {
+                            "id":  "howto-access-plan-step-2-member-edit-plan",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/access-plan-step-2-member-edit-plan.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "How-to access plan step 2: update member plan."
+                        },
+                        {
+                            "id":  "howto-fingerprint-step-4-member-enrollment",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/fingerprint-step-4-member-enrollment.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "How-to fingerprint step 4: enroll member fingerprint."
+                        },
+                        {
+                            "id":  "howto-troubleshoot-step-3-member-pin-reset",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/troubleshoot-step-3-member-pin-reset.png",
+                            "deep_link_key":  "members-edit-pattern",
+                            "deep_link":  "/members/{member-id}/edit",
+                            "description":  "How-to troubleshooting step 3: regenerate member PIN."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-summary",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-summary.png",
+                            "deep_link_key":  "terminal-signin",
+                            "deep_link":  "/settings/kiosk/links#signin-and-registration-terminal",
+                            "description":  "Sign-in \u0026 registration terminal license card."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-auth-options",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-auth-options.png",
+                            "deep_link_key":  "authentication-terminal-methods",
+                            "deep_link":  "/settings/kiosk/links",
+                            "description":  "Authentication options for Sign-in terminal."
+                        },
+                        {
+                            "id":  "howto-qr-step-3-terminal-auth-options",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/qr-step-3-terminal-auth-options.png",
+                            "deep_link_key":  "authentication-terminal-methods",
+                            "deep_link":  "/settings/kiosk/links",
+                            "description":  "How-to QR step 3: terminal authentication options."
+                        },
+                        {
+                            "id":  "howto-fingerprint-step-3-terminal-auth-options",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/fingerprint-step-3-terminal-auth-options.png",
+                            "deep_link_key":  "authentication-terminal-methods",
+                            "deep_link":  "/settings/kiosk/links",
+                            "description":  "How-to fingerprint step 3: enable fingerprint method."
+                        },
+                        {
+                            "id":  "terminal-guides-signout-summary",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signout-summary.png",
+                            "deep_link_key":  "terminal-signout",
+                            "deep_link":  "/settings/kiosk/links#signout-terminal",
+                            "description":  "Sign-out terminal setup card."
+                        },
+                        {
+                            "id":  "terminal-guides-registration-summary",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-registration-summary.png",
+                            "deep_link_key":  "terminal-registration",
+                            "deep_link":  "/settings/kiosk/links#registration-terminal",
+                            "description":  "Registration terminal setup card."
+                        },
+                        {
+                            "id":  "terminal-guides-classes-summary",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-classes-summary.png",
+                            "deep_link_key":  "terminal-classes",
+                            "deep_link":  "/settings/kiosk/links#classes-terminal",
+                            "description":  "Classes terminal setup card."
+                        },
+                        {
+                            "id":  "terminal-guides-pos-summary",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-pos-summary.png",
+                            "deep_link_key":  "terminal-pos",
+                            "deep_link":  "/settings/kiosk/links#pos-terminal",
+                            "description":  "POS terminal setup card."
+                        },
+                        {
+                            "id":  "howto-qr-step-1-members-directory",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/qr-step-1-members-directory.png",
+                            "deep_link_key":  "members-index",
+                            "deep_link":  "/members",
+                            "description":  "How-to QR step 1: member directory entry point."
+                        },
+                        {
+                            "id":  "howto-access-plan-step-3-members-directory-plan-column",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/access-plan-step-3-members-directory-plan-column.png",
+                            "deep_link_key":  "members-index",
+                            "deep_link":  "/members",
+                            "description":  "How-to access plan step 3: verify assigned plan column."
+                        },
+                        {
+                            "id":  "authentication-access-biometric-integration",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/integrations-biometric-engine.png",
+                            "deep_link_key":  "authentication-biometric-integration",
+                            "deep_link":  "/settings/integrations",
+                            "description":  "Biometric engine integration form."
+                        },
+                        {
+                            "id":  "howto-fingerprint-step-2-biometric-integration",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/fingerprint-step-2-biometric-integration.png",
+                            "deep_link_key":  "authentication-biometric-integration",
+                            "deep_link":  "/settings/integrations",
+                            "description":  "How-to fingerprint step 2: biometric integration settings."
+                        },
+                        {
+                            "id":  "authentication-access-billing-plan-comparison",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/billing-plan-comparison.png",
+                            "deep_link_key":  "billing-upgrade",
+                            "deep_link":  "/settings/billing",
+                            "description":  "Billing plan comparison for biometric feature availability."
+                        },
+                        {
+                            "id":  "authentication-access-billing-upgrade-paths",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/billing-upgrade-paths.png",
+                            "deep_link_key":  "billing-upgrade",
+                            "deep_link":  "/settings/billing",
+                            "description":  "Billing upgrade path options."
+                        },
+                        {
+                            "id":  "howto-fingerprint-step-1-billing-plan-comparison",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/fingerprint-step-1-billing-plan-comparison.png",
+                            "deep_link_key":  "billing-upgrade",
+                            "deep_link":  "/settings/billing",
+                            "description":  "How-to fingerprint step 1: verify subscription feature support."
+                        },
+                        {
+                            "id":  "authentication-access-activity-current-signin",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/activity-current-signin.png",
+                            "deep_link_key":  "dashboard-activity",
+                            "deep_link":  "/dashboard/activity",
+                            "description":  "Current Sign-In Verification panel."
+                        },
+                        {
+                            "id":  "authentication-access-activity-live-signin-history",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/activity-live-signin-history.png",
+                            "deep_link_key":  "dashboard-activity",
+                            "deep_link":  "/dashboard/activity",
+                            "description":  "Live sign-in history panel for troubleshooting."
+                        },
+                        {
+                            "id":  "authentication-access-activity-previous-signin",
+                            "category":  "authentication-access",
+                            "path":  "assets/images/authentication-access/activity-previous-signin.png",
+                            "deep_link_key":  "dashboard-activity",
+                            "deep_link":  "/dashboard/activity",
+                            "description":  "Previous Sign-In panel for desk verification."
+                        },
+                        {
+                            "id":  "howto-troubleshoot-step-1-current-signin",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/troubleshoot-step-1-current-signin.png",
+                            "deep_link_key":  "dashboard-activity",
+                            "deep_link":  "/dashboard/activity",
+                            "description":  "How-to troubleshooting step 1: current sign-in verification."
+                        },
+                        {
+                            "id":  "howto-troubleshoot-step-2-live-history",
+                            "category":  "how-to",
+                            "path":  "assets/images/how-to/troubleshoot-step-2-live-history.png",
+                            "deep_link_key":  "dashboard-activity",
+                            "deep_link":  "/dashboard/activity",
+                            "description":  "How-to troubleshooting step 2: review sign-in history."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-active-license-setup",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-active-license-setup.png",
+                            "deep_link_key":  "terminal-signin",
+                            "deep_link":  "/settings/kiosk/links#signin-and-registration-terminal",
+                            "description":  "Sign-in terminal configuration blocks inside Active License and Setup."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-connection-details",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-connection-details.png",
+                            "deep_link_key":  "terminal-signin",
+                            "deep_link":  "/settings/kiosk/links#signin-and-registration-terminal",
+                            "description":  "Connection details header used during kiosk pairing."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-auth-methods-detailed",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-auth-methods-detailed.png",
+                            "deep_link_key":  "terminal-signin",
+                            "deep_link":  "/settings/kiosk/links#signin-and-registration-terminal",
+                            "description":  "Detailed authentication method toggles for PIN, QR, and fingerprint."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-registration-payments",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-registration-payments.png",
+                            "deep_link_key":  "terminal-signin",
+                            "deep_link":  "/settings/kiosk/links#signin-and-registration-terminal",
+                            "description":  "Registration and payment settings for the sign-in terminal."
+                        },
+                        {
+                            "id":  "terminal-guides-signin-link-qr-preview",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/terminal-signin-link-qr-preview.png",
+                            "deep_link_key":  "terminal-signin-launch-pattern",
+                            "deep_link":  "/kiosk/{token}",
+                            "description":  "Expanded QR used to pair the kiosk app to the sign-in terminal URL."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-signin-home-options",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-signin-home-options.png",
+                            "deep_link_key":  "kiosk-signin-home-pattern",
+                            "deep_link":  "/kiosk/{token}",
+                            "description":  "Paired sign-in kiosk home with PIN, QR, fingerprint, and registration entry points."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-pin-entry-screen",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-pin-entry-screen.png",
+                            "deep_link_key":  "kiosk-pin-entry-pattern",
+                            "deep_link":  "/kiosk/{token}",
+                            "description":  "Kiosk PIN keypad sign-in view."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-qr-entry-screen",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-qr-entry-screen.png",
+                            "deep_link_key":  "kiosk-qr-entry-pattern",
+                            "deep_link":  "/kiosk/{token}",
+                            "description":  "Kiosk QR entry view with scan and manual fallback."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-fingerprint-entry-screen",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-fingerprint-entry-screen.png",
+                            "deep_link_key":  "kiosk-fingerprint-entry-pattern",
+                            "deep_link":  "/kiosk/{token}",
+                            "description":  "Kiosk fingerprint sign-in view."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-registration-choice-member-visitor",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-registration-choice-member-visitor.png",
+                            "deep_link_key":  "kiosk-registration-choice-pattern",
+                            "deep_link":  "/kiosk/{token}/registration?from=checkin",
+                            "description":  "Registration terminal choice view for member registration and visitor entry."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-member-registration-step-screen",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-member-registration-step-screen.png",
+                            "deep_link_key":  "kiosk-member-registration-pattern",
+                            "deep_link":  "/kiosk/{token}/register?from=checkin",
+                            "description":  "Member registration flow step view at kiosk."
+                        },
+                        {
+                            "id":  "terminal-guides-kiosk-visitor-entry-form-screen",
+                            "category":  "terminal-guides",
+                            "path":  "assets/images/terminal-guides/kiosk-visitor-entry-form-screen.png",
+                            "deep_link_key":  "kiosk-visitor-entry-pattern",
+                            "deep_link":  "/kiosk/{token}/register/guest?from=checkin",
+                            "description":  "Visitor entry form view at kiosk."
+                        }
+                    ]
+}

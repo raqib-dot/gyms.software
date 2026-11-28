@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POS</string>
+    <!-- The till is a staff page on the gym's own address, not a kiosk page on
+         a token: this app opens /pos and the cashier signs in there. -->
+    <string name="kiosk_entry_path">/pos</string>
+    <string name="kiosk_pairing_type">pos</string>
+    <!-- The till prints receipts and opens the cash drawer through the
+         receipt printer. -->
+    <bool name="kiosk_prints_receipts">true</bool>
+</resources>

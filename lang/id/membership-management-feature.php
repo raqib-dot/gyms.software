@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Perangkat Lunak Pengelolaan Keanggotaan Gym | Keanggotaan & Paket',
+    'description' => 'Buat keanggotaan gym berkelanjutan, kontrak, dan sekali bayar dengan penagihan fleksibel, hak anggota, pembekuan keanggotaan, dan pengingat perpanjangan otomatis. Semua dalam satu platform.',
+    'featuresLabel' => 'Fitur pengelolaan keanggotaan',
+    'hero' => [
+        'eyebrow' => 'Fitur',
+        'title' => 'Keanggotaan & paket',
+        'highlight' => '',
+        'subtitle' => 'Perangkat lunak pengelolaan keanggotaan untuk',
+        'accent' => 'paket fleksibel.',
+        'body' => 'Buat dan kelola paket berkelanjutan, kontrak, dan sekali bayar dengan 7 periode penagihan. Tetapkan hak, tangani pembekuan, serta otomatiskan pengingat masa berlaku dan tunggakan dalam satu platform andal.',
+        'cta' => 'Mulai uji coba 14 hari',
+        'notes' => [
+            0 => 'Tanpa biaya penyiapan',
+            1 => 'Akses semua fitur',
+            2 => 'Batalkan kapan saja',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Paket berkelanjutan',
+            'body' => 'Keanggotaan berkelanjutan yang fleksibel',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Paket kontrak',
+            'body' => 'Keanggotaan berjangka tetap',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Paket sekali bayar',
+            'body' => 'Paket kelas dan bundel kredit',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 periode penagihan',
+            'body' => 'Harian, mingguan, bulanan, dan lainnya',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Pembekuan keanggotaan',
+            'body' => 'Jeda dan perpanjang tanggal akhir otomatis',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Hak akses',
+            'body' => 'Kredit kelas, batas kunjungan, jam akses',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Pengingat otomatis',
+            'body' => 'Peringatan masa berlaku dan pembayaran tertunggak',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Aturan akses',
+            'body' => 'Kendalikan waktu kunjungan anggota',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Penyiapan mudah, fleksibilitas penuh',
+            'title' => 'Buat dan kelola paket keanggotaan',
+            'highlight' => 'dengan mudah.',
+            'body' => 'Atur paket keanggotaan sesuai bisnis Anda. Pilih paket berkelanjutan, kontrak, atau sekali bayar dengan 7 periode penagihan. Kelola semuanya di satu tempat, dari harga dan durasi hingga hak akses, pembekuan, dan pengaturan perpanjangan.',
+            'bullets' => [
+                0 => 'Paket berkelanjutan, kontrak, dan sekali bayar',
+                1 => '7 periode penagihan fleksibel',
+                2 => 'Pengaturan harga dan perpanjangan fleksibel',
+                3 => 'Lihat anggota aktif dan pendapatan secara langsung',
+            ],
+            'link' => 'Lihat cara kerjanya',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Hak anggota',
+            'title' => 'Berikan akses yang tepat kepada anggota.',
+            'body' => 'Tetapkan hak pada paket apa pun, termasuk kredit kelas, batas kunjungan, dan jam akses. Sistem otomatis menerapkannya di sistem pemesanan, gerbang putar, dan aplikasi anggota.',
+            'bullets' => [
+                0 => 'Kredit kelas dan batas kunjungan',
+                1 => 'Jam akses (misalnya hanya di luar jam sibuk)',
+                2 => 'Terhubung dengan pemesanan online dan gerbang putar',
+                3 => 'Aturan akses yang jelas untuk staf dan anggota',
+            ],
+            'link' => 'Jelajahi hak akses',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Pembekuan & penagihan',
+            'title' => 'Tangani pembekuan dan penagihan secara otomatis.',
+            'body' => 'Izinkan anggota membekukan keanggotaan saat tidak bisa hadir. Saat dilanjutkan, tanggal akhir otomatis diperpanjang agar masa yang sudah dibayar tidak hilang. Pilih dari 7 periode penagihan fleksibel sesuai bisnis Anda.',
+            'bullets' => [
+                0 => 'Pembekuan keanggotaan dengan perpanjangan otomatis',
+                1 => 'Penagihan harian, mingguan, bulanan, triwulanan, 6 bulanan, tahunan, atau per sesi',
+                2 => 'Kendali penuh atas pengaturan perpanjangan',
+                3 => 'Lihat riwayat pembekuan dan tanggal akhir',
+            ],
+            'link' => 'Jelajahi pembekuan',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Komunikasi otomatis',
+            'title' => 'Jangan lewatkan perpanjangan atau pembayaran.',
+            'body' => 'Hemat waktu dengan pengingat email otomatis untuk keanggotaan yang segera berakhir dan saldo tertunggak. Beri anggota informasi tepat waktu agar tim dapat fokus pada orang di hadapan mereka.',
+            'bullets' => [
+                0 => 'Pengingat sebelum keanggotaan berakhir',
+                1 => 'Pemberitahuan keanggotaan belum dibayar',
+                2 => 'Waktu pengingat dapat diatur',
+                3 => 'Lebih sedikit tindak lanjut untuk tim',
+            ],
+            'link' => 'Jelajahi komunikasi',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Contoh keanggotaan',
+        'title' => 'Paket untuk setiap jenis anggota.',
+        'body' => 'Dari keanggotaan tanpa batas hingga kontrak berjangka tetap dan paket kelas, gym.software memberi fleksibilitas untuk membuat paket yang tepat bagi anggota Anda.',
+        'note' => 'Ilustrasi paket keanggotaan. Anda menetapkan harga sendiri.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Dirancang untuk bisnis kebugaran',
+        'title' => 'Mengapa gym.software?',
+        'body' => 'Alat keanggotaan andal untuk membantu Anda berkembang, menghemat waktu, dan mempertahankan anggota lebih lama.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Penyiapan paket fleksibel',
+                'body' => 'Buat paket yang tepat untuk anggota Anda.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Lebih sedikit administrasi',
+                'body' => 'Otomatiskan perpanjangan, pengingat, dan pembekuan.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Retensi lebih baik',
+                'body' => 'Jaga anggota tetap terlibat dan terhubung.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Siap terhubung dengan gerbang putar',
+                'body' => 'Hak anggota terhubung dengan kontrol akses dan pintu masuk.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Satu platform terhubung',
+        'title' => 'Lebih banyak waktu untuk anggota Anda.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Buat paket Anda',
+                'body' => 'Pilih harga, komitmen, dan periode penagihan.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Tetapkan aturan akses Anda',
+                'body' => 'Hubungkan kelas, kunjungan, dan jam akses ke setiap paket.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Jaga semuanya berjalan lancar',
+                'body' => 'Kelola perpanjangan, pembekuan, dan pengingat di satu tempat.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Coba gym.software',
+        'title' => 'Mulai gunakan pengelolaan keanggotaan',
+        'highlight' => 'selama 14 hari.',
+        'body' => 'Jelajahi platform lengkap selama 14 hari. Akses semua fitur, tanpa biaya penyiapan, batalkan kapan saja.',
+        'signature' => 'Paket Anda. Anggota Anda. Semua di satu tempat.',
+    ],
+];

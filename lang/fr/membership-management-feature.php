@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Logiciel de gestion des abonnements de salle de sport | Abonnements et formules',
+    'description' => 'Créez des abonnements reconductibles, avec engagement ou ponctuels, avec facturation flexible, droits d’accès, suspensions et rappels automatiques de renouvellement. Tout sur une seule plateforme.',
+    'featuresLabel' => 'Fonctionnalités de gestion des abonnements',
+    'hero' => [
+        'eyebrow' => 'Fonctionnalités',
+        'title' => 'Abonnements et formules',
+        'highlight' => '',
+        'subtitle' => 'Un logiciel de gestion des abonnements conçu pour',
+        'accent' => 'des formules flexibles.',
+        'body' => 'Créez et gérez des formules reconductibles, avec engagement ou ponctuelles avec 7 périodes de facturation. Définissez les droits, gérez les suspensions et automatisez les rappels d’expiration et d’impayés sur une plateforme complète.',
+        'cta' => 'Commencer l’essai de 14 jours',
+        'notes' => [
+            0 => 'Aucuns frais de configuration',
+            1 => 'Accès à toutes les fonctionnalités',
+            2 => 'Résiliez à tout moment',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Formules reconductibles',
+            'body' => 'Abonnements continus et flexibles',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Formules avec engagement',
+            'body' => 'Abonnements à durée déterminée',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Formules ponctuelles',
+            'body' => 'Packs de cours et lots de crédits',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 périodes de facturation',
+            'body' => 'À la journée, à la semaine, au mois et plus',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Suspensions d’abonnement',
+            'body' => 'Mettez en pause et prolongez automatiquement les dates de fin',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Droits d’accès',
+            'body' => 'Crédits de cours, limites de visites, horaires d’accès',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Rappels automatisés',
+            'body' => 'Alertes d’expiration et d’impayés',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Règles d’accès',
+            'body' => 'Contrôlez les horaires de visite des adhérents',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Configuration simple, flexibilité totale',
+            'title' => 'Créez et gérez vos formules d’abonnement',
+            'highlight' => 'en toute simplicité.',
+            'body' => 'Configurez des abonnements adaptés à votre activité. Choisissez des formules reconductibles, avec engagement ou ponctuelles, avec 7 périodes de facturation. Gérez au même endroit tarifs, durée, droits, suspensions et renouvellements.',
+            'bullets' => [
+                0 => 'Formules reconductibles, avec engagement et ponctuelles',
+                1 => '7 périodes de facturation flexibles',
+                2 => 'Tarification et paramètres de renouvellement flexibles',
+                3 => 'Consultez les adhérents actifs et le chiffre d’affaires en temps réel',
+            ],
+            'link' => 'Voir en action',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Droits des adhérents',
+            'title' => 'Offrez aux adhérents les bons accès.',
+            'body' => 'Associez des droits à chaque formule, notamment les crédits de cours, limites de visites et horaires d’accès. Le système les applique automatiquement aux réservations, au tourniquet et dans l’application adhérent.',
+            'bullets' => [
+                0 => 'Crédits de cours et limites de visites',
+                1 => 'Horaires d’accès, par exemple uniquement en heures creuses',
+                2 => 'Compatible avec la réservation en ligne et l’accès par tourniquet',
+                3 => 'Des règles d’accès claires pour le personnel et les adhérents',
+            ],
+            'link' => 'Découvrir les droits d’accès',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Suspensions et facturation',
+            'title' => 'Gérez automatiquement les suspensions et la facturation.',
+            'body' => 'Permettez aux adhérents de suspendre leur abonnement lorsqu’ils ne peuvent pas venir. La reprise prolonge automatiquement les dates pour conserver la durée payée. Choisissez parmi 7 périodes de facturation flexibles.',
+            'bullets' => [
+                0 => 'Suspensions d’abonnement avec prolongation automatique',
+                1 => 'Facturation quotidienne, hebdomadaire, mensuelle, trimestrielle, tous les 6 mois, annuelle ou à la séance',
+                2 => 'Maîtrise complète des paramètres de renouvellement',
+                3 => 'Consultez l’historique des suspensions et les dates de fin',
+            ],
+            'link' => 'Découvrir les suspensions',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Communications automatisées',
+            'title' => 'Ne manquez aucun renouvellement ni paiement.',
+            'body' => 'Gagnez du temps avec des rappels automatiques par e-mail pour les abonnements arrivant à échéance et les impayés. Informez les adhérents au bon moment pour que votre équipe se concentre sur les personnes qu’elle accueille.',
+            'bullets' => [
+                0 => 'Rappels avant la fin des abonnements',
+                1 => 'Notifications d’abonnements impayés',
+                2 => 'Programmation des rappels configurable',
+                3 => 'Moins de relances pour votre équipe',
+            ],
+            'link' => 'Découvrir les communications',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Exemples d’abonnements',
+        'title' => 'Des formules pour chaque profil d’adhérent.',
+        'body' => 'Des abonnements illimités aux engagements à durée déterminée et packs de cours, gym.software vous donne la souplesse de créer les bonnes formules pour vos adhérents.',
+        'note' => 'Formules d’abonnement illustratives. Vous fixez vos propres tarifs.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Conçu pour les entreprises du fitness',
+        'title' => 'Pourquoi gym.software ?',
+        'body' => 'Des outils d’abonnement puissants pour développer votre activité, gagner du temps et fidéliser vos adhérents.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Configuration flexible des formules',
+                'body' => 'Créez les formules idéales pour vos adhérents.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Moins d’administratif',
+                'body' => 'Automatisez renouvellements, rappels et suspensions.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Une meilleure fidélisation',
+                'body' => 'Gardez vos adhérents impliqués et restez en contact.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Compatible avec les tourniquets',
+                'body' => 'Les droits s’appliquent au contrôle d’accès et à l’entrée.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Une plateforme connectée',
+        'title' => 'Plus de temps pour vos adhérents.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Créez vos formules',
+                'body' => 'Choisissez le prix, l’engagement et la période de facturation.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Définissez vos règles d’accès',
+                'body' => 'Associez cours, visites et horaires d’accès à chaque formule.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Gardez tout en mouvement',
+                'body' => 'Gérez renouvellements, suspensions et rappels au même endroit.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Essayez gym.software',
+        'title' => 'Commencez avec la gestion des abonnements',
+        'highlight' => 'pendant 14 jours.',
+        'body' => 'Explorez toute la plateforme pendant 14 jours. Accès à toutes les fonctionnalités, aucuns frais de configuration et résiliation à tout moment.',
+        'signature' => 'Vos formules. Vos adhérents. Tout au même endroit.',
+    ],
+];

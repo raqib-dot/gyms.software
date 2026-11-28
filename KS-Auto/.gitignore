@@ -1,0 +1,26 @@
+# CMake / MSVC build output
+KioskServiceDeployer/build/
+KioskServiceDeployer/deploy-output/
+**/CMakeCache.txt
+**/CMakeFiles/
+**/_deps/
+**/Testing/
+**/*.vcxproj.user
+**/*.obj
+**/*.pdb
+**/*.ilk
+
+# Signing keys and package keys (never commit)
+signing.private
+signing.public
+*.private
+*.key
+*.pfx
+
+# Runtime state
+imgui.ini
+install-session-*.log
+
+# OS noise
+Thumbs.db
+desktop.ini

@@ -1,0 +1,191 @@
+<?php
+
+return [
+    'title' => 'Lidmaatschapsbeheersoftware voor sportscholen | Lidmaatschappen en plannen',
+    'description' => 'Maak doorlopende, contractuele en eenmalige lidmaatschappen met flexibele facturatie, ledenrechten, pauzes en automatische verlengingsherinneringen. Alles in één platform.',
+    'featuresLabel' => 'Functies voor lidmaatschapsbeheer',
+    'hero' => [
+        'eyebrow' => 'Functies',
+        'title' => 'Lidmaatschappen en plannen',
+        'highlight' => '',
+        'subtitle' => 'Software voor lidmaatschapsbeheer, gemaakt voor',
+        'accent' => 'flexibele plannen.',
+        'body' => 'Maak en beheer doorlopende, contractuele en eenmalige plannen met 7 facturatieperioden. Stel rechten in, beheer pauzes en automatiseer herinneringen voor afloop en openstaande betalingen vanuit één krachtig platform.',
+        'cta' => 'Start de proefperiode van 14 dagen',
+        'notes' => [
+            0 => 'Geen instelkosten',
+            1 => 'Toegang tot alle functies',
+            2 => 'Altijd opzegbaar',
+        ],
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'refresh',
+            'title' => 'Doorlopende plannen',
+            'body' => 'Flexibele doorlopende lidmaatschappen',
+            'target' => 'plans',
+        ],
+        1 => [
+            'icon' => 'calendar',
+            'title' => 'Contractplannen',
+            'body' => 'Lidmaatschappen met een vaste looptijd',
+            'target' => 'plans',
+        ],
+        2 => [
+            'icon' => 'ticket',
+            'title' => 'Eenmalige plannen',
+            'body' => 'Lespakketten en creditbundels',
+            'target' => 'examples',
+        ],
+        3 => [
+            'icon' => 'clock',
+            'title' => '7 facturatieperioden',
+            'body' => 'Dagelijks, wekelijks, maandelijks en meer',
+            'target' => 'freezes',
+        ],
+        4 => [
+            'icon' => 'snowflake',
+            'title' => 'Lidmaatschappen pauzeren',
+            'body' => 'Pauzeer en verleng einddatums automatisch',
+            'target' => 'freezes',
+        ],
+        5 => [
+            'icon' => 'layers',
+            'title' => 'Gebruiksrechten',
+            'body' => 'Lescredits, bezoeklimieten en toegangstijden',
+            'target' => 'entitlements',
+        ],
+        6 => [
+            'icon' => 'bell',
+            'title' => 'Automatische herinneringen',
+            'body' => 'Meldingen voor afloop en openstaande betalingen',
+            'target' => 'reminders',
+        ],
+        7 => [
+            'icon' => 'shield',
+            'title' => 'Toegangsregels',
+            'body' => 'Bepaal wanneer leden kunnen komen',
+            'target' => 'entitlements',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'plans',
+            'eyebrow' => 'Eenvoudig instellen, volledig flexibel',
+            'title' => 'Maak en beheer lidmaatschapsplannen',
+            'highlight' => 'met gemak.',
+            'body' => 'Stel lidmaatschapsplannen samen die bij je bedrijf passen. Kies doorlopende, contractuele of eenmalige plannen met 7 facturatieperioden. Beheer alles op één plek, van prijzen en looptijd tot rechten, pauzes en verlengingsinstellingen.',
+            'bullets' => [
+                0 => 'Doorlopende, contractuele en eenmalige plannen',
+                1 => '7 flexibele facturatieperioden',
+                2 => 'Flexibele prijzen en verlengingsinstellingen',
+                3 => 'Bekijk actieve leden en omzet in realtime',
+            ],
+            'link' => 'Bekijk hoe het werkt',
+            'anchor' => 'feat-memberships',
+        ],
+        1 => [
+            'id' => 'entitlements',
+            'eyebrow' => 'Gebruiksrechten van leden',
+            'title' => 'Geef leden de juiste toegang.',
+            'body' => 'Koppel rechten aan elk plan, waaronder lescredits, bezoeklimieten en toegangstijden. Je systeem past deze automatisch toe in het boekingssysteem, bij het toegangspoortje en in de ledenapp.',
+            'bullets' => [
+                0 => 'Lescredits en bezoeklimieten',
+                1 => 'Toegangstijden, bijvoorbeeld alleen daluren',
+                2 => 'Werkt met online boeken en toegangspoortjes',
+                3 => 'Duidelijke toegangsregels voor medewerkers en leden',
+            ],
+            'link' => 'Ontdek gebruiksrechten',
+            'anchor' => 'feat-memberships',
+        ],
+        2 => [
+            'id' => 'freezes',
+            'eyebrow' => 'Pauzes en facturatie',
+            'title' => 'Verwerk pauzes en facturatie automatisch.',
+            'body' => 'Laat leden hun lidmaatschap pauzeren als ze niet kunnen komen. Bij hervatting worden de datums automatisch verlengd, zodat de betaalde tijd behouden blijft. Kies uit 7 flexibele facturatieperioden voor je bedrijf.',
+            'bullets' => [
+                0 => 'Lidmaatschapspauzes met automatische verlenging',
+                1 => 'Dagelijkse, wekelijkse, maandelijkse, driemaandelijkse, 6-maandelijkse, jaarlijkse facturatie of per sessie',
+                2 => 'Volledige controle over verlengingsinstellingen',
+                3 => 'Bekijk de pauzegeschiedenis en einddatums',
+            ],
+            'link' => 'Ontdek pauzes',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'reminders',
+            'eyebrow' => 'Geautomatiseerde communicatie',
+            'title' => 'Mis nooit een verlenging of betaling.',
+            'body' => 'Bespaar tijd met automatische e-mailherinneringen voor aflopende lidmaatschappen en openstaande bedragen. Houd leden tijdig op de hoogte, zodat je team aandacht heeft voor de mensen die voor hen staan.',
+            'bullets' => [
+                0 => 'Herinneringen voordat lidmaatschappen aflopen',
+                1 => 'Meldingen voor onbetaalde lidmaatschappen',
+                2 => 'Instelbare timing van herinneringen',
+                3 => 'Minder opvolging voor je team',
+            ],
+            'link' => 'Ontdek communicatie',
+            'anchor' => 'feat-marketing',
+        ],
+    ],
+    'examples' => [
+        'eyebrow' => 'Voorbeelden van lidmaatschappen',
+        'title' => 'Plannen voor elk type lid.',
+        'body' => 'Van onbeperkte lidmaatschappen tot contracten met een vaste looptijd en lespakketten: gym.software biedt de flexibiliteit om passende plannen voor je leden te maken.',
+        'note' => 'Voorbeelden van lidmaatschapsplannen. Je bepaalt je eigen prijzen.',
+    ],
+    'benefits' => [
+        'eyebrow' => 'Gemaakt voor fitnessbedrijven',
+        'title' => 'Waarom gym.software?',
+        'body' => 'Krachtige lidmaatschapshulpmiddelen om te groeien, tijd te besparen en leden langer te behouden.',
+        'items' => [
+            0 => [
+                'icon' => 'tag',
+                'title' => 'Flexibele planinstellingen',
+                'body' => 'Maak de perfecte plannen voor je leden.',
+            ],
+            1 => [
+                'icon' => 'settings',
+                'title' => 'Minder administratie',
+                'body' => 'Automatiseer verlengingen, herinneringen en pauzes.',
+            ],
+            2 => [
+                'icon' => 'users',
+                'title' => 'Beter ledenbehoud',
+                'body' => 'Houd leden betrokken en blijf in contact.',
+            ],
+            3 => [
+                'icon' => 'scan',
+                'title' => 'Geschikt voor toegangspoortjes',
+                'body' => 'Gebruiksrechten werken samen met toegangscontrole en binnenkomst.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Eén verbonden platform',
+        'title' => 'Meer tijd voor je leden.',
+        'items' => [
+            0 => [
+                'time' => '01',
+                'title' => 'Stel je plannen samen',
+                'body' => 'Kies een prijs, contractduur en facturatieperiode.',
+            ],
+            1 => [
+                'time' => '02',
+                'title' => 'Stel je toegangsregels in',
+                'body' => 'Koppel lessen, bezoeken en toegangstijden aan elk plan.',
+            ],
+            2 => [
+                'time' => '03',
+                'title' => 'Houd alles draaiende',
+                'body' => 'Beheer verlengingen, pauzes en herinneringen op één plek.',
+            ],
+        ],
+    ],
+    'closing' => [
+        'eyebrow' => 'Probeer gym.software',
+        'title' => 'Ga aan de slag met lidmaatschapsbeheer',
+        'highlight' => 'voor 14 dagen.',
+        'body' => 'Ontdek het volledige platform gedurende 14 dagen. Toegang tot alle functies, geen instelkosten en altijd opzegbaar.',
+        'signature' => 'Jouw plannen. Jouw leden. Alles op één plek.',
+    ],
+];

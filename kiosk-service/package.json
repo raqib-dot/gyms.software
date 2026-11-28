@@ -1,0 +1,26 @@
+{
+  "name": "gym-software-kiosk-service",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Kiosk-side service for Gym Software: URU 4500 fingerprint capture and matching engine, the MQTT turnstile relay gateway, and the offline-mode database sync, in one process",
+  "type": "module",
+  "main": "src/index.mjs",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "dev": "node --watch src/index.mjs",
+    "test": "node --test",
+    "build:addon": "node-gyp rebuild",
+    "postinstall": "node scripts/check-addon.cjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.14.1",
+    "node-addon-api": "^7.0.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "node-gyp": "^11.0.0"
+  }
+}

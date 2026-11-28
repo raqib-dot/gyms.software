@@ -1,0 +1,142 @@
+{
+  "schema_version": 3,
+  "install_path": "C:\\GymKioskService",
+  "service_name": "GymKioskService",
+  "auto_start": true,
+  "cloudflared_token": "",
+  "components": {
+    "fingerprint": {
+      "enabled": true,
+      "sdk": {
+        "architecture": "auto",
+        "install": true
+      }
+    },
+    "relay": {
+      "enabled": true,
+      "mosquitto": {
+        "install_via_choco": true,
+        "configure_listener": true,
+        "install_dir": "C:\\Program Files\\mosquitto",
+        "bind_address": "0.0.0.0",
+        "firewall_rule": true
+      }
+    },
+    "database": {
+      "enabled": false,
+      "install_via_choco": true,
+      "app_dir": "C:\\GymSoftware\\app",
+      "cloud_url": "",
+      "activation_code": "",
+      "lan_url": "",
+      "label": "",
+      "http_port": 8080,
+      "php_workers": 4,
+      "php_fastcgi_port": 9101,
+      "mysql": {
+        "port": 3306,
+        "database": "gym_hub",
+        "username": "gym_hub",
+        "password": "<HUB_DB_PASSWORD>",
+        "root_password": "<MYSQL_ROOT_PASSWORD>"
+      }
+    }
+  },
+  "firewall": {
+    "manage_rules": true
+  },
+  "env": {
+    "shared": {
+      "KIOSK_SERVICE_LOG_DIR": "",
+      "KIOSK_SERVICE_LOG_RETENTION_DAYS": "30"
+    },
+    "fingerprint": {
+      "FINGERPRINT_SERVICE_HOST": "127.0.0.1",
+      "FINGERPRINT_SERVICE_PORT": "8765",
+      "FINGERPRINT_ENGINE_PORT": "8766",
+      "FINGERPRINT_ENGINE_API_KEY": "<FINGERPRINT_ENGINE_API_KEY>",
+      "FINGERPRINT_ENGINE_ALLOW_NO_AUTH": "false",
+      "FINGERPRINT_SERVICE_SIMULATION": "false",
+      "FINGERPRINT_ENGINE_MATCH_THRESHOLD": "0.92",
+      "FINGERPRINT_ENGINE_MATCH_MARGIN": "0.08",
+      "FINGERPRINT_MIN_QUALITY": "40",
+      "FINGERPRINT_ENGINE_DB_PATH": "",
+      "DPUDD_PATH": "",
+      "FINGERPRINT_LOG_TAIL_BYTES": ""
+    },
+    "relay": {
+      "RELAY_GATEWAY_HOST": "0.0.0.0",
+      "RELAY_GATEWAY_PORT": "8787",
+      "RELAY_GATEWAY_TOKEN": "<RELAY_GATEWAY_TOKEN>",
+      "MQTT_HOST": "127.0.0.1",
+      "MQTT_PORT": "1883",
+      "MQTT_USERNAME": "gym_relay",
+      "MQTT_PASSWORD": "<MQTT_PASSWORD>",
+      "MQTT_QOS": "0",
+      "MQTT_URL": "",
+      "MQTT_CLIENT_ID": "",
+      "MQTT_RECONNECT_MS": "1000",
+      "MQTT_CONNECT_TIMEOUT_MS": "5000",
+      "RELAY_TOPIC_PREFIX": "/dingtian/relay100",
+      "RELAY_CHANNEL": "1",
+      "RELAY_RESET_CHANNELS": "1"
+    },
+    "database": {
+      "DATABASE_SYNC_PUSH_SECONDS": "30",
+      "DATABASE_SYNC_PULL_SECONDS": "20",
+      "DATABASE_SYNC_RUN_TIMEOUT_SECONDS": "900",
+      "DATABASE_SYNC_STATUS_HOST": "127.0.0.1",
+      "DATABASE_SYNC_STATUS_PORT": "8788"
+    }
+  },
+  "optional_overrides": {
+    "npm_registry": "",
+    "npm_install_timeout_seconds": 600,
+    "choco_install_timeout_seconds": 1200,
+    "cloudflared_install_timeout_seconds": 120,
+    "service_startup_delay_seconds": 2,
+    "health_check_timeout_seconds": 60,
+    "tray_enabled": true,
+    "retire_legacy_fingerprint_service": true
+  },
+  "files": {
+    "package.json": "kiosk-service/package.json",
+    "package-lock.json": "kiosk-service/package-lock.json",
+    "src/index.mjs": "kiosk-service/src/index.mjs",
+    "src/env.mjs": "kiosk-service/src/env.mjs",
+    "src/logger.mjs": "kiosk-service/src/logger.mjs",
+    "src/http.mjs": "kiosk-service/src/http.mjs",
+    "src/fingerprint/index.mjs": "kiosk-service/src/fingerprint/index.mjs",
+    "src/fingerprint/scanner.mjs": "kiosk-service/src/fingerprint/scanner.mjs",
+    "src/fingerprint/matching.mjs": "kiosk-service/src/fingerprint/matching.mjs",
+    "src/fingerprint/engine.mjs": "kiosk-service/src/fingerprint/engine.mjs",
+    "src/fingerprint/websocket.mjs": "kiosk-service/src/fingerprint/websocket.mjs",
+    "src/fingerprint/enrollments.mjs": "kiosk-service/src/fingerprint/enrollments.mjs",
+    "src/fingerprint/service-logs.mjs": "kiosk-service/src/fingerprint/service-logs.mjs",
+    "src/relay/gateway.mjs": "kiosk-service/src/relay/gateway.mjs",
+    "src/sync/index.mjs": "kiosk-service/src/sync/index.mjs",
+    "src/sync/artisan.mjs": "kiosk-service/src/sync/artisan.mjs",
+    "scripts/check-addon.cjs": "kiosk-service/scripts/check-addon.cjs",
+    "scripts/start-kiosk-service.bat": "kiosk-service/scripts/start-kiosk-service.bat",
+    "scripts/start-kiosk-service.ps1": "kiosk-service/scripts/start-kiosk-service.ps1",
+    "scripts/configure-mosquitto-lan.ps1": "kiosk-service/scripts/configure-mosquitto-lan.ps1",
+    "scripts/tray-kiosk-service.ps1": "kiosk-service/scripts/tray-kiosk-service.ps1",
+    "scripts/start-kiosk-tray.bat": "kiosk-service/scripts/start-kiosk-tray.bat",
+    "GymKioskServiceHost.exe": "KS-Auto/KioskServiceDeployer/build/Release/GymKioskServiceHost.exe",
+    "images/favicon.ico": "kiosk-service/images/favicon.ico",
+    "images/favicon-32x32.png": "kiosk-service/images/favicon-32x32.png",
+    "images/favicon-16x16.png": "kiosk-service/images/favicon-16x16.png",
+    "build/Release/dpudd-addon.node": "kiosk-service/build/Release/dpudd-addon.node",
+    "SDK/x64/0x0409.ini": "KS-Auto/SDK/x64/0x0409.ini",
+    "SDK/x64/Data1.cab": "KS-Auto/SDK/x64/Data1.cab",
+    "SDK/x64/setup.exe": "KS-Auto/SDK/x64/setup.exe",
+    "SDK/x64/Setup.ini": "KS-Auto/SDK/x64/Setup.ini",
+    "SDK/x64/setup.msi": "KS-Auto/SDK/x64/setup.msi",
+    "SDK/x64/ISSetupPrerequisites/{5193621C-1E00-428D-8F59-9220277BE61E}/LumiDvcSvcWin10_x64_v7.0.34450.exe": "KS-Auto/SDK/x64/ISSetupPrerequisites/{5193621C-1E00-428D-8F59-9220277BE61E}/LumiDvcSvcWin10_x64_v7.0.34450.exe",
+    "SDK/x86/0x0409.ini": "KS-Auto/SDK/x86/0x0409.ini",
+    "SDK/x86/Data1.cab": "KS-Auto/SDK/x86/Data1.cab",
+    "SDK/x86/setup.exe": "KS-Auto/SDK/x86/setup.exe",
+    "SDK/x86/Setup.ini": "KS-Auto/SDK/x86/Setup.ini",
+    "SDK/x86/setup.msi": "KS-Auto/SDK/x86/setup.msi"
+  }
+}

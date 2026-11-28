@@ -1,0 +1,495 @@
+.amsso-backdrop {
+    align-items: center;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(10px);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 28px;
+    position: fixed;
+    z-index: 90;
+}
+
+.amsso-modal {
+    --amsso-panel: #ffffff;
+    --amsso-soft: #f8fbff;
+    --amsso-soft-blue: #edf5ff;
+    --amsso-border: #dbe6f4;
+    --amsso-border-strong: #c8d6ea;
+    --amsso-text: #111827;
+    --amsso-muted: #617089;
+    --amsso-faint: #8b99ad;
+    --amsso-blue: #1769f5;
+    --amsso-green: #16a34a;
+    --amsso-shadow: 0 26px 80px rgba(15, 23, 42, 0.22);
+    background: var(--amsso-panel);
+    border: 1px solid var(--amsso-border);
+    border-radius: 8px;
+    box-shadow: var(--amsso-shadow);
+    color: var(--amsso-text);
+    display: grid;
+    gap: 14px;
+    max-height: min(1000px, calc(100vh - 44px));
+    max-width: 620px;
+    overflow: auto;
+    padding: 28px;
+    width: min(620px, 100%);
+}
+
+.amsso-modal *,
+.amsso-modal *::before,
+.amsso-modal *::after {
+    box-sizing: border-box;
+    letter-spacing: 0;
+}
+
+.amsso-header,
+.amsso-card,
+.amsso-target-main,
+.amsso-fact strong,
+.amsso-login-as strong,
+.amsso-security,
+.amsso-footer,
+.amsso-outline-button,
+.amsso-primary-button,
+.amsso-quiet-button,
+.amsso-icon-button {
+    align-items: center;
+    display: flex;
+}
+
+.amsso-header {
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.amsso-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.amsso-header h2 {
+    color: var(--amsso-text);
+    font-size: 22px;
+    font-weight: 850;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.amsso-header p {
+    color: var(--amsso-muted);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+    margin: 10px 0 0;
+}
+
+.amsso-shield {
+    align-items: center;
+    background: var(--amsso-soft-blue);
+    border-radius: 999px;
+    color: var(--amsso-blue);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 58px;
+    justify-content: center;
+    width: 58px;
+}
+
+.amsso-icon-button {
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    color: var(--amsso-muted);
+    cursor: pointer;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    width: 34px;
+}
+
+.amsso-icon-button:hover,
+.amsso-icon-button:focus-visible {
+    background: var(--amsso-soft);
+    color: var(--amsso-text);
+    outline: none;
+}
+
+.amsso-card {
+    background: var(--amsso-panel);
+    border: 1px solid var(--amsso-border);
+    border-radius: 8px;
+    min-width: 0;
+    padding: 16px;
+}
+
+.amsso-tenant-card {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 48px minmax(0, 1fr) minmax(180px, 0.7fr);
+}
+
+.amsso-avatar {
+    align-items: center;
+    background: linear-gradient(135deg, #6366f1, #2563eb);
+    border-radius: 999px;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 17px;
+    font-weight: 850;
+    height: 48px;
+    justify-content: center;
+    width: 48px;
+}
+
+.amsso-tenant-card > div:nth-child(2) {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.amsso-card strong,
+.amsso-card a {
+    color: var(--amsso-text);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.amsso-card small,
+.amsso-card span {
+    color: var(--amsso-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.amsso-tenant-url {
+    border-left: 1px solid var(--amsso-border);
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding-left: 16px;
+}
+
+.amsso-tenant-url a {
+    align-items: center;
+    color: var(--amsso-text);
+    display: inline-flex;
+    gap: 7px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.amsso-tenant-url a:hover {
+    color: var(--amsso-blue);
+}
+
+.amsso-target-card {
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.amsso-target-main {
+    gap: 12px;
+    min-width: 0;
+}
+
+.amsso-target-main > div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.amsso-target-main strong {
+    overflow-wrap: anywhere;
+}
+
+.amsso-mini-icon {
+    align-items: center;
+    background: var(--amsso-soft-blue);
+    border-radius: 8px;
+    color: var(--amsso-blue);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+.amsso-mini-icon.is-green {
+    background: #e8f9ef;
+    color: var(--amsso-green);
+}
+
+.amsso-grid {
+    display: grid;
+    gap: 0;
+}
+
+.amsso-grid.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.amsso-grid .amsso-card {
+    border-radius: 0;
+    border-right: 0;
+}
+
+.amsso-grid .amsso-card:first-child {
+    border-bottom-left-radius: 8px;
+    border-top-left-radius: 8px;
+}
+
+.amsso-grid .amsso-card:last-child {
+    border-bottom-right-radius: 8px;
+    border-right: 1px solid var(--amsso-border);
+    border-top-right-radius: 8px;
+}
+
+.amsso-fact {
+    align-items: flex-start;
+    display: grid;
+    gap: 8px;
+}
+
+.amsso-fact strong {
+    gap: 7px;
+}
+
+.amsso-fact .is-good,
+.amsso-fact strong.is-good {
+    color: var(--amsso-green);
+}
+
+.amsso-login-as {
+    align-items: flex-start;
+    display: grid;
+    gap: 8px;
+}
+
+.amsso-login-as strong {
+    gap: 9px;
+}
+
+.amsso-login-as em {
+    background: var(--amsso-soft-blue);
+    border-radius: 6px;
+    color: var(--amsso-blue);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 850;
+    padding: 4px 8px;
+}
+
+.amsso-security {
+    align-items: flex-start;
+    background: linear-gradient(135deg, #eff6ff, #f8fbff);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    gap: 14px;
+    padding: 16px;
+}
+
+.amsso-security > span {
+    align-items: center;
+    background: #dbeafe;
+    border-radius: 999px;
+    color: var(--amsso-blue);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+}
+
+.amsso-security strong {
+    color: var(--amsso-blue);
+    display: block;
+    font-size: 13px;
+    font-weight: 850;
+    margin-bottom: 7px;
+}
+
+.amsso-security ul {
+    color: var(--amsso-muted);
+    display: grid;
+    font-size: 12px;
+    font-weight: 650;
+    gap: 3px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.amsso-security li::before {
+    color: var(--amsso-blue);
+    content: "\2713";
+    font-weight: 850;
+    margin-right: 7px;
+}
+
+.amsso-footer {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.amsso-outline-button,
+.amsso-primary-button,
+.amsso-quiet-button {
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 850;
+    gap: 8px;
+    height: 44px;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.amsso-primary-button {
+    background: linear-gradient(135deg, #1f6eff, #1458f1);
+    border: 1px solid transparent;
+    color: #ffffff;
+}
+
+.amsso-outline-button {
+    background: var(--amsso-panel);
+    border: 1px solid var(--amsso-border-strong);
+    color: var(--amsso-text);
+}
+
+.amsso-quiet-button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--amsso-muted);
+}
+
+.amsso-outline-button:hover,
+.amsso-outline-button:focus-visible,
+.amsso-quiet-button:hover,
+.amsso-quiet-button:focus-visible {
+    border-color: var(--amsso-blue);
+    color: var(--amsso-blue);
+    outline: none;
+}
+
+.amsso-primary-button:hover,
+.amsso-primary-button:focus-visible {
+    filter: brightness(1.04);
+    outline: none;
+}
+
+.amsso-outline-button:disabled,
+.amsso-primary-button:disabled,
+.amsso-quiet-button:disabled {
+    cursor: not-allowed;
+    filter: none;
+    opacity: 0.55;
+}
+
+.amsso-error {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    border-radius: 8px;
+    color: #dc2626;
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+}
+
+.amsso-error strong {
+    color: inherit;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.amsso-error span {
+    color: var(--amsso-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.amsso-error .amsso-outline-button {
+    justify-self: start;
+    padding: 0 14px;
+}
+
+html.dark .amsso-backdrop {
+    background: rgba(2, 6, 23, 0.62);
+}
+
+html.dark .amsso-modal {
+    --amsso-panel: #0d1726;
+    --amsso-soft: #111f32;
+    --amsso-soft-blue: rgba(30, 105, 255, 0.18);
+    --amsso-border: #22344d;
+    --amsso-border-strong: #334760;
+    --amsso-text: #f7fbff;
+    --amsso-muted: #a9b8cc;
+    --amsso-faint: #8090a6;
+    --amsso-shadow: 0 26px 80px rgba(0, 0, 0, 0.48);
+}
+
+html.dark .amsso-card {
+    background: linear-gradient(180deg, rgba(15, 27, 45, 0.98), rgba(10, 18, 31, 0.98));
+}
+
+html.dark .amsso-mini-icon.is-green {
+    background: rgba(22, 163, 74, 0.16);
+}
+
+html.dark .amsso-security {
+    background: linear-gradient(135deg, rgba(23, 65, 135, 0.34), rgba(12, 24, 42, 0.96));
+    border-color: rgba(59, 130, 246, 0.36);
+}
+
+html.dark .amsso-security > span {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+@media (max-width: 720px) {
+    .amsso-backdrop {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .amsso-modal {
+        max-height: calc(100vh - 28px);
+        padding: 20px;
+    }
+
+    .amsso-tenant-card,
+    .amsso-grid.is-three,
+    .amsso-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .amsso-tenant-card {
+        justify-items: start;
+    }
+
+    .amsso-tenant-url {
+        border-left: 0;
+        border-top: 1px solid var(--amsso-border);
+        padding-left: 0;
+        padding-top: 14px;
+        width: 100%;
+    }
+
+    .amsso-grid .amsso-card,
+    .amsso-grid .amsso-card:first-child,
+    .amsso-grid .amsso-card:last-child {
+        border: 1px solid var(--amsso-border);
+        border-radius: 8px;
+    }
+
+    .amsso-grid {
+        gap: 10px;
+    }
+
+    .amsso-target-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

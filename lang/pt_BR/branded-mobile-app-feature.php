@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Aplicativo de academia com sua marca | Web, iOS e Android',
+    'description' => 'Sua academia no celular dos alunos. Reúna contas, reservas de aulas, pagamentos e visitas em um aplicativo web com sua marca, com aplicativos opcionais para iOS e Android.',
+    'featuresLabel' => 'Conheça o aplicativo do aluno',
+    'hero' => [
+        'eyebrow' => 'Aplicativo móvel',
+        'title' => 'Sua academia no celular deles.',
+        'highlight' => 'Web, iOS e Android.',
+        'body' => 'Os alunos podem gerenciar conta, reservas, pagamentos e visitas pelo celular. Comece com seu aplicativo web personalizado e depois adicione aplicativos para baixar no iOS e Android por uma mensalidade.',
+        'cta' => 'Iniciar teste de 14 dias',
+        'notes' => [
+            0 => 'Aplicativo web móvel disponível na hora',
+            1 => 'Aplicativos opcionais para iOS e Android',
+            2 => 'Os alunos gerenciam a própria conta',
+        ],
+        'imageAlt' => 'Ilustração do painel do aluno e das telas móveis de reserva de aulas',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Conta do aluno',
+            'body' => 'Gerencie seus dados pessoais',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Reserva de aulas',
+            'body' => 'Consulte e reserve aulas',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Pagamentos',
+            'body' => 'Veja faturas e faça pagamentos',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Histórico de visitas',
+            'body' => 'Acompanhe as visitas à academia',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'O site da sua academia',
+            'body' => 'Permita que novos alunos se matriculem online',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Check-in na academia',
+            'body' => 'Apresente uma carteirinha digital',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Conta do aluno',
+            'title' => 'Tudo de que os alunos precisam em uma só conta.',
+            'body' => 'Dê aos alunos um lugar simples para gerenciar plano, dados pessoais, reservas e pagamentos, tudo pelo celular.',
+            'bullets' => [
+                0 => 'Veja e atualize informações pessoais',
+                1 => 'Confira o status do plano e as datas de renovação',
+                2 => 'Acesse reservas, pagamentos e histórico de visitas',
+                3 => 'Entre em contato com a academia e encontre suporte',
+            ],
+            'link' => 'Conheça as contas dos alunos',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Reserva de aulas',
+            'title' => 'Deixe os alunos reservarem as próprias aulas.',
+            'body' => 'Os alunos podem consultar a grade, reservar uma vaga e gerenciar suas reservas de onde estiverem.',
+            'bullets' => [
+                0 => 'Veja a grade e as vagas disponíveis',
+                1 => 'Reserve ou cancele conforme as regras da academia',
+                2 => 'Entre na lista de espera quando a aula estiver lotada',
+                3 => 'Confira quantas aulas ainda estão disponíveis no plano',
+            ],
+            'link' => 'Conheça as reservas de aulas',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Pagamentos',
+            'title' => 'Facilite a gestão dos pagamentos.',
+            'body' => 'Os alunos podem ver faturas, pagar valores vencidos e atualizar dados de pagamento pelo celular. Sua equipe dedica menos tempo a dúvidas rotineiras sobre pagamentos.',
+            'bullets' => [
+                0 => 'Veja faturas e histórico de pagamentos',
+                1 => 'Pague um saldo pendente online',
+                2 => 'Salve e atualize cartões de pagamento',
+                3 => 'Configure débito automático e gerencie renovações',
+            ],
+            'link' => 'Conheça os pagamentos',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Ferramentas da academia',
+            'title' => 'Ajude os alunos a manter a rotina de treinos.',
+            'body' => 'Dê aos alunos uma visão clara das visitas recentes e das próximas aulas, para que não percam de vista o próximo treino.',
+            'bullets' => [
+                0 => 'Veja as visitas recentes em um calendário de atividades',
+                1 => 'Acompanhe os dias consecutivos de frequência',
+                2 => 'Veja detalhes do check-in e a duração da visita',
+                3 => 'Tenha as próximas reservas de aulas sempre à mão',
+            ],
+            'link' => 'Conheça o histórico de visitas',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Matricule-se online',
+            'title' => 'Dê aos novos alunos um lugar para se matricular.',
+            'body' => 'Facilite a escolha de um plano e a matrícula pelo celular. O site da academia reúne planos, informações de matrícula e formas de pagamento.',
+            'bullets' => [
+                0 => 'Consulte suas opções de planos',
+                1 => 'Preencha o formulário de matrícula online',
+                2 => 'Aceite o termo de responsabilidade da academia',
+                3 => 'Escolha entre as formas de pagamento habilitadas',
+            ],
+            'link' => 'Conheça os planos',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Recepção',
+            'title' => 'Use sua marca na recepção.',
+            'body' => 'Dê aos alunos uma experiência de check-in familiar com o nome e o logotipo da academia. A carteirinha digital fica pronta para leitura quando eles chegam.',
+            'bullets' => [
+                0 => 'Códigos QR dos alunos para facilitar o check-in',
+                1 => 'Uma tela de quiosque com a marca da sua academia',
+                2 => 'Conectado aos registros de alunos que você já possui',
+                3 => 'A mesma identidade da academia online e na entrada',
+            ],
+            'link' => 'Conheça o controle de acesso na nuvem',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Complemento de aplicativos nativos',
+        'title' => 'Quer seu próprio aplicativo na App Store e no Google Play?',
+        'body' => 'Adicione aplicativos iOS e Android totalmente personalizados por uma mensalidade. Dê aos alunos um aplicativo para baixar com o nome, o logotipo e as cores da academia.',
+        'link' => 'Pergunte sobre os aplicativos nativos',
+        'badge' => 'Disponível como complemento mensal',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Aplicativo web móvel',
+                'bullets' => [
+                    0 => 'Abra pelo endereço do site da academia',
+                    1 => 'Não é necessário baixar um aplicativo',
+                    2 => 'Use no celular, tablet ou computador',
+                    3 => 'Uma forma simples de começar',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Aplicativos nativos para iOS e Android',
+                'bullets' => [
+                    0 => 'Seu próprio aplicativo na App Store',
+                    1 => 'Seu próprio aplicativo no Google Play',
+                    2 => 'Nome, logotipo e cores da academia',
+                    3 => 'Uma experiência para o aluno baixar',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Um aplicativo que combina com sua academia',
+        'title' => 'Escolha a experiência de aplicativo ideal para seu negócio.',
+        'body' => 'Comece com o aplicativo web móvel ou adicione aplicativos iOS e Android para oferecer mais formas de conexão.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Fácil de começar',
+                'body' => 'Os alunos abrem seu aplicativo web e entram na conta.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Mais formas de conexão',
+                'body' => 'Escolha entre web, iOS e Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Sua própria marca',
+                'body' => 'Mantenha a identidade da academia em todas as telas.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Mantenha a conexão',
+                'body' => 'Tenha reservas e informações da academia sempre à mão.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Primeiros passos',
+        'title' => 'Integre a experiência dos seus alunos.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Dê aos alunos uma forma mais simples',
+        'highlight' => 'de manter a conexão.',
+        'body' => 'Seu aplicativo web personalizado, com aplicativos iOS e Android opcionais. As ferramentas de academia de que os alunos precisam, no bolso.',
+        'signature' => 'Sua academia. Sua marca. O celular deles.',
+    ],
+];

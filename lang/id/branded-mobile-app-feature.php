@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Aplikasi Bermerek Gym Anda | Web, iOS & Android',
+    'description' => 'Gym Anda di ponsel anggota. Satukan akun, pemesanan kelas, pembayaran, dan kunjungan dalam aplikasi web bermerek Anda, dengan aplikasi iOS dan Android opsional.',
+    'featuresLabel' => 'Jelajahi aplikasi anggota',
+    'hero' => [
+        'eyebrow' => 'Aplikasi seluler',
+        'title' => 'Gym Anda di ponsel mereka.',
+        'highlight' => 'Web, iOS & Android.',
+        'body' => 'Anggota dapat mengelola akun, pemesanan, pembayaran, dan kunjungan dari ponsel. Mulai dengan aplikasi web bermerek Anda, lalu tambahkan aplikasi iOS dan Android yang dapat diunduh dengan biaya bulanan.',
+        'cta' => 'Mulai uji coba 14 hari',
+        'notes' => [
+            0 => 'Aplikasi web seluler langsung tersedia',
+            1 => 'Aplikasi iOS & Android opsional',
+            2 => 'Anggota mengelola akun sendiri',
+        ],
+        'imageAlt' => 'Ilustrasi dasbor anggota dan layar pemesanan kelas seluler',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Akun anggota',
+            'body' => 'Kelola data pribadi',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Pemesanan kelas',
+            'body' => 'Jelajahi dan pesan kelas',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Pembayaran',
+            'body' => 'Lihat tagihan dan lakukan pembayaran',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Riwayat kunjungan',
+            'body' => 'Pantau kunjungan gym',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Situs web gym Anda',
+            'body' => 'Izinkan anggota baru bergabung secara online',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Check-in gym',
+            'body' => 'Tampilkan kartu keanggotaan digital',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Akun anggota',
+            'title' => 'Semua kebutuhan anggota dalam satu akun.',
+            'body' => 'Berikan anggota tempat yang mudah untuk mengelola keanggotaan, data pribadi, pemesanan, dan pembayaran dari ponsel.',
+            'bullets' => [
+                0 => 'Lihat dan perbarui informasi pribadi',
+                1 => 'Periksa status keanggotaan dan tanggal perpanjangan',
+                2 => 'Akses pemesanan, pembayaran, dan riwayat kunjungan',
+                3 => 'Hubungi gym Anda dan dapatkan bantuan',
+            ],
+            'link' => 'Jelajahi akun anggota',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Pemesanan kelas',
+            'title' => 'Izinkan anggota memesan kelas sendiri.',
+            'body' => 'Anggota dapat melihat jadwal, memesan tempat, dan mengelola pemesanan di mana pun mereka berada.',
+            'bullets' => [
+                0 => 'Lihat jadwal dan tempat yang tersedia',
+                1 => 'Pesan atau batalkan sesuai aturan gym Anda',
+                2 => 'Masuk daftar tunggu saat kelas penuh',
+                3 => 'Periksa sisa kuota kelas',
+            ],
+            'link' => 'Jelajahi pemesanan kelas',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Pembayaran',
+            'title' => 'Jadikan pembayaran lebih mudah dikelola.',
+            'body' => 'Anggota dapat melihat tagihan, membayar tunggakan, dan memperbarui data pembayaran dari ponsel. Tim Anda menghabiskan lebih sedikit waktu menjawab pertanyaan pembayaran rutin.',
+            'bullets' => [
+                0 => 'Lihat tagihan dan riwayat pembayaran',
+                1 => 'Bayar saldo tertunggak secara online',
+                2 => 'Simpan dan perbarui kartu pembayaran',
+                3 => 'Atur debit langsung dan kelola perpanjangan',
+            ],
+            'link' => 'Jelajahi pembayaran',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Alat gym',
+            'title' => 'Bantu anggota mengikuti rutinitas gym mereka.',
+            'body' => 'Berikan anggota gambaran jelas tentang kunjungan terakhir dan kelas mendatang agar mereka mengingat sesi gym berikutnya.',
+            'bullets' => [
+                0 => 'Lihat kunjungan terakhir dalam kalender aktivitas',
+                1 => 'Pantau hari kehadiran berturut-turut',
+                2 => 'Lihat detail check-in dan durasi kunjungan',
+                3 => 'Akses pemesanan kelas mendatang dengan mudah',
+            ],
+            'link' => 'Jelajahi riwayat kunjungan',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Bergabung secara online',
+            'title' => 'Sediakan tempat mendaftar bagi anggota baru.',
+            'body' => 'Mudahkan pemilihan keanggotaan dan pendaftaran dari ponsel. Situs web gym Anda menyatukan paket, detail pendaftaran, dan opsi pembayaran.',
+            'bullets' => [
+                0 => 'Jelajahi pilihan keanggotaan Anda',
+                1 => 'Isi formulir pendaftaran secara online',
+                2 => 'Setujui surat pelepasan tanggung jawab gym Anda',
+                3 => 'Pilih metode pembayaran yang Anda aktifkan',
+            ],
+            'link' => 'Jelajahi paket keanggotaan',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Resepsionis',
+            'title' => 'Tampilkan merek Anda di resepsionis.',
+            'body' => 'Berikan pengalaman check-in yang akrab dengan nama dan logo gym Anda. Kartu keanggotaan digital mereka siap dipindai saat tiba.',
+            'bullets' => [
+                0 => 'Kode QR anggota untuk check-in mudah',
+                1 => 'Layar kios dengan merek gym Anda',
+                2 => 'Terhubung dengan data anggota yang sudah ada',
+                3 => 'Identitas gym yang sama di online dan di pintu masuk',
+            ],
+            'link' => 'Jelajahi kontrol akses cloud',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Tambahan aplikasi native',
+        'title' => 'Ingin aplikasi sendiri di App Store dan Google Play?',
+        'body' => 'Tambahkan aplikasi iOS dan Android bermerek Anda sepenuhnya dengan biaya bulanan. Berikan anggota aplikasi yang dapat diunduh dengan nama, logo, dan warna gym Anda.',
+        'link' => 'Tanyakan tentang aplikasi native',
+        'badge' => 'Tersedia sebagai tambahan bulanan',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Aplikasi web seluler',
+                'bullets' => [
+                    0 => 'Buka dari alamat web gym Anda',
+                    1 => 'Tidak perlu mengunduh aplikasi',
+                    2 => 'Gunakan di ponsel, tablet, atau komputer',
+                    3 => 'Cara mudah untuk memulai',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Aplikasi native iOS & Android',
+                'bullets' => [
+                    0 => 'Aplikasi Anda sendiri di App Store',
+                    1 => 'Aplikasi Anda sendiri di Google Play',
+                    2 => 'Nama, logo, dan warna gym Anda',
+                    3 => 'Pengalaman anggota dalam aplikasi yang dapat diunduh',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Aplikasi yang sesuai dengan gym Anda',
+        'title' => 'Pilih pengalaman aplikasi yang sesuai dengan bisnis Anda.',
+        'body' => 'Mulai dengan aplikasi web seluler atau tambahkan aplikasi iOS dan Android untuk lebih banyak cara terhubung.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Mudah untuk memulai',
+                'body' => 'Anggota membuka aplikasi web Anda lalu masuk.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Lebih banyak cara terhubung',
+                'body' => 'Pilih opsi web, iOS, dan Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Merek Anda sendiri',
+                'body' => 'Pertahankan identitas gym Anda di setiap layar.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'Tetap terhubung',
+                'body' => 'Akses pemesanan dan informasi gym dengan mudah.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Memulai',
+        'title' => 'Satukan pengalaman anggota Anda.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Berikan anggota cara yang lebih mudah',
+        'highlight' => 'untuk tetap terhubung.',
+        'body' => 'Aplikasi web bermerek Anda, dengan aplikasi iOS dan Android opsional. Alat gym yang dibutuhkan anggota, di saku mereka.',
+        'signature' => 'Gym Anda. Merek Anda. Ponsel mereka.',
+    ],
+];

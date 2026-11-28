@@ -1,0 +1,212 @@
+<?php
+
+return [
+    'title' => 'Studio-App mit eigener Marke | Web, iOS und Android',
+    'description' => 'Ihr Studio auf den Smartphones Ihrer Mitglieder. Konten, Kursbuchungen, Zahlungen und Besuche in einer Web-App mit Ihrer Marke vereinen — mit optionalen Apps für iOS und Android.',
+    'featuresLabel' => 'Die Mitglieder-App entdecken',
+    'hero' => [
+        'eyebrow' => 'Mobile App',
+        'title' => 'Ihr Studio auf dem Smartphone.',
+        'highlight' => 'Web, iOS und Android.',
+        'body' => 'Mitglieder können Konto, Buchungen, Zahlungen und Besuche am Smartphone verwalten. Starten Sie mit Ihrer eigenen Web-App und ergänzen Sie herunterladbare iOS- und Android-Apps gegen eine monatliche Gebühr.',
+        'cta' => '14 Tage testen',
+        'notes' => [
+            0 => 'Sofort nutzbare mobile Web-App',
+            1 => 'Optionale Apps für iOS und Android',
+            2 => 'Mitglieder verwalten ihr Konto selbst',
+        ],
+        'imageAlt' => 'Beispielhafte Mitgliederübersicht und mobile Kursbuchungsansichten',
+    ],
+    'features' => [
+        0 => [
+            'icon' => 'user',
+            'title' => 'Mitgliederkonto',
+            'body' => 'Persönliche Daten verwalten',
+            'target' => 'app',
+        ],
+        1 => [
+            'icon' => 'bookmark',
+            'title' => 'Kursbuchung',
+            'body' => 'Kurse entdecken und buchen',
+            'target' => 'booking',
+        ],
+        2 => [
+            'icon' => 'card',
+            'title' => 'Zahlungen',
+            'body' => 'Rechnungen ansehen und bezahlen',
+            'target' => 'billing',
+        ],
+        3 => [
+            'icon' => 'history',
+            'title' => 'Besuchsverlauf',
+            'body' => 'Studiobesuche im Blick behalten',
+            'target' => 'visits',
+        ],
+        4 => [
+            'icon' => 'globe',
+            'title' => 'Ihre Studio-Website',
+            'body' => 'Neuen Mitgliedern den Onlinebeitritt ermöglichen',
+            'target' => 'website',
+        ],
+        5 => [
+            'icon' => 'scan',
+            'title' => 'Studio-Check-in',
+            'body' => 'Einen digitalen Mitgliedsausweis vorzeigen',
+            'target' => 'kiosk',
+        ],
+    ],
+    'sections' => [
+        0 => [
+            'id' => 'app',
+            'eyebrow' => 'Mitgliederkonto',
+            'title' => 'Alles, was Mitglieder brauchen, in einem Konto.',
+            'body' => 'Bieten Sie Mitgliedern einen einfachen Ort, um Mitgliedschaft, persönliche Daten, Buchungen und Zahlungen zu verwalten — direkt auf dem Smartphone.',
+            'bullets' => [
+                0 => 'Persönliche Informationen ansehen und aktualisieren',
+                1 => 'Mitgliedschaftsstatus und Verlängerungstermine prüfen',
+                2 => 'Buchungen, Zahlungen und Besuchsverlauf aufrufen',
+                3 => 'Das Studio kontaktieren und Hilfe finden',
+            ],
+            'link' => 'Mitgliederkonten entdecken',
+            'anchor' => 'feat-members',
+        ],
+        1 => [
+            'id' => 'booking',
+            'eyebrow' => 'Kursbuchung',
+            'title' => 'Mitglieder ihre Kurse selbst buchen lassen.',
+            'body' => 'Mitglieder können Ihren Kursplan ansehen, einen Platz buchen und ihre Buchungen von überall verwalten.',
+            'bullets' => [
+                0 => 'Kursplan und freie Plätze ansehen',
+                1 => 'Nach Ihren Studioregeln buchen oder stornieren',
+                2 => 'Bei ausgebuchten Kursen auf die Warteliste setzen lassen',
+                3 => 'Verbleibende Kurskontingente prüfen',
+            ],
+            'link' => 'Kursbuchung entdecken',
+            'anchor' => 'feat-classes',
+        ],
+        2 => [
+            'id' => 'billing',
+            'eyebrow' => 'Zahlungen',
+            'title' => 'Zahlungen einfacher verwalten.',
+            'body' => 'Mitglieder können am Smartphone Rechnungen ansehen, überfällige Beträge bezahlen und ihre Zahlungsdaten aktualisieren. Ihr Team verbringt weniger Zeit mit alltäglichen Zahlungsfragen.',
+            'bullets' => [
+                0 => 'Rechnungen und Zahlungsverlauf ansehen',
+                1 => 'Einen offenen Betrag online bezahlen',
+                2 => 'Zahlungskarten speichern und aktualisieren',
+                3 => 'Lastschrift einrichten und Verlängerungen verwalten',
+            ],
+            'link' => 'Zahlungen entdecken',
+            'anchor' => 'feat-billing',
+        ],
+        3 => [
+            'id' => 'visits',
+            'eyebrow' => 'Studiofunktionen',
+            'title' => 'Mitglieder bei ihrer Trainingsroutine unterstützen.',
+            'body' => 'Geben Sie Mitgliedern einen klaren Überblick über die letzten Besuche und anstehende Kurse, damit die nächste Trainingseinheit im Blick bleibt.',
+            'bullets' => [
+                0 => 'Letzte Besuche in einem Aktivitätskalender ansehen',
+                1 => 'Aufeinanderfolgende Anwesenheitstage verfolgen',
+                2 => 'Check-in-Details und Besuchsdauer ansehen',
+                3 => 'Anstehende Kursbuchungen schnell zur Hand haben',
+            ],
+            'link' => 'Besuchsverlauf entdecken',
+            'anchor' => 'feat-members',
+        ],
+        4 => [
+            'id' => 'website',
+            'eyebrow' => 'Online beitreten',
+            'title' => 'Neuen Mitgliedern einen einfachen Einstieg bieten.',
+            'body' => 'Machen Sie die Auswahl einer Mitgliedschaft und die Anmeldung am Smartphone einfach. Ihre Studio-Website bündelt Tarife, Beitrittsinformationen und Zahlungsmöglichkeiten.',
+            'bullets' => [
+                0 => 'Mitgliedschaftsoptionen ansehen',
+                1 => 'Das Anmeldeformular online ausfüllen',
+                2 => 'Die Haftungsverzichtserklärung Ihres Studios akzeptieren',
+                3 => 'Aus Ihren aktivierten Zahlungsmethoden wählen',
+            ],
+            'link' => 'Mitgliedschaftstarife entdecken',
+            'anchor' => 'feat-members',
+        ],
+        5 => [
+            'id' => 'kiosk',
+            'eyebrow' => 'Empfang',
+            'title' => 'Ihre Marke auch am Empfang zeigen.',
+            'body' => 'Bieten Sie Mitgliedern einen vertrauten Check-in mit Ihrem Studionamen und Logo. Der digitale Mitgliedsausweis ist bei der Ankunft sofort zum Scannen bereit.',
+            'bullets' => [
+                0 => 'Mitglieder-QR-Codes für einen einfachen Check-in',
+                1 => 'Ein Terminalbildschirm im Design Ihres Studios',
+                2 => 'Mit Ihren bestehenden Mitgliederdaten verbunden',
+                3 => 'Derselbe Studioauftritt online und am Eingang',
+            ],
+            'link' => 'Cloudbasierte Zutrittskontrolle entdecken',
+            'anchor' => 'feat-access',
+        ],
+    ],
+    'apps' => [
+        'eyebrow' => 'Zusatzoption für native Apps',
+        'title' => 'Möchten Sie Ihre eigene App im App Store und bei Google Play?',
+        'body' => 'Ergänzen Sie vollständig gebrandete iOS- und Android-Apps gegen eine monatliche Gebühr. Bieten Sie Mitgliedern eine herunterladbare App mit Ihrem Studionamen, Logo und Ihren Farben.',
+        'link' => 'Zu nativen Apps beraten lassen',
+        'badge' => 'Als monatliche Zusatzoption verfügbar',
+        'options' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Mobile Web-App',
+                'bullets' => [
+                    0 => 'Über die Webadresse Ihres Studios öffnen',
+                    1 => 'Kein App-Download erforderlich',
+                    2 => 'Auf Smartphone, Tablet oder Computer nutzen',
+                    3 => 'Ein einfacher Einstieg',
+                ],
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Native Apps für iOS und Android',
+                'bullets' => [
+                    0 => 'Ihre eigene App im App Store',
+                    1 => 'Ihre eigene App bei Google Play',
+                    2 => 'Studioname, Logo und Farben Ihrer Marke',
+                    3 => 'Eine Mitglieder-App zum Herunterladen',
+                ],
+            ],
+        ],
+    ],
+    'benefits' => [
+        'eyebrow' => 'Eine App, die zu Ihrem Studio passt',
+        'title' => 'Wählen Sie die App-Lösung, die zu Ihrem Unternehmen passt.',
+        'body' => 'Starten Sie mit der mobilen Web-App oder ergänzen Sie iOS- und Android-Apps für weitere Kontaktmöglichkeiten.',
+        'items' => [
+            0 => [
+                'icon' => 'globe',
+                'title' => 'Einfach loslegen',
+                'body' => 'Mitglieder öffnen Ihre Web-App und melden sich an.',
+            ],
+            1 => [
+                'icon' => 'phone',
+                'title' => 'Mehr Möglichkeiten, verbunden zu bleiben',
+                'body' => 'Wählen Sie zwischen Web, iOS und Android.',
+            ],
+            2 => [
+                'icon' => 'star',
+                'title' => 'Ihre eigene Marke',
+                'body' => 'Bewahren Sie die Identität Ihres Studios auf jedem Bildschirm.',
+            ],
+            3 => [
+                'icon' => 'chart',
+                'title' => 'In Verbindung bleiben',
+                'body' => 'Buchungen und Studioinformationen immer griffbereit haben.',
+            ],
+        ],
+    ],
+    'workflows' => [
+        'eyebrow' => 'Erste Schritte',
+        'title' => 'Das Mitgliedererlebnis zentral zusammenführen.',
+        'items' => [
+        ],
+    ],
+    'closing' => [
+        'title' => 'Machen Sie es Mitgliedern leichter,',
+        'highlight' => 'in Verbindung zu bleiben.',
+        'body' => 'Ihre Web-App mit eigener Marke und optionalen iOS- und Android-Apps. Alle wichtigen Studiofunktionen für Mitglieder — direkt in der Tasche.',
+        'signature' => 'Ihr Studio. Ihre Marke. Ihr Smartphone.',
+    ],
+];

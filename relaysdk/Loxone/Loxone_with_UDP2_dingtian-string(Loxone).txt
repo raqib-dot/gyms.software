@@ -1,0 +1,414 @@
+UDP output(relay1) ///////////////////////////////////////
+Address: /dev/udp/192.168.1.100/60001
+Command for  ON: 11
+Command for OFF: 21
+
+UDP output(relay2) ///////////////////////////////////////
+Address: /dev/udp/192.168.1.100/60001
+Command for  ON: 12
+Command for OFF: 22
+
+...
+
+UDP output(relay32) ///////////////////////////////////////
+Address: /dev/udp/192.168.1.100/60001
+Command for  ON: 132
+Command for OFF: 232
+
+
+-----------------------------2ch-input------------------------------------
+example data: 
+R0R0:I1I1:C2
+
+UDP input1 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s6\v
+Signed values: checked
+
+UDP input2 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s8\v
+Signed values: checked
+-------------------------------------------------------------------------
+
+-----------------------------4ch-input------------------------------------
+example data: 
+R0R0R0R0:I1I1I1I1:C4
+
+UDP input1 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s10\v
+Signed values: checked
+
+UDP input2 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s12\v
+Signed values: checked
+
+UDP input3 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s14\v
+Signed values: checked
+
+UDP input4 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s16\v
+Signed values: checked
+-------------------------------------------------------------------------
+
+-----------------------------8ch-input------------------------------------
+example data: 
+R0R0R0R0R0R0R0R0:I1I1I1I1I1I1I1I1:C8
+
+UDP input1 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s18\v
+Signed values: checked
+
+UDP input2 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s20\v
+Signed values: checked
+
+UDP input3 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s22\v
+Signed values: checked
+
+UDP input4 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s24\v
+Signed values: checked
+
+UDP input5 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s26\v
+Signed values: checked
+
+UDP input6 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s28\v
+Signed values: checked
+
+UDP input7 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s30\v
+Signed values: checked
+
+UDP input8 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s32\v
+Signed values: checked
+-------------------------------------------------------------------------
+
+-----------------------------16ch-input------------------------------------
+example data: 
+R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0:I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1:C16
+
+UDP input1 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s34\v
+Signed values: checked
+
+UDP input2 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s36\v
+Signed values: checked
+
+UDP input3 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s38\v
+Signed values: checked
+
+UDP input4 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s40\v
+Signed values: checked
+
+UDP input5 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s42\v
+Signed values: checked
+
+UDP input6 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s44\v
+Signed values: checked
+
+UDP input7 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s46\v
+Signed values: checked
+
+UDP input8 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s48\v
+Signed values: checked
+
+UDP input9 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s50\v
+Signed values: checked
+
+UDP input10 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s52\v
+Signed values: checked
+
+UDP input11 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s54\v
+Signed values: checked
+
+UDP input12 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s56\v
+Signed values: checked
+
+UDP input13 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s58\v
+Signed values: checked
+
+UDP input14 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s60\v
+Signed values: checked
+
+UDP input15 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s62\v
+Signed values: checked
+
+UDP input16 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s64\v
+Signed values: checked
+-------------------------------------------------------------------------
+
+-----------------------------32ch-input------------------------------------
+example data: 
+R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0R0:I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1I1:C32
+
+UDP input1 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s66\v
+Signed values: checked
+
+UDP input2 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s68\v
+Signed values: checked
+
+UDP input3 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s70\v
+Signed values: checked
+
+UDP input4 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s72\v
+Signed values: checked
+
+UDP input5 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s74\v
+Signed values: checked
+
+UDP input6 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s76\v
+Signed values: checked
+
+UDP input7 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s78\v
+Signed values: checked
+
+UDP input8 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s80\v
+Signed values: checked
+
+UDP input9 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s82\v
+Signed values: checked
+
+UDP input10 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s84\v
+Signed values: checked
+
+UDP input11 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s86\v
+Signed values: checked
+
+UDP input12 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s88\v
+Signed values: checked
+
+UDP input13 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s90\v
+Signed values: checked
+
+UDP input14 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s92\v
+Signed values: checked
+
+UDP input15 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s94\v
+Signed values: checked
+
+UDP input16 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s96\v
+Signed values: checked
+
+UDP input17 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s98\v
+Signed values: checked
+
+UDP input18 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s100\v
+Signed values: checked
+
+UDP input19 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s102\v
+Signed values: checked
+
+UDP input20 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s104\v
+Signed values: checked
+
+UDP input21 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s106\v
+Signed values: checked
+
+UDP input22 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s108\v
+Signed values: checked
+
+UDP input23 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s110\v
+Signed values: checked
+
+UDP input24 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s112\v
+Signed values: checked
+
+UDP input25 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s114\v
+Signed values: checked
+
+UDP input26 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s116\v
+Signed values: checked
+
+UDP input27 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s118\v
+Signed values: checked
+
+UDP input28 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s120\v
+Signed values: checked
+
+UDP input29 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s122\v
+Signed values: checked
+
+UDP input30 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s124\v
+Signed values: checked
+
+UDP input31 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s126\v
+Signed values: checked
+
+UDP input32 ///////////////////////////////////////
+Sender address: 192.168.1.100
+UDP receive port: 60001
+Command recognition: \s128\v
+Signed values: checked
+-------------------------------------------------------------------------

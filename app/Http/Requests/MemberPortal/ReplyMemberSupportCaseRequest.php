@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Requests\MemberPortal;
+
+use App\Support\SupportTicketAttachments;
+use Illuminate\Foundation\Http\FormRequest;
+
+class ReplyMemberSupportCaseRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'message' => ['required', 'string', 'max:5000'],
+            'attachments' => ['nullable', 'array'],
+            'attachments.*' => SupportTicketAttachments::rules(),
+        ];
+    }
+}
