@@ -18,16 +18,6 @@
         --mk-menu-accent: #0963c8;
         --mk-menu-hover: #eaf4ff;
     }
-    /* The nav renders all three logo variants and shows one. These rules ship with
-       that markup rather than in app.css: when a deploy updated the Blade but left the
-       previous build in place, the old stylesheet showed two logos stacked. */
-    .mk-nav .marketing-logo-black,
-    .mk-nav .marketing-logo-blue { display: none; }
-    .mk-nav .marketing-logo-white { display: block; }
-    .mk-nav.is-scrolled .marketing-logo-blue,
-    body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-black { display: block; }
-    .mk-nav.is-scrolled .marketing-logo-white,
-    body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-white { display: none; }
     .mk-nav .mk-nav-row { position: relative; }
     .mk-nav .mk-nav-links { gap: 12px; }
     .mk-nav .mk-nav-disclosure { position: static; }

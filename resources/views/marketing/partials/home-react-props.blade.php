@@ -21,7 +21,8 @@
         'footerGroups' => \App\Support\Marketing\FooterNavigation::groups($currentLocaleSegment),
         'images' => [
             'owner' => $ownerImage,
-            'logo' => asset('images/logo-black.png'),
+            'logo' => asset('images/logo-black.png').'?v='.filemtime(public_path('images/logo-black.png')),
+            'logoWhite' => asset('images/logo-white.png').'?v='.filemtime(public_path('images/logo-white.png')),
             'dashboard' => asset('images/dashboard-iron-paradise-ss1.png'),
         ],
         'packages' => $homePricingPackages->map(static function (\App\Models\GymPackage $package) use ($formatHomePackagePrice, $formatHomePackageLimit, $formatHomePriceAmount, $pricingCurrency, $homeText): array {

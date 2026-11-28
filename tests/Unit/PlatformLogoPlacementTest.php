@@ -61,31 +61,55 @@ class PlatformLogoPlacementTest extends TestCase
 
         $this->assertIsString($view);
         $this->assertIsString($css);
-        $this->assertStringContainsString('marketing-logo-black', $view);
-        $this->assertStringContainsString('marketing-logo-blue', $view);
-        $this->assertStringContainsString('marketing-logo-white', $view);
-        $this->assertStringContainsString("asset('images/logo-black.png')", $view);
-        $this->assertStringContainsString("asset('images/logo-blue.png')", $view);
-        $this->assertStringContainsString("asset('images/logo-white.png')", $view);
-        // Variant visibility ships inline with the nav markup, so a node serving an
-        // older build cannot show two logos stacked.
-        $navStyles = file_get_contents(resource_path('views/marketing/partials/navigation-styles.blade.php'));
-        $this->assertIsString($navStyles);
-        $this->assertStringContainsString("@include('marketing.partials.navigation-styles')", $view);
-        $this->assertMatchesRegularExpression(
-            '/\.mk-nav \.marketing-logo-black,\s*\.mk-nav \.marketing-logo-blue \{ display: none; \}/',
-            $navStyles,
-        );
-        $this->assertStringContainsString('.mk-nav.is-scrolled .marketing-logo-blue', $navStyles);
-        $this->assertStringContainsString('body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-black', $navStyles);
-        $this->assertDoesNotMatchRegularExpression('/marketing-logo-(?:black|blue|white)/', $css);
-
-        foreach ([$css, $navStyles] as $styles) {
-            $this->assertDoesNotMatchRegularExpression(
-                '/\.marketing-logo-(?:black|blue|white)\s*\{[^}]*filter:/s',
-                $styles,
-            );
+        foreach (['black', 'blue', 'white'] as $variant) {
+            $this->assertStringContainsString("asset('images/logo-{$variant}.png')", $view);
+            $this->assertStringContainsString("data-logo-variant=\"{$variant}\"", $view);
         }
+
+        // Variant visibility ships inline with the markup, so a node serving an older
+        // build cannot show two logos stacked. Old builds target .marketing-logo-*,
+        // which the markup no longer carries.
+        $logoStyles = file_get_contents(resource_path('views/marketing/partials/logo-variant-styles.blade.php'));
+        $this->assertIsString($logoStyles);
+        $this->assertStringContainsString("@include('marketing.partials.logo-variant-styles')", $view);
+        $this->assertDoesNotMatchRegularExpression('/marketing-logo-(?:black|blue|white)/', $view);
+        $this->assertDoesNotMatchRegularExpression('/marketing-logo-(?:black|blue|white)|data-logo-variant/', $css);
+
+        // Dark starts white, light starts black, and both fade to blue once scrolled.
+        $this->assertStringContainsString('body:not(.gs-light) .mk-nav:not(.is-scrolled) .mk-nav-logo > [data-logo-variant="white"]', $logoStyles);
+        $this->assertStringContainsString('body.gs-light .mk-nav:not(.is-scrolled) .mk-nav-logo > [data-logo-variant="black"]', $logoStyles);
+        $this->assertStringContainsString('.mk-nav.is-scrolled .mk-nav-logo > [data-logo-variant="blue"]', $logoStyles);
+        $this->assertMatchesRegularExpression('/transition:\s*opacity/', $logoStyles);
+
+        $this->assertDoesNotMatchRegularExpression('/filter:/', $logoStyles);
+        $this->assertDoesNotMatchRegularExpression('/\.marketing-logo[^{]*\{[^}]*filter:/s', $css);
+    }
+
+    #[Test]
+    public function marketing_footers_show_the_white_logo_in_dark_mode_and_the_black_logo_in_light_mode(): void
+    {
+        $bladeFooter = file_get_contents(resource_path('views/marketing/partials/footer.blade.php'));
+        $reactHome = file_get_contents(resource_path('js/marketing-home/HomePage.jsx'));
+        $homeProps = file_get_contents(resource_path('views/marketing/partials/home-react-props.blade.php'));
+        $logoStyles = file_get_contents(resource_path('views/marketing/partials/logo-variant-styles.blade.php'));
+
+        $this->assertIsString($bladeFooter);
+        $this->assertIsString($reactHome);
+        $this->assertIsString($homeProps);
+        $this->assertIsString($logoStyles);
+
+        $this->assertStringContainsString("@include('marketing.partials.logo-variant-styles')", $bladeFooter);
+        foreach (['black', 'white'] as $variant) {
+            $this->assertStringContainsString("asset('images/logo-{$variant}.png')", $bladeFooter);
+            $this->assertStringContainsString("data-logo-variant=\"{$variant}\"", $bladeFooter);
+            $this->assertStringContainsString("data-logo-variant=\"{$variant}\"", $reactHome);
+        }
+        $this->assertStringContainsString('payload.images.logoWhite', $reactHome);
+        $this->assertStringContainsString("'logoWhite' => asset('images/logo-white.png')", $homeProps);
+
+        $this->assertStringContainsString('.mk-footer-brand [data-logo-variant="black"],', $logoStyles);
+        $this->assertStringContainsString('body.gs-light .mk-footer-brand [data-logo-variant="white"] { display: none; }', $logoStyles);
+        $this->assertStringContainsString('body.gs-light .mk-footer-brand [data-logo-variant="black"] { display: block; }', $logoStyles);
     }
 
     #[Test]

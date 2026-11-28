@@ -40,6 +40,7 @@
 @endphp
 
 @include('marketing.partials.navigation-styles')
+@include('marketing.partials.logo-variant-styles')
 
 {{--
     No Alpine here: the CSP has no 'unsafe-eval', so every Alpine expression throws
@@ -51,9 +52,9 @@
         <div class="mk-nav-row">
 
             <a class="mk-nav-logo" href="{{ $homeLocalizedUrl }}" aria-label="{{ $shellText('Home') }}">
-                <img src="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}" alt="Gyms Software" class="marketing-logo marketing-logo-black">
-                <img src="{{ asset('images/logo-blue.png') }}?v={{ filemtime(public_path('images/logo-blue.png')) }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-blue">
-                <img src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-white">
+                <img src="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}" alt="Gyms Software" class="marketing-logo" data-logo-variant="black">
+                <img src="{{ asset('images/logo-blue.png') }}?v={{ filemtime(public_path('images/logo-blue.png')) }}" alt="" aria-hidden="true" class="marketing-logo" data-logo-variant="blue">
+                <img src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}" alt="" aria-hidden="true" class="marketing-logo" data-logo-variant="white">
             </a>
 
             <div class="mk-nav-links">
