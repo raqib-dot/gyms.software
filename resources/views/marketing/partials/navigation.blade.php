@@ -51,8 +51,9 @@
         <div class="mk-nav-row">
 
             <a class="mk-nav-logo" href="{{ $homeLocalizedUrl }}" aria-label="{{ $shellText('Home') }}">
-                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" class="marketing-logo marketing-logo-black">
-                <img src="{{ asset('images/logo-white.png') }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-white">
+                <img src="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}" alt="Gyms Software" class="marketing-logo marketing-logo-black">
+                <img src="{{ asset('images/logo-blue.png') }}?v={{ filemtime(public_path('images/logo-blue.png')) }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-blue">
+                <img src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}" alt="" aria-hidden="true" class="marketing-logo marketing-logo-white">
             </a>
 
             <div class="mk-nav-links">
@@ -176,13 +177,13 @@
                      hides — the sizing is inline, so a node still serving the previous
                      stylesheet cannot render it full-bleed. --}}
                 <img
-                    src="{{ asset('images/logo-white.png') }}"
+                    src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}"
                     alt="Gyms Software"
                     class="mk-nav-drawer-logo"
                     style="height:36px;width:auto;display:block"
                     data-themed-logo
-                    data-logo-dark="{{ asset('images/logo-white.png') }}"
-                    data-logo-light="{{ asset('images/logo-black.png') }}"
+                    data-logo-dark="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}"
+                    data-logo-light="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}"
                 >
             </a>
             <button

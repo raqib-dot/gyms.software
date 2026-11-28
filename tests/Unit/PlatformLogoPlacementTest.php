@@ -62,9 +62,12 @@ class PlatformLogoPlacementTest extends TestCase
         $this->assertIsString($view);
         $this->assertIsString($css);
         $this->assertStringContainsString('marketing-logo-black', $view);
+        $this->assertStringContainsString('marketing-logo-blue', $view);
         $this->assertStringContainsString('marketing-logo-white', $view);
         $this->assertStringContainsString("asset('images/logo-black.png')", $view);
+        $this->assertStringContainsString("asset('images/logo-blue.png')", $view);
         $this->assertStringContainsString("asset('images/logo-white.png')", $view);
+        $this->assertStringContainsString('.mk-nav.is-scrolled .marketing-logo-blue', $css);
         $this->assertDoesNotMatchRegularExpression(
             '/\.marketing-logo-(?:black|white)\s*\{[^}]*filter:/s',
             $css,
@@ -75,7 +78,8 @@ class PlatformLogoPlacementTest extends TestCase
     public function platform_sources_use_the_black_logo_without_legacy_logo_assets(): void
     {
         $roots = [app_path(), resource_path('views'), resource_path('js')];
-        $pattern = '/gymsoftwarepro(?:-white|-black)?\.png|logo-blue\.png/';
+        $legacyLogoPattern = '/gymsoftwarepro(?:-white|-black)?\.png/';
+        $blueLogoPattern = '/logo-blue\.png/';
 
         foreach ($roots as $root) {
             $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root));
@@ -87,7 +91,11 @@ class PlatformLogoPlacementTest extends TestCase
 
                 $source = file_get_contents($file->getPathname());
                 $this->assertIsString($source);
-                $this->assertDoesNotMatchRegularExpression($pattern, $source, $file->getPathname());
+                $this->assertDoesNotMatchRegularExpression($legacyLogoPattern, $source, $file->getPathname());
+
+                if ($file->getPathname() !== resource_path('views/marketing/partials/navigation.blade.php')) {
+                    $this->assertDoesNotMatchRegularExpression($blueLogoPattern, $source, $file->getPathname());
+                }
             }
         }
     }

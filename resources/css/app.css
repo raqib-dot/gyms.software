@@ -3346,9 +3346,10 @@ body.gs-page.mk-shell[data-marketing="true"]::after {
 @media (max-width: 380px) {
     .mk-nav-logo img, .mk-nav .marketing-logo { max-width: 8.5rem; }
 }
-.mk-nav .marketing-logo-black { display: none; }
+.mk-nav .marketing-logo-black,
+.mk-nav .marketing-logo-blue { display: none; }
 .mk-nav .marketing-logo-white { display: block; }
-.mk-nav.is-scrolled .marketing-logo-black,
+.mk-nav.is-scrolled .marketing-logo-blue,
 body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-black { display: block; }
 .mk-nav.is-scrolled .marketing-logo-white,
 body.gs-light .mk-nav:not(.is-scrolled) .marketing-logo-white { display: none; }
