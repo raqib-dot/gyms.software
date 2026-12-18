@@ -74,8 +74,8 @@ class LaunchServerNodeJobDeployCommandsTest extends TestCase
     /**
      * deploy.sh is the reference for how a node is built, and the admin node
      * still deploys with it, so the launcher's list must not drift from it.
-     * deploy.sh cannot be the deploy command itself: it runs its own git pull
-     * and NodePanel's deploy-command environment has no deploy key.
+     * NodePanel's deploy-command environment has no deploy key, which is why
+     * deploy.sh skips its own fetch and pull when NodePanel runs it.
      */
     #[Test]
     public function the_commands_cover_every_step_deploy_sh_performs(): void

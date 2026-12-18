@@ -106,6 +106,8 @@ php artisan queue:restart
 
 New nodes launched by the platform receive this deployment hook automatically.
 
+The admin node is the exception: its deploy command is `bash deploy.sh`. NodePanel has already checked the commit out by then and has deleted the deploy key it used, so `deploy.sh` does not fetch or pull when `NODEPANEL_DEPLOY_SHA` is set. It takes the CI-built assets from the `build-assets` branch over HTTPS, which needs no key while the repository is public. If the repository is made private, give the site user its own read-only key first, or every deploy will wait five minutes and then build on the node.
+
 #### Manual Deployment Steps
 
 If you need to deploy manually:

@@ -290,37 +290,56 @@ if ! command -v composer >/dev/null 2>&1; then
   exit 1
 fi
 
-echo "Fetching latest code..."
-git fetch origin --prune --tags
+# NodePanel checks out the commit it is deploying before it runs this script, and
+# names it in NODEPANEL_DEPLOY_SHA. It fetches with a deploy key it deletes again
+# straight afterwards, so origin cannot be reached over SSH from here: on
+# 2026-11-28 the fetch below failed with "Permission denied (publickey)", with
+# the new code already live on the old assets. There is nothing left to fetch in
+# that case, so only run by hand does this script fetch and pull for itself.
+PANEL_SHA="${NODEPANEL_DEPLOY_SHA:-}"
 
-# Determine target branch
-if [ -n "${DEPLOY_BRANCH:-}" ]; then
-  TARGET_BRANCH="$DEPLOY_BRANCH"
-else
-  REMOTE_HEAD="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)"
-  TARGET_BRANCH="${REMOTE_HEAD#origin/}"
-fi
-
-if [ -z "${TARGET_BRANCH:-}" ]; then
-  if git show-ref --verify --quiet refs/remotes/origin/main; then
-    TARGET_BRANCH="main"
-  elif git show-ref --verify --quiet refs/remotes/origin/master; then
-    TARGET_BRANCH="master"
-  else
-    echo "CRITICAL: Could not determine deployment branch. Set DEPLOY_BRANCH explicitly."
+if [ -n "${PANEL_SHA}" ]; then
+  CHECKED_OUT_SHA="$(git rev-parse HEAD)"
+  if [ "${CHECKED_OUT_SHA}" != "${PANEL_SHA}" ]; then
+    echo "CRITICAL: NodePanel is deploying ${PANEL_SHA} but ${CHECKED_OUT_SHA} is checked out. Deployment aborted."
     exit 1
   fi
-fi
 
-echo "Deploying branch: ${TARGET_BRANCH}"
+  TARGET_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+  echo "Deploying branch: ${TARGET_BRANCH} (${PANEL_SHA}, checked out by NodePanel)"
+else
+  echo "Fetching latest code..."
+  git fetch origin --prune --tags
 
-CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-if [ "${CURRENT_BRANCH}" != "${TARGET_BRANCH}" ]; then
-  echo "Switching local branch from ${CURRENT_BRANCH} to ${TARGET_BRANCH}..."
-  if git show-ref --verify --quiet "refs/heads/${TARGET_BRANCH}"; then
-    git checkout "${TARGET_BRANCH}"
+  # Determine target branch
+  if [ -n "${DEPLOY_BRANCH:-}" ]; then
+    TARGET_BRANCH="$DEPLOY_BRANCH"
   else
-    git checkout -b "${TARGET_BRANCH}" "origin/${TARGET_BRANCH}"
+    REMOTE_HEAD="$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null || true)"
+    TARGET_BRANCH="${REMOTE_HEAD#origin/}"
+  fi
+
+  if [ -z "${TARGET_BRANCH:-}" ]; then
+    if git show-ref --verify --quiet refs/remotes/origin/main; then
+      TARGET_BRANCH="main"
+    elif git show-ref --verify --quiet refs/remotes/origin/master; then
+      TARGET_BRANCH="master"
+    else
+      echo "CRITICAL: Could not determine deployment branch. Set DEPLOY_BRANCH explicitly."
+      exit 1
+    fi
+  fi
+
+  echo "Deploying branch: ${TARGET_BRANCH}"
+
+  CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+  if [ "${CURRENT_BRANCH}" != "${TARGET_BRANCH}" ]; then
+    echo "Switching local branch from ${CURRENT_BRANCH} to ${TARGET_BRANCH}..."
+    if git show-ref --verify --quiet "refs/heads/${TARGET_BRANCH}"; then
+      git checkout "${TARGET_BRANCH}"
+    else
+      git checkout -b "${TARGET_BRANCH}" "origin/${TARGET_BRANCH}"
+    fi
   fi
 fi
 
@@ -331,8 +350,10 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
   exit 1
 fi
 
-echo "Pulling latest commits (fast-forward only)..."
-git pull --ff-only origin "${TARGET_BRANCH}"
+if [ -z "${PANEL_SHA}" ]; then
+  echo "Pulling latest commits (fast-forward only)..."
+  git pull --ff-only origin "${TARGET_BRANCH}"
+fi
 
 echo "Installing Composer dependencies (production)..."
 "${PHP_BIN}" "$(command -v composer)" install --no-interaction --prefer-dist --optimize-autoloader --no-dev --no-progress
@@ -409,10 +430,28 @@ CI_ASSETS_COMMIT=""
 ci_assets_branch_seen=0
 ci_assets_wait_started="${SECONDS}"
 
+# Under NodePanel there is no SSH key here (see PANEL_SHA above), so ask GitHub
+# over HTTPS first, which needs none while the repository is public. If it is
+# ever made private this falls back to origin, and the site user then needs a
+# read-only key of its own or every deploy waits and builds on the node.
+CI_ASSETS_HTTPS_URL=""
+if [[ "$(git remote get-url origin 2>/dev/null || true)" =~ ^(ssh://)?git@github\.com[:/](.+)$ ]]; then
+  CI_ASSETS_HTTPS_URL="https://github.com/${BASH_REMATCH[2]}"
+fi
+
+fetch_ci_assets() {
+  if [ -n "${CI_ASSETS_HTTPS_URL}" ] \
+    && GIT_TERMINAL_PROMPT=0 git fetch --quiet --depth 1 "${CI_ASSETS_HTTPS_URL}" build-assets 2>/dev/null; then
+    return 0
+  fi
+
+  git fetch --quiet --depth 1 origin build-assets
+}
+
 while :; do
   ci_assets_fetched=0
   ci_assets_subject=""
-  if git fetch --quiet --depth 1 origin build-assets 2>/dev/null; then
+  if fetch_ci_assets; then
     ci_assets_fetched=1
     ci_assets_branch_seen=1
     ci_assets_subject="$(git log -1 --format=%s FETCH_HEAD 2>/dev/null || true)"
