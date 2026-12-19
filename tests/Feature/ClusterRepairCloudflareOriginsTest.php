@@ -121,7 +121,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
                 "GYM {$premium->id} premium: would create hostname using origin 'uk-london-1.gyms.software' (sent as 'origin-uk-london-1.gyms.software'), plus its DNS record."
             )
             ->expectsOutputToContain(
-                "GYM {$flex->id} flex: would update hostname using the Default origin server (the zone's fallback origin), plus its DNS record and custom domain flexgym.uk (update)."
+                "GYM {$flex->id} flex: would update hostname using the Default origin server (the zone's fallback origin), plus its DNS record and custom domain flexgym.uk (update) with www.flexgym.uk."
             )
             ->assertExitCode(1); // the london node has no launch record
     }
@@ -170,12 +170,14 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
         $cloudflare->shouldReceive('updateCustomHostname')->once()->with('cf-flex', 'flex', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gyms.software', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()->with('cf-flexgym', 'flexgym.uk', null)->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('ensureCustomHostnameForDomain')->once()->with('www.flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostname');
         $cloudflare->shouldNotReceive('createCustomHostnameForDomain');
         $cloudflare->shouldNotReceive('deleteCustomHostname');
 
         $this->artisan('cluster:repair-cloudflare-origins', ['--gym' => 'flex'])
             ->expectsOutputToContain("GYM {$flex->id} flex: updated custom hostname origin; DNS record and custom domain flexgym.uk synced.")
+            ->expectsOutputToContain("GYM {$flex->id} flex: www.flexgym.uk covered too.")
             ->expectsOutputToContain('Gyms  -> processed=1 updated=1 created=0 skipped=0 failed=0')
             ->assertExitCode(0);
     }
@@ -196,6 +198,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
             ->andReturn(['success' => true, 'hostname_id' => 'cf-flex-new']);
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gyms.software', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()->with('cf-flexgym', 'flexgym.uk', null)->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('ensureCustomHostnameForDomain')->once()->with('www.flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostnameForDomain');
 
         $this->artisan('cluster:repair-cloudflare-origins', ['--gym' => 'flex', '--recreate' => true])

@@ -617,6 +617,9 @@ class TenantMigrationService
                 'platform_hostname_id' => $gym->cloudflare_hostname_id,
                 'custom_domain_hostname_id' => $gym->custom_domain_hostname_id,
             ]);
+            if (isset($cloudflareResult['warning'])) {
+                $migration->addLogEntry('custom_domain_twin_warning', (string) $cloudflareResult['warning']);
+            }
         }
 
         // Cloudflare accepting the new origin does not mean visitors on the
@@ -1854,6 +1857,9 @@ class TenantMigrationService
             'platform_hostname_id' => $gym->cloudflare_hostname_id,
             'custom_domain_hostname_id' => $gym->custom_domain_hostname_id,
         ]);
+        if (isset($result['warning'])) {
+            $migration->addLogEntry('custom_domain_twin_warning', (string) $result['warning']);
+        }
     }
 
     /**
@@ -4254,7 +4260,28 @@ class TenantMigrationService
             return $customDomainResult;
         }
 
-        return ['success' => true];
+        $twinWarning = $this->syncCustomDomainTwin($gym, $origin);
+
+        return $twinWarning !== null
+            ? ['success' => true, 'warning' => $twinWarning]
+            : ['success' => true];
+    }
+
+    /**
+     * Keep the domain's other address, with or without www, on the same origin.
+     */
+    private function syncCustomDomainTwin(Gym $gym, ?string $origin): ?string
+    {
+        $customDomain = $this->normalizeCustomDomain((string) ($gym->custom_domain ?? ''));
+
+        return $customDomain !== null
+            ? $this->customDomainHostnames()->syncTwin($gym, $customDomain, $origin)
+            : null;
+    }
+
+    private function customDomainHostnames(): CustomDomainHostnames
+    {
+        return new CustomDomainHostnames($this->cloudflare);
     }
 
     /**
@@ -4488,6 +4515,19 @@ class TenantMigrationService
                     'success' => false,
                     'message' => 'Cloudflare custom-domain update failed: ' . $message,
                 ];
+            }
+
+            // Cloudflare does not rename a custom hostname: after a domain
+            // change the saved id still answers with the old name. Let that one
+            // go and give the new domain a hostname of its own.
+            $kept = (string) ($update['hostname'] ?? '');
+            if ($kept !== '' && $kept !== $customDomain) {
+                $this->customDomainHostnames()->releaseReplaced($gym, $hostnameId, $kept, $customDomain);
+                $gym->forceFill([
+                    'custom_domain_hostname_id' => null,
+                ])->save();
+
+                return $this->syncCustomDomainHostname($gym->fresh(), $origin);
             }
 
             return ['success' => true];

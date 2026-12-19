@@ -364,6 +364,49 @@ class CloudflareSaasService
     }
 
     /**
+     * Make sure a domain has a custom hostname on the given origin, whether or
+     * not Cloudflare has it already. For names the gym row keeps no id for.
+     *
+     * @param  string|null  $originServer  Null = Cloudflare's Default origin server, the zone's fallback origin.
+     * @return array{success: bool, hostname_id?: string, message?: string}
+     */
+    public function ensureCustomHostnameForDomain(string $hostname, ?string $originServer = null): array
+    {
+        if (! $this->isEnabled()) {
+            return ['success' => false, 'message' => 'Cloudflare SaaS not enabled.'];
+        }
+
+        $normalizedHostname = $this->normalizeCustomHostnameFqdn($hostname);
+        if ($normalizedHostname === null) {
+            return ['success' => false, 'message' => 'Invalid custom domain hostname.'];
+        }
+
+        $hostnameId = $this->findCustomHostnameIdByHostname($normalizedHostname);
+        if ($hostnameId === null) {
+            $create = $this->createCustomHostnameForDomain($normalizedHostname, $originServer);
+            $hostnameId = (string) ($create['hostname_id'] ?? '');
+            // "Existing" means the lookup above missed it, so it is there but
+            // may still be on another origin.
+            if (! ($create['success'] ?? false) || ! ($create['existing'] ?? false) || $hostnameId === '') {
+                return $create;
+            }
+        }
+
+        // The name is already right. It is only sent along with an origin of
+        // its own, which may be built from it; without one, a hostname already
+        // on Default needs no change at all.
+        $update = $this->updateCustomHostnameByHostname(
+            $hostnameId,
+            $this->normalizeOriginServer($originServer) === null ? null : $normalizedHostname,
+            $originServer
+        );
+
+        return ($update['success'] ?? false)
+            ? ['success' => true, 'hostname_id' => $hostnameId]
+            : ['success' => false, 'message' => (string) ($update['message'] ?? 'Unknown error')];
+    }
+
+    /**
      * Update the origin server for an existing custom hostname.
      *
      * Used during tenant migration to point the subdomain to the new server.
@@ -437,7 +480,7 @@ class CloudflareSaasService
             ->patch("zones/{$this->runtimeZoneId()}/custom_hostnames/{$hostnameId}", $payload);
 
         if ($response->successful() && $response->json('success')) {
-            return ['success' => true];
+            return $this->updatedHostnameResult($response->json('result'));
         }
 
         $errors = $response->json('errors', []);
@@ -474,7 +517,7 @@ class CloudflareSaasService
 
             $response = $this->client()->patch($endpoint, $payload);
             if ($response->successful() && (bool) $response->json('success')) {
-                return ['success' => true];
+                return $this->updatedHostnameResult($response->json('result'));
             }
 
             $errors = $response->json('errors', []);
@@ -500,7 +543,7 @@ class CloudflareSaasService
             }
 
             if ($this->customOriginServerOf($after) === '') {
-                return ['success' => true];
+                return $this->updatedHostnameResult($after);
             }
         }
 
@@ -510,6 +553,20 @@ class CloudflareSaasService
                 ."In Cloudflare, open SSL/TLS → Custom Hostnames, edit {$label} and set Origin server to Default."
                 .($lastMessage !== '' ? " Cloudflare said: {$lastMessage}" : ''),
         ];
+    }
+
+    /**
+     * A successful update, with the name Cloudflare has for the hostname when
+     * it says. Its API does not list the name as something an update can
+     * change, so callers that asked for another name have to compare.
+     *
+     * @return array{success: true, hostname?: string}
+     */
+    private function updatedHostnameResult(mixed $hostname): array
+    {
+        $name = is_array($hostname) ? strtolower(trim((string) ($hostname['hostname'] ?? ''))) : '';
+
+        return $name !== '' ? ['success' => true, 'hostname' => $name] : ['success' => true];
     }
 
     /**

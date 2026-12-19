@@ -1606,7 +1606,9 @@ class AdminServerController extends Controller implements HasMiddleware
         $gym->refresh();
         $targetName = $gym->serverNode?->name ?? 'Admin Server (local)';
 
-        return back()->with('success', "Gym '{$gym->name}' assigned to {$targetName}.");
+        $redirect = back()->with('success', "Gym '{$gym->name}' assigned to {$targetName}.");
+
+        return isset($result['warning']) ? $redirect->with('warning', $result['warning']) : $redirect;
     }
 
     /**

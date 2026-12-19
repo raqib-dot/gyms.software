@@ -6,6 +6,7 @@ use App\Models\Gym;
 use App\Models\ServerNode;
 use App\Models\ServerNodeLaunch;
 use App\Services\CloudflareSaasService;
+use App\Services\CustomDomainHostnames;
 use App\Services\TenantMigrationService;
 use App\Services\TenantProvisioningService;
 use Illuminate\Console\Command;
@@ -361,6 +362,8 @@ class ClusterRepairCloudflareOrigins extends Command
             ->orderBy('id')
             ->get();
 
+        $hostnames = new CustomDomainHostnames($cloudflare);
+
         foreach ($gyms as $gym) {
             if ($limit > 0 && $stats['processed'] >= $limit) {
                 break;
@@ -405,6 +408,8 @@ class ClusterRepairCloudflareOrigins extends Command
                 if ($customDomain !== '') {
                     $extras .= " and custom domain {$customDomain} ("
                         . (trim((string) ($gym->custom_domain_hostname_id ?? '')) !== '' ? 'update' : 'create') . ')';
+                    $twin = $hostnames->twinOf($customDomain);
+                    $extras .= $twin !== null ? " with {$twin}" : '';
                 }
                 $this->line("{$label}: would {$verb} hostname using {$shown}{$extras}.");
                 if ($recreate || $hostnameId === '') {
@@ -455,6 +460,12 @@ class ClusterRepairCloudflareOrigins extends Command
             $synced = $customDomain !== '' ? "DNS record and custom domain {$customDomain} synced" : 'DNS record synced';
             $stats[$kept ? 'updated' : 'created']++;
             $this->info("{$label}: {$done}; {$synced}.");
+
+            if (isset($sync['warning'])) {
+                $this->warn("{$label}: {$sync['warning']}");
+            } elseif ($customDomain !== '' && ($twin = $hostnames->twinOf($customDomain)) !== null) {
+                $this->info("{$label}: {$twin} covered too.");
+            }
         }
 
         return $stats;

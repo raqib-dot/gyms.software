@@ -37,6 +37,11 @@ class AdminGymCustomDomainDnsRecordsTest extends TestCase
             'name' => 'members.i4i-gym.example.test',
             'value' => 'i4i-gym.'.$baseDomain,
         ], $setup['dnsRecords']);
+        $this->assertContains([
+            'type' => 'CNAME',
+            'name' => 'www.members.i4i-gym.example.test',
+            'value' => 'i4i-gym.'.$baseDomain,
+        ], $setup['dnsRecords']);
 
         $emailRecords = collect($setup['mailcow']['dns_records']);
 
@@ -103,6 +108,11 @@ class AdminGymCustomDomainDnsRecordsTest extends TestCase
         $this->assertContains([
             'type' => 'CNAME',
             'name' => 'members.i4i-gym.example.test',
+            'value' => 'i4i-gym.'.$baseDomain,
+        ], $setup['dnsRecords']);
+        $this->assertContains([
+            'type' => 'CNAME',
+            'name' => 'www.members.i4i-gym.example.test',
             'value' => 'i4i-gym.'.$baseDomain,
         ], $setup['dnsRecords']);
     }

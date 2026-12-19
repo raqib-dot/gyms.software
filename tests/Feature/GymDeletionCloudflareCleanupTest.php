@@ -97,6 +97,10 @@ class GymDeletionCloudflareCleanupTest extends TestCase
             ->once()
             ->with('cf-custom-456')
             ->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('deleteCustomHostnameByHostname')
+            ->once()
+            ->with('www.ironworksgym.example')
+            ->andReturn(['success' => true]);
 
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
@@ -128,6 +132,9 @@ class GymDeletionCloudflareCleanupTest extends TestCase
             ->once()
             ->with('ironworksgym.example')
             ->andReturn(['success' => false, 'message' => 'Cloudflare API timed out']);
+        $cloudflare->shouldReceive('deleteCustomHostnameByHostname')
+            ->with('www.ironworksgym.example')
+            ->andReturn(['success' => true]);
 
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 

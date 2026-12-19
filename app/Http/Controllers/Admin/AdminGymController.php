@@ -22,6 +22,7 @@ use App\Services\AdminGymOwnerClusterService;
 use App\Services\CloudflareSaasService;
 use App\Services\CloudflareTunnelService;
 use App\Services\ClusterSessionLogoutService;
+use App\Services\CustomDomainHostnames;
 use App\Services\GymDataPurgeService;
 use App\Services\GymPlatformSubscriptionCanceller;
 use App\Services\MailcowProvisioningService;
@@ -149,7 +150,7 @@ class AdminGymController extends Controller
 
         $result = app(TenantProvisioningService::class)->syncGymToNode($gym, $targetNode, $forceBiometricClear, $clearedGymFields);
         if ((bool) ($result['success'] ?? false)) {
-            return null;
+            return isset($result['warning']) ? 'Gym settings were saved. '.$result['warning'] : null;
         }
 
         $reason = (string) ($result['message'] ?? 'unknown error');
@@ -4459,6 +4460,7 @@ class AdminGymController extends Controller
         }
 
         $warnings = array_values(array_filter([
+            $result['warning'] ?? null,
             $tunnelWarning,
             ...$mailcastWarnings,
         ]));
@@ -5948,8 +5950,10 @@ class AdminGymController extends Controller
         $gym->refresh();
         $targetName = $gym->serverNode?->name ?? 'Admin (local)';
 
-        return redirect()->route('admin.gyms.show', $gym)
+        $redirect = redirect()->route('admin.gyms.show', $gym)
             ->with('success', "'{$gym->name}' assigned to {$targetName}.");
+
+        return isset($result['warning']) ? $redirect->with('warning', $result['warning']) : $redirect;
     }
 
     /**
@@ -6162,6 +6166,7 @@ class AdminGymController extends Controller
             'dns_sync_start' => 'routing',
             'dns_sync_complete' => 'routing',
             'dns_update_warning' => 'routing',
+            'custom_domain_twin_warning' => 'routing',
             'partner_settings_sync_start' => 'routing',
             'partner_settings_sync_complete' => 'routing',
             'partner_settings_sync_warning' => 'routing',
@@ -6275,6 +6280,7 @@ class AdminGymController extends Controller
             'dns_sync_start' => 82,
             'dns_sync_complete' => 86,
             'dns_update_warning' => 86,
+            'custom_domain_twin_warning' => 86,
             'partner_settings_sync_start' => 87,
             'partner_settings_sync_complete' => 89,
             'partner_settings_sync_warning' => 89,
@@ -6760,6 +6766,15 @@ class AdminGymController extends Controller
                 'name' => $domain,
                 'value' => $setup['cname_target'],
             ];
+
+            $twin = app(CustomDomainHostnames::class)->twinOf($domain);
+            if ($twin !== null) {
+                $setup['dns_records'][] = [
+                    'type' => 'CNAME',
+                    'name' => $twin,
+                    'value' => $setup['cname_target'],
+                ];
+            }
         }
 
         if ($hostnameId === '') {
@@ -7066,7 +7081,7 @@ class AdminGymController extends Controller
             return "Gym settings were saved, but Cloudflare hostname sync failed: {$reason}";
         }
 
-        return null;
+        return isset($result['warning']) ? 'Gym settings were saved. '.$result['warning'] : null;
     }
 
     private function cleanupStaleCloudflareMappingsForEditedGym(
@@ -7106,11 +7121,26 @@ class AdminGymController extends Controller
         $normalizedCurrentCustomDomain = $this->normalizeCustomDomain((string) ($gym->custom_domain ?? ''));
         $currentCustomDomainHostnameId = trim((string) ($gym->custom_domain_hostname_id ?? ''));
 
-        if (
-            $normalizedPreviousCustomDomain !== null
-            && $currentCustomDomainHostnameId === ''
+        // The old domain's other address, with or without www, goes as well.
+        // Changing example.com to www.example.com keeps both: they only swap.
+        $hostnames = app(CustomDomainHostnames::class);
+        $previousTwin = $normalizedPreviousCustomDomain !== null
+            ? $hostnames->twinOf($normalizedPreviousCustomDomain)
+            : null;
+        $domainReplaced = $normalizedPreviousCustomDomain !== null
             && $normalizedPreviousCustomDomain !== $normalizedCurrentCustomDomain
-        ) {
+            && ($previousTwin === null || $previousTwin !== $normalizedCurrentCustomDomain);
+
+        if ($domainReplaced) {
+            $cleanup = $hostnames->removeTwin($gym, $normalizedPreviousCustomDomain);
+            if (! ($cleanup['success'] ?? false)) {
+                $reason = (string) ($cleanup['message'] ?? 'unknown error');
+
+                return "Gym settings were saved, but stale BYOD hostname cleanup failed for {$previousTwin}: {$reason}";
+            }
+        }
+
+        if ($domainReplaced && $currentCustomDomainHostnameId === '') {
             $cleanup = $cloudflare->deleteCustomHostnameByHostname($normalizedPreviousCustomDomain);
             if (! ($cleanup['success'] ?? false)) {
                 $reason = (string) ($cleanup['message'] ?? 'unknown error');

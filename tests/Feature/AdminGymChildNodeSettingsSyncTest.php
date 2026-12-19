@@ -503,6 +503,11 @@ class AdminGymChildNodeSettingsSyncTest extends TestCase
                     'id' => 'cf-custom-host-new',
                 ],
             ], 200),
+            // The www address is looked up by name first; it is not there yet.
+            'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames?*' => Http::response([
+                'success' => true,
+                'result' => [],
+            ], 200),
         ]);
 
         $response = $this->actingAs($admin)->put(route('admin.gyms.update', $gym), $this->gymUpdatePayload($gym, [
@@ -526,6 +531,12 @@ class AdminGymChildNodeSettingsSyncTest extends TestCase
             return $request->method() === 'POST'
                 && $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
                 && $request['hostname'] === 'members.i4i-gym.example.test';
+        });
+
+        Http::assertSent(function (HttpClientRequest $request): bool {
+            return $request->method() === 'POST'
+                && $request->url() === 'https://api.cloudflare.com/client/v4/zones/db-zone/custom_hostnames'
+                && $request['hostname'] === 'www.members.i4i-gym.example.test';
         });
     }
 

@@ -107,7 +107,7 @@ class TenantProvisioningService
                 return $dnsResult;
             }
 
-            return ['success' => true, 'message' => 'Gym hosted on admin node (local).'];
+            return $this->withRoutingWarning(['success' => true, 'message' => 'Gym hosted on admin node (local).'], $dnsResult);
         }
 
         // Replicate gym + owner to the remote client node first, then mark the assignment.
@@ -128,7 +128,7 @@ class TenantProvisioningService
             return $dnsResult;
         }
 
-        return $replication;
+        return $this->withRoutingWarning($replication, $dnsResult);
     }
 
     /**
@@ -151,7 +151,7 @@ class TenantProvisioningService
             return $dnsResult;
         }
 
-        return ['success' => true, 'message' => 'Gym hosted on admin node (local).'];
+        return $this->withRoutingWarning(['success' => true, 'message' => 'Gym hosted on admin node (local).'], $dnsResult);
     }
 
     /**
@@ -161,7 +161,7 @@ class TenantProvisioningService
      * the node and the hosting assignment is left as it is.
      * cluster:repair-cloudflare-origins uses this.
      *
-     * @return array{success: bool, message?: string}
+     * @return array{success: bool, message?: string, warning?: string}
      */
     public function syncCloudflareRouting(Gym $gym): array
     {
@@ -209,7 +209,7 @@ class TenantProvisioningService
             return $dnsResult;
         }
 
-        return $syncResult;
+        return $this->withRoutingWarning($syncResult, $dnsResult);
     }
 
     /**
@@ -226,6 +226,7 @@ class TenantProvisioningService
         $results = [
             $this->deletePlatformSubdomainHostname($gym),
             $this->deleteCustomDomainHostname($gym),
+            $this->deleteCustomDomainTwin($gym),
         ];
 
         $messages = array_values(array_filter(array_map(
@@ -545,7 +546,40 @@ class TenantProvisioningService
             return $customDomainResult;
         }
 
-        return ['success' => true];
+        $twinWarning = $this->syncCustomDomainTwin($gym, $origin);
+
+        return $twinWarning !== null
+            ? ['success' => true, 'warning' => $twinWarning]
+            : ['success' => true];
+    }
+
+    /**
+     * Keep the domain's other address, with or without www, on the same origin.
+     */
+    private function syncCustomDomainTwin(Gym $gym, ?string $origin): ?string
+    {
+        $customDomain = $this->normalizeCustomDomain((string) ($gym->custom_domain ?? ''));
+
+        return $customDomain !== null
+            ? $this->customDomainHostnames()->syncTwin($gym, $customDomain, $origin)
+            : null;
+    }
+
+    private function customDomainHostnames(): CustomDomainHostnames
+    {
+        return new CustomDomainHostnames($this->cloudflare);
+    }
+
+    /**
+     * Pass a routing warning on with a result that is otherwise a success.
+     *
+     * @param  array<string, mixed>  $result
+     * @param  array<string, mixed>  $routing
+     * @return array<string, mixed>
+     */
+    private function withRoutingWarning(array $result, array $routing): array
+    {
+        return isset($routing['warning']) ? $result + ['warning' => $routing['warning']] : $result;
     }
 
     /**
@@ -850,6 +884,19 @@ class TenantProvisioningService
                 ];
             }
 
+            // Cloudflare does not rename a custom hostname: after a domain
+            // change the saved id still answers with the old name. Let that one
+            // go and give the new domain a hostname of its own.
+            $kept = (string) ($update['hostname'] ?? '');
+            if ($kept !== '' && $kept !== $customDomain) {
+                $this->customDomainHostnames()->releaseReplaced($gym, $hostnameId, $kept, $customDomain);
+                $gym->forceFill([
+                    'custom_domain_hostname_id' => null,
+                ])->save();
+
+                return $this->syncCustomDomainHostname($gym->fresh(), $origin);
+            }
+
             return ['success' => true];
         }
 
@@ -912,6 +959,27 @@ class TenantProvisioningService
             return [
                 'success' => false,
                 'message' => 'Cloudflare custom-domain deletion failed: '.(string) ($delete['message'] ?? 'unknown error'),
+            ];
+        }
+
+        return ['success' => true];
+    }
+
+    /**
+     * @return array{success: bool, message?: string}
+     */
+    private function deleteCustomDomainTwin(Gym $gym): array
+    {
+        $customDomain = $this->normalizeCustomDomain((string) ($gym->custom_domain ?? ''));
+        if ($customDomain === null) {
+            return ['success' => true];
+        }
+
+        $delete = $this->customDomainHostnames()->removeTwin($gym, $customDomain);
+        if (! ($delete['success'] ?? false)) {
+            return [
+                'success' => false,
+                'message' => 'Cloudflare deletion failed for the other address of the custom domain: '.(string) ($delete['message'] ?? 'unknown error'),
             ];
         }
 

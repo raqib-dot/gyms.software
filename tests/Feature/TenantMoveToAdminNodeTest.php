@@ -367,6 +367,9 @@ class TenantMoveToAdminNodeTest extends TestCase
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()
             ->with('cfh-ironworksgym', 'ironworksgym.uk', null)
             ->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('ensureCustomHostnameForDomain')->once()
+            ->with('www.ironworksgym.uk', null)
+            ->andReturn(['success' => true]);
 
         $gym = Gym::factory()->create([
             'server_node_id' => $this->source->id,
