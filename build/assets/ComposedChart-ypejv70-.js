@@ -1,0 +1,1 @@
+import{r as a}from"./lucide-core-DyDeJ6X8.js";import{y as o,z as t}from"./CartesianChart-DT8Rxo2t.js";var p=["axis"],l=a.forwardRef((r,e)=>a.createElement(o,{chartName:"ComposedChart",defaultTooltipEventType:"axis",validateTooltipEventTypes:p,tooltipPayloadSearcher:t,categoricalChartProps:r,ref:e}));export{l as C};
