@@ -1,0 +1,1 @@
+function t(e,a=Date.now(),r=n=>window.confirm(n)){if(!e?.late_cancel_from||!e?.late_cancel_warning)return!0;const n=Date.parse(e.late_cancel_from);return Number.isNaN(n)||a<n?!0:!!r(e.late_cancel_warning)}export{t as c};

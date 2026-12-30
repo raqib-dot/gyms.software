@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1600" viewBox="0 0 1800 1600" fill="none">
+  <defs>
+    <linearGradient id="fold" x1="1240" y1="0" x2="1750" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5e2ff" stop-opacity="0"/>
+      <stop offset=".27" stop-color="#82b9f3" stop-opacity=".42"/>
+      <stop offset=".49" stop-color="#b0d6ff" stop-opacity=".8"/>
+      <stop offset=".64" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".67" stop-color="#c5e2ff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#c5e2ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="100" y1="600" x2="1280" y2="1330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b0d6ff" stop-opacity=".6"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".68"/>
+      <stop offset=".36" stop-color="#c5e2ff" stop-opacity=".3"/>
+      <stop offset=".62" stop-color="#82b9f3" stop-opacity=".15"/>
+      <stop offset=".82" stop-color="#ffffff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#b0d6ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="600" x2="1800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset=".8" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#9fcfff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#9fcfff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dotsFade">
+      <stop stop-color="white" stop-opacity=".7"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileFade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".1" stop-color="white"/>
+      <stop offset=".86" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="tile"><path fill="url(#tileFade)" d="M0 0h1800v1600H0z"/></mask>
+    <mask id="dots"><ellipse cx="1730" cy="480" rx="170" ry="210" fill="url(#dotsFade)"/><ellipse cx="45" cy="1180" rx="130" ry="210" fill="url(#dotsFade)"/></mask>
+    <pattern id="points" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#b5d8fc"/></pattern>
+  </defs>
+  <g mask="url(#tile)">
+    <ellipse cx="1620" cy="280" rx="590" ry="460" fill="url(#bloom)"/>
+    <ellipse cx="60" cy="1020" rx="530" ry="490" fill="url(#bloom)"/>
+    <path d="M1880 35C1480 0 1550 290 1310 425C1175 500 1000 550 870 540C1230 670 1510 470 1580 320C1640 190 1810 210 1880 215Z" fill="url(#fold)"/>
+    <path d="M1970 130C1620 80 1660 405 1410 570C1230 690 1010 650 950 675C1200 825 1650 655 1730 410C1785 240 1900 350 1970 335Z" fill="url(#fold)" opacity=".85"/>
+    <path d="M2010 285C1750 290 1740 565 1530 725C1370 845 1200 815 1130 825C1400 950 1690 815 1840 625C1910 535 1955 500 2010 495Z" fill="url(#fold)" opacity=".55"/>
+    <path d="M-140 830C80 490 265 525 480 740C700 960 845 1050 1180 960C1420 895 1620 910 1860 1070L1860 1230C1610 1030 1390 1035 1180 1080C810 1160 610 1060 365 855C140 670 30 790-140 1130Z" fill="url(#silk)"/>
+    <path d="M-140 830C80 490 265 525 480 740C700 960 845 1050 1180 960C1420 895 1620 910 1860 1070" stroke="url(#rim)" stroke-width="2"/>
+    <path d="M-160 1090C160 805 320 960 550 1125C780 1290 1030 1370 1340 1200C1510 1105 1765 1100 1950 1230L1950 1430C1670 1245 1530 1250 1370 1315C1030 1450 795 1430 500 1240C290 1100 90 990-160 1345Z" fill="url(#silk)" opacity=".64"/>
+    <path d="M-160 1090C160 805 320 960 550 1125C780 1290 1030 1370 1340 1200C1510 1105 1765 1100 1950 1230" stroke="url(#rim)" stroke-width="1.5" opacity=".7"/>
+    <g stroke="url(#rim)" stroke-width="1" opacity=".75">
+      <path d="M-160 875C70 555 260 600 475 805C705 1020 900 1090 1195 1005C1440 940 1640 990 1880 1150"/>
+      <path d="M-160 880C70 560 260 605 475 809C705 1023 900 1092 1195 1007.5C1440 942.5 1640 995 1880 1155"/>
+      <path d="M-160 885C70 565 260 610 475 813C705 1026 900 1094 1195 1010C1440 945 1640 1000 1880 1160"/>
+      <path d="M-160 890C70 570 260 615 475 817C705 1029 900 1096 1195 1012.5C1440 947.5 1640 1005 1880 1165"/>
+      <path d="M-160 895C70 575 260 620 475 821C705 1032 900 1098 1195 1015C1440 950 1640 1010 1880 1170"/>
+      <path d="M-160 900C70 580 260 625 475 825C705 1035 900 1100 1195 1017.5C1440 952.5 1640 1015 1880 1175"/>
+      <path d="M-160 905C70 585 260 630 475 829C705 1038 900 1102 1195 1020C1440 955 1640 1020 1880 1180"/>
+      <path d="M-160 910C70 590 260 635 475 833C705 1041 900 1104 1195 1022.5C1440 957.5 1640 1025 1880 1185"/>
+      <path d="M-160 915C70 595 260 640 475 837C705 1044 900 1106 1195 1025C1440 960 1640 1030 1880 1190"/>
+      <path d="M-160 920C70 600 260 645 475 841C705 1047 900 1108 1195 1027.5C1440 962.5 1640 1035 1880 1195"/>
+      <path d="M-160 925C70 605 260 650 475 845C705 1050 900 1110 1195 1030C1440 965 1640 1040 1880 1200"/>
+      <path d="M-160 930C70 610 260 655 475 849C705 1053 900 1112 1195 1032.5C1440 967.5 1640 1045 1880 1205"/>
+      <path d="M-160 935C70 615 260 660 475 853C705 1056 900 1114 1195 1035C1440 970 1640 1050 1880 1210"/>
+      <path d="M-160 940C70 620 260 665 475 857C705 1059 900 1116 1195 1037.5C1440 972.5 1640 1055 1880 1215"/>
+      <path d="M-160 945C70 625 260 670 475 861C705 1062 900 1118 1195 1040C1440 975 1640 1060 1880 1220"/>
+      <path d="M-160 950C70 630 260 675 475 865C705 1065 900 1120 1195 1042.5C1440 977.5 1640 1065 1880 1225"/>
+    </g>
+    <path d="M0 0h1800v1600H0z" fill="url(#points)" mask="url(#dots)" opacity=".55"/>
+  </g>
+</svg>
