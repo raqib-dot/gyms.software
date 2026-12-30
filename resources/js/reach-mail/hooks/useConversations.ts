@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
     ReachMailConversationSummary,
     ReachMailFolder,
-    ReachMailPaginationMeta,
     ReachMailRouteMap,
 } from '../types';
 import {
@@ -25,6 +24,7 @@ import {
     updateConversation,
     updateFolder,
 } from '../services/conversationsApi';
+import { appendConversations, CONVERSATIONS_PER_PAGE, refreshRequests } from '../utils';
 
 interface AsyncState<T> {
     data: T;
@@ -37,13 +37,6 @@ interface MutationState<TArgs extends unknown[], TResult> {
     isLoading: boolean;
     error: string | null;
 }
-
-const emptyMeta: ReachMailPaginationMeta = {
-    currentPage: 1,
-    lastPage: 1,
-    perPage: 25,
-    total: 0,
-};
 
 const emptyFolderData: ConversationFoldersResponse = {
     folders: [],
@@ -70,33 +63,73 @@ const stableParamsKey = (params: ConversationQueryParams): string => JSON.string
     customer_id: params.customer_id || null,
     priority: params.priority || '',
     assigned_to: params.assigned_to || null,
-    page: params.page || 1,
-    per_page: params.per_page || 25,
     sort: params.sort || 'newest',
 });
+
+interface ConversationListState {
+    conversations: ReachMailConversationSummary[];
+    total: number;
+    pagesLoaded: number;
+    isLoading: boolean;
+    isLoadingMore: boolean;
+    error: string | null;
+    loadMoreError: string | null;
+}
+
+const emptyList = {
+    conversations: [] as ReachMailConversationSummary[],
+    total: 0,
+    pagesLoaded: 0,
+};
 
 export function useConversations(
     routes: ReachMailRouteMap,
     params: ConversationQueryParams,
-): AsyncState<{ conversations: ReachMailConversationSummary[]; meta: ReachMailPaginationMeta }> & { refetch: () => void } {
+): ConversationListState & { hasMore: boolean; listKey: string; loadMore: () => void; refetch: () => void } {
     const [refreshKey, setRefreshKey] = useState(0);
-    const [state, setState] = useState<AsyncState<{ conversations: ReachMailConversationSummary[]; meta: ReachMailPaginationMeta }>>({
-        data: { conversations: [], meta: emptyMeta },
+    const [state, setState] = useState<ConversationListState>({
+        ...emptyList,
         isLoading: true,
+        isLoadingMore: false,
         error: null,
+        loadMoreError: null,
     });
     const paramsKey = stableParamsKey(params);
+    const loadedRef = useRef({ paramsKey: '', pages: 0 });
+    const loadMoreController = useRef<AbortController | null>(null);
 
     useEffect(() => {
         const controller = new AbortController();
-        setState((current) => ({ ...current, isLoading: true, error: null }));
+        // A new folder, search or sort starts at page 1. A refresh reloads as
+        // many pages as are already on screen.
+        const pages = loadedRef.current.paramsKey === paramsKey ? Math.max(1, loadedRef.current.pages) : 1;
+        loadMoreController.current?.abort();
+        loadMoreController.current = null;
+        setState((current) => ({ ...current, isLoading: true, isLoadingMore: false, error: null, loadMoreError: null }));
 
-        void fetchConversations(routes, params, controller.signal)
-            .then((data) => {
+        void Promise.all(refreshRequests(pages).map((request) => (
+            fetchConversations(routes, { ...params, ...request }, controller.signal)
+        )))
+            .then((responses) => {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
+                const requested = refreshRequests(pages);
+                const rowsRequested = requested.length * requested[0].per_page;
+                const pagesLoaded = rowsRequested / CONVERSATIONS_PER_PAGE;
+                loadedRef.current = { paramsKey, pages: pagesLoaded };
                 setState({
-                    data,
+                    conversations: responses.reduce<ReachMailConversationSummary[]>(
+                        (rows, response) => appendConversations(rows, response.conversations),
+                        [],
+                    ),
+                    total: responses[0].meta.total,
+                    pagesLoaded,
                     isLoading: false,
+                    isLoadingMore: false,
                     error: null,
+                    loadMoreError: null,
                 });
             })
             .catch((error) => {
@@ -104,18 +137,70 @@ export function useConversations(
                     return;
                 }
 
+                loadedRef.current = { paramsKey, pages: 0 };
                 setState({
-                    data: { conversations: [], meta: emptyMeta },
+                    ...emptyList,
                     isLoading: false,
+                    isLoadingMore: false,
                     error: normalizeError(error),
+                    loadMoreError: null,
                 });
             });
 
-        return () => controller.abort();
+        return () => {
+            controller.abort();
+            loadMoreController.current?.abort();
+            loadMoreController.current = null;
+        };
     }, [routes, paramsKey, refreshKey]);
+
+    const hasMore = state.pagesLoaded > 0 && state.pagesLoaded * CONVERSATIONS_PER_PAGE < state.total;
+
+    const loadMore = () => {
+        if (state.isLoading || !hasMore || loadMoreController.current) {
+            return;
+        }
+
+        const controller = new AbortController();
+        const nextPage = state.pagesLoaded + 1;
+        loadMoreController.current = controller;
+        setState((current) => ({ ...current, isLoadingMore: true, loadMoreError: null }));
+
+        void fetchConversations(routes, {
+            ...params,
+            page: nextPage,
+            per_page: CONVERSATIONS_PER_PAGE,
+        }, controller.signal)
+            .then((response) => {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
+                loadMoreController.current = null;
+                loadedRef.current = { paramsKey, pages: nextPage };
+                setState((current) => ({
+                    ...current,
+                    conversations: appendConversations(current.conversations, response.conversations),
+                    total: response.meta.total,
+                    pagesLoaded: nextPage,
+                    isLoadingMore: false,
+                }));
+            })
+            .catch((error) => {
+                if (controller.signal.aborted) {
+                    return;
+                }
+
+                loadMoreController.current = null;
+                setState((current) => ({ ...current, isLoadingMore: false, loadMoreError: normalizeError(error) }));
+            });
+    };
 
     return {
         ...state,
+        hasMore,
+        listKey: paramsKey,
+        loadMore,
         refetch: () => setRefreshKey((current) => current + 1),
     };
 }
@@ -294,7 +379,11 @@ export function useConversationWorkspaceData(
     searchQuery: string;
     sort: string;
     conversations: ReachMailConversationSummary[];
-    meta: ReachMailPaginationMeta;
+    hasMoreConversations: boolean;
+    isLoadingMore: boolean;
+    loadMoreError: string | null;
+    listKey: string;
+    loadMoreConversations: () => void;
     selectedConversation: ReachMailConversationSummary | null;
     selectedConversationId: string | null;
     unreadOnly: boolean;
@@ -328,8 +417,6 @@ export function useConversationWorkspaceData(
         unread: unreadOnly,
         search: debouncedSearch,
         sort,
-        page: 1,
-        per_page: 25,
     }), [activeFolder, debouncedSearch, sort, unreadOnly]);
 
     const list = useConversations(initialRoutes, queryParams);
@@ -345,11 +432,11 @@ export function useConversationWorkspaceData(
         // existing one. Replacing it made the Unread view jump to the next
         // message the moment the open conversation was marked read and
         // dropped out of the filtered list.
-        const rows = list.data.conversations;
+        const rows = list.conversations;
         if (!selectedConversationId && rows.length > 0) {
             setSelectedConversationId(rows[0].id);
         }
-    }, [list.data.conversations, list.isLoading, selectedConversationId]);
+    }, [list.conversations, list.isLoading, selectedConversationId]);
 
     // Read state only changes on explicit user action: clicking an unread
     // conversation marks it read, and "Mark as unread" flips it back. The
@@ -400,15 +487,19 @@ export function useConversationWorkspaceData(
     }, [list.refetch, detail.refetch, folders.refetch]);
 
     const selectedConversation = detail.data
-        || list.data.conversations.find((conversation) => conversation.id === selectedConversationId)
+        || list.conversations.find((conversation) => conversation.id === selectedConversationId)
         || null;
 
     return {
         activeFolder,
         searchQuery,
         sort,
-        conversations: list.data.conversations,
-        meta: list.data.meta,
+        conversations: list.conversations,
+        hasMoreConversations: list.hasMore,
+        isLoadingMore: list.isLoadingMore,
+        loadMoreError: list.loadMoreError,
+        listKey: list.listKey,
+        loadMoreConversations: list.loadMore,
         selectedConversation,
         selectedConversationId,
         unreadOnly,

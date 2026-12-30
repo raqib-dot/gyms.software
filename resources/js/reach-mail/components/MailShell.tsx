@@ -26,6 +26,11 @@ interface MailShellProps {
     folderCounts: Record<string, number>;
     folders: ReachMailFolder[];
     isListLoading: boolean;
+    hasMoreConversations: boolean;
+    isLoadingMore: boolean;
+    loadMoreError: string | null;
+    listKey: string;
+    onLoadMore: () => void;
     isDetailLoading: boolean;
     isFoldersLoading: boolean;
     error: string | null;
@@ -72,6 +77,11 @@ export function MailShell({
     folderCounts,
     folders,
     isListLoading,
+    hasMoreConversations,
+    isLoadingMore,
+    loadMoreError,
+    listKey,
+    onLoadMore,
     isDetailLoading,
     isFoldersLoading,
     error,
@@ -165,10 +175,15 @@ export function MailShell({
                 </label>
             </div>
             <MailList
+                key={listKey}
                 activeFolder={activeFolder}
                 conversations={conversations}
                 selectedConversationId={selectedConversation?.id || selectedConversationId}
                 loading={isListLoading}
+                hasMore={hasMoreConversations}
+                loadingMore={isLoadingMore}
+                loadMoreError={loadMoreError}
+                onLoadMore={onLoadMore}
                 onSelectConversation={(conversation) => {
                     onSelectConversation(conversation);
                     onSelect?.();

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Circle } from 'lucide-react';
 import type { ReachMailConversationSummary } from '../types';
 import { firstNonEmpty, formatMailTime, getConversationPreview, initialsFor } from '../utils';
@@ -8,6 +8,10 @@ interface MailListProps {
     selectedConversationId: string | null;
     activeFolder?: string;
     loading?: boolean;
+    hasMore?: boolean;
+    loadingMore?: boolean;
+    loadMoreError?: string | null;
+    onLoadMore?: () => void;
     onSelectConversation: (conversation: ReachMailConversationSummary) => void;
 }
 
@@ -16,8 +20,35 @@ export function MailList({
     selectedConversationId,
     activeFolder = 'inbox',
     loading = false,
+    hasMore = false,
+    loadingMore = false,
+    loadMoreError = null,
+    onLoadMore,
     onSelectConversation,
 }: MailListProps): JSX.Element {
+    const loadMoreRef = useRef<HTMLDivElement | null>(null);
+    const onLoadMoreRef = useRef(onLoadMore);
+    onLoadMoreRef.current = onLoadMore;
+
+    // Watching starts again after every page, so a page too short to push the
+    // marker out of view is followed by the next one. A failed page waits for
+    // the button instead of retrying on its own.
+    useEffect(() => {
+        const marker = loadMoreRef.current;
+        if (!marker || !hasMore || loading || loadingMore || loadMoreError) {
+            return undefined;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                onLoadMoreRef.current?.();
+            }
+        });
+        observer.observe(marker);
+
+        return () => observer.disconnect();
+    }, [conversations.length, hasMore, loading, loadingMore, loadMoreError]);
+
     if (loading && conversations.length === 0) {
         return (
             <div className="reach-mail-list">
@@ -82,6 +113,19 @@ export function MailList({
                     </button>
                 );
             })}
+            {hasMore && (
+                <div ref={loadMoreRef} className="reach-mail-load-more">
+                    {loadMoreError && <span role="alert">More emails could not be loaded.</span>}
+                    <button
+                        type="button"
+                        className="reach-mail-outline-action"
+                        disabled={loading || loadingMore}
+                        onClick={() => onLoadMore?.()}
+                    >
+                        {loadingMore ? 'Loading more emails…' : loadMoreError ? 'Try again' : 'Load more emails'}
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

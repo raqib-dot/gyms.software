@@ -908,10 +908,12 @@ class AdminConversationApiController extends Controller
             'oldest' => $query->orderBy('last_message_at')->orderBy('id'),
             'priority' => $query
                 ->orderByRaw("CASE priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END")
-                ->orderByDesc('last_message_at'),
+                ->orderByDesc('last_message_at')
+                ->orderByDesc('id'),
             'unread' => $query
                 ->orderByRaw('CASE WHEN is_read = 0 OR unread_count > 0 THEN 0 ELSE 1 END')
-                ->orderByDesc('last_message_at'),
+                ->orderByDesc('last_message_at')
+                ->orderByDesc('id'),
             default => $query->orderByDesc('last_message_at')->orderByDesc('id'),
         };
     }

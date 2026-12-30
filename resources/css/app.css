@@ -8656,6 +8656,17 @@ html.dark .app-alert-row.is-risk { background: rgba(239,68,68,0.10); }
     font-size: 12px;
 }
 
+.reach-mail-load-more {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px;
+    color: var(--rm-muted);
+    font-size: 12px;
+}
+
 .reach-mail-empty {
     display: grid;
     place-items: center;
@@ -9795,6 +9806,7 @@ html.dark .reach-mail-folder-scrim,
 .reach-mail-list-drawer .reach-mail-list-panel {
     display: flex !important;
     flex: 1 1 auto;
+    flex-direction: column;
     min-height: 0;
     border: 0;
     border-radius: 0;
@@ -9802,6 +9814,8 @@ html.dark .reach-mail-folder-scrim,
 }
 
 .reach-mail-list-drawer .reach-mail-list {
+    flex: 1 1 auto;
+    max-height: none;
     min-height: 0;
 }
 

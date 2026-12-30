@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 
 import {
+    appendConversations,
+    refreshRequests,
     filterInboxConversations,
     formatAttachmentSize,
     buildEmailPreviewSrcDoc,
@@ -65,3 +67,11 @@ assert.deepEqual(
     },
 );
 assert.equal(summarizeFolders([]).inbox, 0);
+
+assert.deepEqual(
+    appendConversations([{ id: '3' }, { id: '2' }], [{ id: '2' }, { id: '1' }]).map(({ id }) => id),
+    ['3', '2', '1'],
+);
+assert.deepEqual(refreshRequests(0), [{ page: 1, per_page: 25 }]);
+assert.deepEqual(refreshRequests(3), [{ page: 1, per_page: 75 }]);
+assert.deepEqual(refreshRequests(5), [{ page: 1, per_page: 100 }, { page: 2, per_page: 100 }]);

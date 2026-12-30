@@ -8,6 +8,38 @@ const DEFAULT_FOLDER_COUNTS = Object.freeze({
 
 const PREVIEW_LIMIT = 130;
 
+export const CONVERSATIONS_PER_PAGE = 25;
+const MAX_CONVERSATIONS_PER_REQUEST = 100;
+
+// New mail pushes older rows onto the next page, so a page can repeat rows
+// that are already listed.
+export const appendConversations = <T extends { id: string }>(current: T[], next: T[]): T[] => {
+    const seen = new Set(current.map((conversation) => conversation.id));
+
+    return [...current, ...next.filter((conversation) => {
+        if (seen.has(conversation.id)) {
+            return false;
+        }
+        seen.add(conversation.id);
+
+        return true;
+    })];
+};
+
+// The requests that reload every page already on screen, so a refresh does
+// not cut the list back to its first page.
+export const refreshRequests = (pagesLoaded: number): { page: number; per_page: number }[] => {
+    const rows = Math.max(1, pagesLoaded) * CONVERSATIONS_PER_PAGE;
+    if (rows <= MAX_CONVERSATIONS_PER_REQUEST) {
+        return [{ page: 1, per_page: rows }];
+    }
+
+    return Array.from({ length: Math.ceil(rows / MAX_CONVERSATIONS_PER_REQUEST) }, (_, index) => ({
+        page: index + 1,
+        per_page: MAX_CONVERSATIONS_PER_REQUEST,
+    }));
+};
+
 const decodeHtmlEntities = (value) => String(value || '')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')

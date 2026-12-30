@@ -111,6 +111,11 @@ export function ReachMailWorkspace({ initialPayload }: ReachMailWorkspaceProps):
             folderCounts={workspace.folderCounts}
             folders={workspace.folders}
             isListLoading={workspace.isListLoading}
+            hasMoreConversations={workspace.hasMoreConversations}
+            isLoadingMore={workspace.isLoadingMore}
+            loadMoreError={workspace.loadMoreError}
+            listKey={workspace.listKey}
+            onLoadMore={workspace.loadMoreConversations}
             isDetailLoading={workspace.isDetailLoading}
             isFoldersLoading={workspace.isFoldersLoading}
             error={workspace.error}

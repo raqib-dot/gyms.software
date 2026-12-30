@@ -82,6 +82,37 @@ class AdminConversationApiTest extends TestCase
             ->assertJsonPath('meta.folder_counts.sent', 1);
     }
 
+    public function test_every_sort_pages_through_each_conversation_exactly_once(): void
+    {
+        config()->set('cluster.node_role', 'admin');
+        $admin = User::factory()->softwareAdmin()->create();
+        $sentAt = now()->subHour();
+
+        $ids = collect(range(1, 30))->map(fn (int $number) => ReachConversation::query()->create([
+            'scope' => 'platform',
+            'recipient_email' => 'reply@gym.software',
+            'external_email' => "sender{$number}@example.com",
+            'subject' => "Email {$number}",
+            'folder' => 'inbox',
+            'status' => 'open',
+            'priority' => 'medium',
+            'is_read' => false,
+            'last_message_at' => $sentAt,
+        ])->id);
+
+        foreach (['newest' => true, 'oldest' => false, 'priority' => true, 'unread' => true] as $sort => $newestFirst) {
+            $url = "/api/admin/conversations?folder=inbox&per_page=25&sort={$sort}&page=";
+            $first = $this->actingAs($admin)->getJson($url.'1')->assertOk()->assertJsonPath('meta.last_page', 2);
+            $second = $this->actingAs($admin)->getJson($url.'2')->assertOk()->assertJsonCount(5, 'data');
+
+            $this->assertSame(
+                ($newestFirst ? $ids->sortDesc() : $ids->sort())->values()->all(),
+                [...$first->json('data.*.id'), ...$second->json('data.*.id')],
+                "The {$sort} sort repeated or skipped a conversation.",
+            );
+        }
+    }
+
     public function test_conversation_metrics_endpoint_returns_live_platform_metrics(): void
     {
         config()->set('cluster.node_role', 'admin');
