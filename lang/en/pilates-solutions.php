@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Pilates Studio Management Software | Gyms Software',
+    'title' => 'Pilates Studio Management Software | Gym Software',
     'description' => 'Manage Pilates classes, Reformer bookings, memberships, packages and payments in one place. Simplify studio admin and keep your clients and timetable organised.',
     'featuresLabel' => 'Pilates studio management features',
     'hero' => [
@@ -53,7 +53,7 @@ return [
         ],
     ],
     'benefits' => [
-        'eyebrow' => 'Why Pilates studios choose gyms.software',
+        'eyebrow' => 'Why Pilates studios choose gym.software',
         'title' => 'Built for modern Pilates studios.',
         'body' => 'Simple, flexible and designed for classes, memberships and growth.',
         'items' => [
@@ -65,7 +65,7 @@ return [
     ],
     // Supplied mockup copy. These examples are labelled on the page.
     'stories' => [
-        ['quote' => 'gyms.software has transformed how we run our studio. Bookings, payments and client communication are effortless now.', 'name' => 'Hannah Lewis', 'role' => 'Owner, The Pilates Studio', 'initials' => 'HL'],
+        ['quote' => 'gym.software has transformed how we run our studio. Bookings, payments and client communication are effortless now.', 'name' => 'Hannah Lewis', 'role' => 'Owner, The Pilates Studio', 'initials' => 'HL'],
         ['quote' => 'Our class attendance is up 40% since switching. The platform is so intuitive and has saved us hours of admin time.', 'name' => 'Marcus Cohen', 'role' => 'Founder, Core Pilates', 'initials' => 'MC'],
         ['quote' => 'It gives us the tools to grow — from Reformer classes to workshops. Essential software for any modern Pilates studio.', 'name' => 'Priya Desai', 'role' => 'Studio Director, Align Pilates', 'initials' => 'PD'],
     ],
@@ -85,6 +85,6 @@ return [
     ],
     'closing' => [
         'title' => 'Whatever your Pilates style,', 'highlight' => 'run it like a pro.',
-        'body' => 'From boutique studios to growing Pilates businesses, gyms.software helps you stay organised and deliver a better client experience.',
+        'body' => 'From boutique studios to growing Pilates businesses, gym.software helps you stay organised and deliver a better client experience.',
     ],
 ];

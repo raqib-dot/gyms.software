@@ -76,7 +76,7 @@ return [
     // contact page and the one the sender's mail client answers to when they
     // reply to our acknowledgement, so the two can never disagree.
     'enquiries' => [
-        'reply_to' => env('ENQUIRIES_REPLY_TO', 'hello@gyms.software'),
+        'reply_to' => env('ENQUIRIES_REPLY_TO', 'hello@gym.software'),
 
         // Mail arriving at these addresses becomes an enquiry instead of a
         // Reach conversation. No mailbox is needed per address: the platform
@@ -207,7 +207,7 @@ return [
             'mailbox_quota_mb' => (int) env('MAILCOW_TENANT_MAILBOX_QUOTA_MB', 1024),
             'mailbox_password' => (string) env('MAILCOW_TENANT_MAILBOX_PASSWORD', ''),
             'platform_outbound_local_part' => (string) env('MAILCOW_PLATFORM_OUTBOUND_LOCAL_PART', 'noreply'),
-            'platform_outbound_from_name' => (string) env('MAILCOW_PLATFORM_OUTBOUND_FROM_NAME', 'Gyms Software'),
+            'platform_outbound_from_name' => (string) env('MAILCOW_PLATFORM_OUTBOUND_FROM_NAME', 'Gym Software'),
             'local_parts' => array_values(array_filter(array_map(
                 static fn (string $value): string => trim($value),
                 explode(',', (string) env('MAILCOW_TENANT_LOCAL_PARTS', 'reply')),

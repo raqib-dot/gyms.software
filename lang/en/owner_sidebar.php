@@ -3,7 +3,7 @@
 return [
     'brand' => [
         'software_admin' => 'Software Admin',
-        'gym_software' => 'Gyms Software',
+        'gym_software' => 'Gym Software',
     ],
     'aria' => [
         'main_navigation' => 'Main navigation',

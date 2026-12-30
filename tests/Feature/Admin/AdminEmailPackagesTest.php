@@ -30,7 +30,7 @@ class AdminEmailPackagesTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.name', 'Gym Software');
         app(MailManager::class)->forgetMailers();
     }
 

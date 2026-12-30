@@ -401,9 +401,9 @@ class ServerNodeLaunchService
      */
     private function hardwareFeedbackEmail(ServerNodeLaunch $launch): array
     {
-        $to = trim((string) config('mail.feedback.address', 'feedback@gyms.software'));
+        $to = trim((string) config('mail.feedback.address', 'feedback@gym.software'));
         if ($to === '') {
-            $to = 'feedback@gyms.software';
+            $to = 'feedback@gym.software';
         }
 
         $subject = 'Hardware required for launch #' . $launch->id;

@@ -51,8 +51,8 @@ class CustomDomainTwinHostnameTest extends TestCase
         Setting::set('cluster.cloudflare.enabled', true, 'boolean');
         Setting::set('cluster.cloudflare.api_token', 'db-token', 'encrypted');
         Setting::set('cluster.cloudflare.zone_id', 'db-zone');
-        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
-        Setting::set('cluster.cloudflare.fallback_origin', 'app.gyms.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
+        Setting::set('cluster.cloudflare.fallback_origin', 'app.gym.software');
 
         Http::fake(fn (HttpRequest $request) => $this->cloudflare($request));
     }
@@ -146,13 +146,13 @@ class CustomDomainTwinHostnameTest extends TestCase
     #[Test]
     public function an_address_another_gym_saved_is_left_to_that_gym(): void
     {
-        $this->addHostname('www.ironworksgym.uk', 'other-gym-origin.gyms.software');
+        $this->addHostname('www.ironworksgym.uk', 'other-gym-origin.gym.software');
         $other = $this->gym('www.ironworksgym.uk', 'other');
         $other->forceFill(['custom_domain_hostname_id' => $this->idOf('www.ironworksgym.uk')])->saveQuietly();
         $gym = $this->gym(null);
 
         $this->saveDomain($gym, 'ironworksgym.uk')->assertJsonPath('warnings', []);
-        $this->assertSame('other-gym-origin.gyms.software', $this->originOf('www.ironworksgym.uk'));
+        $this->assertSame('other-gym-origin.gym.software', $this->originOf('www.ironworksgym.uk'));
 
         $this->saveDomain($gym, '')->assertJsonPath('warnings', []);
         $this->assertRegistered(['www.ironworksgym.uk']);
@@ -179,8 +179,8 @@ class CustomDomainTwinHostnameTest extends TestCase
     #[Test]
     public function an_existing_www_hostname_is_kept_and_put_on_the_gyms_origin(): void
     {
-        $this->addHostname('ironworksgym.uk', 'old-node.gyms.software');
-        $this->addHostname('www.ironworksgym.uk', 'old-node.gyms.software');
+        $this->addHostname('ironworksgym.uk', 'old-node.gym.software');
+        $this->addHostname('www.ironworksgym.uk', 'old-node.gym.software');
         $wwwId = $this->idOf('www.ironworksgym.uk');
         $gym = $this->gym('ironworksgym.uk');
         $gym->forceFill(['custom_domain_hostname_id' => $this->idOf('ironworksgym.uk')])->saveQuietly();
@@ -215,7 +215,7 @@ class CustomDomainTwinHostnameTest extends TestCase
     #[Test]
     public function an_existing_www_hostname_the_lookup_missed_still_changes_origin(): void
     {
-        $this->addHostname('www.ironworksgym.uk', 'old-node.gyms.software');
+        $this->addHostname('www.ironworksgym.uk', 'old-node.gym.software');
         $this->failedLookups = 1;
 
         $result = app(CloudflareSaasService::class)->ensureCustomHostnameForDomain('www.ironworksgym.uk');
@@ -227,13 +227,13 @@ class CustomDomainTwinHostnameTest extends TestCase
     #[Test]
     public function the_platforms_own_domains_never_get_a_second_address(): void
     {
-        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
-        config()->set('cluster.legacy_base_domains', ['gym.software']);
+        config()->set('cluster.cloudflare.base_domain', 'gym.software');
+        config()->set('cluster.legacy_base_domains', ['gyms.software']);
         $hostnames = app(CustomDomainHostnames::class);
 
         $this->assertSame('www.ironworksgym.uk', $hostnames->twinOf('IronworksGym.uk.'));
         $this->assertSame('ironworksgym.uk', $hostnames->twinOf('www.ironworksgym.uk'));
-        foreach (['www.gyms.software', 'gyms.software', 'flex.gyms.software', 'www.gym.software', 'www.uk', ''] as $domain) {
+        foreach (['www.gym.software', 'gym.software', 'flex.gym.software', 'www.gyms.software', 'www.uk', ''] as $domain) {
             $this->assertNull($hostnames->twinOf($domain), $domain);
         }
     }
@@ -268,7 +268,7 @@ class CustomDomainTwinHostnameTest extends TestCase
     /** The custom domains Cloudflare has, leaving out the platform's own names. */
     private function assertRegistered(array $expected): void
     {
-        $names = array_values(array_filter($this->names(), fn (string $name): bool => ! str_ends_with($name, '.gyms.software')));
+        $names = array_values(array_filter($this->names(), fn (string $name): bool => ! str_ends_with($name, '.gym.software')));
         sort($names);
         sort($expected);
 

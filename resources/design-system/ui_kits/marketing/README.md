@@ -1,4 +1,4 @@
-# Marketing UI Kit — gyms.software
+# Marketing UI Kit — gym.software
 
 Recreations of the public marketing pages from `resources/views/welcome.blade.php` and `resources/views/marketing/*`. Dark/blue surfaces, big gradient headlines, glass cards, atmospheric radial auras.
 

@@ -22,8 +22,8 @@ class GymMailSenderResolutionTest extends TestCase
     public function gym_scoped_mail_uses_the_platform_sender(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         $gym = Gym::factory()->create(['name' => 'Gym A']);
 
@@ -39,17 +39,17 @@ class GymMailSenderResolutionTest extends TestCase
         /** @var \Symfony\Component\Mime\Email $original */
         $original = $sent->getOriginalMessage();
 
-        $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
-        $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
+        $this->assertSame('platform@gym.software', $original->getFrom()[0]->getAddress());
+        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('platform@gym.software', $original->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
     public function gym_scoped_mail_uses_managed_platform_sender_when_configured(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         $gym = Gym::factory()->create([
             'name' => 'SH Gym',
@@ -57,7 +57,7 @@ class GymMailSenderResolutionTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'shgym@gyms.software',
+                        'address' => 'shgym@gym.software',
                     ],
                 ],
             ],
@@ -73,17 +73,17 @@ class GymMailSenderResolutionTest extends TestCase
         /** @var \Symfony\Component\Mime\Email $original */
         $original = $sent->getOriginalMessage();
 
-        $this->assertSame('shgym@gyms.software', $original->getFrom()[0]->getAddress());
+        $this->assertSame('shgym@gym.software', $original->getFrom()[0]->getAddress());
         $this->assertSame('SH Gym', $original->getFrom()[0]->getName());
-        $this->assertSame('shgym@gyms.software', $original->getReplyTo()[0]->getAddress());
+        $this->assertSame('shgym@gym.software', $original->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
     public function gym_scoped_mail_prefers_byod_mailcow_reply_mailbox_over_managed_sender(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         $gym = Gym::factory()->create([
             'name' => 'Their Gym',
@@ -91,7 +91,7 @@ class GymMailSenderResolutionTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'theirgym@gyms.software',
+                        'address' => 'theirgym@gym.software',
                     ],
                 ],
                 'mailcow' => [
@@ -122,8 +122,8 @@ class GymMailSenderResolutionTest extends TestCase
     public function platform_only_mail_keeps_the_platform_sender_even_with_a_gym_context(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         $gym = Gym::factory()->create();
 
@@ -137,7 +137,7 @@ class GymMailSenderResolutionTest extends TestCase
         /** @var \Symfony\Component\Mime\Email $original */
         $original = $sent->getOriginalMessage();
 
-        $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
+        $this->assertSame('platform@gym.software', $original->getFrom()[0]->getAddress());
     }
 
     /**
@@ -168,8 +168,8 @@ class GymMailSenderResolutionTest extends TestCase
     public function a_support_ticket_update_to_an_owner_goes_out_from_the_platform_not_their_gym_mailbox(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         [$gym, $owner] = $this->ownerWithGymMailbox();
         $ticket = (new \App\Models\SupportTicket)->forceFill([
@@ -188,17 +188,17 @@ class GymMailSenderResolutionTest extends TestCase
 
         $original = $this->onlySentEmail();
 
-        $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
-        $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
+        $this->assertSame('platform@gym.software', $original->getFrom()[0]->getAddress());
+        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('platform@gym.software', $original->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
     public function a_shared_mailable_flagged_for_the_platform_ignores_the_owners_gym_mailbox(): void
     {
         config()->set('mail.default', 'array');
-        config()->set('mail.from.address', 'platform@gyms.software');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.address', 'platform@gym.software');
+        config()->set('mail.from.name', 'Gym Software');
 
         [, $owner] = $this->ownerWithGymMailbox();
 
@@ -211,9 +211,9 @@ class GymMailSenderResolutionTest extends TestCase
 
         $original = $this->onlySentEmail();
 
-        $this->assertSame('platform@gyms.software', $original->getFrom()[0]->getAddress());
-        $this->assertSame('Gyms Software', $original->getFrom()[0]->getName());
-        $this->assertSame('platform@gyms.software', $original->getReplyTo()[0]->getAddress());
+        $this->assertSame('platform@gym.software', $original->getFrom()[0]->getAddress());
+        $this->assertSame('Gym Software', $original->getFrom()[0]->getName());
+        $this->assertSame('platform@gym.software', $original->getReplyTo()[0]->getAddress());
     }
 
     #[Test]
@@ -251,8 +251,8 @@ class GymMailSenderResolutionTest extends TestCase
             'cluster.admin_url' => (string) $adminNode->url,
             'cluster.admin_node_uuid' => (string) $adminNode->uuid,
             'mail.default' => 'cluster_relay',
-            'mail.from.address' => 'platform@gyms.software',
-            'mail.from.name' => 'Gyms Software',
+            'mail.from.address' => 'platform@gym.software',
+            'mail.from.name' => 'Gym Software',
         ]);
 
         $gym = Gym::factory()->create([
@@ -279,9 +279,9 @@ class GymMailSenderResolutionTest extends TestCase
             $from = (array) data_get($payload, 'message.from', []);
             $replyTo = (array) data_get($payload, 'message.reply_to', []);
 
-            return (string) data_get($payload, 'envelope.sender') === 'platform@gyms.software'
-                && (string) data_get($from, '0.email') === 'platform@gyms.software'
-                && (string) data_get($replyTo, '0.email') === 'platform@gyms.software';
+            return (string) data_get($payload, 'envelope.sender') === 'platform@gym.software'
+                && (string) data_get($from, '0.email') === 'platform@gym.software'
+                && (string) data_get($replyTo, '0.email') === 'platform@gym.software';
         });
     }
 
@@ -299,7 +299,7 @@ class GymMailSenderResolutionTest extends TestCase
                 'mail' => [
                     'managed_sender' => [
                         'status' => 'provisioned',
-                        'address' => 'ownergym@gyms.software',
+                        'address' => 'ownergym@gym.software',
                     ],
                 ],
             ],

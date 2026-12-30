@@ -25,9 +25,9 @@ class AdminPanelWithGymSessionTest extends TestCase
         parent::setUp();
 
         config([
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
-            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gym.software',
             'cluster.node_role' => 'admin',
             'app.soft_maintenance_mode' => false,
         ]);
@@ -35,7 +35,7 @@ class AdminPanelWithGymSessionTest extends TestCase
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gyms.software',
+            'url' => 'https://gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -95,7 +95,7 @@ class AdminPanelWithGymSessionTest extends TestCase
         $owner = User::factory()->gymOwner()->create(['gym_id' => $gym->id]);
 
         $this->withSession($this->sessionFor($admin, $owner))
-            ->get('https://gyms.software' . $path)
+            ->get('https://gym.software' . $path)
             ->assertStatus($status);
 
         $this->assertTrue($admin->is(Auth::user()));
@@ -109,7 +109,7 @@ class AdminPanelWithGymSessionTest extends TestCase
         $member = User::factory()->member()->create(['gym_id' => $gym->id]);
 
         $this->withSession($this->sessionFor($admin, $member, 'member'))
-            ->get('https://gyms.software/admin/gyms')
+            ->get('https://gym.software/admin/gyms')
             ->assertOk();
 
         $this->assertTrue($admin->is(Auth::user()));
@@ -121,7 +121,7 @@ class AdminPanelWithGymSessionTest extends TestCase
         $owner = User::factory()->gymOwner()->create(['gym_id' => $gym->id]);
 
         $this->withSession($this->sessionFor(null, $owner))
-            ->get('https://gyms.software/admin/gyms')
+            ->get('https://gym.software/admin/gyms')
             ->assertForbidden();
     }
 }

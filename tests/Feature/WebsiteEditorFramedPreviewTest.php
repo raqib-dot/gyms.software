@@ -26,7 +26,7 @@ class WebsiteEditorFramedPreviewTest extends TestCase
 
         config([
             'cluster.node_role' => 'admin',
-            'app.url' => 'https://gyms.software',
+            'app.url' => 'https://gym.software',
         ]);
     }
 

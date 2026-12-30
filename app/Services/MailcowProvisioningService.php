@@ -43,7 +43,7 @@ class MailcowProvisioningService
 
         return $this->ensureDomainProvisioned(
             domain: $domain,
-            description: 'Gyms Software tenant: '.(string) ($gym->name ?: $domain),
+            description: 'Gym Software tenant: '.(string) ($gym->name ?: $domain),
             displayName: (string) ($gym->name ?: 'Gym'),
             passwordIdentity: (string) ($gym->uuid ?? $gym->id ?? $domain),
             catchAllLocalPart: $catchAllLocalPart,
@@ -57,7 +57,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gyms.software'
+            'gym.software'
         ));
 
         if ($domain === '') {
@@ -79,8 +79,8 @@ class MailcowProvisioningService
 
         return $this->ensureDomainProvisioned(
             domain: $domain,
-            description: 'Gyms Software platform inbound',
-            displayName: 'Gyms Software',
+            description: 'Gym Software platform inbound',
+            displayName: 'Gym Software',
             passwordIdentity: 'platform|'.$domain,
             mxHost: $this->platformMxHost(),
         );
@@ -234,7 +234,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gyms.software'
+            'gym.software'
         ));
 
         try {
@@ -275,7 +275,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain($domain ?? (string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gyms.software'
+            'gym.software'
         ));
 
         try {
@@ -327,7 +327,7 @@ class MailcowProvisioningService
     {
         $domain = $this->normalizeDomain((string) Setting::get(
             'mail.mailcow.inbound.platform_domain',
-            'gyms.software'
+            'gym.software'
         ));
         $prefix = $this->normalizeLocalPart($emailPrefix);
         $localPart = $this->normalizeLocalPart($prefix.'gym');
@@ -655,7 +655,7 @@ class MailcowProvisioningService
 
         $this->assertMailcowSuccess($this->client()->post('/api/v1/add/domain', [
             'domain' => $domain,
-            'description' => 'Gyms Software platform outbound',
+            'description' => 'Gym Software platform outbound',
             'aliases' => $domainLimits['aliases'],
             'mailboxes' => $domainLimits['mailboxes'],
             'defquota' => $domainLimits['defquota'],
@@ -749,7 +749,7 @@ class MailcowProvisioningService
 
         $this->assertMailcowSuccess($this->client()->post('/api/v1/add/domain', [
             'domain' => $domain,
-            'description' => 'Gyms Software managed gym senders',
+            'description' => 'Gym Software managed gym senders',
             'aliases' => $domainLimits['aliases'],
             'mailboxes' => $domainLimits['mailboxes'],
             'defquota' => $domainLimits['defquota'],
@@ -1129,10 +1129,10 @@ class MailcowProvisioningService
     {
         $fromName = trim((string) Setting::get(
             'services.mailcow.provisioning.platform_outbound_from_name',
-            config('services.mailcow.provisioning.platform_outbound_from_name', 'Gyms Software')
+            config('services.mailcow.provisioning.platform_outbound_from_name', 'Gym Software')
         ));
 
-        return $fromName !== '' ? $fromName : 'Gyms Software';
+        return $fromName !== '' ? $fromName : 'Gym Software';
     }
 
     private function catchAllEnabled(): bool

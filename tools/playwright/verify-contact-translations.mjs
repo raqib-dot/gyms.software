@@ -41,7 +41,7 @@ try {
         assert.equal(response.status(), 200, url);
         await page.locator('#contact-page-root h1').waitFor();
         assert.equal(normalize(await page.locator('#contact-page-root h1').textContent()), `${copy['We’re here']} ${copy['to help.']}`);
-        assert.equal(await page.title(), copy['Contact Sales & Support | Gyms Software']);
+        assert.equal(await page.title(), copy['Contact Sales & Support | Gym Software']);
         const meta = await page.evaluate(() => ({
             description: document.querySelector('meta[name="description"]').content,
             ogDescription: document.querySelector('meta[property="og:description"]').content,
@@ -50,12 +50,12 @@ try {
             catalog: JSON.parse(document.querySelector('#marketing-ui-translations').textContent),
             schemas: [...document.querySelectorAll('script[type="application/ld+json"]')].map(node => JSON.parse(node.textContent)),
         }));
-        assert.equal(meta.description, copy['Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.']);
+        assert.equal(meta.description, copy['Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.']);
         assert.equal(meta.ogDescription, meta.description);
         assert.equal(new URL(meta.canonical).pathname, `/${segment(locale)}/contact`);
         assert.equal(meta.lang, locale.replace('_', '-'));
         for (const [key, value] of Object.entries(copy).filter(([key]) => key !== 'stale_token')) assert.equal(meta.catalog[key], value, `${locale}: ${key}`);
-        assert(JSON.stringify(meta.schemas).includes(copy['Contact Gyms Software']), 'Localized ContactPage schema');
+        assert(JSON.stringify(meta.schemas).includes(copy['Contact Gym Software']), 'Localized ContactPage schema');
         const leaked = await page.locator('#contact-page-root').evaluate((root, english) => {
             const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
             const result = [];

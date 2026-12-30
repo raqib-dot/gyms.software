@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Reporting & Analytics Software | Gyms Software',
+    'title' => 'Gym Reporting & Analytics Software | Gym Software',
     'description' => 'Track gym revenue, memberships, visits and class attendance. Compare reporting periods and export reports to make informed decisions about your gym.',
     'featuresLabel' => 'Reports & analytics features',
     'hero' => [

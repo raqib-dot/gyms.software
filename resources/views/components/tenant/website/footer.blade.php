@@ -147,12 +147,12 @@
 
         <div class="flex flex-col gap-4 pt-7 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ now()->year }} {{ $website['gym']['name'] }}. All rights reserved.</p>
-            <div class="inline-flex w-fit items-center gap-2 opacity-35 transition duration-200 hover:opacity-60 sm:ml-auto" aria-label="Powered by gyms.software">
+            <div class="inline-flex w-fit items-center gap-2 opacity-35 transition duration-200 hover:opacity-60 sm:ml-auto" aria-label="Powered by gym.software">
                 <span>{{ __('website.ui.powered_by') }} Gym</span>
                 @if ($platformLogoWhiteUrl)
-                    <img src="{{ $platformLogoWhiteUrl }}" alt="Gyms Software" class="max-h-3.5 w-auto opacity-55">
+                    <img src="{{ $platformLogoWhiteUrl }}" alt="Gym Software" class="max-h-3.5 w-auto opacity-55">
                 @else
-                    <span class="font-semibold text-white/60">gyms.software</span>
+                    <span class="font-semibold text-white/60">gym.software</span>
                 @endif
             </div>
         </div>
@@ -232,12 +232,12 @@
 
         <div class="mt-10 flex flex-col gap-4 border-t border-[#DEE3E9] pt-6 text-xs text-[#5D6C7B] sm:flex-row sm:items-center sm:justify-between">
             <p>&copy; {{ now()->year }} {{ $website['gym']['name'] }}. All rights reserved.</p>
-            <div class="inline-flex w-fit items-center gap-2 opacity-50" aria-label="Powered by gyms.software">
+            <div class="inline-flex w-fit items-center gap-2 opacity-50" aria-label="Powered by gym.software">
                 <span>{{ __('website.ui.powered_by') }}</span>
                 @if ($platformLogoBlackUrl)
-                    <img src="{{ $platformLogoBlackUrl }}" alt="Gyms Software" class="max-h-3.5 w-auto opacity-70">
+                    <img src="{{ $platformLogoBlackUrl }}" alt="Gym Software" class="max-h-3.5 w-auto opacity-70">
                 @else
-                    <span class="font-semibold">gyms.software</span>
+                    <span class="font-semibold">gym.software</span>
                 @endif
             </div>
         </div>
@@ -255,12 +255,12 @@
             @endif
         </div>
 
-        <div class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/12 bg-black/15 px-4 py-2" aria-label="Powered by gyms.software">
+        <div class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/12 bg-black/15 px-4 py-2" aria-label="Powered by gym.software">
             <span class="text-[0.68rem] font-extrabold uppercase tracking-[0.3em] text-white/55">{{ __('website.ui.powered_by') }}</span>
             @if ($platformLogoWhiteUrl)
-                <img src="{{ $platformLogoWhiteUrl }}" alt="Gyms Software" class="max-h-4 w-auto">
+                <img src="{{ $platformLogoWhiteUrl }}" alt="Gym Software" class="max-h-4 w-auto">
             @else
-                <span class="font-semibold text-white/80">gyms.software</span>
+                <span class="font-semibold text-white/80">gym.software</span>
             @endif
         </div>
     </div>

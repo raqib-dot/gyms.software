@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 /**
  * The domains the platform used to run on (cluster.legacy_base_domains, e.g.
- * gym.software after the move to gyms.software).
+ * gyms.software after the move to gym.software).
  *
  * TenantHostResolver treats <gym>.<legacy domain> as that gym and the legacy
  * apex as the platform, and CanonicalHostRedirect sends browser page visits on

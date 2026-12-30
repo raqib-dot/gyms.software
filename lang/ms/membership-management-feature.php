@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Contoh keahlian',
         'title' => 'Pelan untuk setiap jenis ahli.',
-        'body' => 'Daripada keahlian tanpa had hingga kontrak bertempoh dan pakej kelas, gyms.software memberikan fleksibiliti untuk mencipta pelan yang sesuai bagi ahli anda.',
+        'body' => 'Daripada keahlian tanpa had hingga kontrak bertempoh dan pakej kelas, gym.software memberikan fleksibiliti untuk mencipta pelan yang sesuai bagi ahli anda.',
         'note' => 'Contoh pelan keahlian. Anda tetapkan harga sendiri.',
     ],
     'benefits' => [
         'eyebrow' => 'Dibina untuk perniagaan kecergasan',
-        'title' => 'Mengapa gyms.software?',
+        'title' => 'Mengapa gym.software?',
         'body' => 'Alat keahlian berkuasa untuk membantu anda berkembang, menjimatkan masa dan mengekalkan ahli lebih lama.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Cuba gyms.software',
+        'eyebrow' => 'Cuba gym.software',
         'title' => 'Mulakan pengurusan keahlian',
         'highlight' => 'selama 14 hari.',
         'body' => 'Terokai seluruh platform selama 14 hari. Akses semua ciri, tiada yuran persediaan dan batalkan bila-bila masa.',

@@ -19,27 +19,27 @@ class GymHostGuestFooterLinksTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const GYM_ORIGIN = 'http://flexfitness.gyms.software';
+    private const GYM_ORIGIN = 'http://flexfitness.gym.software';
 
     protected function setUp(): void
     {
         parent::setUp();
 
         config([
-            'app.name' => 'Gyms Software',
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
-            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.name' => 'Gym Software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gym.software',
             'app.soft_maintenance_mode' => false,
             'cluster.node_role' => 'admin',
         ]);
-        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
 
-        // gyms.software only counts as the platform host once the admin node is registered.
+        // gym.software only counts as the platform host once the admin node is registered.
         $adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gyms.software',
+            'url' => 'https://gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -78,7 +78,7 @@ class GymHostGuestFooterLinksTest extends TestCase
     {
         return array_values(array_filter($this->hrefs($html), static function (string $href): bool {
             $host = parse_url($href, PHP_URL_HOST);
-            if (is_string($host) && strcasecmp($host, 'flexfitness.gyms.software') !== 0) {
+            if (is_string($host) && strcasecmp($host, 'flexfitness.gym.software') !== 0) {
                 return false;
             }
 
@@ -109,28 +109,28 @@ class GymHostGuestFooterLinksTest extends TestCase
 
         $this->assertSame(1, preg_match('#<title>(.*?)</title>#s', $html, $title));
         $this->assertStringContainsString('Flex Fitness Club', $title[1]);
-        $this->assertStringNotContainsString('Gyms Software', $title[1]);
+        $this->assertStringNotContainsString('Gym Software', $title[1]);
 
         $this->assertSame(1, preg_match('#<footer\b.*?</footer>#s', $html, $footer));
         $this->assertStringContainsString('Flex Fitness Club', $footer[0]);
-        $this->assertStringNotContainsString('Gyms Software', $footer[0]);
+        $this->assertStringNotContainsString('Gym Software', $footer[0]);
         $this->assertStringNotContainsString('logo-black.png', $footer[0]);
     }
 
     #[Test]
     public function the_platform_host_keeps_its_own_footer(): void
     {
-        $html = (string) $this->get('https://gyms.software/forgot-password')->assertOk()->getContent();
+        $html = (string) $this->get('https://gym.software/forgot-password')->assertOk()->getContent();
 
         $this->assertSame(1, preg_match('#<footer\b.*?</footer>#s', $html, $footer));
         $hrefs = $this->hrefs($footer[0]);
 
         foreach (['solutions', 'features', 'pricing', 'privacy', 'terms', 'contact'] as $page) {
-            $this->assertContains('https://gyms.software/en/' . $page, $hrefs);
+            $this->assertContains('https://gym.software/en/' . $page, $hrefs);
         }
 
         $this->assertStringContainsString('logo-black.png', $footer[0]);
         $this->assertSame(1, preg_match('#<title>(.*?)</title>#s', $html, $title));
-        $this->assertStringContainsString('Gyms Software', $title[1]);
+        $this->assertStringContainsString('Gym Software', $title[1]);
     }
 }

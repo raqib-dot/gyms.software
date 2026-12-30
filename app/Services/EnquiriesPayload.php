@@ -43,7 +43,7 @@ class EnquiriesPayload
         return [
             'meta' => [
                 'title' => 'Enquiries',
-                'subtitle' => 'Everything sent through the contact form and the registration waitlist on gyms.software.',
+                'subtitle' => 'Everything sent through the contact form and the registration waitlist on gym.software.',
                 'generatedAt' => now()->toIso8601String(),
                 'timezone' => config('app.timezone', 'UTC'),
             ],
@@ -451,7 +451,7 @@ class EnquiriesPayload
             'body' => (string) $message->body,
             'isStaffReply' => $message->isStaffReply(),
             'isInternalNote' => $message->isInternalNote(),
-            'authorName' => $author !== '' ? $author : ($message->isStaffReply() ? 'Gyms Software' : 'Sender'),
+            'authorName' => $author !== '' ? $author : ($message->isStaffReply() ? 'Gym Software' : 'Sender'),
             'authorInitials' => $this->initials($author !== '' ? $author : 'GS'),
             'createdAt' => optional($message->created_at)->toIso8601String(),
             'createdAbsolute' => optional($message->created_at)->format('j M Y, H:i') ?? '',

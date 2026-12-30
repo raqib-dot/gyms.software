@@ -19,7 +19,7 @@
     $surfaceEyebrow = match ($surface) {
         'member' => $brandingName !== '' ? $brandingName : 'Member Access',
         'admin' => 'Admin Access',
-        default => $brandingName !== '' ? $brandingName : 'Gyms Software Access',
+        default => $brandingName !== '' ? $brandingName : 'Gym Software Access',
     };
     $surfaceHeading = match ($surface) {
         'member' => 'Member Portal',
@@ -125,7 +125,7 @@
                                type="email" id="email" name="email"
                                value="{{ is_string(old('email')) ? old('email') : '' }}"
                                required autofocus autocomplete="username"
-                               placeholder="you@gyms.software" />
+                               placeholder="you@gym.software" />
                     </div>
                     @error('email')
                         <p class="auth-error" style="margin-top:6px; font-size:12px; color:#fda4af;">{{ $message }}</p>
@@ -199,8 +199,8 @@
         <div class="auth-form-inner">
 
             {{-- Brand logo --}}
-            <a class="auth-brand" href="{{ route('home', absolute: false) }}" aria-label="gyms.software home">
-                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" />
+            <a class="auth-brand" href="{{ route('home', absolute: false) }}" aria-label="gym.software home">
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gym Software" />
             </a>
 
             <div style="flex: 1.4"></div>
@@ -350,7 +350,7 @@
                  closed: the link would only open the "not taking signups" page. --}}
             @if (Route::has('register') && app(\App\Services\SignupAvailabilityService::class)->isOpen())
                 <p class="auth-footer-text">
-                    New to gyms.software? <a href="{{ route('register', absolute: false) }}">Start a 14-day trial</a>
+                    New to gym.software? <a href="{{ route('register', absolute: false) }}">Start a 14-day trial</a>
                 </p>
             @endif
 
@@ -367,7 +367,7 @@
                     @else
                         <a href="/terms">Terms</a>
                     @endif
-                    <a href="https://status.gyms.software" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px;">
+                    <a href="https://status.gym.software" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:6px;">
                         <span style="width:6px; height:6px; border-radius:999px; background:#22c55e; box-shadow:0 0 8px #22c55e;"></span>
                         Status
                     </a>

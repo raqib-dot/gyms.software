@@ -34,8 +34,8 @@ class CustomerPageLocalizationTest extends TestCase
     public function test_customers_localizes_server_metadata_workflows_and_previews_with_stable_ids(): void
     {
         app('translator')->addLines(['customers-page.text' => [
-            'Customer Stories | Gyms Software' => 'Témoignages | Gyms Software',
-            'What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gyms.software.' => 'Les changements avec gyms.software.',
+            'Customer Stories | Gym Software' => 'Témoignages | Gym Software',
+            'What changes when a gym moves check-ins, member records, billing, classes and follow-ups onto gym.software.' => 'Les changements avec gym.software.',
             'Independent gym' => 'Salle indépendante',
             'Gym workflows' => 'Activités de la salle',
             'Revenue trend' => 'Évolution du revenu',
@@ -46,8 +46,8 @@ class CustomerPageLocalizationTest extends TestCase
         ]], 'fr');
         $html = view('marketing.customers')->render();
         $xpath = $this->xpath($html);
-        $this->assertSame('Témoignages | Gyms Software', $xpath->query('//title')->item(0)->textContent);
-        $this->assertSame('Les changements avec gyms.software.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
+        $this->assertSame('Témoignages | Gym Software', $xpath->query('//title')->item(0)->textContent);
+        $this->assertSame('Les changements avec gym.software.', $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content'));
         $this->assertCount(1, $xpath->query('//nav[@aria-label="Activités de la salle"]'));
         $this->assertCount(1, $xpath->query('//svg[@aria-label="Évolution du revenu"]'));
         $this->assertCount(1, $xpath->query('//a[@href="#workflow-independent-gym" and text()="Salle indépendante"]'));
@@ -79,7 +79,7 @@ class CustomerPageLocalizationTest extends TestCase
     {
         app()->setLocale('ar');
         app('translator')->addLines(['customers-page.text' => [
-            'What changes when a gym :open_1:moves onto gyms.software.:close_1:' => 'اختبار <img src=x> :open_1:gyms.software:close_1:',
+            'What changes when a gym :open_1:moves onto gym.software.:close_1:' => 'اختبار <img src=x> :open_1:gym.software:close_1:',
         ]], 'ar');
         $xpath = $this->xpath(view('marketing.customers')->render());
         $this->assertCount(1, $xpath->query('//html[@lang="ar" and @dir="rtl"]'));

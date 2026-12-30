@@ -130,12 +130,12 @@ return [
     'examples' => [
         'eyebrow' => 'Mitgliedschaftsbeispiele',
         'title' => 'Tarife für jeden Mitgliedstyp.',
-        'body' => 'Von unbegrenzten Mitgliedschaften über Laufzeitverträge bis zu Kurspaketen: Mit gyms.software erstellen Sie flexibel die passenden Tarife für Ihre Mitglieder.',
+        'body' => 'Von unbegrenzten Mitgliedschaften über Laufzeitverträge bis zu Kurspaketen: Mit gym.software erstellen Sie flexibel die passenden Tarife für Ihre Mitglieder.',
         'note' => 'Beispielhafte Mitgliedschaftstarife. Sie legen Ihre eigenen Preise fest.',
     ],
     'benefits' => [
         'eyebrow' => 'Für Fitnessunternehmen entwickelt',
-        'title' => 'Warum gyms.software?',
+        'title' => 'Warum gym.software?',
         'body' => 'Leistungsstarke Mitgliederfunktionen, mit denen Sie wachsen, Zeit sparen und Mitglieder länger binden.',
         'items' => [
             0 => [
@@ -182,7 +182,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'gyms.software testen',
+        'eyebrow' => 'gym.software testen',
         'title' => 'Mit der Mitgliederverwaltung starten',
         'highlight' => 'für 14 Tage.',
         'body' => 'Entdecken Sie die gesamte Plattform 14 Tage lang. Alle Funktionen, keine Einrichtungsgebühren, jederzeit kündbar.',

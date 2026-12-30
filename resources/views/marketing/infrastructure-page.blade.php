@@ -23,7 +23,7 @@
         'solutions' => [
             'eyebrow' => 'Solutions for gym owners',
             'title' => 'Run access control, member management, billing, marketing and the member app from one platform.',
-            'description' => 'Stop paying for six tools that almost talk to each other. Gyms.software runs turnstile access control with photo verification, member CRM, classes, Stripe and GoCardless billing, email and SMS marketing, POS, reports and a branded member app — all on one monthly bill.',
+            'description' => 'Stop paying for six tools that almost talk to each other. Gym.software runs turnstile access control with photo verification, member CRM, classes, Stripe and GoCardless billing, email and SMS marketing, POS, reports and a branded member app — all on one monthly bill.',
             'intro' => 'Lead enquiry, sign-up, first class, billing, renewal — every step happens in the same platform.',
             'sections' => [
                 ['title' => 'Front-desk work stops being duplicate work', 'body' => 'Your team stops typing the same thing twice. Members stop being asked for their details five times. The data captured at sign-up is the data the kiosk reads, the billing engine charges and the marketing tool sends from.'],
@@ -45,7 +45,7 @@
             'highlights' => ['Photo-verified turnstile entry', 'Stripe + GoCardless billing', 'Branded member app', 'Email & SMS in the platform'],
         ],
         'customers' => [
-            'eyebrow' => 'Who runs on Gyms Software',
+            'eyebrow' => 'Who runs on Gym Software',
             'title' => 'From owner-operated gyms to multi-site chains. Worldwide.',
             'description' => 'Independent gyms, boutique studios, PT gyms and multi-location chains all run on the same platform. The same access control, billing, classes, marketing and reporting flexes from one site to many.',
             'intro' => 'One site today. A second next quarter. When you hit five, you get group-level reporting — without switching platforms.',
@@ -59,7 +59,7 @@
         'resources' => [
             'eyebrow' => 'Resources for owners',
             'title' => 'Walkthrough. Trial. Pricing. Hardware. Pick one.',
-            'description' => 'Every honest way to evaluate gyms.software before you commit. A live screen-share with our team, the full feature tour, the pricing breakdown, the hardware conversation, and the £9.99 14-day trial on real members.',
+            'description' => 'Every honest way to evaluate gym.software before you commit. A live screen-share with our team, the full feature tour, the pricing breakdown, the hardware conversation, and the £9.99 14-day trial on real members.',
             'intro' => 'No long forms before you can see the product. No marketing-list signup. Pick whichever option fits where you are.',
             'sections' => [
                 ['title' => 'See it live', 'body' => 'Book a 30-minute screen-share with our team. We set up a sample of your gym and walk through the modules you actually need — no slides, no recording to chase later.'],
@@ -97,7 +97,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <x-seo-meta
-        :title="$page['title'].' | Gyms Software'"
+        :title="$page['title'].' | Gym Software'"
         :description="$page['description']"
         :keywords="$keywords"
         image="images/og/home.jpg"
@@ -217,8 +217,8 @@
     <footer class="border-t border-slate-200 bg-white py-10">
         <div class="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 px-5 text-sm text-slate-500 sm:px-8 md:flex-row">
             <a href="{{ route('home.localized', ['locale' => $currentLocaleSegment]) }}" class="inline-flex items-center gap-3" title="Home" aria-label="Home">
-                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" class="h-8 w-auto">
-                <span>&copy; {{ now()->year }} Gyms Software. All rights reserved.</span>
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gym Software" class="h-8 w-auto">
+                <span>&copy; {{ now()->year }} Gym Software. All rights reserved.</span>
             </a>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-3">
                 @foreach($navLinks as $link)

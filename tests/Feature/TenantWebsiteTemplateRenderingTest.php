@@ -24,9 +24,9 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
-            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gym.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -55,7 +55,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $this->followingRedirects()
-            ->get('http://ironshift.gyms.software/')
+            ->get('http://ironshift.gym.software/')
             ->assertOk()
             ->assertSee('data-public-shell="tenant-website"', false)
             ->assertSee('data-public-nav="tenant-website"', false)
@@ -66,8 +66,8 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertSee('--brand-primary: #d6ff3f', false)
             ->assertSee('--brand-secondary: #ffffff', false)
             ->assertSee('--brand-accent: #d6ff3f', false)
-            ->assertSee('aria-label="Powered by gyms.software"', false)
-            ->assertDontSee('<strong>Powered by gyms.software</strong>', false)
+            ->assertSee('aria-label="Powered by gym.software"', false)
+            ->assertDontSee('<strong>Powered by gym.software</strong>', false)
             ->assertDontSeeText('Tenant website root');
     }
 
@@ -91,7 +91,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $response = $this->followingRedirects()
-            ->get('http://mobilemenu.gyms.software/')
+            ->get('http://mobilemenu.gym.software/')
             ->assertOk()
             ->assertSee('data-public-nav-menu="strength-simple-nav"', false)
             ->assertSeeText('Join Now')
@@ -174,7 +174,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $gym = $gym->fresh();
 
         $response = $this->followingRedirects()
-            ->get('http://strengthlogo.gyms.software/')
+            ->get('http://strengthlogo.gym.software/')
             ->assertOk()
             ->assertSee('data-strength-brand-logo="image"', false)
             ->assertSee('style="width: 96px;"', false)
@@ -214,7 +214,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $gym->forceFill(['logo_path' => "gyms/{$gym->id}/logo.png"])->save();
 
         $response = $this->followingRedirects()
-            ->get('http://strengthbiglogo.gyms.software/')
+            ->get('http://strengthbiglogo.gym.software/')
             ->assertOk();
 
         $logo = $this->strengthBrandLogoOpeningTag($response->getContent(), 'image');
@@ -251,7 +251,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $gym = $gym->fresh();
 
         $response = $this->followingRedirects()
-            ->get('http://strengthlightlogo.gyms.software/')
+            ->get('http://strengthlightlogo.gym.software/')
             ->assertOk();
 
         $nav = $this->tenantNavigationFragment($response->getContent());
@@ -277,7 +277,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
 
         $response = $this->actingAs($owner)
             ->followingRedirects()
-            ->get('http://ownerpreview.gyms.software/')
+            ->get('http://ownerpreview.gym.software/')
             ->assertOk()
             ->assertSee('data-public-nav="tenant-website"', false)
             ->assertSee('data-tenant-owner-dashboard-link="desktop"', false)
@@ -313,7 +313,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
 
         $response = $this->actingAs($owner)
             ->followingRedirects()
-            ->get('http://ownerboutique.gyms.software/')
+            ->get('http://ownerboutique.gym.software/')
             ->assertOk()
             ->assertSee('data-public-nav="tenant-website"', false)
             ->assertSee('data-tenant-owner-dashboard-link="desktop"', false)
@@ -379,7 +379,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $this->followingRedirects()
-            ->get('http://metaboutique.gyms.software/')
+            ->get('http://metaboutique.gym.software/')
             ->assertOk()
             ->assertSee('data-boutique-meta-store="home"', false)
             ->assertSee('data-boutique-nav="storefront"', false)
@@ -413,7 +413,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertDontSeeText('Concierge-level touchpoints throughout');
 
         $homeContent = $this->followingRedirects()
-            ->get('http://metaboutique.gyms.software/')
+            ->get('http://metaboutique.gym.software/')
             ->getContent();
         $this->assertLessThan(strpos($homeContent, 'data-boutique-nav-link="facilities"'), strpos($homeContent, 'data-boutique-nav-link="home"'));
         $this->assertLessThan(strpos($homeContent, 'data-boutique-nav-link="memberships"'), strpos($homeContent, 'data-boutique-nav-link="facilities"'));
@@ -423,25 +423,25 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $this->assertLessThan(strpos($homeContent, 'data-boutique-pill-cta'), strpos($homeContent, 'data-boutique-login-link'));
         $this->assertLessThan(strpos($homeContent, 'tenant-language-switcher-boutique'), strpos($homeContent, 'data-boutique-pill-cta'));
 
-        $this->get('http://metaboutique.gyms.software/en/facilities')
+        $this->get('http://metaboutique.gym.software/en/facilities')
             ->assertOk()
             ->assertSee('data-boutique-meta-store="facilities"', false)
             ->assertSee('data-page-identity="boutique-facilities-gallery"', false)
             ->assertSeeText('Facilities');
 
-        $this->get('http://metaboutique.gyms.software/en/classes')
+        $this->get('http://metaboutique.gym.software/en/classes')
             ->assertOk()
             ->assertSeeText('Classes')
             ->assertSeeText('Sculpt Flow');
 
-        $this->get('http://metaboutique.gyms.software/en/memberships')
+        $this->get('http://metaboutique.gym.software/en/memberships')
             ->assertOk()
             ->assertSee('data-boutique-meta-store="memberships"', false)
             ->assertSee('data-boutique-pricing-gallery', false)
             ->assertSee('data-boutique-membership-card', false)
             ->assertSeeText('Studio Unlimited');
 
-        $this->get('http://metaboutique.gyms.software/en/contact')
+        $this->get('http://metaboutique.gym.software/en/contact')
             ->assertOk()
             ->assertSee('data-boutique-meta-store="contact"', false)
             ->assertSee('data-boutique-contact-card', false)
@@ -467,7 +467,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             'settings' => ['website' => ['template_key' => 'boutique']],
         ]);
 
-        $contact = $this->get('http://hoursboutique.gyms.software/en/contact')
+        $contact = $this->get('http://hoursboutique.gym.software/en/contact')
             ->assertOk()
             ->assertSeeText('Monday: 06:00 - 22:00')
             ->assertSeeText('Friday: 06:00 - 22:00')
@@ -492,7 +492,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             'settings' => ['website' => ['template_key' => 'boutique']],
         ]);
 
-        $this->get('http://nohoursboutique.gyms.software/en/contact')
+        $this->get('http://nohoursboutique.gym.software/en/contact')
             ->assertOk()
             ->assertSeeText('hello@nohoursboutique.test')
             ->assertDontSeeText('Opening Hours')
@@ -542,7 +542,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         }
 
         $this->followingRedirects()
-            ->get('http://rotatingboutique.gyms.software/')
+            ->get('http://rotatingboutique.gym.software/')
             ->assertOk()
             ->assertSee('data-boutique-plan-rotator', false)
             ->assertSee('data-rotation-delay="3300"', false)
@@ -613,7 +613,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         }
 
         $this->followingRedirects()
-            ->get('http://strengthcopy.gyms.software/')
+            ->get('http://strengthcopy.gym.software/')
             ->assertOk()
             ->assertSeeText('I4I GYM')
             ->assertSeeText('RESULTS-DRIVEN STRENGTH GYM')
@@ -709,7 +709,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertDontSeeText('Member review');
 
         $membershipsResponse = $this->followingRedirects()
-            ->get('http://strengthcopy.gyms.software/memberships');
+            ->get('http://strengthcopy.gym.software/memberships');
 
         $membershipsResponse
             ->assertOk()
@@ -780,7 +780,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $this->assertSame(3, substr_count($membershipsResponse->getContent(), 'Start With Day Pass'));
 
         $this->followingRedirects()
-            ->get('http://strengthcopy.gyms.software/contact')
+            ->get('http://strengthcopy.gym.software/contact')
             ->assertOk()
             ->assertSee('data-strength-contact-options', false)
             ->assertSee('data-strength-contact-form', false)
@@ -856,7 +856,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         }
 
         $this->followingRedirects()
-            ->get('http://strengthplans.gyms.software/')
+            ->get('http://strengthplans.gym.software/')
             ->assertOk()
             ->assertSee('data-strength-plan-grid', false)
             ->assertSee('data-strength-membership-card', false)
@@ -896,7 +896,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://customhtml.gyms.software/')
+        $this->get('http://customhtml.gym.software/')
             ->assertOk()
             ->assertSee('data-owner-custom-section="home"', false)
             ->assertSeeText('Trial week')
@@ -928,7 +928,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://fulloverride.gyms.software/')
+        $this->get('http://fulloverride.gym.software/')
             ->assertOk()
             ->assertSee('data-owner-full-page-override="home"', false)
             ->assertSee('class="owner-homepage"', false)
@@ -961,7 +961,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://restoredpage.gyms.software/')
+        $this->get('http://restoredpage.gym.software/')
             ->assertOk()
             ->assertSee('data-template-key="strength"', false)
             ->assertSeeText('Restored Page Gym')
@@ -991,7 +991,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://draftmode.gyms.software/')
+        $this->get('http://draftmode.gym.software/')
             ->assertOk()
             ->assertSeeText('The new home of Draft Mode Fitness')
             ->assertDontSee('data-template-key=', false);
@@ -1020,7 +1020,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://fallbackfit.gyms.software/')
+        $this->get('http://fallbackfit.gym.software/')
             ->assertOk()
             ->assertSee('data-template-key="strength"', false)
             ->assertSeeText('Fallback Fitness');
@@ -1078,7 +1078,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             'status' => 'scheduled',
         ]);
 
-        $this->get('http://autodata.gyms.software/')
+        $this->get('http://autodata.gym.software/')
             ->assertOk()
             ->assertSeeText('Auto Data Athletics')
             ->assertSeeText('Unlimited Performance')
@@ -1114,7 +1114,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ],
         ]);
 
-        $this->get('http://narrowoverride.gyms.software/')
+        $this->get('http://narrowoverride.gym.software/')
             ->assertOk()
             ->assertSeeText('A calmer premium welcome')
             ->assertSeeText('Gym-derived description should remain in place when only the heading changes.')
@@ -1169,7 +1169,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $home = $this->followingRedirects()
-            ->get('http://publicpages.gyms.software/');
+            ->get('http://publicpages.gym.software/');
 
         $home->assertOk();
         $home->assertDontSee('href="/en/classes"', false);
@@ -1178,7 +1178,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $home->assertSee('href="/en/contact"', false);
 
         $this->followingRedirects()
-            ->get('http://publicpages.gyms.software/facilities')
+            ->get('http://publicpages.gym.software/facilities')
             ->assertOk()
             ->assertSee('data-public-shell="tenant-website"', false)
             ->assertSee('data-page-key="facilities"', false)
@@ -1190,7 +1190,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertSeeText('Member Access');
 
         $this->followingRedirects()
-            ->get('http://publicpages.gyms.software/classes')
+            ->get('http://publicpages.gym.software/classes')
             ->assertOk()
             ->assertSee('data-public-shell="tenant-website"', false)
             ->assertSee('data-public-nav="tenant-website"', false)
@@ -1203,7 +1203,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertSeeText('Studio One');
 
         $this->followingRedirects()
-            ->get('http://publicpages.gyms.software/memberships')
+            ->get('http://publicpages.gym.software/memberships')
             ->assertOk()
             ->assertSee('data-public-shell="tenant-website"', false)
             ->assertSee('data-public-footer="tenant-website"', false)
@@ -1215,7 +1215,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ->assertSeeText('Unlimited training access.');
 
         $this->followingRedirects()
-            ->get('http://publicpages.gyms.software/contact')
+            ->get('http://publicpages.gym.software/contact')
             ->assertOk()
             ->assertSee('data-public-shell="tenant-website"', false)
             ->assertSee('data-page-key="contact"', false)
@@ -1279,13 +1279,13 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         $gym->save();
 
         $this->followingRedirects()
-            ->get('http://assignedmedia.gyms.software/')
+            ->get('http://assignedmedia.gym.software/')
             ->assertOk()
             ->assertSee('/images/website-gallery/strength/gallery-01.jpg', false)
             ->assertDontSee('/images/website-templates/strength-hero.jpg', false);
 
         $this->followingRedirects()
-            ->get('http://assignedmedia.gyms.software/contact')
+            ->get('http://assignedmedia.gym.software/contact')
             ->assertOk()
             ->assertSee(Storage::disk('public')->url($libraryPath), false);
     }
@@ -1366,22 +1366,22 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $this->followingRedirects()
-            ->get('http://secondaryslots.gyms.software/')
+            ->get('http://secondaryslots.gym.software/')
             ->assertOk()
             ->assertSee('/images/website-gallery/strength/gallery-04.jpg', false);
 
         $this->followingRedirects()
-            ->get('http://secondaryslots.gyms.software/classes')
+            ->get('http://secondaryslots.gym.software/classes')
             ->assertOk()
             ->assertSee('/images/website-gallery/strength/gallery-05.jpg', false);
 
         $this->followingRedirects()
-            ->get('http://secondaryslots.gyms.software/memberships')
+            ->get('http://secondaryslots.gym.software/memberships')
             ->assertOk()
             ->assertSee('/images/website-gallery/strength/gallery-06.jpg', false);
 
         $this->followingRedirects()
-            ->get('http://secondaryslots.gyms.software/contact')
+            ->get('http://secondaryslots.gym.software/contact')
             ->assertOk()
             ->assertSee('/images/website-gallery/strength/gallery-07.jpg', false);
     }
@@ -1424,7 +1424,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         }
 
         $response = $this->followingRedirects()
-            ->get('http://fullpricing.gyms.software/memberships');
+            ->get('http://fullpricing.gym.software/memberships');
 
         $response
             ->assertOk()
@@ -1543,7 +1543,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         }
 
         $this->followingRedirects()
-            ->get('http://cycles.gyms.software/memberships')
+            ->get('http://cycles.gym.software/memberships')
             ->assertOk()
             ->assertSeeText('per 3 months')
             ->assertSeeText('Billed every 3 months')
@@ -1584,7 +1584,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
 
         foreach (['memberships', 'contact', ''] as $page) {
             $response = $this->followingRedirects()
-                ->get('http://weeklyminimum.gyms.software/'.$page)
+                ->get('http://weeklyminimum.gym.software/'.$page)
                 ->assertOk()
                 ->assertDontSeeText('Day Pass')
                 ->assertDontSeeText('day pass')
@@ -1628,7 +1628,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]);
 
         $this->followingRedirects()
-            ->get('http://yearpass.gyms.software/memberships')
+            ->get('http://yearpass.gym.software/memberships')
             ->assertOk()
             ->assertSeeText('Year Pass')
             ->assertSeeText('Save versus monthly')
@@ -1664,7 +1664,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         // The gym closes at night and none of these plans sells 24/7 access,
         // so no card may promise it, and none of them can be left at will.
         $response = $this->followingRedirects()
-            ->get('http://contractterms.gyms.software/memberships')
+            ->get('http://contractterms.gym.software/memberships')
             ->assertOk()
             ->assertSee('<span>Minimum 12-month contract</span>', false)
             ->assertSee('<span>Minimum 3-month contract</span>', false)
@@ -1703,7 +1703,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
         ]));
 
         $this->followingRedirects()
-            ->get('http://dayhours.gyms.software/memberships')
+            ->get('http://dayhours.gym.software/memberships')
             ->assertOk()
             ->assertSee('<span>Gym access</span>', false)
             ->assertSee('<span>Cancel anytime</span>', false)
@@ -1711,7 +1711,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
 
         foreach (['keyfob', 'neverclosed'] as $subdomain) {
             $this->followingRedirects()
-                ->get("http://{$subdomain}.gyms.software/memberships")
+                ->get("http://{$subdomain}.gym.software/memberships")
                 ->assertOk()
                 ->assertSee('<span>24/7 gym access</span>', false)
                 ->assertSee('<span>Cancel anytime</span>', false);
@@ -1742,11 +1742,11 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             'is_active' => true,
         ]);
 
-        $this->get('http://navhidden.gyms.software/')
+        $this->get('http://navhidden.gym.software/')
             ->assertOk()
             ->assertDontSee('href="/memberships"', false);
 
-        $this->get('http://navhidden.gyms.software/memberships')
+        $this->get('http://navhidden.gym.software/memberships')
             ->assertNotFound();
     }
 
@@ -1761,11 +1761,11 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             'name' => 'No Classes Studio',
         ]);
 
-        $this->get('http://noclasses.gyms.software/')
+        $this->get('http://noclasses.gym.software/')
             ->assertOk()
             ->assertDontSee('href="/classes"', false);
 
-        $this->get('http://noclasses.gyms.software/classes')
+        $this->get('http://noclasses.gym.software/classes')
             ->assertNotFound();
     }
 
@@ -1818,7 +1818,7 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
                 'status' => 'scheduled',
             ]);
 
-            $this->get("http://{$templateKey}-studio.gyms.software/")
+            $this->get("http://{$templateKey}-studio.gym.software/")
                 ->assertOk()
                 ->assertSee($marker, false);
         }
@@ -1907,12 +1907,12 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
             ]);
 
             if ($templateKey === 'boutique') {
-                $this->get("http://{$templateKey}-pages.gyms.software/facilities")
+                $this->get("http://{$templateKey}-pages.gym.software/facilities")
                     ->assertOk()
                     ->assertSee($templateMarkers['facilities'], false);
             }
 
-            $this->get("http://{$templateKey}-pages.gyms.software/classes")
+            $this->get("http://{$templateKey}-pages.gym.software/classes")
                 ->assertOk()
                 ->assertSee(
                     $templateKey === 'boutique'
@@ -1921,12 +1921,12 @@ class TenantWebsiteTemplateRenderingTest extends TestCase
                     false
                 );
 
-            $this->get("http://{$templateKey}-pages.gyms.software/memberships")
+            $this->get("http://{$templateKey}-pages.gym.software/memberships")
                 ->assertOk()
                 ->assertSee($templateMarkers['memberships'], false)
                 ->assertSee('data-featured-plan="most-popular"', false);
 
-            $this->get("http://{$templateKey}-pages.gyms.software/contact")
+            $this->get("http://{$templateKey}-pages.gym.software/contact")
                 ->assertOk()
                 ->assertSee($templateMarkers['contact'], false);
         }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Gyms Software kiosk service.
+ * Gym Software kiosk service.
  *
  * One process for what sits next to a gym's kiosk:
  *   - fingerprint: URU 4500 capture over WebSocket (8765) and the matching engine over HTTP (8766)
@@ -10,7 +10,7 @@
  *
  * Fingerprint and relay start unless FINGERPRINT_SERVICE_ENABLED / RELAY_GATEWAY_ENABLED are
  * false. Database sync only starts when DATABASE_SYNC_ENABLED is true, because it needs the
- * Gyms Software app and a database installed on this PC first.
+ * Gym Software app and a database installed on this PC first.
  */
 import path from 'node:path';
 
@@ -45,7 +45,7 @@ async function main() {
     process.exit(1);
   }
 
-  appLogger.info(`Gyms Software kiosk service starting (pid ${process.pid}, node ${process.version})`);
+  appLogger.info(`Gym Software kiosk service starting (pid ${process.pid}, node ${process.version})`);
   appLogger.info(`Log directory: ${logDir}`);
 
   const components = [];

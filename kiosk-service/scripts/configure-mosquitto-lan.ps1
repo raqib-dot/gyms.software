@@ -63,7 +63,7 @@ if ($generatedPassword) {
 }
 
 $configText = Get-Content -LiteralPath $config -Raw
-$marker = "# Gyms Software local relay MQTT listener"
+$marker = "# Gym Software local relay MQTT listener"
 
 if ($configText -notmatch [regex]::Escape($marker)) {
     $block = @"
@@ -86,7 +86,7 @@ connection_messages true
     Add-Content -LiteralPath $config -Value $block
     Write-Host "Added LAN listener to $config"
 } else {
-    Write-Host "Gyms Software listener block already exists in $config"
+    Write-Host "Gym Software listener block already exists in $config"
 }
 
 Write-Host "Testing Mosquitto configuration..."

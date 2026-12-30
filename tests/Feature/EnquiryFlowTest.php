@@ -382,7 +382,7 @@ class EnquiryFlowTest extends TestCase
         $result = app(ReachInboundEmailIngestService::class)->ingest($this->rawReply(
             'dana@northgate.test',
             'Re: Sales enquiry (' . $enquiry->reference() . ')',
-            "Thursday works for us.\n\nOn 9 Sep 2026, at 10:26, Gyms Software wrote:\n> Happy to help.",
+            "Thursday works for us.\n\nOn 9 Sep 2026, at 10:26, Gym Software wrote:\n> Happy to help.",
         ));
 
         // Not queued for Reach: it was threaded onto the enquiry instead.
@@ -443,7 +443,7 @@ class EnquiryFlowTest extends TestCase
             'someone@example.test',
             'Invoice attached',
             'Please find our invoice attached.',
-            'accounts@gyms.software',
+            'accounts@gym.software',
         ));
 
         $this->assertNull(app(EnquiryInboundMailRouter::class)->handle($parsed));
@@ -495,7 +495,7 @@ class EnquiryFlowTest extends TestCase
         $before = $enquiry->messages()->count();
 
         $raw = "From: Dana Reeves <dana@northgate.test>\r\n"
-            . 'To: hello@gyms.software' . "\r\n"
+            . 'To: hello@gym.software' . "\r\n"
             . 'Subject: Re: Sales enquiry (' . $enquiry->reference() . ')' . "\r\n"
             . "Auto-Submitted: auto-replied\r\n"
             . "Content-Type: text/plain; charset=utf-8\r\n\r\n"
@@ -574,7 +574,7 @@ class EnquiryFlowTest extends TestCase
         return $enquiry;
     }
 
-    private function rawReply(string $from, string $subject, string $body, string $to = 'hello@gyms.software'): string
+    private function rawReply(string $from, string $subject, string $body, string $to = 'hello@gym.software'): string
     {
         return "From: Sender <{$from}>\r\n"
             . "To: {$to}\r\n"

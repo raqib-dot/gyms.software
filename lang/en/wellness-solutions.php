@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Wellness Studio Management Software | Gyms Software',
+    'title' => 'Wellness Studio Management Software | Gym Software',
     'description' => 'Manage wellness sessions, online bookings, memberships, payments and client messages in one place. Spend less time on admin and more time with your community.',
     'featuresLabel' => 'Wellness studio management features',
     'hero' => [

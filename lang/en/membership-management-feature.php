@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Membership Management Software | Gyms Software',
+    'title' => 'Gym Membership Management Software | Gym Software',
     'description' => 'Manage gym memberships, flexible plans, renewals and freezes in one place. Set member access and automate reminders to reduce admin for your gym team.',
     'featuresLabel' => 'Membership management features',
     'hero' => [
@@ -57,12 +57,12 @@ return [
     'examples' => [
         'eyebrow' => 'Membership examples',
         'title' => 'Plans for every type of member.',
-        'body' => 'From unlimited memberships to fixed-term contracts and class packs, gyms.software gives you the flexibility to create the right plans for your members.',
+        'body' => 'From unlimited memberships to fixed-term contracts and class packs, gym.software gives you the flexibility to create the right plans for your members.',
         'note' => 'Illustrative membership plans. You set your own prices.',
     ],
     'benefits' => [
         'eyebrow' => 'Built for fitness businesses',
-        'title' => 'Why gyms.software?',
+        'title' => 'Why gym.software?',
         'body' => 'Powerful membership tools to help you grow, save time and keep members for longer.',
         'items' => [
             ['icon' => 'tag', 'title' => 'Flexible plan setup', 'body' => 'Create the perfect plans for your members.'],
@@ -81,7 +81,7 @@ return [
         ],
     ],
     'closing' => [
-        'eyebrow' => 'Try gyms.software',
+        'eyebrow' => 'Try gym.software',
         'title' => 'Get started with membership management',
         'highlight' => 'for 14 days.',
         'body' => 'Explore the full platform for 14 days. Full access to all features, no setup fees, cancel anytime.',

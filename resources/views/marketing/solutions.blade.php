@@ -205,11 +205,11 @@
             '@type' => 'WebPage',
             'name' => $shellText('Software solutions for every fitness business'),
             'url' => $canonicalUrl,
-            'description' => $shellText('Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'),
+            'description' => $shellText('Tailored gym.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gyms Software',
+                'name' => 'Gym Software',
                 'url' => $homeLocalizedUrl,
             ],
             'about' => array_values(array_map(static fn (array $solution): array => [
@@ -249,15 +249,15 @@
 
 @extends('layouts.public')
 
-@section('title', $shellText('Solutions for Every Fitness Business | Gyms Software'))
+@section('title', $shellText('Solutions for Every Fitness Business | Gym Software'))
 
 @section('seo')
     <x-seo-meta
-        :title="$shellText('Solutions for Every Fitness Business | Gyms Software')"
-        :description="$shellText('Tailored gyms.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.')"
+        :title="$shellText('Solutions for Every Fitness Business | Gym Software')"
+        :description="$shellText('Tailored gym.software solutions for gyms, fitness studios, yoga, Pilates, PT studios, cycling, boxing, martial arts and wellness businesses.')"
         :keywords="$keywords"
         image="images/og/solutions.jpg"
-        :imageAlt="$shellText('Gyms Software solutions for gyms, studios and multi-site operators')"
+        :imageAlt="$shellText('Gym Software solutions for gyms, studios and multi-site operators')"
         :url="$canonicalUrl"
         type="website"
         :jsonLd="$solutionsJsonLd"

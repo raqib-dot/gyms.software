@@ -1514,7 +1514,7 @@ class StripePlatformWebhookHostingTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gyms.software',
+            'url' => 'https://'.$name.'.gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('token-'.$name),
             'api_token_encrypted' => encrypt('token-'.$name),

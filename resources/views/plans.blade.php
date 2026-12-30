@@ -660,7 +660,7 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'SoftwareApplication',
-            'name' => 'Gyms Software',
+            'name' => 'Gym Software',
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web',
             'url' => $pricingLocalizedUrl,

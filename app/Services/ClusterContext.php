@@ -192,10 +192,10 @@ class ClusterContext
         $configured = $this->runtimeSetting('cluster.cloudflare.base_domain');
         if ($configured !== null) {
             $candidate = trim((string) $configured);
-            return $candidate !== '' ? $candidate : 'gyms.software';
+            return $candidate !== '' ? $candidate : 'gym.software';
         }
 
-        return trim((string) config('cluster.cloudflare.base_domain', 'gyms.software'));
+        return trim((string) config('cluster.cloudflare.base_domain', 'gym.software'));
     }
 
     public function cloudflareFallbackOrigin(): string

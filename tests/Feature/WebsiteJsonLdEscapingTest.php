@@ -27,9 +27,9 @@ class WebsiteJsonLdEscapingTest extends TestCase
         $this->withoutMiddleware(TenantLocalePrefixRedirect::class);
 
         config([
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
-            'cluster.cloudflare.base_domain' => 'gyms.software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
+            'cluster.cloudflare.base_domain' => 'gym.software',
             'cluster.node_role' => 'admin',
         ]);
     }
@@ -71,7 +71,7 @@ class WebsiteJsonLdEscapingTest extends TestCase
         ]);
 
         $response = $this->followingRedirects()
-            ->get('http://jsonldgym.gyms.software/')
+            ->get('http://jsonldgym.gym.software/')
             ->assertOk();
 
         $html = (string) $response->getContent();

@@ -93,7 +93,7 @@ class AdminGymReportNodeHostedGymTest extends TestCase
 
         $node = ServerNode::query()->create([
             'name' => 'Client node 2',
-            'url' => 'https://node-2.gyms.software',
+            'url' => 'https://node-2.gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('test-token'),
             'is_admin_node' => false,

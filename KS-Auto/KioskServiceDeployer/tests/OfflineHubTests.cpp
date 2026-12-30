@@ -24,7 +24,7 @@ std::size_t Count(const std::string& haystack, const std::string& needle) {
 HubOptions SampleHub() {
   HubOptions hub;
   hub.appDir = L"C:\\GymSoftware\\app";
-  hub.cloudUrl = "https://ironparadise.gyms.software/";
+  hub.cloudUrl = "https://ironparadise.gym.software/";
   hub.label = "Front desk PC";
   hub.httpPort = 8080;
   hub.mysql.port = 3307;
@@ -52,8 +52,8 @@ TEST(OfflineHubTests, UpsertMysqldOptions_PinsLoopbackAndPortUnderMysqld) {
 
   const std::string out = UpsertMysqldOptions(ini, 3307);
 
-  EXPECT_TRUE(Contains(out, "[mysqld]\n# Gyms Software offline hub\nbind-address=127.0.0.1\nport=3307\n"));
-  EXPECT_TRUE(Contains(out, "# port = 3306    # replaced by the Gyms Software offline hub block above"));
+  EXPECT_TRUE(Contains(out, "[mysqld]\n# Gym Software offline hub\nbind-address=127.0.0.1\nport=3307\n"));
+  EXPECT_TRUE(Contains(out, "# port = 3306    # replaced by the Gym Software offline hub block above"));
   EXPECT_TRUE(Contains(out, "# bind-address=0.0.0.0    # replaced"));
   EXPECT_TRUE(Contains(out, "[client]\nport=3306\n")) << "other sections are left alone";
   EXPECT_TRUE(Contains(out, "datadir=C:\\ProgramData\\MySQL\\data\n"));
@@ -61,15 +61,15 @@ TEST(OfflineHubTests, UpsertMysqldOptions_PinsLoopbackAndPortUnderMysqld) {
   // Twice is the same as once, and a port change rewrites the block rather than adding a second.
   EXPECT_EQ(UpsertMysqldOptions(out, 3307), out);
   const std::string moved = UpsertMysqldOptions(out, 3308);
-  EXPECT_EQ(Count(moved, "# Gyms Software offline hub"), 1u);
+  EXPECT_EQ(Count(moved, "# Gym Software offline hub"), 1u);
   EXPECT_TRUE(Contains(moved, "port=3308\n"));
   EXPECT_FALSE(Contains(moved, "\nport=3307\n"));
 }
 
 TEST(OfflineHubTests, UpsertMysqldOptions_AddsTheSectionWhenThereIsNone) {
-  EXPECT_EQ(UpsertMysqldOptions("", 3306), "[mysqld]\n# Gyms Software offline hub\nbind-address=127.0.0.1\nport=3306\n");
+  EXPECT_EQ(UpsertMysqldOptions("", 3306), "[mysqld]\n# Gym Software offline hub\nbind-address=127.0.0.1\nport=3306\n");
   EXPECT_EQ(UpsertMysqldOptions("[client]\nuser=x\n", 3306),
-            "[client]\nuser=x\n\n[mysqld]\n# Gyms Software offline hub\nbind-address=127.0.0.1\nport=3306\n");
+            "[client]\nuser=x\n\n[mysqld]\n# Gym Software offline hub\nbind-address=127.0.0.1\nport=3306\n");
 }
 
 // ----- php.ini -----
@@ -172,7 +172,7 @@ TEST(OfflineHubTests, ResolveLanUrl_ConfiguredWinsElseTheDetectedAddress) {
 
 TEST(OfflineHubTests, Caddyfile_ServesPublicAndSpreadsPhpOverEveryWorker) {
   CaddySite site;
-  site.appDir = L"C:\\Gyms Software\\app\\";
+  site.appDir = L"C:\\Gym Software\\app\\";
   site.httpPort = 8080;
   site.firstFastcgiPort = 9101;
   site.workers = 3;
@@ -183,7 +183,7 @@ TEST(OfflineHubTests, Caddyfile_ServesPublicAndSpreadsPhpOverEveryWorker) {
   EXPECT_TRUE(Contains(caddyfile, "\tadmin off\n"));
   EXPECT_TRUE(Contains(caddyfile, "\tauto_https off\n"));
   EXPECT_TRUE(Contains(caddyfile, ":8080 {\n"));
-  EXPECT_TRUE(Contains(caddyfile, "\troot * \"C:/Gyms Software/app/public\"\n"));
+  EXPECT_TRUE(Contains(caddyfile, "\troot * \"C:/Gym Software/app/public\"\n"));
   EXPECT_TRUE(Contains(caddyfile, "\tphp_fastcgi 127.0.0.1:9101 127.0.0.1:9102 127.0.0.1:9103 {\n"));
   EXPECT_TRUE(Contains(caddyfile, "\t\tlb_policy least_conn\n"));
   EXPECT_TRUE(Contains(caddyfile, "output file \"C:/GymKioskService/logs/hub-web-access.log\""));
@@ -243,7 +243,7 @@ TEST(OfflineHubTests, AppEnv_MakesThisPcAHubOfOneGymNeverTheAdminNode) {
   EXPECT_EQ(value("QUEUE_CONNECTION"), "sync");
   EXPECT_EQ(value("APP_URL"), "http://192.168.1.50:8080");
   EXPECT_EQ(value("OFFLINE_HUB_LAN_URL"), "http://192.168.1.50:8080");
-  EXPECT_EQ(value("OFFLINE_CLOUD_URL"), "https://ironparadise.gyms.software");
+  EXPECT_EQ(value("OFFLINE_CLOUD_URL"), "https://ironparadise.gym.software");
   EXPECT_EQ(value("OFFLINE_HUB_LABEL"), "Front desk PC");
   EXPECT_EQ(value("DB_PORT"), "3307");
   EXPECT_EQ(value("DB_PASSWORD"), "app-Password_123");
@@ -270,7 +270,7 @@ TEST(OfflineHubTests, UpsertAppEnv_KeepsWhatActivationWroteAndTheAppKey) {
   std::string out;
   std::string error;
   ASSERT_TRUE(UpsertAppEnv(existing, {{"DB_PASSWORD", "new-Pass_1"}, {"APP_URL", "http://192.168.1.50:8080"}},
-                           {{"APP_KEY", "base64:fresh"}, {"APP_NAME", "Gyms Software"}, {"MAIL_MAILER", "log"}}, out, error))
+                           {{"APP_KEY", "base64:fresh"}, {"APP_NAME", "Gym Software"}, {"MAIL_MAILER", "log"}}, out, error))
       << error;
 
   EXPECT_TRUE(Contains(out, "APP_NAME=\"Iron Paradise\"\n"));
@@ -286,15 +286,15 @@ TEST(OfflineHubTests, UpsertAppEnv_KeepsWhatActivationWroteAndTheAppKey) {
 
   std::string again;
   ASSERT_TRUE(UpsertAppEnv(out, {{"DB_PASSWORD", "new-Pass_1"}, {"APP_URL", "http://192.168.1.50:8080"}},
-                           {{"APP_KEY", "base64:fresh"}, {"APP_NAME", "Gyms Software"}, {"MAIL_MAILER", "log"}}, again, error));
+                           {{"APP_KEY", "base64:fresh"}, {"APP_NAME", "Gym Software"}, {"MAIL_MAILER", "log"}}, again, error));
   EXPECT_EQ(again, out);
 }
 
 TEST(OfflineHubTests, UpsertAppEnv_FreshFileAndQuoting) {
   std::string out;
   std::string error;
-  ASSERT_TRUE(UpsertAppEnv("", {{"OFFLINE_HUB_LABEL", "Front desk PC"}}, {{"APP_NAME", "Gyms Software"}}, out, error));
-  EXPECT_EQ(out, "# Offline hub settings written by KioskServiceInstaller\nAPP_NAME='Gyms Software'\nOFFLINE_HUB_LABEL='Front desk PC'\n");
+  ASSERT_TRUE(UpsertAppEnv("", {{"OFFLINE_HUB_LABEL", "Front desk PC"}}, {{"APP_NAME", "Gym Software"}}, out, error));
+  EXPECT_EQ(out, "# Offline hub settings written by KioskServiceInstaller\nAPP_NAME='Gym Software'\nOFFLINE_HUB_LABEL='Front desk PC'\n");
 
   EXPECT_FALSE(UpsertAppEnv("", {{"OFFLINE_HUB_LABEL", "Bob's PC"}}, {}, out, error));
   EXPECT_FALSE(UpsertAppEnv("", {{"X", "a\nb"}}, {}, out, error));
@@ -319,7 +319,7 @@ TEST(OfflineHubTests, ActivateScript_AsksForTheCodeAndFetchesTheGym) {
   ActivateScriptContext context;
   context.phpExecutable = L"C:\\tools\\php85\\php.exe";
   context.appDir = L"C:\\GymSoftware\\app";
-  context.cloudUrl = "https://ironparadise.gyms.software";
+  context.cloudUrl = "https://ironparadise.gym.software";
   context.lanUrl = "http://192.168.1.50:8080";
   context.label = "Bob's desk";
 

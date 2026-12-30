@@ -22,7 +22,7 @@ class AdminMailHistoryTest extends TestCase
         config()->set('cluster.node_role', 'admin');
         config()->set('mail.default', 'array');
         config()->set('mail.from.address', 'no-reply@example.com');
-        config()->set('mail.from.name', 'Gyms Software');
+        config()->set('mail.from.name', 'Gym Software');
         app(MailManager::class)->forgetMailers();
 
         $admin = User::factory()->softwareAdmin()->create();
@@ -61,7 +61,7 @@ class AdminMailHistoryTest extends TestCase
             'gym_id' => $gym->id,
             'recipient_email' => 'sent@example.com',
             'recipient_name' => 'Sent Member',
-            'sender_email' => 'no-reply@gyms.software',
+            'sender_email' => 'no-reply@gym.software',
             'email_type' => EmailLog::TYPE_TRANSACTIONAL,
             'source_type' => EmailLog::SOURCE_MAILABLE,
             'source_class' => 'App\\Mail\\ExampleMail',

@@ -13,8 +13,8 @@
         <div class="mk-footer-grid">
             <div class="mk-footer-brand">
                 <a href="{{ $footerHome }}" title="{{ $shellText('Home') }}" aria-label="{{ $shellText('Home') }}">
-                    <img src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}" alt="Gyms Software" data-logo-variant="white">
-                    <img src="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}" alt="Gyms Software" data-logo-variant="black">
+                    <img src="{{ asset('images/logo-white.png') }}?v={{ filemtime(public_path('images/logo-white.png')) }}" alt="Gym Software" data-logo-variant="white">
+                    <img src="{{ asset('images/logo-black.png') }}?v={{ filemtime(public_path('images/logo-black.png')) }}" alt="Gym Software" data-logo-variant="black">
                 </a>
                 <p class="mk-footer-tagline">{{ $shellText('All-in-one gym management software.') }}</p>
             </div>
@@ -30,7 +30,7 @@
             @endforeach
         </div>
         <div class="mk-footer-bottom">
-            <span>&copy; {{ now()->year }} gyms.software</span>
+            <span>&copy; {{ now()->year }} gym.software</span>
             <span>{{ $shellText('All rights reserved.') }}</span>
         </div>
     </div>

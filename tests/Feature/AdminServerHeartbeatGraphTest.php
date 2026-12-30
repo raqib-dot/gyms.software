@@ -30,7 +30,7 @@ class AdminServerHeartbeatGraphTest extends TestCase
         $node = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Europe 1',
-            'url' => 'https://europe-1.gyms.software',
+            'url' => 'https://europe-1.gym.software',
             'region' => 'eu',
             'api_token_hash' => bcrypt('token-123'),
             'is_admin_node' => false,
@@ -65,7 +65,7 @@ class AdminServerHeartbeatGraphTest extends TestCase
         $node = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Mumbai 1',
-            'url' => 'https://mumbai-1.gyms.software',
+            'url' => 'https://mumbai-1.gym.software',
             'region' => 'asia',
             'api_token_hash' => bcrypt('token-456'),
             'is_admin_node' => false,

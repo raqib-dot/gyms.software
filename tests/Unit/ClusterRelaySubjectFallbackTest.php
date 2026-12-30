@@ -91,7 +91,7 @@ class ClusterRelaySubjectFallbackTest extends TestCase
         /** @var Email $email */
         $email = $method->invoke($controller, [
             'envelope' => [
-                'sender' => 'noreply@gyms.software',
+                'sender' => 'noreply@gym.software',
                 'recipients' => ['owner@example.com'],
             ],
             'message' => [

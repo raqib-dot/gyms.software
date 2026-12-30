@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Gym Access Control Software | Gyms Software',
+    'title' => 'Gym Access Control Software | Gym Software',
     'description' => 'Control gym entry with PIN, QR, fingerprint and RFID. Set membership access rules, review check-in photos and manage doors and turnstiles from one dashboard.',
     'featuresLabel' => 'Access control features',
     'hero' => [
@@ -67,7 +67,7 @@ return [
         ],
         [
             'id' => 'setup', 'eyebrow' => 'Flexible for any setup', 'title' => 'Access control for any business.',
-            'body' => 'Whether you run a single gym, multiple locations or need 24/7 access, gyms.software has you covered.',
+            'body' => 'Whether you run a single gym, multiple locations or need 24/7 access, gym.software has you covered.',
             'bullets' => ['Single-site facilities', 'Connected multi-site gyms', 'Flexible 24/7 member access'],
             'link' => 'See all solutions', 'anchor' => 'feat-access',
         ],

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     @php($message = $message ?? app(\App\Services\SignupAvailabilityService::class)->closedMessage())
-    <title>Signups closed — {{ config('app.name', 'gyms.software') }}</title>
+    <title>Signups closed — {{ config('app.name', 'gym.software') }}</title>
     <x-google-analytics />
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
@@ -15,7 +15,7 @@
     <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
         <div style="width:100%;max-width:480px;text-align:center;">
             <a href="{{ route('home') }}">
-                <img src="{{ asset('images/logo-black.png') }}" alt="Gyms Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
+                <img src="{{ asset('images/logo-black.png') }}" alt="Gym Software" style="display:block;margin:0 auto 1.5rem;height:48px;width:auto;">
             </a>
 
             <h1 style="margin:0 0 .75rem;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:#0f172a;">{{ $heading ?? 'We are not taking new signups right now' }}</h1>

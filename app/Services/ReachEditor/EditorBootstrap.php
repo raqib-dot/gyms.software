@@ -17,7 +17,7 @@ class EditorBootstrap
         return [
             'workspace' => [
                 'id' => 0,
-                'name' => config('app.name', 'Gyms Software'),
+                'name' => config('app.name', 'Gym.Software'),
                 'settings' => [
                     'branding' => [
                         'editor_logo_url' => '/images/logo-black.png',

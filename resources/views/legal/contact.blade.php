@@ -27,18 +27,18 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'ContactPage',
-            'name' => $contactText('Contact Gyms Software'),
+            'name' => $contactText('Contact Gym Software'),
             'url' => $contactLocalizedUrl,
-            'description' => $contactText('Contact Gyms Software about pricing, product support, partnerships and general enquiries.'),
+            'description' => $contactText('Contact Gym Software about pricing, product support, partnerships and general enquiries.'),
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
             'isPartOf' => [
                 '@type' => 'WebSite',
-                'name' => 'Gyms Software',
+                'name' => 'Gym Software',
                 'url' => $homeLocalizedUrl,
             ],
             'mainEntity' => [
                 '@type' => 'Organization',
-                'name' => 'Gyms Software',
+                'name' => 'Gym Software',
                 'email' => $contactEmail,
                 'url' => $homeLocalizedUrl,
                 'address' => [
@@ -81,8 +81,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <x-seo-meta
-        :title="$contactText('Contact Sales & Support | Gyms Software')"
-        :description="$contactText('Talk to the team behind gyms.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.')"
+        :title="$contactText('Contact Sales & Support | Gym Software')"
+        :description="$contactText('Talk to the team behind gym.software. Ask about pricing, get product support, discuss a partnership, or send a general enquiry. We reply within one business day.')"
         :keywords="$contactKeywords"
         image="images/og/contact.jpg"
         image-alt="An envelope, conversation bubbles and a calendar representing contact and demos"
@@ -123,7 +123,7 @@
                     <span class="mk-eyebrow">{{ $contactText('Contact us') }}</span>
                     <h1 class="mk-h1">{{ $contactText('We’re here') }} <span class="mk-gradient">{{ $contactText('to help.') }}</span></h1>
                     <p class="mk-lede">
-                        {{ $contactText('Have a question, need support, or want to discuss how gyms.software fits your gym? Our team is ready to help.') }}
+                        {{ $contactText('Have a question, need support, or want to discuss how gym.software fits your gym? Our team is ready to help.') }}
                     </p>
 
                     @if($errors->any())

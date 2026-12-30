@@ -12,8 +12,8 @@ class RootLandingByNodeRoleTest extends TestCase
     public function admin_node_shows_marketing_homepage(): void
     {
         config([
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
             'cluster.node_role' => 'admin',
             'cluster.admin_node_uuid' => 'root-landing-test-admin',
         ]);
@@ -21,7 +21,7 @@ class RootLandingByNodeRoleTest extends TestCase
         ServerNode::query()->create([
             'uuid' => 'root-landing-test-admin',
             'name' => 'Root Landing Test Admin',
-            'url' => 'https://gyms.software',
+            'url' => 'https://gym.software',
             'region' => 'test',
             'api_token_hash' => 'test-token-hash',
             'is_admin_node' => true,
@@ -31,10 +31,10 @@ class RootLandingByNodeRoleTest extends TestCase
             'max_tenants' => 100,
         ]);
 
-        $response = $this->get('https://gyms.software/en');
+        $response = $this->get('https://gym.software/en');
 
         $response->assertOk();
-        $response->assertSee('<title>Gym Management Software for Gym Owners | Gyms Software</title>', false);
+        $response->assertSee('<title>Gym Management Software for Gym Owners | Gym Software</title>', false);
         $response->assertSeeText('Run a more professional gym.');
         $response->assertSeeText('Starting today.');
     }
@@ -43,8 +43,8 @@ class RootLandingByNodeRoleTest extends TestCase
     public function client_node_unknown_root_host_returns_not_found(): void
     {
         config([
-            'app.url' => 'https://gyms.software',
-            'cluster.admin_url' => 'https://gyms.software',
+            'app.url' => 'https://gym.software',
+            'cluster.admin_url' => 'https://gym.software',
             'cluster.node_role' => 'client',
         ]);
 

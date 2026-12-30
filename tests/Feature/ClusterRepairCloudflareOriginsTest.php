@@ -48,14 +48,14 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
         ]);
         $other = Gym::factory()->create(['subdomain' => 'other', 'server_node_id' => $this->london->id]);
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
         $cloudflare->shouldReceive('updateCustomHostname')
             ->once()
-            ->with('cf-premium', 'premium', 'uk-london-1.gyms.software')
+            ->with('cf-premium', 'premium', 'uk-london-1.gym.software')
             ->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')
             ->once()
-            ->with('premium.gyms.software', 'uk-london-1.gyms.software')
+            ->with('premium.gym.software', 'uk-london-1.gym.software')
             ->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostname');
         $cloudflare->shouldNotReceive('upsertPublicDnsARecord');
@@ -75,8 +75,8 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     {
         $premium = Gym::factory()->create(['subdomain' => 'premium', 'server_node_id' => $this->london->id]);
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
-        $cloudflare->shouldReceive('customOriginServerFor')->andReturn('origin-uk-london-1.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
+        $cloudflare->shouldReceive('customOriginServerFor')->andReturn('origin-uk-london-1.gym.software');
 
         // The node has no launch record, so the node pass fails it: proof it ran.
         $this->artisan('cluster:repair-cloudflare-origins', ['--gym' => (string) $premium->id, '--nodes' => true, '--dry-run' => true])
@@ -88,7 +88,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     #[Test]
     public function an_unknown_gym_is_refused(): void
     {
-        $this->cloudflareOn('app.gyms.software');
+        $this->cloudflareOn('app.gym.software');
 
         $this->artisan('cluster:repair-cloudflare-origins', ['--gym' => 'nowhere'])
             ->expectsOutputToContain("No gym has the id or subdomain 'nowhere'.")
@@ -107,10 +107,10 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
             'custom_domain_hostname_id' => 'cf-flexgym',
         ]);
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
         $cloudflare->shouldReceive('customOriginServerFor')
-            ->with('premium', 'uk-london-1.gyms.software')
-            ->andReturn('origin-uk-london-1.gyms.software');
+            ->with('premium', 'uk-london-1.gym.software')
+            ->andReturn('origin-uk-london-1.gym.software');
         $cloudflare->shouldNotReceive('createCustomHostname');
         $cloudflare->shouldNotReceive('updateCustomHostname');
         $cloudflare->shouldNotReceive('updateCustomHostnameByHostname');
@@ -118,7 +118,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
 
         $this->artisan('cluster:repair-cloudflare-origins', ['--include-gyms' => true, '--dry-run' => true])
             ->expectsOutputToContain(
-                "GYM {$premium->id} premium: would create hostname using origin 'uk-london-1.gyms.software' (sent as 'origin-uk-london-1.gyms.software'), plus its DNS record."
+                "GYM {$premium->id} premium: would create hostname using origin 'uk-london-1.gym.software' (sent as 'origin-uk-london-1.gym.software'), plus its DNS record."
             )
             ->expectsOutputToContain(
                 "GYM {$flex->id} flex: would update hostname using the Default origin server (the zone's fallback origin), plus its DNS record and custom domain flexgym.uk (update) with www.flexgym.uk."
@@ -147,7 +147,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
             ->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')
             ->once()
-            ->with('flex.gyms.software', null)
+            ->with('flex.gym.software', null)
             ->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostname');
 
@@ -166,9 +166,9 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     {
         $flex = $this->flexWithCustomDomain();
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
         $cloudflare->shouldReceive('updateCustomHostname')->once()->with('cf-flex', 'flex', null)->andReturn(['success' => true]);
-        $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gyms.software', null)->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gym.software', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()->with('cf-flexgym', 'flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureCustomHostnameForDomain')->once()->with('www.flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostname');
@@ -192,11 +192,11 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     {
         $flex = $this->flexWithCustomDomain();
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
         $cloudflare->shouldReceive('deleteCustomHostname')->once()->with('cf-flex')->andReturn(['success' => true]);
         $cloudflare->shouldReceive('createCustomHostname')->once()->with('flex', null)
             ->andReturn(['success' => true, 'hostname_id' => 'cf-flex-new']);
-        $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gyms.software', null)->andReturn(['success' => true]);
+        $cloudflare->shouldReceive('ensureTenantHostnameDnsRecord')->once()->with('flex.gym.software', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('updateCustomHostnameByHostname')->once()->with('cf-flexgym', 'flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldReceive('ensureCustomHostnameForDomain')->once()->with('www.flexgym.uk', null)->andReturn(['success' => true]);
         $cloudflare->shouldNotReceive('createCustomHostnameForDomain');
@@ -215,7 +215,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     {
         $flex = $this->flexWithCustomDomain();
 
-        $cloudflare = $this->cloudflareOn('app.gyms.software');
+        $cloudflare = $this->cloudflareOn('app.gym.software');
         $cloudflare->shouldReceive('updateCustomHostname')->once()
             ->andReturn(['success' => false, 'message' => 'Cloudflare API unavailable']);
         $cloudflare->shouldNotReceive('ensureTenantHostnameDnsRecord');
@@ -231,15 +231,15 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     public function the_origin_preview_maps_a_client_node_host_to_its_twin_without_calling_cloudflare(): void
     {
         // A migration seeds this setting from .env, and the setting wins over config.
-        Setting::set('cluster.cloudflare.base_domain', 'gyms.software');
+        Setting::set('cluster.cloudflare.base_domain', 'gym.software');
         Http::fake();
 
         $service = new CloudflareSaasService;
 
-        $this->assertSame('origin-uk-london-1.gyms.software', $service->customOriginServerFor('premium', 'uk-london-1.gyms.software'));
-        $this->assertSame('origin-uk-london-1.gyms.software:8443', $service->customOriginServerFor('premium', 'https://uk-london-1.gyms.software:8443/'));
-        $this->assertSame('app.gyms.software', $service->customOriginServerFor('flex', 'app.gyms.software'));
-        $this->assertSame('origin-premium.gyms.software', $service->customOriginServerFor('premium', '203.0.113.7'));
+        $this->assertSame('origin-uk-london-1.gym.software', $service->customOriginServerFor('premium', 'uk-london-1.gym.software'));
+        $this->assertSame('origin-uk-london-1.gym.software:8443', $service->customOriginServerFor('premium', 'https://uk-london-1.gym.software:8443/'));
+        $this->assertSame('app.gym.software', $service->customOriginServerFor('flex', 'app.gym.software'));
+        $this->assertSame('origin-premium.gym.software', $service->customOriginServerFor('premium', '203.0.113.7'));
         $this->assertNull($service->customOriginServerFor('premium', ''));
 
         Http::assertNothingSent();
@@ -252,10 +252,10 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
     private function cloudflareOn(string $fallbackOrigin): MockInterface
     {
         $cloudflare = Mockery::mock(CloudflareSaasService::class);
-        $cloudflare->shouldReceive('baseDomain')->andReturn('gyms.software');
+        $cloudflare->shouldReceive('baseDomain')->andReturn('gym.software');
         $cloudflare->shouldReceive('isEnabled')->andReturnTrue();
         $cloudflare->shouldReceive('fallbackOrigin')->andReturn($fallbackOrigin);
-        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gyms.software');
+        $cloudflare->shouldReceive('hostnameForSubdomain')->andReturnUsing(fn (string $subdomain): string => $subdomain.'.gym.software');
         $this->app->instance(CloudflareSaasService::class, $cloudflare);
 
         return $cloudflare;
@@ -281,7 +281,7 @@ class ClusterRepairCloudflareOriginsTest extends TestCase
         return ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => $name,
-            'url' => 'https://'.$name.'.gyms.software',
+            'url' => 'https://'.$name.'.gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt($name.'-token'),
             'api_token_encrypted' => encrypt($name.'-token'),

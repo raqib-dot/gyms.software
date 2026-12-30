@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * Sent to whoever filled in the gyms.software contact form, so they know the
+ * Sent to whoever filled in the gym.software contact form, so they know the
  * message landed and roughly when to expect an answer.
  *
  * Anyone can type any address into the form, so this email carries nothing
@@ -47,7 +47,7 @@ class EnquiryAcknowledgementMail extends Mailable implements ForcesPlatformMailS
             ]);
 
         if ($replyTo !== '') {
-            $mail->replyTo($replyTo, (string) config('app.name', 'Gyms Software'));
+            $mail->replyTo($replyTo, (string) config('app.name', 'Gym Software'));
         }
 
         return $mail;

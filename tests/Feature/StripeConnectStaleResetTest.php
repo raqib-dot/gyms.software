@@ -31,7 +31,7 @@ class StripeConnectStaleResetTest extends TestCase
         $this->adminNode = ServerNode::query()->create([
             'uuid' => (string) Str::uuid(),
             'name' => 'Admin Node',
-            'url' => 'https://gyms.software',
+            'url' => 'https://gym.software',
             'region' => 'eu-west',
             'api_token_hash' => bcrypt('admin-token'),
             'api_token_encrypted' => encrypt('admin-token'),
@@ -281,7 +281,7 @@ class StripeConnectStaleResetTest extends TestCase
     {
         Notification::fake();
         $this->fakeStripeSaysGone();
-        config()->set('cluster.cloudflare.base_domain', 'gyms.software');
+        config()->set('cluster.cloudflare.base_domain', 'gym.software');
 
         $gym = $this->createConnectedGym('Stale Gym', 'acct_stale_1');
         $gym->forceFill(['subdomain' => 'stale-gym'])->save();
@@ -303,7 +303,7 @@ class StripeConnectStaleResetTest extends TestCase
             $owner,
             StripeReconnectRequiredNotification::class,
             function (StripeReconnectRequiredNotification $notification): bool {
-                return $notification->integrationsUrl() === 'https://stale-gym.gyms.software/settings/integrations';
+                return $notification->integrationsUrl() === 'https://stale-gym.gym.software/settings/integrations';
             }
         );
     }

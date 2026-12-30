@@ -67,7 +67,7 @@ return [
     | registry/runtime context is available.
     |
     */
-    'admin_url' => env('CLUSTER_ADMIN_URL', env('APP_URL', 'https://gyms.software')),
+    'admin_url' => env('CLUSTER_ADMIN_URL', env('APP_URL', 'https://gym.software')),
 
     /*
     |--------------------------------------------------------------------------
@@ -207,7 +207,7 @@ return [
         'account_id' => env('CLOUDFLARE_ACCOUNT_ID', ''),
         'zone_id' => env('CLOUDFLARE_SAAS_ZONE_ID'),
         // A copy of the zone's Fallback Origin in Cloudflare (SSL/TLS > Custom
-        // Hostnames), e.g. "app.gyms.software": where Cloudflare sends a custom
+        // Hostnames), e.g. "app.gym.software": where Cloudflare sends a custom
         // hostname whose origin server is Default. Routing does not read this
         // value. A gym the admin node serves has its hostnames on Default, so
         // Cloudflare itself sends them to the zone's fallback origin, and a move
@@ -232,12 +232,12 @@ return [
         // Source: developers.cloudflare.com/cloudflare-for-platforms/
         // cloudflare-for-saas/reference/connection-details/
         'fallback_origin' => env('CLOUDFLARE_SAAS_FALLBACK_ORIGIN'),
-        'base_domain' => env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gyms.software'),
+        'base_domain' => env('CLOUDFLARE_SAAS_BASE_DOMAIN', 'gym.software'),
     ],
 
     /*
     | Domains the platform used to run on, comma separated (PLATFORM_LEGACY_DOMAINS,
-    | e.g. "gym.software" after the move to gyms.software). The apex, www and
+    | e.g. "gyms.software" after the move back to gym.software). The apex, www and
     | every <gym>.<legacy domain> still reach the same gym or the platform, so
     | nothing pointed at the old name stops working:
     |  - browser page visits (GET/HEAD) get a 301 to the same path on the

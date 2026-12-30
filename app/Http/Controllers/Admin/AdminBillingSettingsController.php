@@ -23,7 +23,7 @@ use Illuminate\Support\Str;
  * System Settings page (Software Admin → Settings → System Settings).
  *
  * Scope: platform billing only — the Stripe subscriptions that
- * Gyms Software charges gym owners. Gym member payments (Stripe Connect,
+ * Gym Software charges gym owners. Gym member payments (Stripe Connect,
  * GoCardless) are configured on the Admin → Billing pages and are not
  * touched here. Stripe credentials are shared with the Admin → Billing
  * page — both edit the same `services.stripe.*` settings.

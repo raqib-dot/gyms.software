@@ -80,15 +80,15 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
-            'name' => 'Gyms Software',
-            'alternateName' => 'gyms.software',
+            'name' => 'Gym Software',
+            'alternateName' => 'gym.software',
             'url' => $homeLocalizedUrl,
             'logo' => asset('images/logo-black.png'),
             'description' => __('public-seo.home.description'),
             'contactPoint' => [[
                 '@type' => 'ContactPoint',
                 'contactType' => 'sales',
-                'email' => 'web@gyms.software',
+                'email' => 'web@gym.software',
                 'url' => $contactLocalizedUrl,
                 'availableLanguage' => array_map(
                     static fn (string $locale): string => app(\App\Services\LocaleResolver::class)->toHreflang($locale),
@@ -99,14 +99,14 @@
         [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => 'Gyms Software',
+            'name' => 'Gym Software',
             'url' => $homeLocalizedUrl,
             'inLanguage' => str_replace('_', '-', app()->getLocale()),
         ],
         [
             '@context' => 'https://schema.org',
             '@type' => 'SoftwareApplication',
-            'name' => 'Gyms Software',
+            'name' => 'Gym Software',
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web',
             'url' => $homeLocalizedUrl,
@@ -168,7 +168,7 @@
         :description="__('public-seo.home.description')"
         :keywords="$homeKeywords"
         image="images/og/home.jpg"
-        :imageAlt="$homeText('Gyms Software — turnstile access control with photo verification, plus billing, classes, marketing and a branded member app')"
+        :imageAlt="$homeText('Gym Software — turnstile access control with photo verification, plus billing, classes, marketing and a branded member app')"
         :url="$homeLocalizedUrl"
         type="website"
         :jsonLd="$homeJsonLd"

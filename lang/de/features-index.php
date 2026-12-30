@@ -2,10 +2,10 @@
 
 return [
     'meta' => [
-        'title' => 'Gyms Software Funktionen | Cloud-Zutrittskontrolle + Studioplattform',
+        'title' => 'Gym Software Funktionen | Cloud-Zutrittskontrolle + Studioplattform',
         'description' => 'Drehkreuzzutritt mit PIN, QR-Code, Fingerabdruck, RFID und Fotoabgleich – dazu Mitglieder-CRM, Kurse, Stripe- & GoCardless-Abrechnung, E-Mail- & SMS-Marketing, Kasse, Berichte und eine Mitglieder-App mit Ihrem Branding.',
-        'imageAlt' => 'Gyms Software Funktionen – Zutrittskontrolle, Mitglieder, Kurse, Abrechnung, Marketing, Kasse, App und Berichte',
-        'schemaTitle' => 'Gyms Software Funktionen',
+        'imageAlt' => 'Gym Software Funktionen – Zutrittskontrolle, Mitglieder, Kurse, Abrechnung, Marketing, Kasse, App und Berichte',
+        'schemaTitle' => 'Gym Software Funktionen',
         'schemaDescription' => 'Mitglieder, Kurse, Terminals, Kasse, Abrechnung, Marketing und Berichte – alle Funktionen für ein modernes Studio in einem Verwaltungssystem.',
         'home' => 'Startseite',
         'keywords' => [

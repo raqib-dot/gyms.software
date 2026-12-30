@@ -86,7 +86,7 @@ class AdminSupportCentreReactTest extends TestCase
         $response->assertSee('Peak Performance');
         $response->assertSee('Daniel Kim');
         $response->assertSee(route('admin.support-tickets.show', $ticket, absolute: false));
-        $response->assertDontSee('Gyms Software Admin');
+        $response->assertDontSee('Gym Software Admin');
         $response->assertDontSee('Solutions');
         $response->assertDontSee('Pricing');
     }
